@@ -1,4 +1,4 @@
-import { listWords } from "../../message/list-words"
+import { listWords } from "../../message/format-word-list"
 import type {
   RichTextFeatureDefinition,
   RichTextFeatureOf,

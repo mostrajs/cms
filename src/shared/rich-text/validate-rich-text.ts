@@ -3,7 +3,7 @@ import { hasControlCharacters } from "../sanitize/has-control-characters"
 import { RICH_TEXT_FEATURE_DEFINITIONS } from "./features/rich-text-feature-definitions"
 import { findRichTextFeature } from "./find-rich-text-feature"
 import { isRichTextDocument } from "./is-rich-text-document"
-import { listWords } from "../message/list-words"
+import { listWords } from "../message/format-word-list"
 import type {
   ResolvedRichTextFeature,
   RichTextError,
