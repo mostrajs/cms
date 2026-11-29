@@ -127,6 +127,7 @@ Continue with the guides under [Documentation](#documentation).
 - [Collections, drafts and singletons](./docs/collections.md)
 - [Blocks and areas](./docs/blocks.md)
 - [Fields](./docs/fields.md)
+- [Rendering rich text](./docs/rendering-rich-text.md)
 - [Media](./docs/media.md)
 - [Validation](./docs/validation.md)
 - [The Admin](./docs/admin.md)
