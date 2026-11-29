@@ -1,5 +1,20 @@
 # @mostrajs/cms
 
+## 0.1.3
+
+### Patch Changes
+
+- [#21](https://github.com/mostrajs/cms/pull/21) [`85c78da`](https://github.com/mostrajs/cms/commit/85c78daa40bf210c9c4e4e975aa20de04299096a) Thanks [@kriss145](https://github.com/kriss145)! - In the document form, a field's description sits under its input, so the fields of a row line up whether or not each one has a description.
+
+- [#19](https://github.com/mostrajs/cms/pull/19) [`0dcbdf2`](https://github.com/mostrajs/cms/commit/0dcbdf2109dde917c1fcd4f835ba96d216fd96b8) Thanks [@kriss145](https://github.com/kriss145)! - A storefront installs the plugin without Medusa's backend and renders a rich text field with the plugin's own code: `RichText` from `@mostrajs/cms/shared/rich-text/renderers/react`, or HTML from `formatHtml` in `@mostrajs/cms/shared`.
+
+  **Features**
+  - `RichText`, a React component that renders in a server or a client component, on React 18 or 19, and takes your own component for any element, such as a router's link.
+  - `formatHtml`, for a storefront in any framework, and `buildRichTextRenderTree` for a renderer of your own.
+  - Every text and attribute is escaped, and a link is written only when its URL is safe. A node the renderer does not know renders as its children, with a warning.
+  - `escapeHtml` and `isSafeLinkUrl` in `@mostrajs/cms/shared`, for any value you write into HTML.
+  - Every peer dependency is optional and `react` takes 18 or 19, so a storefront that installs the plugin gets no Medusa package and no Admin library.
+
 ## 0.1.2
 
 ### Patch Changes
