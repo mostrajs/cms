@@ -396,8 +396,12 @@ storefront installs was listed once, in 1a. Then a `patch` changeset per phase: 
 - **1c - The React adapter.** `./shared/rich-text/renderers/react`. Try: a host's Next.js page renders rich text with its own link,
   and the host's typecheck passes on React 19 after `tsc --emitDeclarationOnly` and a yalc push.
 - **1d - The release.** The dev version through `yarn dev` and yalc in a host's backend, whose Admin
-  edits rich text, and in the host's Next.js storefront end to end; the docs; a changeset. A React app
-  built by Vite is left to its first host (user, 2026-11-29).
+  edits rich text, and in the host's Next.js storefront end to end; the docs; the two changesets merged
+  into one. A React app built by Vite is left to its first host (user, 2026-11-29). Once the release is
+  published, `rendering-rich-text` joins the "Storefront" section of `content/docs/cms/meta.json` in the
+  docs site's repository, which syncs the docs of the latest release: listed before it, the sidebar would
+  name a page the published docs lack. Its sync already builds the page from this branch
+  (`CMS_DOCS_DIR`, 2026-11-29), with no broken link.
 
 ## Implementation Plan
 
@@ -545,10 +549,9 @@ storefront with `<RichText>` and runs its typecheck on React 19.
   `exports`, its ESLint boundary shown on trial imports, `AGENTS.md` "Project Structure", the React
   section of `docs/rendering-rich-text.md`. 1200 unit tests, lint, typecheck and format pass; the compiled
   `.medusa/server/src/react` renders under Node.
-- `in_progress` - 1c / P1c.4 (2026-11-29): linked with yalc into a host's Next.js storefront on React
-  19.0.5; `RichText` from `@mostrajs/cms/shared/rich-text/renderers/react` renders there under Node, and a trial file using
-  `RichText`, `ReactRichTextComponents` and `formatHtml` passes the storefront's typecheck. Waits for a
-  page of the storefront rendering it.
+- `done` - 1c / P1c.4 (2026-11-29): linked with yalc into a host's Next.js storefront on React 19.0.5;
+  `RichText` from `@mostrajs/cms/shared/rich-text/renderers/react` passes the storefront's typecheck and
+  renders its pages (user, 2026-11-29). 1c is done.
 - `done` - review against the skills (2026-11-29), two reviewers and the spec against the code; fixed:
   a `linebreak` holding children, which crashed `RichText`, now renders as unknown; the marks, heading
   levels and list types are read from the features; `formatHtmlElement` private in `format-html.ts`;
@@ -556,3 +559,5 @@ storefront with `<RichText>` and runs its typecheck on React 19.
   cover `.tsx` in `src/shared/rich-text/renderers/react/`; the depth limit is a `Symbol`, apart from node types; the docs page
   reordered and corrected, the safe output helpers documented once, in `docs/fields.md`. 236 unit tests
   of `src/shared` and `src/react`, lint, typecheck and format pass.
+- `pending` - 1d: a host's backend and its Admin on `yarn dev`, the changesets merged, the release PR,
+  then the docs site's sidebar entry.
