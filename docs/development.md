@@ -24,7 +24,35 @@ In the project, once:
 npx medusa plugin:add @mostrajs/cms
 ```
 
-Register the plugin in the project's `medusa-config.ts`, as [Basic setup](../README.md#basic-setup) in the README shows. Then start the project with `medusa develop`.
+Register the plugin in the project's `medusa-config.ts`, as [Basic setup](../README.md#basic-setup) in the README shows.
+
+In the same file, add the packages that the dashboard and the plugin's Admin share to the Admin's `dedupe`:
+
+```ts
+// medusa-config.ts
+module.exports = defineConfig({
+  // ...projectConfig, modules, plugins
+  admin: {
+    vite: () => ({
+      resolve: {
+        dedupe: [
+          "@medusajs/dashboard",
+          "@medusajs/ui",
+          "@tanstack/react-query",
+          "react-router-dom",
+          "react-i18next",
+        ],
+      },
+    }),
+  },
+})
+```
+
+Under `yarn dev`, the project's Admin loads the plugin's Admin from its source. Vite then takes a package the plugin imports from the plugin's own `node_modules`, and Medusa dedupes only `react` and `react-dom`.
+
+Without the list, the Admin can load a second copy of the dashboard and fails with `useExtension must be used within a ExtensionProvider`. With the plugin installed from npm, there is one copy of each package, so the list changes nothing.
+
+Then start the project with `medusa develop`.
 
 ## How `yarn dev` reaches the project
 
@@ -34,6 +62,9 @@ Register the plugin in the project's `medusa-config.ts`, as [Basic setup](../REA
 - `yarn dev` writes no type declarations. When the project's typecheck must see a change to a config type, run `npx tsc -p tsconfig.json --emitDeclarationOnly`, then `npx yalc publish --push --no-scripts`.
 - When you push to the project, you push what `yarn dev` compiled last. If `yarn dev` is stopped, start it before you push.
 - Vite in the project keeps its own pre-bundled copy of `@mostrajs/cms/admin-extensions`. After you change that entry point, or after `yarn dev` restarts, stop the project, delete `node_modules/.vite` in the project, and start the project again.
+- If the project installs with pnpm, push only what `yarn dev` compiles. A pushed `yarn build` serves the plugin's bundled Admin, and in a pnpm project that bundle cannot find the plugin's own packages, such as Lexical.
+
+To try a build in a pnpm project, run `yarn build` and `yarn pack` in the plugin, then `pnpm add <path-to-the-plugin>/package.tgz` in the project.
 
 ## Before you open a pull request
 

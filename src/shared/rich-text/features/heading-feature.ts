@@ -1,4 +1,4 @@
-import { listWords } from "../list-words"
+import { formatWordList } from "../../message/format-word-list"
 import type {
   RichTextFeatureDefinition,
   RichTextFeatureOf,
@@ -42,6 +42,8 @@ export const HEADING_FEATURE_DEFINITION: RichTextFeatureDefinition<"heading"> =
 
       return enabledHeadingSizes.includes(node.tag as RichTextHeading)
         ? []
-        : [`Use a heading level of ${listWords(enabledHeadingSizes, "or")}`]
+        : [
+            `Use a heading level of ${formatWordList(enabledHeadingSizes, "or")}`,
+          ]
     },
   }

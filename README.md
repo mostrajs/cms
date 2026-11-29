@@ -16,7 +16,7 @@ You don't host a separate CMS, and you don't copy product data between two syste
 - Singletons for one-of-a-kind content such as site settings
 - Blocks in areas, ordered and nested, for page builders and repeated content
 - Fields: text, number, boolean, date, select, combobox, text list, slug, URL, rich text, media, and relationships between collections
-- Rich text edited with [Lexical](https://lexical.dev) and stored as Lexical JSON, with the formatting each field allows
+- Rich text edited with [Lexical](https://lexical.dev), with the formatting each field allows, and rendered in your storefront with React or as HTML
 - Media through Medusa's File Module, or a media provider of your own
 - Server-side validation with Zod schemas, mirrored in the Admin, and your own rules at every write
 - Admin extensions: your own field components, options loaded by a hook, and widgets in the plugin's pages
@@ -127,6 +127,7 @@ Continue with the guides under [Documentation](#documentation).
 - [Collections, drafts and singletons](./docs/collections.md)
 - [Blocks and areas](./docs/blocks.md)
 - [Fields](./docs/fields.md)
+- [Rendering rich text](./docs/rendering-rich-text.md)
 - [Media](./docs/media.md)
 - [Validation](./docs/validation.md)
 - [The Admin](./docs/admin.md)
@@ -142,7 +143,8 @@ Continue with the guides under [Documentation](#documentation).
 - **`@mostrajs/cms`** - `defineConfig`, `translationKey`, `validateConfig`, the config types, the media providers (`FileMediaProvider`, `AbstractCmsMediaProvider`), the rich text features, and the document events
 - **`@mostrajs/cms/workflows`** - the plugin's workflows and steps, for your own routes and subscribers
 - **`@mostrajs/cms/admin-extensions`** - `defineCmsFieldComponent`, `defineCmsOptionsHook`, `useDocumentValue`, and `useBlockPlace`, with their types, for your Admin
-- **`@mostrajs/cms/shared`** - code that runs on the server and in a browser, such as `sanitizeUrl`, `normalizeSlug`, and the rich text helpers
+- **`@mostrajs/cms/shared`** - code that runs on the server and in a browser, such as `formatHtml`, `sanitizeUrl`, `normalizeSlug`, and the rich text helpers
+- **`@mostrajs/cms/shared/rich-text/renderers/react`** - `RichText`, which renders a rich text field in React, and its types
 
 ## License
 

@@ -106,8 +106,9 @@ rules are in [CODE_REVIEW.md](CODE_REVIEW.md).
 
 ## Plugin Contract
 
-- **The public contract** is the config types (`src/lib/config/types.ts`), what the package root and
-  `./workflows` export, the shapes of the Admin and store routes, the inputs and outputs of the exported
+- **The public contract** is the config types (`src/lib/config/types.ts`), what the package root,
+  `./workflows`, `./shared` and `./shared/rich-text/renderers/react` export, the rich text format the store routes serve (its node
+  types and their keys), the shapes of the Admin and store routes, the inputs and outputs of the exported
   workflows, and the events. From 1.0 an additive change is a minor version and anything else is
   breaking: a major version, stated in its changeset and its commit message. Below 1.0 a breaking change
   is a minor, which its changeset and commit message call breaking; anything else is a patch.
@@ -119,6 +120,12 @@ rules are in [CODE_REVIEW.md](CODE_REVIEW.md).
   version within 2.x, `^<version>`, so a project on a later 2.x release installs without peer warnings.
   Declare nothing Medusa or the dashboard already brings with yarn, such as `@tanstack/react-query`,
   `react-router-dom` or `@medusajs/js-sdk`.
+- **Every peer is optional** in `peerDependenciesMeta`, a new one included. A host's backend holds each
+  through Medusa and the dashboard, and a storefront installs the plugin for `./shared` and `./shared/rich-text/renderers/react`
+  and needs none of them: a required peer would bring Medusa's backend into it. `react` takes every major
+  a host may run, the Admin's 18 and a storefront's 19. `dependencies` hold only what no host brings,
+  Lexical today. Why:
+  [sub-storefront-rendering](.ai/specs/cms/2026-11-29-sub-storefront-rendering.md).
 - **yarn only.** A pnpm command here moves the dependencies aside. Why:
   [pnpm-in-the-plugin-hides-its-medusa-cli](.ai/lessons/pnpm-in-the-plugin-hides-its-medusa-cli.md).
 
@@ -246,5 +253,6 @@ src/
 ├── lib/           - config types, registry and pure helpers; exported as the package root
 ├── modules/cms/   - holds the project's config; no tables
 ├── shared/        - pure helpers the plugin and a storefront both use; the ./shared entry
+│   └── rich-text/renderers/react/ - the React adapter of the rich text renderer, on the rest of shared/; the ./shared/rich-text/renderers/react entry
 └── workflows/cms/ - workflows and steps
 ```

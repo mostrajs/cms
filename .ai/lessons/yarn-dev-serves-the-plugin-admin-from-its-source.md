@@ -41,7 +41,9 @@ bare import from the importing file. On 2026-11-17 Lexical, added to the plugin'
 showed in the host under `yarn dev` with nothing installed in the host: the host's
 `node_modules/.vite/deps/_metadata.json` gave every `@lexical/*` entry a `src` inside the plugin's
 `node_modules`. React stays single because the host's Admin Vite config dedupes `react` and `react-dom`
-(`@medusajs/admin-bundler` `getViteConfig`). So a new Admin dependency of the plugin needs no install in a
+(`@medusajs/admin-bundler` `getViteConfig`). It dedupes nothing else, so a package with a React context
+that only the plugin imports, such as `@medusajs/dashboard/components`, loads as a second copy:
+[yarn-dev-can-load-a-second-dashboard-into-the-host-admin](yarn-dev-can-load-a-second-dashboard-into-the-host-admin.md). So a new Admin dependency of the plugin needs no install in a
 linked host while `yarn dev` runs; the built bundle leaves every declared package out, so a host using
 the built plugin - from npm, or from `yalc` without `yarn dev` - installs them with it.
 

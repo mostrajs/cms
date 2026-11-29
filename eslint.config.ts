@@ -46,8 +46,15 @@ const LOCAL_EDITOR_BOUNDARY = {
 
 const SHARED_FILES = "src/shared/**/*.ts"
 
+// The rich text renderers for a framework, each an entry of its own that builds on the rest of
+// src/shared/: src/shared/rich-text/renderers/<framework>/.
+const RENDERER_FILES = "src/shared/rich-text/renderers/**/*.{ts,tsx}"
+
+// The plugin's folders that code a storefront imports never reaches: all but src/shared/.
+const SERVER_FOLDERS = "lib|api|workflows|admin|admin-extensions|modules|types"
+
 // src/shared/ holds the helpers the plugin and the code outside it - a storefront - both use, so it
-// imports nothing of Medusa or of the plugin's other folders (main spec D36).
+// imports nothing of Medusa or of the plugin's other folders (main spec D36), and no framework.
 const SHARED_BOUNDARY = [
   {
     regex: "^@medusajs/",
@@ -55,10 +62,34 @@ const SHARED_BOUNDARY = [
       "src/shared/ loads in a storefront too: it imports nothing of Medusa.",
   },
   {
-    regex:
-      "^(\\.\\./)+(lib|api|workflows|admin|admin-extensions|modules|types)/",
+    regex: `^(\\.\\./)+(${SERVER_FOLDERS})/`,
     message:
       "src/shared/ imports nothing of the plugin's other folders; they import from it.",
+  },
+  {
+    regex: "^react(-dom)?(/.*)?$",
+    message:
+      "src/shared/ runs in a storefront of any framework: it imports no React. The React renderer is src/shared/rich-text/renderers/react/.",
+  },
+  {
+    regex: "(^|/)renderers/",
+    message:
+      "src/shared/ imports no renderer for a framework: each is an entry of its own that builds on src/shared/.",
+  },
+]
+
+// A rich text renderer for a framework loads in a storefront: it builds on the rest of src/shared/ and its
+// framework alone.
+const RENDERER_BOUNDARY = [
+  {
+    regex: "^@medusajs/",
+    message:
+      "A rich text renderer loads in a storefront: it imports nothing of Medusa, only src/shared/ and its framework.",
+  },
+  {
+    regex: `^(\\.\\./)+(${SERVER_FOLDERS})/`,
+    message:
+      "A rich text renderer builds on src/shared/ alone of the plugin's folders.",
   },
 ]
 
@@ -95,6 +126,7 @@ export default defineConfig([
   },
   {
     files: [SHARED_FILES],
+    ignores: [RENDERER_FILES],
     rules: {
       // A type from the plain `zod` package, which the build erases, keeps the framework out of a storefront.
       "@medusajs/zod-import-source": "off",
@@ -102,8 +134,12 @@ export default defineConfig([
     },
   },
   {
+    files: [RENDERER_FILES],
+    rules: restrictImports([...LEXICAL_BOUNDARY, ...RENDERER_BOUNDARY]),
+  },
+  {
     files: ["src/**/*.{ts,tsx}"],
-    ignores: [TOOLKIT_FILES, SHARED_FILES],
+    ignores: [TOOLKIT_FILES, SHARED_FILES, RENDERER_FILES],
     rules: restrictImports(LEXICAL_BOUNDARY),
   },
 ])
