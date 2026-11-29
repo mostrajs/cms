@@ -4586,9 +4586,32 @@ __metadata:
     "@medusajs/icons": ^2.22.7
     "@medusajs/medusa": ^2.22.7
     "@medusajs/ui": ^4.2.14
-    react: ^18.3.1
+    react: ^18.3.1 || ^19.0.0
     react-hook-form: ^7.83.0
     zod: ^4.6.6
+  peerDependenciesMeta:
+    "@hookform/resolvers":
+      optional: true
+    "@medusajs/admin-sdk":
+      optional: true
+    "@medusajs/cli":
+      optional: true
+    "@medusajs/dashboard":
+      optional: true
+    "@medusajs/framework":
+      optional: true
+    "@medusajs/icons":
+      optional: true
+    "@medusajs/medusa":
+      optional: true
+    "@medusajs/ui":
+      optional: true
+    react:
+      optional: true
+    react-hook-form:
+      optional: true
+    zod:
+      optional: true
   languageName: unknown
   linkType: soft
 
