@@ -60,8 +60,10 @@ const TOGGLE_TYPES: ManagerFormFieldType[] = ["checkbox", "switch"]
 /**
  * Renders one field of a form through the dashboard's `Form` parts, so it looks like any `Form.Field`
  * beside it: its label, "(Optional)" unless it is required and "(Required to publish)" when a publish
- * needs it, its description, its input and its error. A checkbox and a switch sit beside their label and
- * show neither, as they always hold a value.
+ * needs it, its input, its description under the input, and its error. With the description under the
+ * input, the inputs of a row of fields start at one height whether or not each field has a description.
+ * A checkbox and a switch sit beside their label and its description, and show neither mark, as they
+ * always hold a value.
  * The input comes from the field's type, each in its own file in `fields/`.
  *
  * Its value lives at `<name>.<field name>`. It sits inside the dashboard's `Form` or a route modal's
@@ -138,10 +140,10 @@ export const ManagerFormField = <TValues extends FieldValues>({
             >
               {config.label}
             </Form.Label>
-            {config.description && <Form.Hint>{config.description}</Form.Hint>}
             <Form.Control>
               <FieldInput config={config} field={field} />
             </Form.Control>
+            {config.description && <Form.Hint>{config.description}</Form.Hint>}
             {ownsInput && config.recommendedLength && (
               <LengthCounter
                 value={field.value}
