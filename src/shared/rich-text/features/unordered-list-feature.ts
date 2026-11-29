@@ -1,5 +1,8 @@
 import type { RichTextFeatureDefinition, RichTextFeatureOf } from "../types"
 
+/** The `listType` of a bulleted list. */
+export const BULLET_LIST_TYPE = "bullet"
+
 /**
  * Bulleted lists, Lexical's `list` of `listType` `bullet` and its `listitem`.
  *
@@ -15,6 +18,7 @@ export const UNORDERED_LIST_FEATURE_DEFINITION: RichTextFeatureDefinition<"unord
   {
     key: "unorderedList",
     nodeTypes: ["list", "listitem"],
-    ownsNode: (node) => node.type !== "list" || node.listType === "bullet",
+    ownsNode: (node) =>
+      node.type !== "list" || node.listType === BULLET_LIST_TYPE,
     missingMessage: "Remove the bulleted lists: this field does not allow them",
   }

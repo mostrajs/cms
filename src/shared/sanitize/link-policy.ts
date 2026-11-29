@@ -15,8 +15,8 @@ export const DEFAULT_LINK_POLICY: LinkPolicy = {
 /** A scheme's name as RFC 3986 writes it. */
 const SCHEME_NAME = /^[a-z][a-z0-9+.-]*$/
 
-/** Schemes that run code or embed content where a link is followed, so no policy may allow them. */
-const UNSAFE_SCHEMES = ["javascript", "data", "vbscript"]
+/** Schemes that run code or embed content where a link is followed, so no link may use them. */
+export const UNSAFE_SCHEMES = ["javascript", "data", "vbscript"]
 
 /**
  * Finds why a link policy cannot be used: a protocol that is not a lowercase scheme name, one that runs

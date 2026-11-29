@@ -19,7 +19,7 @@ host writes no renderer of its own.
    format; the renderers read the format, never Lexical.
 3. **A rendering core in `./shared`, free of any framework.** It turns the stored value into a render
    tree - every tag, attribute and link decided and made safe - and the tree into HTML.
-4. **A React adapter, `./react`.** `<RichText>` maps the render tree to React elements, in a server or a
+4. **A React adapter, `./shared/rich-text/renderers/react`.** `<RichText>` maps the render tree to React elements, in a server or a
    client component, with the host's components for any node.
 
 Any other framework renders the core's HTML; an Astro storefront may also render the React adapter. Blocks
@@ -39,7 +39,7 @@ inside rich text build on this in [sub-rich-text-blocks](./2026-11-29-sub-rich-t
   integration belongs to its own project"): the renderers render the plugin's rich text format only. A
   host's own blocks get the host's components, its layout and data stay its own, and the Store API keeps
   serving data, not HTML.
-- **React only (user, 2026-11-29).** `./react` is the one adapter. Astro is deferred: an Astro storefront
+- **React only (user, 2026-11-29).** `./shared/rich-text/renderers/react` is the one adapter. Astro is deferred: an Astro storefront
   renders the core's HTML, or the React adapter through Astro's React integration. Payload ships the same
   pair, React and HTML.
 - **The Medusa peers are optional (user, 2026-11-29)**, `@medusajs/framework` included: a host's backend
@@ -55,15 +55,36 @@ inside rich text build on this in [sub-rich-text-blocks](./2026-11-29-sub-rich-t
   without being declared (AGENTS.md, "Plugin Contract"). Optional, they reach no storefront.
 - **A storefront installs Lexical (user, 2026-11-29).** Lexical is the one library only the plugin brings,
   so it stays in `dependencies`, and `@lexical/react` requires `react` and `react-dom`: a storefront gets
-  them in its `node_modules`, never in its bundle, which imports `./shared` or `./react` only. Payload's
+  them in its `node_modules`, never in its bundle, which imports `./shared` or `./shared/rich-text/renderers/react` only. Payload's
   `/react` and `/html` ship the same way, inside the package that brings Lexical. A package of its own
   for storefronts, in a yarn workspace, was declined.
 - **A feature that adds a node or a format bit adds its row to the render table in the same change
   (2026-11-29)**, so a storefront never meets a node of the plugin's own as unknown.
+- **Names (user, 2026-11-29).** `formatHtml` beside `formatPlainText`, both `format-`: a value turned
+  into text. `escapeHtml` takes `escape-`, a verb added to the naming table of `codee-ts-code-conventions`
+  for it: it encodes the characters HTML reads as markup, where `sanitize-` would drop them. `reportUnknownNode` takes
+  `report-`, also added (user, 2026-11-29): it hands a finding to the host's handler or the log. `listWords`
+  becomes `formatWordList`, as it writes a sentence, not a list.
+- **An unknown node warns by default (user, 2026-11-29).** A node a renderer does not know comes, in
+  practice, from a backend on a newer version of the plugin than the storefront, so the warning tells the
+  storefront's developer to upgrade. Without `onUnknownNode`, the core calls `console.warn` once per node
+  type and render; `false` silences it. It is the one side effect in `./shared`, an exception to "plain
+  functions are pure" (`codee-ts-code-conventions`, `references/code-layout.md`), kept in
+  `reportUnknownNode`, the one place the core logs, so a test silences it with `false` or passes a
+  callback of its own.
 - **The renderer checks safety, not a field's policy (review, 2026-11-29).** A field's link policy lives
   in its `LinkFeature` and is enforced at every save; the Store API does not serve it, and copying it into
   a storefront would be the copy AGENTS.md forbids. The renderer refuses only what is unsafe whatever the
   policy (see "The rendering core"), and a host may narrow it with its own `linkPolicy`.
+- **The React renderer's place (user, 2026-11-29).** `src/shared/rich-text/renderers/react/`, the entry
+  `@mostrajs/cms/shared/rich-text/renderers/react`, the path one to one with the folder: shared code, for
+  rich text, a renderer, for React. A top-level `src/react/` did not say what it was for. `renderers/`,
+  not `adapters/`: the word "editor" is kept for the rich text editor, Lexical today, and an editor
+  provider such as TipTap later would be an adapter of its own, in the Admin. The renderers read the
+  plugin's format and change with no editor. `renderers/` names a kind of code, which
+  `codee-ts-code-conventions` (`references/code-layout.md`, "Folders by domain") rules out; it is kept on
+  purpose, as the path is what tells a host what it imports. A renderer for another framework is a folder
+  beside `react/`. The rest of `src/shared/` imports no renderer.
 - **The React adapter is written in `.ts` with `createElement` (review, 2026-11-29).** The unit tests
   transform `.ts` only (`jest.config.js:3`) and `yarn dev` rebuilds `.ts` and `.js` only
   (`compiler.js:395-399`): a `.tsx` would escape both.
@@ -146,7 +167,7 @@ inside rich text build on this in [sub-rich-text-blocks](./2026-11-29-sub-rich-t
   installs and runs the plugin as today.
 - A storefront in any framework turns a stored rich text value into HTML with one call from
   `@mostrajs/cms/shared`.
-- A React storefront renders `<RichText>` from `@mostrajs/cms/react` in a server or a client component,
+- A React storefront renders `<RichText>` from `@mostrajs/cms/shared/rich-text/renderers/react` in a server or a client component,
   and gives its own component for any node type or mark.
 - Every text and attribute is escaped by the plugin's output; a link is rendered only when its address is
   safe; a host's component gets the checked address.
@@ -163,7 +184,7 @@ Each entry is one folder of `src/`, and each imports only downward:
 | Entry | Folder | Holds | May import |
 |---|---|---|---|
 | `@mostrajs/cms/shared` | `src/shared/` | sanitising, slugs, the rich text format, features, validation, and the rendering core | nothing of the plugin's other folders, Medusa, React or Lexical |
-| `@mostrajs/cms/react` | `src/react/`, entry `src/react/index.ts` | the React adapter, `.ts` files only | `src/shared/`, `react` |
+| `@mostrajs/cms/shared/rich-text/renderers/react` | `src/shared/rich-text/renderers/react/`, entry `src/shared/rich-text/renderers/react/index.ts` | the React adapter, `.ts` files only | `src/shared/`, `react` |
 | the package root, `./workflows`, the Admin | `src/lib/`, `src/workflows/`, `src/admin/` | the plugin itself, as today | `src/shared/` among the rest |
 
 Inside `src/shared/rich-text/`, the format, its checks and its rendering are siblings:
@@ -173,23 +194,30 @@ src/shared/rich-text/
 ├── types.ts            - the format: RichTextDocument, RichTextNode (exists)
 ├── features/           - what a field allows, each feature's node types and format bit (exists)
 ├── validate-rich-text.ts, parse-rich-text.ts, ... (exist)
+├── renderers/react/   - new: the React renderer, an entry of its own
 └── render/             - new: the rendering core
-    ├── types.ts                       - RenderNode, HtmlComponents, RichTextRenderOptions
-    ├── build-render-tree.ts           - stored value -> render tree
-    ├── render-to-html.ts              - render tree -> HTML text
-    ├── escape-html.ts
-    ├── is-safe-link-url.ts            - the safety floor of a link
-    └── default-html-components.ts     - the HTML of each node type
+    ├── types.ts                       - RenderNode, RichTextRenderOptions, HtmlComponents
+    ├── build-rich-text-render-tree.ts - stored value -> render tree
+    └── format-html.ts                 - render tree -> HTML text, an element's default HTML private in it
+
+src/shared/sanitize/
+├── escape-html.ts      - new: any text written into HTML, not only rich text
+├── find-url-scheme.ts  - new: a link's scheme, taken out of `validate-url.ts` for a second reader
+└── is-safe-link-url.ts - new: the safety floor of a link, beside `validateUrl`, whose checks it reuses
+
+src/shared/message/
+├── format-word-list.ts - moved from `rich-text/` and renamed from `listWords`: a list of words for any message
+└── log-prefix.ts       - moved from `src/lib/`: the one prefix of every line the plugin logs
 ```
 
-An adapter for another framework, later, is a folder beside `src/react/` that maps the same render tree.
+An adapter for another framework, later, is a folder beside `src/shared/rich-text/renderers/react/` that maps the same render tree.
 
 ### The format
 
 The format is the set the features define today - `root`, `paragraph`, `text`, `linebreak` always;
 `heading`, `quote`, `list` and `listitem`, `link` and `autolink`, and the `bold` and `italic` bits of a
-`text` node's `format` through their features - with the keys `docs/fields.md` lists for each. A new docs
-page states it as the contract: it grows only by addition, a new node type or format bit comes with a
+`text` node's `format` through their features - with the keys `docs/rendering-rich-text.md`, "The rich
+text format", lists for each. That page states it as the contract: it grows only by addition, a new node type or format bit comes with a
 feature, and an old one is never renamed or removed. A Lexical upgrade that would serialise outside the
 format is caught by `validateRichText` and its tests before release, as a save would be refused. The
 format carries no version field: being additive only, a renderer needs none.
@@ -234,26 +262,28 @@ What each stored node becomes:
 - **Value:** an object or the column's text, read through `parseRichText`: a document as it is, a string
   that is not a document's JSON as plain-text paragraphs, anything else as an empty tree.
 - **Links:** `isSafeLinkUrl(url)` is the safety floor - it refuses an empty URL, whitespace, a backslash,
-  a control character, `//host`, and the schemes `javascript:`, `data:`, `vbscript:` and `file:`, and lets
-  through every other scheme a field's policy may allow. With `options.linkPolicy`, a host narrows it:
+  a control character, `//host`, and the schemes of `UNSAFE_SCHEMES` - `javascript:`, `data:`, `vbscript:`, the ones no
+  policy may allow - and lets through every other scheme a field's policy may allow. With `options.linkPolicy`, a host narrows it:
   `validateUrl(url, linkPolicy) === true` must hold too. An unsafe link becomes its children, as
   `@portabletext/to-html` does; a link to `#` stays a link.
-- **Unknown or broken node:** a type outside the table, a `heading` `tag` outside `h1`-`h6`, a `list`
-  `listType` outside the two, or a node without the keys its row reads becomes `kind: "unknown"` with
-  its children. `options.onUnknownNode(node)` is called once per node type and render; without it,
+- **Unknown or broken node:** a type outside the table, a `heading` without a `tag` of `h1`-`h6`, or a
+  `list` without a `listType` of the two becomes `kind: "unknown"` with its children. A link without a
+  safe `url` renders its children, a `text` without text renders nothing, and a child that is no object
+  with a `type` is skipped. `options.onUnknownNode(node)` is called once per node type and render; without it,
   `console.warn` once per node type and render; `false` silences it.
 - **Depth:** nodes nested deeper than 64 levels are dropped and reported as unknown, so JSON from outside
   the plugin cannot overflow the stack.
 
-`renderRichTextToHtml(value, options)` builds the tree and writes HTML: every text and attribute value
+`formatHtml(value, options)` builds the tree and writes HTML: every text and attribute value
 escaped, an element as `options.components[key]` returns it when the host gives one, or as
-`default-html-components.ts` writes it. An HTML component is
+a private `formatHtmlElement` writes it: the tag the tree decided, each attribute quoted and
+escaped, `br` without a closing tag. An HTML component is
 `({ tag, attributes, children, node }) => string`: `attributes` arrive raw and `children` already
 rendered, so a host's component escapes what it writes with the exported `escapeHtml`.
 
 ### The React adapter
 
-`src/react/rich-text.ts` and `src/react/index.ts`, `<RichText value components? linkPolicy? onUnknownNode? />`.
+`src/shared/rich-text/renderers/react/rich-text.ts` and `src/shared/rich-text/renderers/react/index.ts`, `<RichText value components? linkPolicy? onUnknownNode? />`.
 It builds the tree and maps each node with `createElement` to `components[key]` or its `tag`, the
 attributes as props (`rel`, `target`, `href`, `start`, `title`); a text is a string child, which React
 escapes. No hook and no `"use client"`, so it renders in a server component. A host's component takes
@@ -269,17 +299,17 @@ framework renderers; Payload's `converters` names functions rather than the comp
 
 - `peerDependencies`: every peer marked `optional` in `peerDependenciesMeta`; `react` becomes
   `^18.3.1 || ^19.0.0`. `dependencies` keep Lexical alone.
-- `exports`: `./react` to `./.medusa/server/src/react/index.js`; the build needs no change for `.ts`.
-- `eslint.config.ts`: `SHARED_BOUNDARY` also refuses `react`; a `src/react/` block refuses Medusa, Lexical
-  and the plugin's folders but `src/shared/`, and the catch-all block leaves `src/react/` out.
-- `AGENTS.md`: "Plugin Contract" adds `./shared`, `./react` and the rich text format to the public
-  contract and states the peers' rule; "Project Structure" gains `src/react/`.
+- `exports`: `./shared/rich-text/renderers/react` to `./.medusa/server/src/react/index.js`; the build needs no change for `.ts`.
+- `eslint.config.ts`: `SHARED_BOUNDARY` also refuses `react`; a `src/shared/rich-text/renderers/react/` block refuses Medusa, Lexical
+  and the plugin's folders but `src/shared/`, and the catch-all block leaves `src/shared/rich-text/renderers/react/` out.
+- `AGENTS.md`: "Plugin Contract" adds `./shared`, `./shared/rich-text/renderers/react` and the rich text format to the public
+  contract and states the peers' rule; "Project Structure" gains `src/shared/rich-text/renderers/react/`.
 - The docs state that a consumer's TypeScript needs 5.0 or later and `moduleResolution` `bundler` or
   `node16`, which read `exports`.
 
 ### Alternatives Considered
 
-- **A package of its own for storefronts:** only `./shared` and `./react` in a storefront's
+- **A package of its own for storefronts:** only `./shared` and `./shared/rich-text/renderers/react` in a storefront's
   `node_modules`, at the cost of a yarn workspace and two packages to release; declined (Decisions).
 - **HTML served by the Store API:** one call fewer for a storefront, but D25 keeps the API to data, a
   host's components could not take part, and every read would render.
@@ -299,9 +329,11 @@ framework renderers; Payload's `converters` names functions rather than the comp
 
 New public exports, additive:
 
-- `@mostrajs/cms/shared`: `buildRichTextRenderTree`, `renderRichTextToHtml`, `escapeHtml`,
-  `isSafeLinkUrl`, the types `RenderNode`, `HtmlComponents`, `RichTextRenderOptions`.
-- `@mostrajs/cms/react`: `RichText`, the types `RichTextProps`, `ReactRichTextComponents`.
+- `@mostrajs/cms/shared`: `buildRichTextRenderTree`, `formatHtml`, `escapeHtml`, `isSafeLinkUrl`, the
+  types `RenderNode`, `RenderTextNode`, `RenderElementNode`, `RenderUnknownNode`, `RenderKey`,
+  `RichTextRenderOptions`, `RichTextHtmlOptions`, `HtmlComponents`, `HtmlComponent`, `HtmlComponentProps`.
+- `@mostrajs/cms/shared/rich-text/renderers/react`: `RichText`, the types `RichTextProps`, `ReactRichTextComponents`,
+  `ReactRichTextComponentProps`.
 
 Unchanged: the Store API's answers, the stored documents, the config, the workflows.
 
@@ -329,12 +361,12 @@ Unchanged: the Store API's answers, the stored documents, the config, the workfl
 | An Admin library, now an optional peer, does not resolve in a host's backend | medium | a host's Admin | `@medusajs/dashboard` brings each one, as it brings the undeclared ones today; 1d runs on pnpm's default and on yarn | a host on pnpm with `hoist=false`, unsupported today already |
 | A Lexical upgrade serialises outside the format | medium | every renderer | `validateRichText` refuses it at save; its tests run on upgrade | none known |
 | A host's component writes HTML without escaping | medium | a storefront | `escapeHtml` exported; the contract says `attributes` arrive raw | a host ignoring the contract |
-| The CommonJS build fails to load in a Vite-built storefront, such as TanStack Start | medium | non-Next storefronts | 1d imports the packed tarball in a React app built by Vite; a Node ESM import of `./shared` already works (review, 2026-11-29) | none once checked |
+| The CommonJS build fails to load in a Vite-built storefront, such as TanStack Start | medium | non-Next storefronts | a Node ESM import of `./shared` works (review, 2026-11-29); a Vite app is not checked in this sub-spec (user, 2026-11-29) | until the first host on Vite |
 
-**Rollout:** before a release, a host runs the change from a local build, `yarn build` then `yarn pack`:
-the tarball installed in a host's backend and storefront, the Admin and the storefront checked by hand,
-and the same tarball installed in an empty folder with npm and with pnpm to list what comes with it. Then
-a `patch` changeset per phase: every change is additive.
+**Rollout:** before a release, a host runs the change through the plugin's `yarn dev`, linked with yalc
+into its backend and its storefront, and the Admin and the storefront are checked by hand. What a
+storefront installs was listed once, in 1a. Then a `patch` changeset per phase: every change is additive
+(user, 2026-11-29: no packed tarball, as `yarn dev` already shows the change in each host).
 
 **Rollback:** revert the release; no stored data or API answer changed.
 
@@ -348,13 +380,12 @@ a `patch` changeset per phase: every change is additive.
 - [ ] A storefront installs the package with no `@medusajs/*` package, none of the Admin's libraries, and
       no peer warning on React 19.
 - [ ] A host's backend on pnpm and on yarn starts, and its Admin edits and saves rich text.
-- [ ] `renderRichTextToHtml` renders every row of the node table, escapes text and attributes, and makes
+- [ ] `formatHtml` renders every row of the node table, escapes text and attributes, and makes
       links safe.
-- [ ] `<RichText>` from `./react` renders in a React server component with a host's components.
-- [ ] `./shared` and `./react` import in a Next.js storefront and in a React app built by Vite, and
-      typecheck there on React 19.
+- [ ] `<RichText>` from `./shared/rich-text/renderers/react` renders in a React server component with a host's components.
+- [ ] `./shared` and `./shared/rich-text/renderers/react` import in a Next.js storefront and typecheck there on React 19.
 - [ ] No storefront entry imports Lexical, Medusa or the plugin's server code, enforced by lint.
-- [ ] `AGENTS.md` lists `./shared`, `./react` and the format in the public contract; the docs state the
+- [ ] `AGENTS.md` lists `./shared`, `./shared/rich-text/renderers/react` and the format in the public contract; the docs state the
       format and show both renderers.
 
 ## Phasing
@@ -362,13 +393,11 @@ a `patch` changeset per phase: every change is additive.
 - **1a - The storefront installs the plugin.** Optional peers and the AGENTS rules. _Detailed below._
 - **1b - The rendering core.** The render tree, the safety floor and HTML in `./shared`, the boundary, the
   format's docs. Try: a host renders a document's HTML with one call.
-- **1c - The React adapter.** `./react`. Try: a host's Next.js page renders rich text with its own link,
+- **1c - The React adapter.** `./shared/rich-text/renderers/react`. Try: a host's Next.js page renders rich text with its own link,
   and the host's typecheck passes on React 19 after `tsc --emitDeclarationOnly` and a yalc push.
-- **1d - The release.** The dev version in hosts, from `yarn build` and `yarn pack`: the tarball in an
-  empty folder with npm and with pnpm - no `@medusajs/*` package, no Admin library, no peer warning on
-  React 19 - in a host's backend on pnpm and one on yarn, whose Admin edits rich text, in the host's
-  Next.js storefront end to end, and in a React app built by Vite, as TanStack Start is; the docs; a
-  changeset. The peers of 1a are checked here, once there is something for a storefront to render.
+- **1d - The release.** The dev version through `yarn dev` and yalc in a host's backend, whose Admin
+  edits rich text, and in the host's Next.js storefront end to end; the docs; a changeset. A React app
+  built by Vite is left to its first host (user, 2026-11-29).
 
 ## Implementation Plan
 
@@ -385,7 +414,7 @@ when there is something to render (user, 2026-11-29).
      nothing else moved; the user runs `yarn install`, then `yarn build`.
 
 2. **P1a.2 - The rules in AGENTS.md**
-   - **Outcome:** "Plugin Contract" lists `./shared`, `./react` and the rich text format in the public
+   - **Outcome:** "Plugin Contract" lists `./shared`, `./shared/rich-text/renderers/react` and the rich text format in the public
      contract, and states that every peer is optional and Lexical the one dependency, and why, with a link
      to this sub-spec.
    - **Areas:** `AGENTS.md`.
@@ -396,14 +425,15 @@ when there is something to render (user, 2026-11-29).
 **Goal:** `./shared` turns a stored rich text value into a safe render tree and into HTML.
 **Prerequisites:** 1a. **Exit gate:** the unit tests of every step and the rows of "Edge Cases" marked
 "core unit test" pass; `yarn lint`, `yarn typecheck`, `yarn format:check` and `yarn test:unit` pass; the
-user renders a document with `renderRichTextToHtml` from the built package.
+user renders a document with `formatHtml` from the built package.
 
 1. **P1b.1 - Escaping and the link floor**
    - **Outcome:** `escapeHtml(text)` escapes `&`, `<`, `>`, `"` and `'`; `isSafeLinkUrl(url)` refuses an
-     empty URL, whitespace, a backslash, a control character, `//host`, and `javascript:`, `data:`,
-     `vbscript:` and `file:` in any case and after any leading whitespace or control character, and lets
-     every other scheme, a relative URL and `#` through.
-   - **Areas:** `src/shared/rich-text/render/escape-html.ts`, `is-safe-link-url.ts`, their `__tests__`.
+     empty URL, whitespace, a backslash, a control character, `//host`, and the schemes of
+     `UNSAFE_SCHEMES` in any case, and lets every other scheme, a relative URL and `#` through.
+   - **Areas:** `src/shared/sanitize/escape-html.ts`, for any text written into HTML; `is-safe-link-url.ts`,
+     with `find-url-scheme.ts` taken out of `validate-url.ts` for it and `UNSAFE_SCHEMES` exported from
+     `link-policy.ts`; their `__tests__`.
    - **Verification:** unit tests for each character and each refused form, `JaVaScRiPt:` and
      `\u0000javascript:` among them, and for `sms:`, `/about`, `#top` passing.
 
@@ -413,24 +443,24 @@ user renders a document with `renderRichTextToHtml` from the built package.
      `isSafeLinkUrl` and `options.linkPolicy` with `validateUrl`, unknown and broken nodes to
      `kind: "unknown"` with `onUnknownNode` once per node type and render, nodes past 64 levels dropped
      and reported.
-   - **Areas:** `src/shared/rich-text/render/types.ts`, `build-render-tree.ts`, and one helper file per
-     subject if `build-render-tree.ts` would find, check and build in one body (AGENTS.md, "small units");
+   - **Areas:** `src/shared/rich-text/render/types.ts`, `build-rich-text-render-tree.ts`, and one helper file per
+     subject if `build-rich-text-render-tree.ts` would find, check and build in one body (AGENTS.md, "small units");
      their `__tests__`.
    - **Verification:** a unit test per row of the node table and per "core unit test" row of "Edge
      Cases" that concerns the tree.
 
 3. **P1b.3 - HTML**
-   - **Outcome:** `renderRichTextToHtml(value, options)` and the type `HtmlComponents`: every text and
-     attribute value escaped, `options.components[key]` used when given, `default-html-components.ts`
+   - **Outcome:** `formatHtml(value, options)` and the type `HtmlComponents`: every text and
+     attribute value escaped, `options.components[key]` used when given, `formatHtmlElement`
      otherwise; a `linebreak` as `<br>`, an empty paragraph as `<p></p>`.
-   - **Areas:** `src/shared/rich-text/render/render-to-html.ts`, `default-html-components.ts`, their
+   - **Areas:** `src/shared/rich-text/render/format-html.ts`, `format-html-element.ts`, their
      `__tests__`.
    - **Verification:** unit tests of the HTML of a document holding every node and mark, of escaping in
      text and in `href` and `title`, of a host's component replacing `link`, and of the "core unit test"
      rows that concern HTML.
 
 4. **P1b.4 - The entry and its boundary**
-   - **Outcome:** `src/shared/index.ts` exports `buildRichTextRenderTree`, `renderRichTextToHtml`,
+   - **Outcome:** `src/shared/index.ts` exports `buildRichTextRenderTree`, `formatHtml`,
      `escapeHtml`, `isSafeLinkUrl` and the types; `SHARED_BOUNDARY` in `eslint.config.ts` also refuses
      `react` and `lexical`, with a message naming why.
    - **Areas:** `src/shared/index.ts`, `eslint.config.ts`.
@@ -440,18 +470,89 @@ user renders a document with `renderRichTextToHtml` from the built package.
 
 5. **P1b.5 - The format's page**
    - **Outcome:** a docs page stating the rich text format as the plugin's contract - each node type and
-     its keys, additive only - and showing `renderRichTextToHtml`; `docs/fields.md`, "Reading rich text
+     its keys, additive only - and showing `formatHtml`; `docs/fields.md`, "Reading rich text
      in the storefront", links to it instead of its own table. The React adapter joins the page in 1c.
    - **Areas:** `docs/`, `README.md`'s list of pages.
    - **Verification:** read by the user, after `codee-medusa-plugin-docs` and `codee-technical-writing`.
+
+### Sub-phase 1c - The React adapter
+
+**Goal:** a React storefront renders rich text with `<RichText>` from `@mostrajs/cms/shared/rich-text/renderers/react`.
+**Prerequisites:** 1b. **Exit gate:** the unit tests of P1c.1 pass; `yarn lint`, `yarn typecheck`,
+`yarn format:check` and `yarn test:unit` pass; the user renders a page of a host's Next.js
+storefront with `<RichText>` and runs its typecheck on React 19.
+
+1. **P1c.1 - The component**
+   - **Outcome:** `RichText` with `RichTextProps` (`value`, `components`, `linkPolicy`, `onUnknownNode`)
+     and `ReactRichTextComponents`: it builds the render tree and maps each node with `createElement` -
+     a text as a string child, an unknown node as a fragment of its children, an element as the host's
+     component for its key or as its tag with its attributes as props. No hook, no `"use client"`, no
+     JSX, so it renders in a server component and the `.ts` file passes the tests' transform and
+     `yarn dev`.
+   - **Areas:** `src/shared/rich-text/renderers/react/rich-text.ts`, `src/shared/rich-text/renderers/react/types.ts`, `src/shared/rich-text/renderers/react/__tests__/`.
+   - **Verification:** unit tests rendering with `react-dom/server`'s `renderToStaticMarkup`: every row
+     of the node table, escaping, an unsafe link, an unknown node, a host's component with its props.
+
+2. **P1c.2 - The entry and its boundary**
+   - **Outcome:** `src/shared/rich-text/renderers/react/index.ts`; `exports` maps `./shared/rich-text/renderers/react` to
+     `./.medusa/server/src/react/index.js`; an ESLint block keeps `src/shared/rich-text/renderers/react/` to `src/shared/` and
+     `react`, and the catch-all block leaves it out; "Project Structure" in `AGENTS.md` names it.
+   - **Areas:** `src/shared/rich-text/renderers/react/index.ts`, `package.json`, `eslint.config.ts`, `AGENTS.md`.
+   - **Verification:** `yarn lint`, failing on a trial import of `@medusajs/framework` in `src/shared/rich-text/renderers/react/`,
+     then removed; `yarn typecheck`; `RichText` renders from `.medusa/server/src/react/index.js` under Node.
+
+3. **P1c.3 - The docs**
+   - **Outcome:** `docs/rendering-rich-text.md` shows `<RichText>` first for a React storefront, its
+     props and a component replacing a link with `next/link`.
+   - **Areas:** `docs/rendering-rich-text.md`.
+   - **Verification:** read by the user.
+
+4. **P1c.4 - A host's storefront**
+   - **Outcome:** evidence it works in a Next.js storefront on React 19.
+   - **Areas:** a host's Next.js storefront, outside this repository.
+   - **Changes:** none here; the plugin's `yarn dev` linked into the storefront with `npx yalc add
+     @mostrajs/cms`, its declarations pushed with `npx tsc -p tsconfig.json --emitDeclarationOnly` and
+     `npx yalc publish --push --no-scripts`, and a page's rich text rendered with `<RichText>`.
+   - **Verification:** the page renders in a server component; the storefront's typecheck passes.
 
 ## Short Tracker
 
 - `done` - approved (user, 2026-11-29); D17 and D25 amended in the main spec.
 - `done` - 1a / P1a.1 and P1a.2 (2026-11-29): every peer optional, `react` `^18.3.1 || ^19.0.0`; AGENTS.md
-  "Plugin Contract" names `./shared`, `./react` and the format, and the peers' rule. Lint, typecheck,
+  "Plugin Contract" names `./shared`, `./shared/rich-text/renderers/react` and the format, and the peers' rule. Lint, typecheck,
   admin typecheck and 1119 unit tests pass.
 - `done` - 1a exit gate (2026-11-29): the user refreshed `yarn.lock`; a packed tarball installed in empty
   folders with npm and with pnpm brought Lexical, `react` and `react-dom`, and no `@medusajs/*` package or
   Admin library. 1d repeats it with the renderers.
-- `pending` - 1b / P1b.1: escaping and the link floor.
+- `done` - 1b / P1b.1 (2026-11-29): `escapeHtml`, `isSafeLinkUrl` on `UNSAFE_SCHEMES` and `validateUrl`,
+  `findUrlScheme`; 168 unit tests of `src/shared` pass.
+- `done` - 1b / P1b.2 (2026-11-29): `buildRichTextRenderTree` and its types; node types looked up in a
+  `Map`, so a stored `constructor` never reaches a prototype; `LOG_PREFIX` moved from `src/lib/` to
+  `src/shared/message/` for its warning, and `listWords` beside it. 204 unit tests of `src/shared` pass.
+- `done` - 1b / P1b.3 (2026-11-29): `formatHtml`, `formatHtmlElement` in place of a map of default
+  components, as the tree already decides each tag; `HtmlComponents` take raw attributes and rendered
+  children.
+- `done` - 1b / P1b.4 (2026-11-29): `./shared` exports `escapeHtml`, `isSafeLinkUrl`,
+  `buildRichTextRenderTree`, `formatHtml` and the render types; `SHARED_BOUNDARY` refuses `react` (Lexical
+  was refused already), shown on a trial import. 1193 unit tests, lint, typecheck and format pass; the
+  compiled `.medusa/server/src/shared` renders a document under Node.
+- `done` - 1b / P1b.5 (2026-11-29): `docs/rendering-rich-text.md`, the storefront section of
+  `docs/fields.md` moved to it as it was (staged on its own), then rewritten: `formatHtml`, the options,
+  `components`, links, unknown nodes, the format as the plugin's contract, `buildRichTextRenderTree`,
+  the safe output helpers. Awaits the user's reading.
+- `pending` - 1b exit gate: the user's review, held for the end of Phase 1 (user, 2026-11-29).
+- `done` - 1c / P1c.1-P1c.3 (2026-11-29): `RichText` in `src/shared/rich-text/renderers/react/` with `createElement`, `./shared/rich-text/renderers/react` in
+  `exports`, its ESLint boundary shown on trial imports, `AGENTS.md` "Project Structure", the React
+  section of `docs/rendering-rich-text.md`. 1200 unit tests, lint, typecheck and format pass; the compiled
+  `.medusa/server/src/react` renders under Node.
+- `in_progress` - 1c / P1c.4 (2026-11-29): linked with yalc into a host's Next.js storefront on React
+  19.0.5; `RichText` from `@mostrajs/cms/shared/rich-text/renderers/react` renders there under Node, and a trial file using
+  `RichText`, `ReactRichTextComponents` and `formatHtml` passes the storefront's typecheck. Waits for a
+  page of the storefront rendering it.
+- `done` - review against the skills (2026-11-29), two reviewers and the spec against the code; fixed:
+  a `linebreak` holding children, which crashed `RichText`, now renders as unknown; the marks, heading
+  levels and list types are read from the features; `formatHtmlElement` private in `format-html.ts`;
+  `listWords` renamed `formatWordList`; the ESLint boundaries close `src/shared/` to `src/shared/rich-text/renderers/react/` and
+  cover `.tsx` in `src/shared/rich-text/renderers/react/`; the depth limit is a `Symbol`, apart from node types; the docs page
+  reordered and corrected, the safe output helpers documented once, in `docs/fields.md`. 236 unit tests
+  of `src/shared` and `src/react`, lint, typecheck and format pass.
