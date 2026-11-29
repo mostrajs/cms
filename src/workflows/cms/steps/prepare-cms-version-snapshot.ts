@@ -12,7 +12,7 @@ import type { RegistryField } from "../../../lib/field/types"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
 import type { Registry } from "../../../lib/registry/types"
-import { LOG_PREFIX } from "../../../lib/log-prefix"
+import { LOG_PREFIX } from "../../../shared/message/log-prefix"
 
 export type PrepareCmsVersionSnapshotInput = {
   /** The collection's slug. */

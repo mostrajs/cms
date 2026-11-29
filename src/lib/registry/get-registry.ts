@@ -5,7 +5,7 @@ import {
 } from "@medusajs/framework/utils"
 import { CMS_MODULE } from "../../modules/cms"
 import type CmsModuleService from "../../modules/cms/service"
-import { LOG_PREFIX } from "../log-prefix"
+import { LOG_PREFIX } from "../../shared/message/log-prefix"
 import { prepareRegistry } from "./prepare-registry"
 import type { Registry } from "./types"
 

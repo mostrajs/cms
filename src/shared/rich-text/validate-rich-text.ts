@@ -3,7 +3,7 @@ import { hasControlCharacters } from "../sanitize/has-control-characters"
 import { RICH_TEXT_FEATURE_DEFINITIONS } from "./features/rich-text-feature-definitions"
 import { findRichTextFeature } from "./find-rich-text-feature"
 import { isRichTextDocument } from "./is-rich-text-document"
-import { listWords } from "./list-words"
+import { formatWordList } from "../message/format-word-list"
 import type {
   ResolvedRichTextFeature,
   RichTextError,
@@ -98,7 +98,7 @@ const describeRefusedFormats = (bits: number): string => {
   )
 
   return names.length
-    ? `Remove the ${listWords(names, "and")} formatting: this field does not allow it`
+    ? `Remove the ${formatWordList(names, "and")} formatting: this field does not allow it`
     : "Remove the text formatting this field does not allow"
 }
 

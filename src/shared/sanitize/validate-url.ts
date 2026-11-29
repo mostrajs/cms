@@ -1,11 +1,10 @@
+import { formatWordList } from "../message/format-word-list"
+import { findUrlScheme } from "./find-url-scheme"
 import { hasControlCharacters } from "./has-control-characters"
 import type { LinkPolicy } from "./link-policy"
 
 /** The schemes whose links name a host after `//`. */
 const HOST_SCHEMES = ["http", "https"]
-
-/** A link's scheme: its start up to the first `:` that comes before any `/`, `?` or `#`. */
-const SCHEME = /^([a-z][a-z0-9+.-]*):/i
 
 /** A host after `//`, up to the path, the query or the fragment. */
 const HOST = /^\/\/[^/?#]+/
@@ -23,12 +22,7 @@ const describePolicy = ({ protocols, relative }: LinkPolicy): string => {
     ),
     ...(relative ? ["/"] : []),
   ]
-  const listed =
-    forms.length > 1
-      ? `${forms.slice(0, -1).join(", ")} or ${forms[forms.length - 1]}`
-      : forms[0]
-
-  return `Use a link starting with ${listed}`
+  return `Use a link starting with ${formatWordList(forms, "or")}`
 }
 
 /**
@@ -57,7 +51,7 @@ export const validateUrl = (url: string, policy: LinkPolicy): true | string => {
     return policy.relative && !url.startsWith("//") ? true : refused
   }
 
-  const scheme = SCHEME.exec(url)?.[1].toLowerCase()
+  const scheme = findUrlScheme(url)
 
   if (!scheme || !policy.protocols.includes(scheme)) {
     return refused

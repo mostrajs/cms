@@ -148,10 +148,10 @@
     },
     "codee-ts-code-conventions": {
       "source": "codee-sh/codee-skills",
-      "commit": "dd45213e26bcfc389fd057cd7df592f8d2412d89",
+      "commit": "9081aede091c84e18948eb9b52549edfd5961413",
       "sourceType": "github",
       "skillPath": "general/codee-ts-code-conventions/SKILL.md",
-      "computedHash": "c28eb94ce312a633735db29673bb98b96003b2c2527b915c889b066f6bcc100a"
+      "computedHash": "62b85f01820a9ffe3933d0c1a1ae3aace05be5da5d4dbe8e285172053eccc0bd"
     },
     "codee-ui-copy": {
       "source": "codee-sh/codee-skills",
