@@ -11,19 +11,18 @@ only `react` and `react-dom` (`dist/index.js:1384`, `resolve.dedupe`).
 
 Vite pre-bundles each import id once, from the first file that imports it. The host's dashboard imports
 `@medusajs/dashboard` and `@medusajs/dashboard/hooks` itself, so those come from the host. Only the plugin
-imports `@medusajs/dashboard/components`, so it came from the plugin's copy. On 2026-11-29 a pnpm host's
+imports `@medusajs/dashboard/components`, so it comes from the plugin's copy. On 2026-11-29 a pnpm host's
 `node_modules/.vite/deps/_metadata.json` gave that entry a `src` of
 `../medusa-plugin-cms/node_modules/@medusajs/dashboard/dist/components.mjs`, and the Admin failed with
 `useExtension must be used within a ExtensionProvider` from `LayoutComposerRoot`. The provider came from the
 host's dashboard and the component from the plugin's, so each copy had a context of its own.
 
-A host installing the plugin from npm never meets it: the built Admin imports every one of these
+A host installing the plugin from npm never meets the second copy: the built Admin imports every one of these
 packages, and the host resolves them all from its own `node_modules`.
 
 The host's `admin.vite` in `medusa-config.ts` is merged into the Admin's Vite config with `mergeConfig`
-(`dist/index.js:1457-1459`), so a host fixes it with
-`admin: { vite: () => ({ resolve: { dedupe: [...] } }) }`, listing every package that holds a React
-context the plugin's Admin shares with the dashboard: `@medusajs/dashboard`, `@medusajs/ui`,
+(`dist/index.js:1457-1459`). A host fixes it with `admin: { vite: () => ({ resolve: { dedupe: [...] } }) }`.
+The list holds every package with a React context that the plugin's Admin shares with the dashboard: `@medusajs/dashboard`, `@medusajs/ui`,
 `@tanstack/react-query`, `react-router-dom` and `react-i18next`. Then stop the host, delete its
 `node_modules/.vite` and start it again. With one copy installed the list changes nothing, so it may stay
 in the host's config.

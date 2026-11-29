@@ -131,7 +131,7 @@ Each value comes as its column holds it:
 | a list | an array |
 | `select` or `combobox` | the stored value |
 | `relationship` | the id of the related document, which you fetch with a request of its own when you need it |
-| `richtext` | the rich text document, as an object and not a string |
+| `richtext` | the rich text document, as an object and not a string, in [the plugin's rich text format](./rendering-rich-text.md#the-rich-text-format) |
 
 ### Blocks in an area
 

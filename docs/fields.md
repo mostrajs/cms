@@ -392,6 +392,8 @@ import { sanitizeUrl } from "@mostrajs/cms/shared"
 | Function | Returns | Description |
 |---|---|---|
 | `sanitizeUrl(url, policy?)` | the link, or `#` | Checks the link against the default policy, or against the policy you pass as the second argument. |
+| `isSafeLinkUrl(url)` | a boolean | Whether a link is safe to write whatever its field's policy, as the rich text renderers check every link. See [Rendering rich text](./rendering-rich-text.md#links). |
+| `escapeHtml(text)` | a text | The text with `&`, `<`, `>`, `"`, and `'` written as entities, for any value you write into an element or a quoted attribute. |
 | `validateUrl(url, policy)` | `true` or the message | Checks a link against a policy. |
 | `DEFAULT_LINK_POLICY` | a `LinkPolicy` | The default policy, as in the config above. |
 
@@ -407,10 +409,10 @@ A `richtext` field holds formatted text. In the Admin, an editor writes it in a 
 summary: { type: "richtext", label: "Summary" },
 ```
 
-- **The column.** It is a text column (`model.text()`, not `.searchable()`) that holds the document as JSON, in the shape of the Lexical editor state.
+- **The column.** It is a text column (`model.text()`, not `.searchable()`) that holds the document as JSON, in [the plugin's rich text format](./rendering-rich-text.md#the-rich-text-format).
 - **What you read.** The Admin and the Store API give you the document as an object.
 - **Where Lexical runs.** Lexical runs in the Admin only. The server checks a document against the features of its field without Lexical.
-- **No HTML.** The plugin neither builds nor stores HTML, so your storefront renders the nodes of the document, as [Rendering rich text](./rendering-rich-text.md) shows.
+- **No stored HTML.** The plugin stores no HTML. Your storefront renders the document with the plugin's renderers or your own, as [Rendering rich text](./rendering-rich-text.md) shows.
 
 A rich text field works in a collection and in a block. A table cannot show it as a column.
 

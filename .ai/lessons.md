@@ -1,6 +1,6 @@
 # Lessons
 
-This catalog indexes 36 focused lessons. Route the task first, then read only
+This catalog indexes 38 focused lessons. Route the task first, then read only
 records whose modules, areas, or topics match the work.
 
 ## How to use this catalog
@@ -57,6 +57,6 @@ durable rule.
 - [yalc publish pushes the build yarn dev last compiled](lessons/yalc-publish-pushes-the-build-yarn-dev-last-compiled.md) - area:tooling; topic:tooling
 - [yarn dev serves the plugin Admin from its source](lessons/yarn-dev-serves-the-plugin-admin-from-its-source.md) - area:tooling,admin; topic:tooling
 - [yarn dev can load a second dashboard into the host's Admin](lessons/yarn-dev-can-load-a-second-dashboard-into-the-host-admin.md) - area:tooling,admin; topic:tooling
-- [A yalc copy in a pnpm host cannot reach the plugin's dependencies](lessons/a-pushed-build-in-a-pnpm-host-cannot-reach-the-plugin-dependencies.md) - area:tooling,admin; topic:tooling
+- [A pushed build in a pnpm host cannot reach the plugin's dependencies](lessons/a-pushed-build-in-a-pnpm-host-cannot-reach-the-plugin-dependencies.md) - area:tooling,admin; topic:tooling
 - [yarn dev compiles a changed test into the package](lessons/yarn-dev-compiles-a-changed-test-into-the-package.md) - area:tooling,testing; topic:tooling,testing
 - [pnpm in the plugin hides its Medusa CLI](lessons/pnpm-in-the-plugin-hides-its-medusa-cli.md) - area:tooling; topic:tooling
