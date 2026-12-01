@@ -52,6 +52,10 @@ Branches:
 - `develop` - the default branch; every release is cut from it. There is no `main`.
 - Topic branches - `feat/<name>`, `fix/<name>`, `refactor/<name>`, `chore/<name>`, `docs/<name>`,
   `deps/<name>`, `breaking/<name>`; the prefix gives the PR its label.
+- A topic branch is named after what it delivers to the package, the feature or the fix, never after
+  the spec work along the way. A feature's decisions, steps and tracker go on the feature's branch:
+  `feat/rich-text-formats`, not `docs/rich-text-phase-3-decisions`. A `docs/` branch holds a change of
+  docs or specs alone, such as closing specs that are done.
 
 A topic branch reaches `develop` through a PR: `yarn pr:create` opens it, titled with the branch's first
 commit subject - a conventional commit - and with `.ai/pr-description.md` from
