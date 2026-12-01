@@ -3,8 +3,13 @@ import { z } from "@medusajs/framework/zod"
 import { prepareRegistry } from "../prepare-registry"
 import { BoldFeature } from "../../../shared/rich-text/features/bold-feature"
 import { HeadingFeature } from "../../../shared/rich-text/features/heading-feature"
+import { InlineCodeFeature } from "../../../shared/rich-text/features/inline-code-feature"
 import { ItalicFeature } from "../../../shared/rich-text/features/italic-feature"
 import { LinkFeature } from "../../../shared/rich-text/features/link-feature"
+import { StrikethroughFeature } from "../../../shared/rich-text/features/strikethrough-feature"
+import { SubscriptFeature } from "../../../shared/rich-text/features/subscript-feature"
+import { SuperscriptFeature } from "../../../shared/rich-text/features/superscript-feature"
+import { UnderlineFeature } from "../../../shared/rich-text/features/underline-feature"
 import type {
   ResolvedRichTextFeature,
   RichTextFeature,
@@ -3023,6 +3028,11 @@ describe("prepareRegistry, on rich text", () => {
   const DEFAULT_FEATURES = [
     { key: "bold", props: {} },
     { key: "italic", props: {} },
+    { key: "underline", props: {} },
+    { key: "strikethrough", props: {} },
+    { key: "inlineCode", props: {} },
+    { key: "subscript", props: {} },
+    { key: "superscript", props: {} },
     { key: "heading", props: { enabledHeadingSizes: ["h2", "h3", "h4"] } },
     { key: "unorderedList", props: {} },
     { key: "orderedList", props: {} },
@@ -3153,6 +3163,11 @@ describe("prepareRegistry, on rich text", () => {
     expect(fieldOf(config)?.features?.map((feature) => feature.key)).toEqual([
       "bold",
       "italic",
+      "underline",
+      "strikethrough",
+      "inlineCode",
+      "subscript",
+      "superscript",
       "unorderedList",
       "orderedList",
       "blockquote",
@@ -3178,6 +3193,26 @@ describe("prepareRegistry, on rich text", () => {
     ])
     expect(fieldOf(some)?.features).toEqual([
       { key: "heading", props: { enabledHeadingSizes: ["h2", "h4"] } },
+    ])
+  })
+
+  it("takes the text format features from their factories", () => {
+    const config = buildRichTextConfig({
+      features: [
+        UnderlineFeature(),
+        StrikethroughFeature(),
+        InlineCodeFeature(),
+        SubscriptFeature(),
+        SuperscriptFeature(),
+      ],
+    })
+
+    expect(fieldOf(config)?.features).toEqual([
+      { key: "underline", props: {} },
+      { key: "strikethrough", props: {} },
+      { key: "inlineCode", props: {} },
+      { key: "subscript", props: {} },
+      { key: "superscript", props: {} },
     ])
   })
 
@@ -3208,7 +3243,7 @@ describe("prepareRegistry, on rich text", () => {
           ],
         }
       },
-      'config: richText: "features" must hold the plugin\'s features, such as BoldFeature(); their keys are bold, italic, heading, unorderedList, orderedList, blockquote, link',
+      'config: richText: "features" must hold the plugin\'s features, such as BoldFeature(); their keys are bold, italic, underline, strikethrough, inlineCode, subscript, superscript, heading, unorderedList, orderedList, blockquote, link',
     ],
     [
       "features that are no list",

@@ -1,0 +1,20 @@
+import type { RichTextFeatureDefinition, RichTextFeatureOf } from "../types"
+
+/**
+ * Superscript text, never with subscript, Lexical's format bit 64.
+ *
+ * @returns The feature.
+ */
+export const SuperscriptFeature = (): RichTextFeatureOf<"superscript"> => ({
+  key: "superscript",
+  props: {},
+})
+
+/** What the check of a document and the editor read for `superscript`. */
+export const SUPERSCRIPT_FEATURE_DEFINITION: RichTextFeatureDefinition<"superscript"> =
+  {
+    key: "superscript",
+    nodeTypes: [],
+    formatBit: 64,
+    textFormat: "superscript",
+  }

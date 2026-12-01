@@ -2,6 +2,7 @@ import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext
 import { FORMAT_TEXT_COMMAND } from "lexical"
 import { useManagerFormFieldsTranslation } from "../../../../hooks/use-manager-form-fields-translation"
 import type { ToolbarControlProps } from "../types"
+import { getTextFormat } from "../utils/get-text-format"
 import { listTextFormats } from "../utils/list-text-formats"
 import { ToolbarButton } from "./toolbar-button"
 
@@ -22,15 +23,19 @@ export const FormatButtons = ({
   return (
     <>
       {listTextFormats(settings, selection).map(
-        ({ format, labelKey, glyph, glyphClassName }) => (
+        ({ key, labelKey, glyph, glyphClassName, glyphStyle }) => (
           <ToolbarButton
-            key={format}
+            key={key}
             label={t(labelKey)}
-            pressed={selection[format]}
+            pressed={selection.formats[key]}
             disabled={disabled}
-            onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, format)}
+            onClick={() =>
+              editor.dispatchCommand(FORMAT_TEXT_COMMAND, getTextFormat(key))
+            }
           >
-            <span className={glyphClassName}>{glyph}</span>
+            <span className={glyphClassName} style={glyphStyle}>
+              {glyph}
+            </span>
           </ToolbarButton>
         )
       )}

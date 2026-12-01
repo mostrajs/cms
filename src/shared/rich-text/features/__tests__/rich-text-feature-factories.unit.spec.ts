@@ -1,16 +1,26 @@
 import { BlockquoteFeature } from "../blockquote-feature"
 import { BoldFeature } from "../bold-feature"
 import { HeadingFeature } from "../heading-feature"
+import { InlineCodeFeature } from "../inline-code-feature"
 import { ItalicFeature } from "../italic-feature"
 import { LinkFeature } from "../link-feature"
 import { OrderedListFeature } from "../ordered-list-feature"
 import { RICH_TEXT_FEATURE_DEFINITIONS } from "../rich-text-feature-definitions"
+import { StrikethroughFeature } from "../strikethrough-feature"
+import { SubscriptFeature } from "../subscript-feature"
+import { SuperscriptFeature } from "../superscript-feature"
+import { UnderlineFeature } from "../underline-feature"
 import { UnorderedListFeature } from "../unordered-list-feature"
 
 describe("rich text feature factories", () => {
   it.each([
     [BoldFeature, "bold"],
     [ItalicFeature, "italic"],
+    [UnderlineFeature, "underline"],
+    [StrikethroughFeature, "strikethrough"],
+    [InlineCodeFeature, "inlineCode"],
+    [SubscriptFeature, "subscript"],
+    [SuperscriptFeature, "superscript"],
     [UnorderedListFeature, "unorderedList"],
     [OrderedListFeature, "orderedList"],
     [BlockquoteFeature, "blockquote"],
@@ -36,6 +46,25 @@ describe("rich text feature factories", () => {
       props: { linkPolicy: { relative: false } },
     })
   })
+
+  it.each([
+    ["bold", 1, "bold"],
+    ["italic", 2, "italic"],
+    ["underline", 8, "underline"],
+    ["strikethrough", 4, "strikethrough"],
+    ["inlineCode", 16, "code"],
+    ["subscript", 32, "subscript"],
+    ["superscript", 64, "superscript"],
+  ] as const)(
+    "gives the format feature %s Lexical's bit %i and its name %s",
+    (key, formatBit, textFormat) => {
+      expect(RICH_TEXT_FEATURE_DEFINITIONS[key]).toMatchObject({
+        formatBit,
+        textFormat,
+        nodeTypes: [],
+      })
+    }
+  )
 
   it("defines every feature under its own key", () => {
     for (const [key, definition] of Object.entries(

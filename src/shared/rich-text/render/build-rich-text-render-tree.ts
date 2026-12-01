@@ -21,8 +21,9 @@ const MAX_DEPTH = 64
 const DEPTH_REASON = Symbol("depth")
 
 /**
- * The marks of a text node's `format`, from the outside in: bold wraps italic. The bits are the
- * features' own.
+ * The marks of a text node's `format`, from the outside in: bold, italic, underline, strikethrough,
+ * subscript or superscript, then inline code, whose `code` holds only text. The bits are the features'
+ * own.
  */
 const MARKS: { key: RenderKey; bit: number; tag: string }[] = [
   {
@@ -34,6 +35,31 @@ const MARKS: { key: RenderKey; bit: number; tag: string }[] = [
     key: "italic",
     bit: RICH_TEXT_FEATURE_DEFINITIONS.italic.formatBit ?? 0,
     tag: "em",
+  },
+  {
+    key: "underline",
+    bit: RICH_TEXT_FEATURE_DEFINITIONS.underline.formatBit ?? 0,
+    tag: "u",
+  },
+  {
+    key: "strikethrough",
+    bit: RICH_TEXT_FEATURE_DEFINITIONS.strikethrough.formatBit ?? 0,
+    tag: "s",
+  },
+  {
+    key: "subscript",
+    bit: RICH_TEXT_FEATURE_DEFINITIONS.subscript.formatBit ?? 0,
+    tag: "sub",
+  },
+  {
+    key: "superscript",
+    bit: RICH_TEXT_FEATURE_DEFINITIONS.superscript.formatBit ?? 0,
+    tag: "sup",
+  },
+  {
+    key: "inlineCode",
+    bit: RICH_TEXT_FEATURE_DEFINITIONS.inlineCode.formatBit ?? 0,
+    tag: "code",
   },
 ]
 

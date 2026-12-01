@@ -202,12 +202,40 @@ describe("buildRichTextRenderTree", () => {
       ).toBe("<p><strong>b</strong><em>i</em><strong><em>bi</em></strong></p>")
     })
 
+    it.each([
+      [8, "<u>t</u>"],
+      [4, "<s>t</s>"],
+      [16, "<code>t</code>"],
+      [32, "<sub>t</sub>"],
+      [64, "<sup>t</sup>"],
+    ])("wraps a text of format %i in its element", (format, html) => {
+      expect(
+        formatTree(
+          buildTree(buildNode("paragraph", [buildText("t", { format })]))
+        )
+      ).toBe(`<p>${html}</p>`)
+    })
+
+    it("nests every mark from bold outside to inline code inside", () => {
+      expect(
+        formatTree(
+          buildTree(
+            buildNode("paragraph", [
+              buildText("t", { format: 1 | 2 | 4 | 8 | 16 | 64 }),
+            ])
+          )
+        )
+      ).toBe(
+        "<p><strong><em><u><s><sup><code>t</code></sup></s></u></em></strong></p>"
+      )
+    })
+
     it("ignores the format bits of marks outside the format", () => {
       expect(
         formatTree(
-          buildTree(buildNode("paragraph", [buildText("u", { format: 8 })]))
+          buildTree(buildNode("paragraph", [buildText("h", { format: 128 })]))
         )
-      ).toBe("<p>u</p>")
+      ).toBe("<p>h</p>")
     })
 
     it("keys a mark by its name, with its text node as the stored node", () => {

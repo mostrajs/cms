@@ -13,9 +13,14 @@ export {
   HeadingFeature,
   RICH_TEXT_HEADINGS,
 } from "./rich-text/features/heading-feature"
+export { InlineCodeFeature } from "./rich-text/features/inline-code-feature"
 export { ItalicFeature } from "./rich-text/features/italic-feature"
 export { LinkFeature } from "./rich-text/features/link-feature"
 export { OrderedListFeature } from "./rich-text/features/ordered-list-feature"
+export { StrikethroughFeature } from "./rich-text/features/strikethrough-feature"
+export { SubscriptFeature } from "./rich-text/features/subscript-feature"
+export { SuperscriptFeature } from "./rich-text/features/superscript-feature"
+export { UnderlineFeature } from "./rich-text/features/underline-feature"
 export { UnorderedListFeature } from "./rich-text/features/unordered-list-feature"
 export { findRichTextFeature } from "./rich-text/find-rich-text-feature"
 export { formatPlainText } from "./rich-text/format-plain-text"

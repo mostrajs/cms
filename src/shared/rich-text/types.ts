@@ -3,6 +3,24 @@ import type { LinkPolicy } from "../sanitize/link-policy"
 /** A heading level a rich text field may offer. */
 export type RichTextHeading = "h1" | "h2" | "h3" | "h4" | "h5" | "h6"
 
+/**
+ * The features that add a text format, each with Lexical's name of its format, which is not always the
+ * key: `inlineCode` adds `code`. The plugin's own names, as `./shared` imports no Lexical.
+ */
+export type RichTextTextFormatByKey = {
+  bold: "bold"
+  italic: "italic"
+  underline: "underline"
+  strikethrough: "strikethrough"
+  inlineCode: "code"
+  subscript: "subscript"
+  superscript: "superscript"
+}
+
+/** Lexical's name of a text format a feature adds. */
+export type RichTextTextFormat =
+  RichTextTextFormatByKey[keyof RichTextTextFormatByKey]
+
 /** The props of a feature that takes no option. */
 type NoProps = Record<string, never>
 
@@ -10,6 +28,11 @@ type NoProps = Record<string, never>
 export type RichTextFeatureProps = {
   bold: NoProps
   italic: NoProps
+  underline: NoProps
+  strikethrough: NoProps
+  inlineCode: NoProps
+  subscript: NoProps
+  superscript: NoProps
   heading: {
     /** The heading levels the field offers; `h1` to `h6` when left out. */
     enabledHeadingSizes?: RichTextHeading[]
@@ -30,6 +53,11 @@ export type RichTextFeatureProps = {
 export type ResolvedRichTextFeatureProps = {
   bold: NoProps
   italic: NoProps
+  underline: NoProps
+  strikethrough: NoProps
+  inlineCode: NoProps
+  subscript: NoProps
+  superscript: NoProps
   heading: { enabledHeadingSizes: RichTextHeading[] }
   unorderedList: NoProps
   orderedList: NoProps
@@ -85,6 +113,10 @@ export type RichTextFeatureDefinition<
   ownsNode?: (node: RichTextNode) => boolean
   /** The bit it sets in a text node's `format`, as Lexical numbers them. */
   formatBit?: number
+  /** Lexical's name of the format it adds, which the editor toggles. Set together with `formatBit`. */
+  textFormat?: TKey extends keyof RichTextTextFormatByKey
+    ? RichTextTextFormatByKey[TKey]
+    : never
   /** The message of a node of its own in a field without the feature. */
   missingMessage?: string
   /**

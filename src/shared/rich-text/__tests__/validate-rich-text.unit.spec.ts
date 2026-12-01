@@ -274,14 +274,65 @@ describe("validateRichText", () => {
     [8, "Remove the underline formatting: this field does not allow it"],
     [
       4 | 16,
-      "Remove the strikethrough and code formatting: this field does not allow it",
+      "Remove the strikethrough and inline code formatting: this field does not allow it",
     ],
+    [32, "Remove the subscript formatting: this field does not allow it"],
+    [64, "Remove the superscript formatting: this field does not allow it"],
     [4096, "Remove the text formatting this field does not allow"],
   ])("refuses a text format %i the features do not add", (format, message) => {
     const document = buildParagraphDocument([buildText("a", { format })])
 
     expect(validateRichText(document, settings)).toEqual([
       { path: FIRST_TEXT, message },
+    ])
+  })
+
+  it.each([
+    ["underline", 8],
+    ["strikethrough", 4],
+    ["inlineCode", 16],
+    ["subscript", 32],
+    ["superscript", 64],
+  ] as const)(
+    "takes the %s format, bit %i, in a field with its feature",
+    (key, format) => {
+      const document = buildParagraphDocument([buildText("a", { format })])
+      const withFeature: RichTextSettings = {
+        features: [...FEATURES, { key, props: {} }],
+      }
+
+      expect(validateRichText(document, withFeature)).toEqual([])
+    }
+  )
+
+  it("refuses a text both subscript and superscript, even with both features", () => {
+    const document = buildParagraphDocument([
+      buildText("a", { format: 32 | 64 }),
+    ])
+    const withBoth: RichTextSettings = {
+      features: [
+        ...FEATURES,
+        { key: "subscript", props: {} },
+        { key: "superscript", props: {} },
+      ],
+    }
+
+    expect(validateRichText(document, withBoth)).toEqual([
+      { path: FIRST_TEXT, message: "Use subscript or superscript, not both" },
+    ])
+  })
+
+  it("refuses subscript with superscript once, naming the formats, in a field without them", () => {
+    const document = buildParagraphDocument([
+      buildText("a", { format: 32 | 64 }),
+    ])
+
+    expect(validateRichText(document, settings)).toEqual([
+      {
+        path: FIRST_TEXT,
+        message:
+          "Remove the subscript and superscript formatting: this field does not allow it",
+      },
     ])
   })
 

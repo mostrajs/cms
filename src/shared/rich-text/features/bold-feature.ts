@@ -15,4 +15,5 @@ export const BOLD_FEATURE_DEFINITION: RichTextFeatureDefinition<"bold"> = {
   key: "bold",
   nodeTypes: [],
   formatBit: 1,
+  textFormat: "bold",
 }

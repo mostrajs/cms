@@ -6,6 +6,11 @@ describe("DEFAULT_RICH_TEXT_FEATURES", () => {
     expect(DEFAULT_RICH_TEXT_FEATURES.map((feature) => feature.key)).toEqual([
       "bold",
       "italic",
+      "underline",
+      "strikethrough",
+      "inlineCode",
+      "subscript",
+      "superscript",
       "heading",
       "unorderedList",
       "orderedList",

@@ -132,6 +132,23 @@ describe("buildFieldEditorExtension", () => {
     })
   })
 
+  it("applies inline code, whose feature key is not Lexical's name of it", () => {
+    const editor = buildFieldEditor(["inlineCode"])
+
+    dispatch(editor, () => {
+      editor.dispatchCommand(FORMAT_TEXT_COMMAND, "code")
+      editor.dispatchCommand(FORMAT_TEXT_COMMAND, "bold")
+    })
+
+    expect(
+      editor.getEditorState().read(() => {
+        const text = $getRoot().getAllTextNodes()[0]
+
+        return [text.hasFormat("code"), text.hasFormat("bold")]
+      })
+    ).toEqual([true, false])
+  })
+
   it("lets a format the field lacks be removed from a stored text", () => {
     const editor = buildFieldEditor(["bold"], ["italic"])
 

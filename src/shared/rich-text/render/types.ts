@@ -12,6 +12,11 @@ export type RenderKey =
   | "linebreak"
   | "bold"
   | "italic"
+  | "underline"
+  | "strikethrough"
+  | "subscript"
+  | "superscript"
+  | "inlineCode"
 
 /** A text of the document, raw: an adapter or the HTML writer escapes it. */
 export type RenderTextNode = {

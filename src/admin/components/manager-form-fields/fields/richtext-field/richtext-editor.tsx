@@ -10,6 +10,7 @@ import { DEFAULT_RICH_TEXT_FEATURES } from "../../../../../shared/rich-text/feat
 import type { RichTextDocument } from "../../../../../shared/rich-text/types"
 import type { ManagerFormInputProps } from "../types"
 import { EDITOR_MIN_HEIGHT } from "./editor-min-height"
+import { EDITOR_STYLES } from "./editor/editor-styles"
 import { buildFieldEditorExtension } from "./editor/extensions/build-field-editor-extension"
 import { FullScreenContext } from "./editor/hooks/use-full-screen"
 import { useFullScreenState } from "./editor/hooks/use-full-screen-state"
@@ -109,6 +110,7 @@ const RichTextEditor = ({
             />
           </div>
           <OnChangePlugin ignoreSelectionChange onChange={onChange} />
+          <style>{EDITOR_STYLES}</style>
         </div>
       </FullScreenContext.Provider>
     </LexicalExtensionComposer>

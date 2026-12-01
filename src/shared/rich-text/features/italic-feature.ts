@@ -15,4 +15,5 @@ export const ITALIC_FEATURE_DEFINITION: RichTextFeatureDefinition<"italic"> = {
   key: "italic",
   nodeTypes: [],
   formatBit: 2,
+  textFormat: "italic",
 }

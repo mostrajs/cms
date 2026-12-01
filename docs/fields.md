@@ -424,6 +424,11 @@ The features of a field set what the rich text editor offers and what the server
 |---|---|---|
 | `BoldFeature()` | `bold` | bold text |
 | `ItalicFeature()` | `italic` | italic text |
+| `UnderlineFeature()` | `underline` | underlined text |
+| `StrikethroughFeature()` | `strikethrough` | struck-through text |
+| `InlineCodeFeature()` | `inlineCode` | code within a line of text |
+| `SubscriptFeature()` | `subscript` | subscript text |
+| `SuperscriptFeature()` | `superscript` | superscript text |
 | `HeadingFeature({ enabledHeadingSizes })` | `heading` | headings of the listed levels, from `h1` to `h6`, or all six when the option is left out |
 | `UnorderedListFeature()` | `unorderedList` | bulleted lists, nested ones included |
 | `OrderedListFeature()` | `orderedList` | numbered lists, nested ones included |
@@ -438,7 +443,7 @@ A field takes the first of these that is set:
 
 1. the field's own `features`
 2. the config's `richText.features`
-3. the built-in features, `DEFAULT_RICH_TEXT_FEATURES` from `@mostrajs/cms/shared` (every feature, headings `h2` to `h4`, and links by the default link policy)
+3. the built-in features, `DEFAULT_RICH_TEXT_FEATURES` from `@mostrajs/cms/shared` (every feature above, headings `h2` to `h4`, and links by the default link policy)
 
 | Option | Type | Default | Description |
 |---|---|---|---|
@@ -517,7 +522,7 @@ The server checks every document against the features of its field, without the 
 - a node of a type that no feature of the field allows, such as a heading in a field without `HeadingFeature`
 - an element the plugin does not know, with `Remove the "<type>" element: this field does not allow it`
 - a node inside a parent that cannot hold it, such as a list inside a heading
-- a text format that the features of the field do not add (only bold and italic exist), or an inline style
+- a text format that the features of the field do not add, a text that is both subscript and superscript, or an inline style
 - an alignment, or an indent outside a list item
 - a heading of a level the field does not offer, or a link the policy refuses
 - a control character in the text other than a tab or a line break

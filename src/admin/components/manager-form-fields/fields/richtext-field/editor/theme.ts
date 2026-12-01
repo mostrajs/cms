@@ -4,7 +4,7 @@ import type { EditorThemeClasses } from "lexical"
  * The classes Lexical gives what the editor renders, from Medusa's design system, so the text reads as
  * the rest of the form does in light and dark mode. Each is a class the dashboard's own styles hold, as
  * the Admin's Tailwind never reads a plugin's built bundle: a quote takes `border-l-4`, not
- * `border-l-2`, and a link Medusa's interactive colours, as the dashboard underlines nothing.
+ * `border-l-2`, and a link Medusa's interactive colours.
  */
 export const EDITOR_THEME: EditorThemeClasses = {
   paragraph: "mb-2 last:mb-0",
@@ -23,5 +23,14 @@ export const EDITOR_THEME: EditorThemeClasses = {
     nested: { listitem: "list-none" },
   },
   link: "text-ui-fg-interactive hover:text-ui-fg-interactive-hover",
-  text: { bold: "font-semibold", italic: "italic" },
+  // Lexical renders inline code, subscript and superscript as `code`, `sub` and `sup`, which the
+  // dashboard's base styles draw. Underline with strikethrough gets one class of its own, which
+  // `EDITOR_STYLES` draws.
+  text: {
+    bold: "font-semibold",
+    italic: "italic",
+    underline: "underline",
+    strikethrough: "line-through",
+    underlineStrikethrough: "cms-rich-text-underline-strikethrough",
+  },
 }

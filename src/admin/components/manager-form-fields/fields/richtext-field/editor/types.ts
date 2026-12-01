@@ -1,8 +1,26 @@
-import type { ComponentType } from "react"
+import type { ComponentType, CSSProperties } from "react"
 import type {
   RichTextHeading,
   RichTextSettings,
+  RichTextTextFormatByKey,
 } from "../../../../../../shared/rich-text/types"
+
+/** The key of a feature that adds a text format, which the toolbar toggles. */
+export type TextFormatKey = keyof RichTextTextFormatByKey
+
+/** A text format the toolbar toggles, and how its button shows it. */
+export type TextFormat = {
+  /** The feature that adds it. */
+  key: TextFormatKey
+  /** The translation key of the button's label. */
+  labelKey: string
+  /** The letters the button shows, as no icon exists for the format. */
+  glyph: string
+  /** The classes that draw the letters in their format, each one the dashboard holds. */
+  glyphClassName?: string
+  /** An inline style where the dashboard holds no class that draws the format. */
+  glyphStyle?: CSSProperties
+}
 
 /** A block type the block type control sets: a paragraph, a heading level or a quote. */
 export type RichTextBlockType = "paragraph" | RichTextHeading | "quote"
@@ -12,8 +30,8 @@ export type CurrentBlockType = RichTextBlockType | "list"
 
 /** What the toolbar shows of the selection. */
 export type SelectionState = {
-  bold: boolean
-  italic: boolean
+  /** Per format feature, whether the selection has its format. */
+  formats: Record<TextFormatKey, boolean>
   /** The block the selection starts in; `null` without a selection. */
   block: CurrentBlockType | null
   /** The kind of the list the selection sits in, the innermost one; `null` outside a list. */

@@ -47,13 +47,12 @@ const registerFeatureGuard = (
   editor: LexicalEditor,
   { features }: FeatureGuardConfig
 ): (() => void) => {
-  // A format feature's key is Lexical's name of its format.
-  const formats: string[] = features
-    .filter(
-      (feature) =>
-        RICH_TEXT_FEATURE_DEFINITIONS[feature.key].formatBit !== undefined
-    )
-    .map((feature) => feature.key)
+  // Lexical's names of the field's formats, which are not always the features' keys.
+  const formats: TextFormatType[] = features.flatMap(({ key }) => {
+    const { textFormat } = RICH_TEXT_FEATURE_DEFINITIONS[key]
+
+    return textFormat ? [textFormat] : []
+  })
   const refuseUnordered = () => !findRichTextFeature(features, "unorderedList")
   const refuseOrdered = () => !findRichTextFeature(features, "orderedList")
   const unregisters = [

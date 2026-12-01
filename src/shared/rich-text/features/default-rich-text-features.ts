@@ -8,6 +8,11 @@ import type { ResolvedRichTextFeature } from "../types"
 export const DEFAULT_RICH_TEXT_FEATURES: ResolvedRichTextFeature[] = [
   { key: "bold", props: {} },
   { key: "italic", props: {} },
+  { key: "underline", props: {} },
+  { key: "strikethrough", props: {} },
+  { key: "inlineCode", props: {} },
+  { key: "subscript", props: {} },
+  { key: "superscript", props: {} },
   { key: "heading", props: { enabledHeadingSizes: ["h2", "h3", "h4"] } },
   { key: "unorderedList", props: {} },
   { key: "orderedList", props: {} },

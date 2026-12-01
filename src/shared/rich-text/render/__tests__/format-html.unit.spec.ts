@@ -126,6 +126,20 @@ describe("formatHtml", () => {
     )
   })
 
+  it("replaces a mark's element with a host's component by its key", () => {
+    const document = buildDocument(
+      buildNode("paragraph", [buildText("x = 1", { format: 16 })])
+    )
+
+    expect(
+      formatHtml(document, {
+        components: {
+          inlineCode: ({ children }) => `<kbd>${children}</kbd>`,
+        },
+      })
+    ).toBe("<p><kbd>x = 1</kbd></p>")
+  })
+
   it("gives a host's component the stored node", () => {
     const heading = buildNode("heading", [buildText("T")], { tag: "h2" })
     const component = jest.fn(() => "")

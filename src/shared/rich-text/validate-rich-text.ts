@@ -54,7 +54,7 @@ const FORMAT_NAMES: [number, string][] = [
   [2, "italic"],
   [4, "strikethrough"],
   [8, "underline"],
-  [16, "code"],
+  [16, "inline code"],
   [32, "subscript"],
   [64, "superscript"],
   [128, "highlight"],
@@ -62,6 +62,11 @@ const FORMAT_NAMES: [number, string][] = [
   [512, "uppercase"],
   [1024, "capitalize"],
 ]
+
+/** Subscript and superscript together, which no text can be at once. */
+const SUBSCRIPT_AND_SUPERSCRIPT =
+  (RICH_TEXT_FEATURE_DEFINITIONS.subscript.formatBit ?? 0) |
+  (RICH_TEXT_FEATURE_DEFINITIONS.superscript.formatBit ?? 0)
 
 /** What checking one document reads at every node, and the errors it collects. */
 type ValidationContext = {
@@ -103,7 +108,8 @@ const describeRefusedFormats = (bits: number): string => {
 }
 
 /**
- * Checks a `format` or a `textFormat`: a whole number, holding only the bits the field allows.
+ * Checks a `format` or a `textFormat`: a whole number, holding only the bits the field allows, and never
+ * subscript with superscript.
  *
  * @param context - The check, with its errors.
  * @param format - The value; nothing when the node leaves it out.
@@ -127,6 +133,15 @@ const validateTextFormat = (
 
   if (refused) {
     pushError(context, path, describeRefusedFormats(refused))
+  }
+
+  // A field without one of the two already refuses its bit, and removing it fixes both errors.
+  if (
+    ((format as number) & SUBSCRIPT_AND_SUPERSCRIPT) ===
+      SUBSCRIPT_AND_SUPERSCRIPT &&
+    !(refused & SUBSCRIPT_AND_SUPERSCRIPT)
+  ) {
+    pushError(context, path, "Use subscript or superscript, not both")
   }
 }
 

@@ -10,11 +10,25 @@ import {
   type LexicalNode,
 } from "lexical"
 import { useEffect, useState } from "react"
-import type { CurrentBlockType, SelectionState } from "../types"
+import type { CurrentBlockType, SelectionState, TextFormatKey } from "../types"
+import { getTextFormat } from "../utils/get-text-format"
+import { TEXT_FORMATS } from "../toolbar/text-formats"
+
+/**
+ * Builds each format feature's state, in the toolbar's order.
+ *
+ * @param hasFormat - Whether the selection has the format of a format feature, given by its key.
+ * @returns Per format feature, whether the selection has its format.
+ */
+const buildFormatStates = (
+  hasFormat: (key: TextFormatKey) => boolean
+): Record<TextFormatKey, boolean> =>
+  Object.fromEntries(
+    TEXT_FORMATS.map(({ key }) => [key, hasFormat(key)])
+  ) as Record<TextFormatKey, boolean>
 
 const NO_SELECTION: SelectionState = {
-  bold: false,
-  italic: false,
+  formats: buildFormatStates(() => false),
   block: null,
   listType: null,
   link: null,
@@ -42,12 +56,12 @@ const $readBlockType = (node: LexicalNode): CurrentBlockType => {
 }
 
 /**
- * Reads what the toolbar shows of an editor state's selection.
+ * Builds what the toolbar shows of an editor state's selection.
  *
  * @param editorState - The editor's state.
  * @returns The selection's formats, block, list and link.
  */
-const readSelectionState = (editorState: EditorState): SelectionState =>
+const buildSelectionState = (editorState: EditorState): SelectionState =>
   editorState.read(() => {
     const selection = $getSelection()
 
@@ -62,8 +76,9 @@ const readSelectionState = (editorState: EditorState): SelectionState =>
     const listType = list?.getListType()
 
     return {
-      bold: selection.hasFormat("bold"),
-      italic: selection.hasFormat("italic"),
+      formats: buildFormatStates((key) =>
+        selection.hasFormat(getTextFormat(key))
+      ),
       block: $readBlockType(anchor),
       listType:
         listType === "bullet" || listType === "number" ? listType : null,
@@ -73,7 +88,7 @@ const readSelectionState = (editorState: EditorState): SelectionState =>
   })
 
 /**
- * Tells whether two reads of the selection hold the same. Both are built by `readSelectionState`, with
+ * Tells whether two reads of the selection hold the same. Both are built by `buildSelectionState`, with
  * their keys in one order, so their JSON compares them.
  *
  * @param previous - The state the toolbar shows.
@@ -95,14 +110,14 @@ const isSameSelectionState = (
 export const useSelectionState = (): SelectionState => {
   const [editor] = useLexicalComposerContext()
   const [state, setState] = useState(() =>
-    readSelectionState(editor.getEditorState())
+    buildSelectionState(editor.getEditorState())
   )
 
   useEffect(
     () =>
       editor.registerUpdateListener(({ editorState }) =>
         setState((previous) => {
-          const next = readSelectionState(editorState)
+          const next = buildSelectionState(editorState)
 
           return isSameSelectionState(previous, next) ? previous : next
         })
