@@ -1,6 +1,13 @@
 {
   "version": 2,
   "skills": {
+    "codee-code-review": {
+      "source": "codee-sh/codee-skills",
+      "commit": "b55e6868d56d3943b8937ce5d9a28faed13e193f",
+      "sourceType": "github",
+      "skillPath": "general/codee-code-review/SKILL.md",
+      "computedHash": "d0ebe6f65dcda25a73a3086cba253727d37ffca65ee118d38485cfdd2ce7e2ad"
+    },
     "codee-generate-pr-description": {
       "source": "codee-sh/codee-skills",
       "commit": "c5de89ed450d9901652f21b923b0c940c904ce61",
@@ -41,10 +48,10 @@
     },
     "codee-medusa-plugin-delivery": {
       "source": "codee-sh/codee-skills",
-      "commit": "c28d605f7a850d6fed40ac29b036c2d6da08d0a1",
+      "commit": "b55e6868d56d3943b8937ce5d9a28faed13e193f",
       "sourceType": "github",
       "skillPath": "frameworks/medusa/codee-medusa-plugin-delivery/SKILL.md",
-      "computedHash": "5588ea950bc6c802a4d34998912d1dce897d44530f2b1ec498206b02754a5e7b"
+      "computedHash": "cc708ecf965a3873ec2996c613383881d27a2bc6c10f90aef0b15242c640d6a4"
     },
     "codee-medusa-plugin-docs": {
       "source": "codee-sh/codee-skills",
@@ -105,9 +112,9 @@
       "source": "codee-sh/codee-skills",
       "sourceType": "github",
       "skillPath": "general/codee-setup-agent-pipeline/SKILL.md",
-      "computedHash": "d8b5fb622fc10f4db6c2740ab0567df27c74da02108b65131d802e2b6135165e",
+      "computedHash": "1cbc308e62f5eb76afe0becbed0fe26b46b14cc887d7df20fc4c1d8f13eeb9d1",
       "installMode": "copy",
-      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08"
+      "commit": "b55e6868d56d3943b8937ce5d9a28faed13e193f"
     },
     "codee-skill-creator": {
       "source": "codee-sh/codee-skills",
@@ -174,10 +181,10 @@
     },
     "codee-writing-style": {
       "source": "codee-sh/codee-skills",
-      "commit": "c5de89ed450d9901652f21b923b0c940c904ce61",
+      "commit": "b55e6868d56d3943b8937ce5d9a28faed13e193f",
       "sourceType": "github",
       "skillPath": "general/codee-writing-style/SKILL.md",
-      "computedHash": "6b7f6fbebcc13d659ee902e8d73cd11988720b5480fc99098c507a3d70c85e1e",
+      "computedHash": "a80daa1f40e5b9d543598aaa3156e4aab0acc4033bd17cfa0e8c6ee2e78cbd85",
       "installMode": "copy"
     },
     "mcloud-auth": {

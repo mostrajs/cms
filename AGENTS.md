@@ -211,7 +211,7 @@ waiting to be asked. `SKILL.md` specifies which references to load for a given s
 | Test for a Medusa step, workflow, module, API route, or util | `**/__tests__/**`, `integration-tests/**`, and a new export that owes a test | `codee-medusa-testing` |
 | Plugin tooling, release, npm publication, CI, integration test app, yalc, changeset text | `.changeset/**`, `.github/**`, `scripts/**`, `tools/**`, `package.json`, `medusa-config.ts`, `docker-compose.test.yml`, `SDLC.md`, `CONTRIBUTING.md` | `codee-medusa-plugin-delivery` |
 | Plugin README, `docs/` pages, package name, description and keywords, GitHub description and topics | `README.md`, `docs/**`, `package.json` | `codee-medusa-plugin-docs`, `codee-technical-writing`, `codee-writing-style` |
-| Any other English prose: a spec, a note, a lesson, a PR description | `.ai/**/*.md`, `.changeset/*.md`, `AGENTS.md`, `CODE_REVIEW.md`, `SDLC.md`, `CONTRIBUTING.md` | `codee-writing-style` |
+| Any other prose, in English or Polish: a spec, a note, a lesson, a PR description, a brand file | `.ai/**/*.md`, `.changeset/*.md`, `AGENTS.md`, `CODE_REVIEW.md`, `SDLC.md`, `CONTRIBUTING.md` | `codee-writing-style` |
 | User-facing UI text | `src/admin/**/i18n/**`, and a message the Admin shows from `src/admin/**`, `src/shared/**`, `src/lib/**` or `src/api/**` | `codee-ui-copy` |
 | Write or restructure specifications | `.ai/specs/**` | `codee-spec-writing` |
 | Review a Medusa specification | `.ai/specs/**`, when a spec is reviewed | `codee-spec-review-medusa` |
