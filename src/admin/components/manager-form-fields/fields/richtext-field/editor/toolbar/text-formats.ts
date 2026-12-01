@@ -1,18 +1,21 @@
 import type { TextFormat } from "../types"
 
-/** The text formats, in the toolbar's order. */
+/**
+ * The text formats, in the toolbar's order. Bold and italic draw their letters with an inline style, as
+ * neither the dashboard nor `@medusajs/ui` holds `font-semibold`, `italic` or `font-serif`.
+ */
 export const TEXT_FORMATS: TextFormat[] = [
   {
     key: "bold",
     labelKey: "richText.bold",
     glyph: "B",
-    glyphClassName: "font-semibold",
+    glyphStyle: { fontWeight: 600 },
   },
   {
     key: "italic",
     labelKey: "richText.italic",
     glyph: "I",
-    glyphClassName: "font-serif italic",
+    glyphStyle: { fontFamily: "serif", fontStyle: "italic" },
   },
   {
     key: "underline",
