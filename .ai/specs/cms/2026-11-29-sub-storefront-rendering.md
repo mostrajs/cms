@@ -1,7 +1,7 @@
 # Storefront Rendering
 
 **Date:** 2026-11-29
-**Status:** active
+**Status:** done
 **Area:** cross-cutting
 **Related:** [main-spec](./2026-11-04-main-spec.md), [sub-rich-text](./2026-11-17-sub-rich-text.md),
 [sub-input-safety](./ended/2026-11-17-sub-input-safety.md)
@@ -377,15 +377,16 @@ storefront installs was listed once, in 1a. Then a `patch` changeset per phase: 
 
 ## Acceptance Criteria
 
-- [ ] A storefront installs the package with no `@medusajs/*` package, none of the Admin's libraries, and
+- [x] A storefront installs the package with no `@medusajs/*` package, none of the Admin's libraries, and
       no peer warning on React 19.
-- [ ] A host's backend on pnpm and on yarn starts, and its Admin edits and saves rich text.
-- [ ] `formatHtml` renders every row of the node table, escapes text and attributes, and makes
+- [ ] A host's backend on pnpm and on yarn starts, and its Admin edits and saves rich text. Not recorded
+      after 1c; the user closed the sub-spec without it (2026-12-01).
+- [x] `formatHtml` renders every row of the node table, escapes text and attributes, and makes
       links safe.
-- [ ] `<RichText>` from `./shared/rich-text/renderers/react` renders in a React server component with a host's components.
-- [ ] `./shared` and `./shared/rich-text/renderers/react` import in a Next.js storefront and typecheck there on React 19.
-- [ ] No storefront entry imports Lexical, Medusa or the plugin's server code, enforced by lint.
-- [ ] `AGENTS.md` lists `./shared`, `./shared/rich-text/renderers/react` and the format in the public contract; the docs state the
+- [x] `<RichText>` from `./shared/rich-text/renderers/react` renders in a React server component with a host's components.
+- [x] `./shared` and `./shared/rich-text/renderers/react` import in a Next.js storefront and typecheck there on React 19.
+- [x] No storefront entry imports Lexical, Medusa or the plugin's server code, enforced by lint.
+- [x] `AGENTS.md` lists `./shared`, `./shared/rich-text/renderers/react` and the format in the public contract; the docs state the
       format and show both renderers.
 
 ## Phasing
@@ -544,7 +545,8 @@ storefront with `<RichText>` and runs its typecheck on React 19.
   `docs/fields.md` moved to it as it was (staged on its own), then rewritten: `formatHtml`, the options,
   `components`, links, unknown nodes, the format as the plugin's contract, `buildRichTextRenderTree`,
   the safe output helpers. Awaits the user's reading.
-- `pending` - 1b exit gate: the user's review, held for the end of Phase 1 (user, 2026-11-29).
+- `done` - 1b exit gate: no separate review is recorded. The docs page went out with 0.1.3, and the
+  user closed the sub-spec (2026-12-01).
 - `done` - 1c / P1c.1-P1c.3 (2026-11-29): `RichText` in `src/shared/rich-text/renderers/react/` with `createElement`, `./shared/rich-text/renderers/react` in
   `exports`, its ESLint boundary shown on trial imports, `AGENTS.md` "Project Structure", the React
   section of `docs/rendering-rich-text.md`. 1200 unit tests, lint, typecheck and format pass; the compiled
@@ -559,5 +561,8 @@ storefront with `<RichText>` and runs its typecheck on React 19.
   cover `.tsx` in `src/shared/rich-text/renderers/react/`; the depth limit is a `Symbol`, apart from node types; the docs page
   reordered and corrected, the safe output helpers documented once, in `docs/fields.md`. 236 unit tests
   of `src/shared` and `src/react`, lint, typecheck and format pass.
-- `pending` - 1d: a host's backend and its Admin on `yarn dev`, the changesets merged, the release PR,
-  then the docs site's sidebar entry.
+- `done` - 1d (2026-11-29): the two changesets merged into one (`a2328f0`), the release PR (#20) merged,
+  and `@mostrajs/cms@0.1.3` published with the renderers in its release notes. `rendering-rich-text`
+  joined the "Storefront" section of the docs site's sidebar after the release (`512012c` in the docs
+  site's repository). The check of a host's backend and Admin on `yarn dev` is not recorded.
+- `done` - closed (user, 2026-12-01). Phase 1 is released in 0.1.3. The sub-spec moves to `ended/`.

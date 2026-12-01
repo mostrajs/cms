@@ -1,7 +1,7 @@
 # Admin Building Blocks
 
 **Date:** 2026-11-22
-**Status:** active
+**Status:** done
 **Area:** backend | admin
 **Related:** [main-spec](./2026-11-04-main-spec.md), [sub-singletons](./ended/2026-11-18-sub-singletons.md),
 [sub-relations](./2026-11-22-sub-relations.md), [sub-block-areas](./2026-11-23-sub-block-areas.md)
@@ -1584,7 +1584,7 @@ first host's start stops on its routes' `collection` from P2g.1 to P2g.4, where 
   cells (user, 2026-11-24).
 - `done` - the first host's test widget, `apps/backend/src/admin/widgets/cms-layout-check/`, removed
   (user's approval, 2026-11-24).
-- `in progress` - closure (user, 2026-11-24).
+- `done` - closure (user, 2026-11-24, finished 2026-12-01).
   - `done` - the review of `codee-spec-writing` and `codee-spec-review-medusa`, by the author, not
     independent (2026-11-24): the design sections brought to the state after 2g (Target Behavior,
     "Tables and how a collection is edited", "Which tool for which change", "Building blocks", Edge
@@ -1595,4 +1595,4 @@ first host's start stops on its routes' `collection` from P2g.1 to P2g.4, where 
   - `done` - the HTTP tests, run at the user's request (2026-11-24): `admin-cms-collections.spec.ts`
     10 of 10, `admin-cms-documents.spec.ts` 113 of 113, `documents-without-drafts.spec.ts` 9 of 9,
     `workflows/drafts-off.spec.ts` 12 of 12.
-  - `pending` - the move to `ended/`, with the main spec's references.
+  - `done` - the move to `ended/`, with the main spec's references (2026-12-01).
