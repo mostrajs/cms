@@ -15,8 +15,9 @@ rules are in [CODE_REVIEW.md](CODE_REVIEW.md).
 ## Always
 
 - **MUST check `git status`** before editing, and preserve existing user changes.
-- **MUST match the task against every applicable row in the Skill Router.** A single task often maps to
-  multiple rows; load them all and report any unavailable skill.
+- **MUST match the task against every applicable row in the Skill Router,** by the task and by every
+  file it changes or reviews, through the router's `Files` column. A single task often maps to multiple
+  rows. Load them all, and report any unavailable skill and any file no row matches.
 - **MUST check `.ai/specs/`** before implementing any non-trivial feature. Follow `codee-spec-writing` for
   spec creation, updates, lifecycle changes, and review workflows.
 - **MUST inspect the existing implementation** and related tests before deciding where to make changes.
@@ -200,25 +201,26 @@ waiting to be asked. `SKILL.md` specifies which references to load for a given s
 
 ### Skill Router
 
-| Task | Skills |
-|------|--------|
-| Medusa backend | `codee-medusa-backend` |
-| Medusa Admin UI, including forms | `codee-medusa-admin-dashboard` |
-| Bug report, before proposing or writing a fix | `codee-root-cause` |
-| TypeScript implementation or review, naming a function or a file, placing a helper | `codee-ts-code-conventions` |
-| Any Medusa backend file - where it goes, what it is named, its JSDoc, what a step accepts and returns - and the plain functions beside it | `codee-medusa-backend-conventions` |
-| Test for a Medusa step, workflow, module, API route, or util | `codee-medusa-testing` |
-| Plugin tooling, release, npm publication, CI, integration test app, yalc, changeset text | `codee-medusa-plugin-delivery` |
-| Plugin README, `docs/` pages, package name, description and keywords, GitHub description and topics | `codee-medusa-plugin-docs`, `codee-technical-writing`, `codee-writing-style` |
-| Any other English prose: a spec, a note, a lesson, a PR description | `codee-writing-style` |
-| User-facing UI text | `codee-ui-copy` |
-| Write or restructure specifications | `codee-spec-writing` |
-| Review a Medusa specification | `codee-spec-review-medusa` |
-| Working notes, including exploration for one spec module | `codee-spec-notes` |
-| Non-obvious finding worth recording, or looking one up | `codee-lessons` |
-| Pull request description | `codee-generate-pr-description` |
-| New agent skill | `codee-skill-creator` |
-| Configure or re-configure the agent pipeline | `codee-setup-agent-pipeline` |
+| Task | Files | Skills |
+|------|-------|--------|
+| Medusa backend | `src/api/**`, `src/workflows/**`, `src/modules/**`, `integration-tests/modules/**` | `codee-medusa-backend` |
+| Medusa Admin UI, including forms, and where a file goes in `src/admin` | `src/admin/**`, `src/admin-extensions/**` | `codee-medusa-admin-dashboard` |
+| Bug report, before proposing or writing a fix | | `codee-root-cause` |
+| TypeScript implementation or review, naming a function or a file, placing a helper | `**/*.ts`, `**/*.tsx` | `codee-ts-code-conventions` |
+| Any Medusa backend file - where it goes, what it is named, its JSDoc, what a step accepts and returns - and the plain functions beside it | `src/api/**`, `src/workflows/**`, `src/modules/**`, `src/lib/**`, `src/shared/**`, `src/types/**` | `codee-medusa-backend-conventions` |
+| Test for a Medusa step, workflow, module, API route, or util | `**/__tests__/**`, `integration-tests/**`, and a new export that owes a test | `codee-medusa-testing` |
+| Plugin tooling, release, npm publication, CI, integration test app, yalc, changeset text | `.changeset/**`, `.github/**`, `scripts/**`, `tools/**`, `package.json`, `medusa-config.ts`, `docker-compose.test.yml`, `SDLC.md`, `CONTRIBUTING.md` | `codee-medusa-plugin-delivery` |
+| Plugin README, `docs/` pages, package name, description and keywords, GitHub description and topics | `README.md`, `docs/**`, `package.json` | `codee-medusa-plugin-docs`, `codee-technical-writing`, `codee-writing-style` |
+| Any other English prose: a spec, a note, a lesson, a PR description | `.ai/**/*.md`, `.changeset/*.md`, `AGENTS.md`, `CODE_REVIEW.md`, `SDLC.md`, `CONTRIBUTING.md` | `codee-writing-style` |
+| User-facing UI text | `src/admin/**/i18n/**`, and a message the Admin shows from `src/admin/**`, `src/shared/**`, `src/lib/**` or `src/api/**` | `codee-ui-copy` |
+| Write or restructure specifications | `.ai/specs/**` | `codee-spec-writing` |
+| Review a Medusa specification | `.ai/specs/**`, when a spec is reviewed | `codee-spec-review-medusa` |
+| Working notes, including exploration for one spec module | `.ai/notes/**` | `codee-spec-notes` |
+| Non-obvious finding worth recording, or looking one up | `.ai/lessons/**`, `.ai/lessons.md` | `codee-lessons` |
+| Code review of any scope: the uncommitted changes, files, a folder, a branch, or a pull request | the scope the user names | `codee-code-review` |
+| Pull request description | `.ai/pr-description.md` | `codee-generate-pr-description` |
+| New agent skill | | `codee-skill-creator` |
+| Configure or re-configure the agent pipeline | `.ai/agentic.config.json` | `codee-setup-agent-pipeline` |
 
 ---
 

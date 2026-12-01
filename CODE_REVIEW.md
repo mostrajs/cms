@@ -12,7 +12,8 @@ Read the diff in this order. A finding high on the list outranks a finding lower
 short.
 
 1. **Correctness against the spec.** For anything non-trivial there is a spec under `.ai/specs/`. Check the
-   change against it, not against a guess at the intent.
+   change against it, not against a guess at the intent. A statement the spec makes about a package or
+   the codebase is checked like code: a false one is a finding, and so is the code built on it.
 2. **Data and contract safety.** The config types, API shapes, workflow inputs and outputs, and exported
    functions are the plugin's public contract. A breaking change must be deliberate and stated.
 3. **Genericity.** Nothing names a collection, block or model of a project.
@@ -34,21 +35,19 @@ short.
   Background: [a-cascading-restore-brings-back-rows-deleted-earlier](.ai/lessons/a-cascading-restore-brings-back-rows-deleted-earlier.md).
 - **A public store field outside an allowed list - blocker.** A store read returns only what the registry
   and `allowedFields` permit.
-- **Workflows and steps.** Per `codee-medusa-backend-conventions`. A step with compensation owes a test of
-  both directions.
 - **Metadata updates.** Medusa merges `metadata`, so removing a key means sending `""`, and an inverse write
   must do the same.
-- **JSDoc discipline** per `codee-ts-code-conventions`.
-- **English only** in code, comments, identifiers, and documentation.
-- **Scope.** No refactors outside the task.
+- **A claim about an outside package** in a comment, JSDoc, docs page, lesson or changeset is checked in
+  `node_modules`. A false claim is a finding, and so is the code that relies on it.
 - **Secrets.** No tokens, `.env` content, or credentials in code, tests, fixtures, comments, or commit
   messages.
 
 ## The validation gate in review
 
-A change is not reviewable as complete until the gate in [SDLC.md](SDLC.md) has been run and its result
-reported. A reviewer must not accept a claim that integration tests passed unless the report says they were
-run manually. Naming a check that was not run, with the reason, is a complete answer. Silence is not.
+A review of a change - the uncommitted changes, a branch, a pull request - is not complete until the gate
+in [SDLC.md](SDLC.md) has been run and its result reported. A review of files or a folder does not run
+it. A reviewer must not accept a claim that integration tests passed unless the report says they were
+run manually.
 
 ## Severity
 
@@ -56,11 +55,13 @@ run manually. Naming a check that was not run, with the reason, is a complete an
 |---|---|---|
 | **Blocker** | Data loss, a silent-failure trap from the list above, a contract break, a security defect, or a contradiction of an active spec | Request changes. |
 | **Major** | A real defect in the happy path, a missing test the altitude table requires, or a convention breach that will propagate | Request changes, unless the author states why it is deferred. |
-| **Minor** | Naming, comment density, small clarity wins | Note it; does not hold the commit. |
+| **Minor** | Naming, comment density, small clarity wins | Note it. It does not hold the commit. |
 
-When signals conflict, pick the higher severity and say why.
+When signals conflict, pick the higher severity and say why. A defect in code the change did not touch
+is reported apart, as pre-existing.
 
 ## Reporting a review
 
-State what you actually checked and what you ran. A finding without a concrete failure path is a question,
-not a finding.
+State what you actually checked and what you ran: the skills and references you loaded, the files no
+Skill Router row matches, and each check that did not run, with the reason. A finding without a concrete
+failure path is a question, not a finding.
