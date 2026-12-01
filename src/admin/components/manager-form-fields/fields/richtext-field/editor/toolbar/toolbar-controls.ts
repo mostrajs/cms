@@ -4,14 +4,16 @@ import { BlockTypeMenu } from "./block-type-menu"
 import { getBlockTypeOptions } from "../utils/get-block-type-options"
 import { listTextFormats } from "../utils/list-text-formats"
 import { FormatButtons } from "./format-buttons"
+import { FullScreenButton } from "./full-screen-button"
 import { HistoryButtons } from "./history-buttons"
 import { LinkPopover } from "./link-popover"
 import { ListButtons } from "./list-buttons"
 
 /**
- * The toolbar's controls, in its order: undo and redo, the block type menu, the text formats, the lists
- * and the link. Each shows when the field has one of its features or the selection holds what it sets.
- * A new feature's controls join as one more entry.
+ * The toolbar's controls, in its order: undo and redo, the block type menu, the text formats, the lists,
+ * the link, and full screen. Each shows when the field has one of its features or the selection holds
+ * what it sets, except full screen, which belongs to no feature and always shows. A new feature's
+ * controls join as one more entry.
  */
 export const TOOLBAR_CONTROLS: ToolbarControl[] = [
   {
@@ -45,5 +47,10 @@ export const TOOLBAR_CONTROLS: ToolbarControl[] = [
       findRichTextFeature(features, "link") !== undefined ||
       selection.link !== null,
     Component: LinkPopover,
+  },
+  {
+    name: "full-screen",
+    isShown: () => true,
+    Component: FullScreenButton,
   },
 ]

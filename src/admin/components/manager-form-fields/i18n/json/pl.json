@@ -80,6 +80,8 @@
     "linkNewTab": "Otwórz w nowej karcie",
     "linkApply": "Zastosuj",
     "linkRemove": "Usuń link",
-    "linkNotAllowed": "To pole nie przyjmuje linków. Usuń ten link."
+    "linkNotAllowed": "To pole nie przyjmuje linków. Usuń ten link.",
+    "openFullScreen": "Otwórz pełny ekran",
+    "closeFullScreen": "Zamknij pełny ekran"
   }
 }

@@ -410,14 +410,16 @@ document at the edges only:
 
 - **Control:** `FullScreenButton`, the last entry of `TOOLBAR_CONTROLS`, always shown, also in a
   disabled field, which can be read at full size. `arrows-pointing-out` opens full screen,
-  `arrows-reduce-diagonal` closes it; the button carries `aria-pressed` and an accessible name for each
-  state. It is not a feature: it adds nothing to a document, so it has no config key and no check.
-- **State:** `richtext-editor.tsx` keeps whether the editor is full screen and hands it to the button
-  through a context of the editor's own, so `ToolbarControlProps` stays as it is.
+  `arrows-reduce-diagonal` closes it. The button's accessible name says what a press does in each state,
+  so it carries no `aria-pressed`: WAI-ARIA keeps a toggle's name fixed, and a pressed state beside a
+  changing name reads as "Close full screen, pressed" (review, 2026-12-01). It is not a feature: it adds nothing to a document, so it has no config key and no check.
+- **State:** `useFullScreenState` holds whether the editor is full screen, with its Escape and Tab
+  handling, and `richtext-editor.tsx` hands it to the button through a context of the editor's own, so
+  `ToolbarControlProps` stays as it is.
 - **Layout:** the editor's own wrapper changes its classes only, from the card to
   `fixed inset-0 z-50` over the whole Admin, with `bg-ui-bg-base`. The element stays where it is in the
   tree, so the editor is not rebuilt and keeps its text, selection and history. In full screen the
-  field's label and the toolbar sit in a bar at the top, and the editable area fills the rest and
+  field's label sits in a row of its own above the toolbar, and the editable area fills the rest and
   scrolls, its text in a `max-w-[720px] mx-auto` column. The label is a conditional child in a slot of
   its own (`{isFullScreen && ...}`), so the toolbar and `ContentEditable` keep their positions and React
   does not remount them. `overscroll-behavior: contain` is an inline `style`, as no `overscroll-*` class
@@ -432,7 +434,11 @@ document at the edges only:
   phase, which runs first, and stops the event when the focus is inside its wrapper. Focus inside a
   popover, such as the link popover, lets Escape through, so the popover closes first.
 - **Focus:** opening full screen keeps the focus in the editor; closing it moves the focus back to the
-  button.
+  button. While full screen, the wrapper is a modal dialog (`role="dialog"`, `aria-modal`, named after
+  the field's label), and Tab and Shift+Tab loop over its enabled buttons and its editable area, so the
+  focus never reaches the page under the layer (review, 2026-12-01). A popover renders in a portal and
+  keeps its own Tab order. An Escape that ends an input method's composition does not close full
+  screen.
 
 #### Markdown shortcuts (3b)
 
@@ -554,6 +560,7 @@ reads as paragraphs and is stored as a document at the next save.
 | A translation of a rich text field | a JSON string like the base value, applied by Medusa as it is | `sub-cms-translations` |
 | Full screen opened and closed while typing | the text, the selection and undo are as before | Admin walkthrough |
 | Escape in full screen, in a Drawer | full screen closes; the Drawer stays open | Admin walkthrough |
+| Tab from the editable area, Shift+Tab from the first toolbar button, in full screen | the focus moves to the other end of the editor, never under the layer | unit test of `findLoopedFocus`; Admin walkthrough |
 | Escape with the link popover open in full screen | the popover closes; full screen stays | Admin walkthrough |
 | `### ` in a field whose headings are `h2` only, `> ` in a field without `blockquote` | the text stays as typed | unit test of the shortcut extension |
 | A text node with both subscript and superscript, `checked` on a bulleted list's item, a `horizontalrule` inside a list | 400 at the field's path | unit test of `validateRichText` |
@@ -989,9 +996,29 @@ are answered.
   `sub-collections-and-documents` 1h - the store answers each `richtext` field as its document
   (`build-store-document.unit.spec.ts`, checked 2026-11-21). Left: the README's renderer, and the exit
   gate, a storefront rendering a page's rich text.
-- `pending` - **Phase 3, the editor's next additions** (user, 2026-11-29). Next: **3a, full screen**,
-  steps written, waiting for approval. 3b to 3d wait for the Open Questions, and 3c and 3d for
-  `sub-storefront-rendering` 1c; 3e to 3g stay deferred.
+- `in_progress` - **Phase 3, the editor's next additions** (user, 2026-11-29). 3b to 3d wait for the
+  Open Questions; `sub-storefront-rendering` 1c, which 3c and 3d need, is released. 3e to 3g stay
+  deferred.
+- `done` - 3a / P3a.1 and P3a.2 (approved by the user, 2026-12-01): `FullScreenContext` and
+  `useFullScreen` in `editor/hooks/use-full-screen.ts`, `FullScreenButton` last in `TOOLBAR_CONTROLS`,
+  the wrapper switching between the card and `fixed inset-0 z-50`, the label in its own slot, the text
+  in a scrolling `max-w-[720px]` column, and `z-50` on the link popover and the block type menu.
+  `useFullScreenEscape` listens on `window` in the capture phase, and `isEscapeInside` decides,
+  with its unit test. The labels are in `en.json` and `pl.json`, and a `patch` changeset is added.
+  `yarn typecheck`, `yarn typecheck:admin`, `yarn lint`, `yarn format:check` and `yarn test:unit`
+  (1219 tests) pass.
+- `done` - P3a.3 (user, 2026-12-01): in the host under `yarn dev`, in a document's Drawer, a block's
+  stacked modal and on the document page, full screen covers the window and the dashboard's shell, and
+  text typed before and after a switch undoes in one history. Escape closes full screen and leaves the
+  Drawer open, and with the link popover open, it closes the popover first. The link popover and the
+  block type menu show above the layer, and a disabled field opens read-only. Inside the Drawer, full
+  screen fills the window, so the fallback of Risks is not needed. 3a is done. Next: the Open Questions
+  for 3b to 3d.
+- `done` - review of 3a (author, not independent, 2026-12-01), its findings fixed: Tab and Shift+Tab
+  loop inside full screen (`useFullScreenFocusLoop`, `findLoopedFocus` with its unit test), the layer a
+  modal dialog named after the field, no `aria-pressed` beside the button's changing name, the state in
+  `useFullScreenState`, a plain error outside the editor's context, no close on an IME's Escape, and
+  "Otwórz pełny ekran" in Polish. The user checked Tab and Shift+Tab in the host (2026-12-01).
 - `done` - the review of Phase 3 (`codee-spec-writing`, `codee-spec-review-medusa`, 2026-11-29), its
   findings applied: the popovers above the full-screen layer, the classes a host's Admin holds, the
   blocks' new sub-spec, `patch` changesets, Payload's keys as Open Question 6, the rendering after
