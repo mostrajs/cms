@@ -6,7 +6,9 @@
 **Related:** [main-spec](./2026-11-04-main-spec.md),
 [sub-collections-and-documents](./2026-11-04-sub-collections-and-documents.md),
 [sub-cms-translations](./2026-11-06-sub-cms-translations.md),
-[sub-rich-text-features](./ended/2026-11-20-sub-rich-text-features.md)
+[sub-rich-text-features](./ended/2026-11-20-sub-rich-text-features.md),
+[sub-storefront-rendering](./2026-11-29-sub-storefront-rendering.md),
+[sub-rich-text-blocks](./2026-11-29-sub-rich-text-blocks.md)
 
 > Folder: `.ai/specs/cms/`
 > Filename: `2026-11-17-sub-rich-text.md`
@@ -21,7 +23,46 @@ its nodes. What the editor offers is configured by **features**: global defaults
 document against the features of its field, without Lexical. This sub-spec takes over sub-phase 1g of
 `sub-collections-and-documents`.
 
+Phase 3 grows the editor, after the [Lexical playground](https://playground.lexical.dev/): a full-screen
+mode for a long text, Markdown shortcuts, and more features, each joining the format by addition. It
+adds nothing of a Notion-like block editor (Settled, 2026-11-29).
+
+## Open Questions
+
+Critical for sub-phases 3b to 3d; 3a, the full-screen mode, depends on none of them. Each question
+carries the recommended answer.
+
+1. **Do the new features join the defaults?** Recommended: no, which leaves Payload's shape: its
+   `defaultEditorFeatures` holds every one of them. A host whose fields use the defaults then sees no
+   new control after the upgrade, and a storefront that renders by hand from `docs/fields.md` meets no
+   new node or format bit. A host turns each one on in `richText` or on a field.
+2. **Which text formats?** Recommended: underline, strikethrough, inline code, subscript and superscript,
+   Lexical's bits 8, 4, 16, 32 and 64. Left out: highlight (128), which the playground shows as a
+   colour, and the case transforms (256, 512, 1024), which are presentation (Settled, 2026-11-29).
+3. **Which new blocks?** Recommended: a horizontal rule and a checklist in 3d. A code block is held back
+   for a later sub-phase: it needs `@lexical/code`, a syntax highlighter in the Admin, and
+   `code-highlight` nodes the format would have to document.
+4. **A floating toolbar over a selection?** Recommended: no, which leaves Payload's shape, whose
+   defaults end with `InlineToolbarFeature`. It is the Notion-like part of the playground, and the fixed
+   toolbar stays the one place a control lives; in full screen it stays at the top. Markdown shortcuts
+   stay in (3b).
+5. **Tables and embeds?** Recommended: neither is a feature. A video or a map comes as a host's block
+   through `BlocksFeature` ([sub-rich-text-blocks](./2026-11-29-sub-rich-text-blocks.md)), so the plugin
+   keeps no iframe policy; a table is deferred, as `@lexical/table` brings a cell menu, merged cells and a
+   renderer of its own.
+6. **The new features' keys?** Recommended: Payload's, `inlineCode` and `checklist`, with its factories
+   `InlineCodeFeature()` and `ChecklistFeature()`, as the built-in keys already follow its shape. The
+   format guard then reads Lexical's name of a format from the feature's definition, a new
+   `textFormat` key beside `formatBit`, instead of taking the feature's key for it, which `inlineCode`
+   (Lexical's `code`) breaks.
+
 ## Settled
+
+User, 2026-11-29:
+
+- **Phase 3 is the editor's next additions:** a full-screen mode and more of what the Lexical playground
+  offers, within the format's rules. A Notion-like block editor is not built: no slash menu, no drag
+  handle on a block, no "+" button beside one.
 
 User, 2026-11-20:
 
@@ -141,6 +182,62 @@ needs them would store HTML or Markdown in a `textarea`, unchecked and unrendere
   word processor fills; `list` carries `listType` (`bullet`, `number`, `check`); `@lexical/link` also has
   an `autolink` node, which its auto-link plugin writes. Neither `@medusajs/ui` nor the dashboard ships an editor.
 
+For Phase 3 (read 2026-11-29):
+
+- `richtext-field/editor-min-height.ts` - the editable area is at least 96 px high and grows with its
+  text; `richtext-editor.tsx` renders the toolbar and the area in one wrapper, inside the field's card.
+  A field shows in a document's Drawer, in a stacked modal and on the document page, which is a route
+  page in the dashboard's shell and no dialog (`src/admin/cms/document-drawer-form/`,
+  `src/admin/components/stacked-modal-shell/`, `src/admin/cms/document-edit-form/` through
+  `src/admin/routes/cms/[slug]/[collection]/[id]/page.tsx`).
+- `@medusajs/ui` 4.2.14 `Popover` and `DropdownMenu` - the link popover and the block type menu - render
+  their content in a Portal with no `z-*` class; `@radix-ui/react-popper` `dist/index.mjs:134-148` copies
+  the content's computed `z-index` to its wrapper, so a `className` with a `z-*` class lifts it. The
+  dashboard's own full-window layers use `fixed inset-0 z-50`.
+- `node_modules/@medusajs/dashboard/dist` and `@medusajs/ui/dist` hold `fixed inset-0`, `z-50`,
+  `bg-ui-bg-base`, `max-w-[720px]` and `mx-auto`, and no `overscroll-*` class, so a class of that kind
+  is never generated in a host's Admin
+  ([lesson](../../lessons/the-admin-styles-no-class-only-the-plugin-uses.md)).
+- `@medusajs/ui` 4.2.14 `dist/esm/components/drawer/drawer.js` - the Drawer's content is `fixed`, at
+  most 560 px wide, and slides in with `slide-in-from-right-1/2`, a `transform` that lasts while the
+  animation runs. A `fixed` element is placed against the viewport unless an ancestor has a
+  `transform`, a `filter` or `contain`.
+- `@radix-ui/react-use-escape-keydown` - a Radix dialog, the Drawer and the FocusModal among them,
+  listens to Escape on the document in the capture phase, so a handler inside the dialog cannot stop
+  Escape from closing it.
+- `@medusajs/icons` 2.22.7 has `arrows-pointing-out` and `arrows-reduce-diagonal`.
+- `lexical` 0.53.0 `dist/Lexical.dev.js:145-162` - the format bits: bold 1, italic 2, strikethrough 4,
+  underline 8, code 16, subscript 32, superscript 64, highlight 128, lowercase 256, uppercase 512,
+  capitalize 1024.
+- `@lexical/extension` 0.53.0 `dist/HorizontalRuleExtension.d.ts` - `HorizontalRuleExtension`,
+  `INSERT_HORIZONTAL_RULE_COMMAND` and the `horizontalrule` node; the package is a `devDependencies`
+  entry of the plugin today (P1d.1), which a host does not install. `@lexical/react` 0.53.0
+  `dist/LexicalHorizontalRuleNode.d.ts` holds a second `HorizontalRuleNode` of the same type.
+- `@lexical/list` 0.53.0 - `CheckListExtension` and `INSERT_CHECK_LIST_COMMAND`; a checklist is a
+  `list` of `listType: "check"`, each `listitem` carrying `checked`.
+- `@lexical/markdown` 0.53.0, installed through `@lexical/react` and not declared by the plugin -
+  `registerMarkdownShortcuts(editor, transformers)` and the transformers, and no extension. Its `LINK`
+  transformer calls `$createLinkNode` directly (`dist/LexicalMarkdown.dev.js:1286`), past
+  `LinkExtension`'s `validateUrl`; its `HEADING` transformer makes `h1` to `h6` from `#` to `######`.
+- `@lexical/code` is not installed; `@lexical/code-core` is, through `@lexical/markdown`, and calls
+  itself "a transitional package for internal use".
+- The [Lexical playground](https://playground.lexical.dev/) is a demo, not a package: its toolbar, menus
+  and dialogs, and nodes such as images, polls, Excalidraw drawings, sticky notes and equations, live in
+  its own source (`packages/lexical-playground/` of `facebook/lexical`). A published package gives a
+  node and its commands; the controls are the plugin's to build.
+- [sub-storefront-rendering](./2026-11-29-sub-storefront-rendering.md), `active`, 1a done - the format
+  grows only by addition, each new node type or format bit with a feature. Its render tree names the
+  node types and the marks it renders, `bold` and `italic` among the marks only, and turns a `list` whose
+  `listType` is neither `bullet` nor `number` into `kind: "unknown"`; a host that renders by hand reads
+  the table in `docs/fields.md`.
+- Payload `packages/richtext-lexical/src/lexical/config/server/default.ts` (`main`, read 2026-11-29) -
+  `defaultEditorFeatures` holds, in order, bold, italic, underline, strikethrough, subscript,
+  superscript, inline code, paragraph, heading, align, indent, both lists, checklist, link,
+  relationship, blockquote, upload, horizontal rule and `InlineToolbarFeature`.
+  `features/format/inlineCode/feature.server.ts` declares `key: 'inlineCode'`
+  (`InlineCodeFeature`), `features/lists/checklist/server/index.ts` `key: 'checklist'`
+  (`ChecklistFeature`); the other keys are in `.ai/specs/references/local/payload-4-beta-7-analysis.md`.
+
 ## Target Behavior
 
 - `fields: { body: { type: "richtext", label: "Body" } }` on a `text` column gives a Lexical editor with
@@ -160,6 +257,11 @@ needs them would store HTML or Markdown in a `textarea`, unchecked and unrendere
 - A version snapshot holds the document as an object; a restore writes it back as a string; a save that
   changes nothing in the text leaves it out of `changed_fields`.
 - A paste keeps only what the field's features allow; the rest of its formatting is dropped.
+- **Phase 3.** A button in the toolbar opens the editor over the whole Admin and closes it again, with
+  the text, the selection and the history kept. Typing `## `, `- `, `1. ` or `> ` at the start of a
+  block, or `**text**`, applies the field's own heading, list, quote or format, and nothing the field
+  lacks. A field given the new features offers underline, strikethrough, inline code, subscript,
+  superscript, a horizontal rule and a checklist; a save is checked against them as against the rest.
 
 ## Proposed Solution
 
@@ -302,6 +404,90 @@ document at the edges only:
   naming the formatting, until the editor removes it.
 - The version view writes a `richtext` value as `toPlainText`, shortened.
 
+### Phase 3 - the editor's next additions
+
+#### Full-screen mode (3a)
+
+- **Control:** `FullScreenButton`, the last entry of `TOOLBAR_CONTROLS`, always shown, also in a
+  disabled field, which can be read at full size. `arrows-pointing-out` opens full screen,
+  `arrows-reduce-diagonal` closes it; the button carries `aria-pressed` and an accessible name for each
+  state. It is not a feature: it adds nothing to a document, so it has no config key and no check.
+- **State:** `richtext-editor.tsx` keeps whether the editor is full screen and hands it to the button
+  through a context of the editor's own, so `ToolbarControlProps` stays as it is.
+- **Layout:** the editor's own wrapper changes its classes only, from the card to
+  `fixed inset-0 z-50` over the whole Admin, with `bg-ui-bg-base`. The element stays where it is in the
+  tree, so the editor is not rebuilt and keeps its text, selection and history. In full screen the
+  field's label and the toolbar sit in a bar at the top, and the editable area fills the rest and
+  scrolls, its text in a `max-w-[720px] mx-auto` column. The label is a conditional child in a slot of
+  its own (`{isFullScreen && ...}`), so the toolbar and `ContentEditable` keep their positions and React
+  does not remount them. `overscroll-behavior: contain` is an inline `style`, as no `overscroll-*` class
+  reaches a host's Admin.
+- **Popovers above the layer:** `z-50` covers the dashboard's shell on the document page, where no
+  dialog holds the form. The link popover's and the block type menu's content then take `z-50` too,
+  through their `className`, always: Radix copies it to the Portal's wrapper, which comes later in the
+  DOM and so paints above the layer at the same `z-index`. Inside a Drawer or a stacked modal the order
+  of the DOM already does it.
+- **Escape** closes full screen and nothing else. A Radix dialog closes on Escape from a listener on
+  the document in the capture phase, so while full screen the editor listens on `window` in the capture
+  phase, which runs first, and stops the event when the focus is inside its wrapper. Focus inside a
+  popover, such as the link popover, lets Escape through, so the popover closes first.
+- **Focus:** opening full screen keeps the focus in the editor; closing it moves the focus back to the
+  button.
+
+#### Markdown shortcuts (3b)
+
+- An extension of the plugin, `MarkdownShortcutsExtension`, registers `registerMarkdownShortcuts` of
+  `@lexical/markdown` with transformers built from the field's features: a heading transformer of the
+  plugin's own that matches only the field's levels, as Lexical's `HEADING` makes `h1` to `h6`; the list,
+  quote and checklist transformers; and a text format transformer per format the field has.
+- The transformer list is what the field allows, as the toolbar is: a field without `blockquote` turns
+  `> ` into nothing.
+- `[text](url)` is not a shortcut: Lexical's `LINK` transformer makes a link past `validateUrl`, so a
+  link is made through the popover only.
+
+#### New features (3c and 3d)
+
+Each joins as one definition in `RICH_TEXT_FEATURE_DEFINITIONS`, with its factory, its toolbar control,
+its theme classes and, under the answer to Open Question 1, outside `DEFAULT_RICH_TEXT_FEATURES`. The
+keys and factories are Payload's (Open Question 6); a format feature's definition names Lexical's format
+in `textFormat`, which the format guard reads instead of the key.
+
+| Feature | Factory | Toolbar | What it allows in a document |
+|---|---|---|---|
+| `underline` | `UnderlineFeature()` | a button | bit 8 of a `text` node's `format` |
+| `strikethrough` | `StrikethroughFeature()` | a button | bit 4 |
+| `inlineCode` | `InlineCodeFeature()` | a button | bit 16, Lexical's `code` |
+| `subscript` | `SubscriptFeature()` | a button | bit 32, never with bit 64 |
+| `superscript` | `SuperscriptFeature()` | a button | bit 64, never with bit 32 |
+| `horizontalRule` | `HorizontalRuleFeature()` | a button that inserts it | `horizontalrule`, a child of the root only, with no children |
+| `checklist` | `ChecklistFeature()` | a button beside the list buttons | `list` of `listType: "check"`, its `listitem`s carrying `checked` as a boolean |
+
+- **The editor** registers the nodes of every feature, as it does for lists and links, so a stored
+  document always loads: its root extension holds `HorizontalRuleExtension` and `CheckListExtension`
+  whatever the field allows. The format guard refuses `INSERT_HORIZONTAL_RULE_COMMAND` and
+  `INSERT_CHECK_LIST_COMMAND` in a field without the feature, as it refuses a list.
+- **The check:** `validateRichText` refuses a text node holding both bit 32 and bit 64, and `checked` on
+  a list item outside a checklist. The rules of where a node sits gain `horizontalrule` at the root.
+- **Rendering:** 3c and 3d come after `sub-storefront-rendering` 1c, so the render core and the React
+  adapter exist. Each of them carries a step of its own adding its marks or nodes to the render tree,
+  their default HTML and React components, and their rows in `docs/fields.md`; the markup follows the
+  core's rules in `sub-storefront-rendering`. Until that step, a checklist would render as
+  `kind: "unknown"`.
+- **Open before the steps of 3d:** how a checklist item shows its box in the Admin, as Lexical's theme
+  gives a class only and the playground draws the box in CSS of its own, which no class of the dashboard
+  holds ([lesson](../../lessons/the-admin-styles-no-class-only-the-plugin-uses.md)); and which `HorizontalRuleNode` is registered, `@lexical/extension`'s with its
+  extension, never both, as both carry the type `horizontalrule`.
+
+#### What Phase 3 leaves out
+
+- A Notion-like editor: the slash menu, the drag handle and the "+" button (Settled, 2026-11-29).
+- Presentation, which the format refuses: font family and size, text and background colour, highlight,
+  alignment, the case transforms.
+- The playground's own nodes (images, polls, Excalidraw, sticky notes, equations, tweets, Figma), which
+  no package ships. An image comes from the media library, as a later sub-phase.
+- Tables, embeds and a code block, under the answers to Open Questions 3 and 5.
+- A floating toolbar over a selection, under the answer to Open Question 4.
+
 ### Alternatives Considered
 
 - **A `json` column:** cannot be translated (Settled) and breaks D3.
@@ -315,6 +501,13 @@ document at the edges only:
   upgrade of Lexical to every host's config.
 - **Lexical bundled into the plugin's Admin build:** the bundler leaves every declared package out, so
   bundling would need a package left undeclared, which `plugin:build` resolves against nothing.
+- **Full screen in a FocusModal, or through a portal:** a second editor in a modal starts with an empty
+  history and selection; a portal moves the editor out of the dialog's focus trap, where a click inside
+  it counts as a click outside the dialog.
+- **The browser's Fullscreen API (`requestFullscreen`):** only the element shows, so a popover rendered
+  in a portal, the link popover among them, is hidden; Escape belongs to the browser.
+- **Copying the playground's toolbar and nodes:** code with no package release behind it, which the
+  plugin would keep in step with every Lexical upgrade by hand.
 
 ## Data Model and Persistence
 
@@ -336,6 +529,12 @@ reads as paragraphs and is stored as a document at the next save.
   from a string to an object, a breaking change for that field's storefront code, stated in the README;
   the README's renderer escapes text through React, and says a storefront building HTML itself must
   treat the document as untrusted.
+- **Phase 3:** the new factories are exported where the built-in ones are, and `RichTextFeatureKey`
+  grows by their keys, a `patch` changeset each, as an additive change below 1.0 is (AGENTS.md, "Plugin
+  Contract"). Outside the defaults (Open Question 1), no stored
+  document, no store value and no field using the defaults changes; a host's exhaustive `switch` over
+  `RichTextFeatureKey` fails its typecheck until it handles the new keys. The full-screen mode and the
+  Markdown shortcuts change no contract.
 
 ## Edge Cases and Failure Scenarios
 
@@ -353,6 +552,12 @@ reads as paragraphs and is stored as a document at the next save.
 | Cmd+U, or Cmd+I in a field without `italic` | nothing changes | unit test of the format guard |
 | A stored document holds italic, a heading or a link the field no longer allows | the italic toggles off, the block type menu turns the heading into a paragraph, the link popover removes the link | Admin walkthrough |
 | A translation of a rich text field | a JSON string like the base value, applied by Medusa as it is | `sub-cms-translations` |
+| Full screen opened and closed while typing | the text, the selection and undo are as before | Admin walkthrough |
+| Escape in full screen, in a Drawer | full screen closes; the Drawer stays open | Admin walkthrough |
+| Escape with the link popover open in full screen | the popover closes; full screen stays | Admin walkthrough |
+| `### ` in a field whose headings are `h2` only, `> ` in a field without `blockquote` | the text stays as typed | unit test of the shortcut extension |
+| A text node with both subscript and superscript, `checked` on a bulleted list's item, a `horizontalrule` inside a list | 400 at the field's path | unit test of `validateRichText` |
+| A stored checklist or horizontal rule in a field without the feature | it loads; the save is refused until it is removed | unit test of `validateRichText`; Admin walkthrough |
 
 ## Risks, Rollout, and Rollback
 
@@ -363,6 +568,9 @@ reads as paragraphs and is stored as a document at the next save.
 | `richtext` turned on for a live field changes its store value | medium | api | Released with the storefront's renderer; stated in the README | A storefront deployed alone breaks on that field |
 | A large document with the rest of a page passes 2 MB | low | api | The limit stays; the README names it | A very long article is split into blocks |
 | Without 1e's paste filter, a paste from a word processor brings formatting the field refuses | low | admin | The save answers 400 at the field's path, naming the formatting; the guard lets the editor remove it | The editor cleans a paste up by hand until 1e |
+| An ancestor of the editor gets a `transform`, a `filter` or `contain`, so `fixed` is placed against it and full screen fills the Drawer only | medium | admin | The walkthrough of 3a opens full screen in a Drawer, a stacked modal and the document page | A later dashboard release that animates with a lasting `transform` needs the fallback, a FocusModal with a second editor and its history restarted |
+| On the document page, a popover in a Portal shows under the full-screen layer's `z-50` | medium | admin | The link popover and the block type menu take `z-50` too (Full-screen mode); the walkthrough checks both on the document page and in a Drawer | A popover a later control adds without `z-50` hides in full screen |
+| A new feature reaches a storefront that renders by hand | medium | storefront | Outside the defaults (Open Question 1); `docs/fields.md` lists its node | A host that turns it on updates its renderer, or uses the plugin's |
 
 **Rollout:** a new field type; nothing changes until a host sets `type: "richtext"`. Lexical becomes the
 plugin's first `dependencies` entry, installed with the plugin.
@@ -380,6 +588,13 @@ plain text.
   character check, which `validateRichText` calls.
 - The store read returns the document from `sub-collections-and-documents` 1h on; until then only the
   Admin API carries it.
+- Phase 3, production dependencies, each approved by the user (AGENTS.md, "Ask First") before its
+  sub-phase, then added by the user at exactly 0.53.0 and named in a changeset: `@lexical/markdown` in
+  `dependencies` for 3b; `@lexical/extension` moved from `devDependencies` to `dependencies` for 3d, as
+  the bundler leaves it out of the Admin bundle and a host does not install a development dependency.
+  3a and 3c need no package.
+- 3c and 3d need [sub-storefront-rendering](./2026-11-29-sub-storefront-rendering.md) 1c, the render
+  core and the React adapter, which each of them extends (New features, Rendering).
 
 ## Acceptance Criteria
 
@@ -391,6 +606,9 @@ plain text.
 - [ ] A failed save writes back the stored text; a save that changes nothing leaves the field out of
       `changed_fields`.
 - [ ] A page without a `richtext` field loads no Lexical.
+- [ ] Phase 3: the editor opens over the whole Admin and closes with its text, selection and history
+      kept; Markdown shortcuts apply only the field's features; each new feature is offered and saved
+      only in a field that has it, and the plugin's renderers draw its nodes and marks.
 
 ## Phasing
 
@@ -402,9 +620,16 @@ plain text.
 | **1d Toolbar** | Each feature's extensions and controls, the format guard, undo and redo, the block type menu, lists, the link popover | Headings, lists, quotes and links edited; Cmd+U and a feature the field lacks do nothing |
 | **1e Paste and versions** | The paste filter on pasted nodes, the version view as plain text | A paste from a word processor keeps only the field's features; a version lists its text |
 | **2 Store** | The object in the store read, with `sub-collections-and-documents` 1h; the README's renderer | A storefront renders a page's rich text |
-| **3 More features** (deferred) | Images from the media library, links to products and categories, a host's own features through the Admin extension registry | An image and a product link inserted and rendered |
+| **3a Full screen** | The full-screen mode | A long description edited over the whole Admin, Escape closing it and not the Drawer |
+| **3b Markdown shortcuts** | `MarkdownShortcutsExtension` from the field's features; `@lexical/markdown` | `## `, `- `, `> ` and `**bold**` typed into a heading, a list, a quote and bold text |
+| **3c Text formats** | Underline, strikethrough, inline code, subscript, superscript (Open Questions 1, 2 and 6), rendered by the core; after `sub-storefront-rendering` 1c | A field given them formats, saves and renders; one without them refuses each |
+| **3d Rule and checklist** | `horizontalRule` and `checklist` (Open Questions 1, 3 and 6); `@lexical/extension` in `dependencies`; after `sub-storefront-rendering` 1c | A rule and a checklist inserted, ticked, saved and rendered |
+| **3e Images** (deferred) | Images from the media library | An image inserted and rendered |
+| **3f Commerce links** (deferred) | Links to products and categories | A product link inserted and rendered |
+| **3g A host's own features** (deferred) | Through the Admin extension registry; a host's blocks come with `BlocksFeature` of [sub-rich-text-blocks](./2026-11-29-sub-rich-text-blocks.md) | A host's feature in the toolbar |
 
-Later sub-phases get their steps when they are next.
+Later sub-phases get their steps when they are next. 3a is next and depends on no Open Question; 3b to
+3d get their steps once the questions are answered.
 
 ## Implementation Plan
 
@@ -662,6 +887,53 @@ Deferred (user, 2026-11-17): its steps are written when it is taken up. Its goal
 what the field's features allow, so a stored document still loads whole; and the version view writing a
 `richtext` value as `toPlainText`, shortened. Verified by the user's walkthrough in the host.
 
+### Sub-phase 3a - Full screen
+
+**Goal:** a `richtext` field's editor opens over the whole Admin and closes again, as the same editor,
+so a long text is edited at full size (Proposed Solution, "Full-screen mode").
+
+**Prerequisites:** 1d. No package and no Open Question.
+
+1. **P3a.1 - The full-screen layer and its button**
+   - **Outcome:** `richtext-editor.tsx` keeps whether the editor is full screen and provides it, with
+     its toggle, through a context; its wrapper switches between the card and the full-screen layer as
+     "Full-screen mode" sets it out - `fixed inset-0 z-50`, the label in a slot of its own, the
+     `max-w-[720px] mx-auto` column, `overscroll-behavior` inline. The element is the same in both
+     states. `FullScreenButton` is the last entry of `TOOLBAR_CONTROLS`, always shown; its icon, its
+     accessible name and `aria-pressed` follow the state; closing full screen moves the focus to it. The
+     link popover's and the block type menu's content take `z-50`.
+   - **Areas:** `richtext-field/richtext-editor.tsx`, `richtext-field/editor/hooks/use-full-screen.ts`
+     (the context and its hook), `richtext-field/editor/toolbar/full-screen-button.tsx`,
+     `toolbar-controls.ts`, `link-popover.tsx`, `block-type-menu.tsx`,
+     `src/admin/components/manager-form-fields/i18n/json/en.json` and `pl.json` (`codee-ui-copy`)
+   - **Changes:** every class the step adds is one the dashboard or `@medusajs/ui` already uses, checked
+     in their `dist` (Current State).
+   - **Verification:** `yarn test:unit` (the translations' test), `yarn typecheck:admin`, `yarn lint`,
+     `yarn format:check`; the button opens and closes full screen under the user's `yarn dev`.
+
+2. **P3a.2 - Escape**
+   - **Outcome:** while full screen, a `keydown` listener on `window` in the capture phase stops Escape
+     and closes full screen when the focus is inside the wrapper, and lets it through otherwise; the
+     listener is removed when full screen closes or the field unmounts.
+   - **Areas:** `richtext-field/editor/hooks/use-full-screen-escape.ts`, its decision a pure function
+     in `richtext-field/editor/utils/`
+   - **Verification:** a unit test of the pure function: Escape with the focus in the editable area or
+     on a toolbar button closes; Escape with the focus outside the wrapper, and any other key, do not;
+     `yarn typecheck:admin`, `yarn lint`, `yarn format:check`.
+
+3. **P3a.3 - The walkthrough in the host**
+   - **Outcome:** the host's rich text field works in full screen wherever a form shows.
+   - **Verification:** the user's walkthrough in a document's Drawer, in a block's stacked modal and on
+     the document page: full screen fills the window and covers the dashboard's shell; text typed before and after a switch undoes in one
+     history; Escape closes full screen and leaves the Drawer open; with the link popover open, Escape
+     closes the popover first; the link popover and the block type menu show above the layer; a
+     disabled field opens read-only; the editor's chunk still loads only when the field shows.
+
+**Exit gate of 3a:** unit tests, admin typecheck, lint and format pass; the host's walkthrough passes,
+or, should the walkthrough show full screen held inside the Drawer, the fallback of Risks is raised
+with the user before anything else is built. Then the steps of 3b are written, once the Open Questions
+are answered.
+
 ## Short Tracker
 
 - `done` - **1a, the probe** (2026-11-17). Lexical 0.53.0 exactly in `dependencies`, a `patch`
@@ -717,6 +989,12 @@ what the field's features allow, so a stored document still loads whole; and the
   `sub-collections-and-documents` 1h - the store answers each `richtext` field as its document
   (`build-store-document.unit.spec.ts`, checked 2026-11-21). Left: the README's renderer, and the exit
   gate, a storefront rendering a page's rich text.
-- `pending`, deferred (user, 2026-11-17) - **Phase 3, more features**.
+- `pending` - **Phase 3, the editor's next additions** (user, 2026-11-29). Next: **3a, full screen**,
+  steps written, waiting for approval. 3b to 3d wait for the Open Questions, and 3c and 3d for
+  `sub-storefront-rendering` 1c; 3e to 3g stay deferred.
+- `done` - the review of Phase 3 (`codee-spec-writing`, `codee-spec-review-medusa`, 2026-11-29), its
+  findings applied: the popovers above the full-screen layer, the classes a host's Admin holds, the
+  blocks' new sub-spec, `patch` changesets, Payload's keys as Open Question 6, the rendering after
+  `sub-storefront-rendering` 1c. Not an independent review.
 - `done` - A block's `repeaters` became `areas` in [sub-block-areas](./2026-11-23-sub-block-areas.md)
   (2026-11-23); the steps above keep `repeaters` as built.
