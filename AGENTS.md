@@ -125,7 +125,7 @@ rules are in [CODE_REVIEW.md](CODE_REVIEW.md).
   and needs none of them: a required peer would bring Medusa's backend into it. `react` takes every major
   a host may run, the Admin's 18 and a storefront's 19. `dependencies` hold only what no host brings,
   Lexical today. Why:
-  [sub-storefront-rendering](.ai/specs/cms/2026-11-29-sub-storefront-rendering.md).
+  [sub-storefront-rendering](.ai/specs/cms/ended/2026-11-29-sub-storefront-rendering.md).
 - **yarn only.** A pnpm command here moves the dependencies aside. Why:
   [pnpm-in-the-plugin-hides-its-medusa-cli](.ai/lessons/pnpm-in-the-plugin-hides-its-medusa-cli.md).
 
@@ -209,7 +209,8 @@ waiting to be asked. `SKILL.md` specifies which references to load for a given s
 | Any Medusa backend file - where it goes, what it is named, its JSDoc, what a step accepts and returns - and the plain functions beside it | `codee-medusa-backend-conventions` |
 | Test for a Medusa step, workflow, module, API route, or util | `codee-medusa-testing` |
 | Plugin tooling, release, npm publication, CI, integration test app, yalc, changeset text | `codee-medusa-plugin-delivery` |
-| Plugin README, `docs/` pages, package name, description and keywords, GitHub description and topics | `codee-medusa-plugin-docs`, `codee-technical-writing` |
+| Plugin README, `docs/` pages, package name, description and keywords, GitHub description and topics | `codee-medusa-plugin-docs`, `codee-technical-writing`, `codee-writing-style` |
+| Any other English prose: a spec, a note, a lesson, a PR description | `codee-writing-style` |
 | User-facing UI text | `codee-ui-copy` |
 | Write or restructure specifications | `codee-spec-writing` |
 | Review a Medusa specification | `codee-spec-review-medusa` |

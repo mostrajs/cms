@@ -4,7 +4,7 @@
 **Status:** active
 **Area:** cross-cutting
 **Related:** [main-spec](./2026-11-04-main-spec.md),
-[sub-admin-building-blocks](./2026-11-22-sub-admin-building-blocks.md)
+[sub-admin-building-blocks](./ended/2026-11-22-sub-admin-building-blocks.md)
 
 > Folder: `.ai/specs/cms/`
 > Filename: `2026-11-23-sub-block-areas.md`
@@ -75,7 +75,7 @@ Storage, the store API and saved versions do not change.
 - `.ai/` - the active `sub-collections-and-documents` (121 mentions), the main spec (25), the active
   `sub-rich-text` (2) and two lessons (`a-query-filter-on-a-relation-narrows-the-parents-not-the-relation`,
   `db-generate-misses-a-changed-where-of-a-partial-index`) use `repeater(s)`.
-- [sub-admin-building-blocks](./2026-11-22-sub-admin-building-blocks.md) - gives `LayoutSectionConfig` a
+- [sub-admin-building-blocks](./ended/2026-11-22-sub-admin-building-blocks.md) - gives `LayoutSectionConfig` a
   `key`, so that a structure entry names a singleton's section, and from its Phase 2c requires every
   field of a collection in exactly one section.
 - The first host (`apps/backend/src/cms/config.ts` in the first host): `grid` and `grid_item` declare
@@ -135,7 +135,7 @@ its test.
 ### A block's sections place its areas
 
 `LayoutBlockSectionConfig` becomes `LayoutSectionConfig` without `position` and `key`: a block's section
-is never a structure entry, so it needs no key ([sub-admin-building-blocks](./2026-11-22-sub-admin-building-blocks.md)
+is never a structure entry, so it needs no key ([sub-admin-building-blocks](./ended/2026-11-22-sub-admin-building-blocks.md)
 gives one to a collection's section; if this phase lands first, the `key` is left out where that
 sub-spec adds it). `validateBlockSectionKeys` refuses `position` and `key` and no longer `areas`. `prepareBlockSections` hands the block's area names to `validateFieldSections`, which
 already checks a collection's sections against its areas: each named area exists and sits in one
@@ -163,13 +163,13 @@ level, wherever they stand.
 
 A block with `admin.sections` lists every field in them; a block without draws its fields in order, as a
 small block such as `grid_item` should. The rule matches the collections' explicit sections of
-[sub-admin-building-blocks](./2026-11-22-sub-admin-building-blocks.md) (Phase 2c), kept looser for blocks:
+[sub-admin-building-blocks](./ended/2026-11-22-sub-admin-building-blocks.md) (Phase 2c), kept looser for blocks:
 a block is one card, and sections only divide it, so a block of two fields needs none (user, 2026-11-23).
 `BlockContent` keeps its path for a block without sections and drops the one for fields outside a block's
 sections.
 
 The rule is one check, in `validateFieldSections`, which this sub-spec and Phase 2c of
-[sub-admin-building-blocks](./2026-11-22-sub-admin-building-blocks.md) both use: given the fields of what
+[sub-admin-building-blocks](./ended/2026-11-22-sub-admin-building-blocks.md) both use: given the fields of what
 it lays out, it names those in no section. A block calls it when it has sections; a collection, from
 Phase 2c, always. Whichever phase lands first writes the check and its tests, and the other only calls
 it.

@@ -1,10 +1,10 @@
 # Admin Building Blocks
 
 **Date:** 2026-11-22
-**Status:** active
+**Status:** done
 **Area:** backend | admin
-**Related:** [main-spec](./2026-11-04-main-spec.md), [sub-singletons](./ended/2026-11-18-sub-singletons.md),
-[sub-relations](./2026-11-22-sub-relations.md), [sub-block-areas](./2026-11-23-sub-block-areas.md)
+**Related:** [main-spec](../2026-11-04-main-spec.md), [sub-singletons](./2026-11-18-sub-singletons.md),
+[sub-relations](../2026-11-22-sub-relations.md), [sub-block-areas](../2026-11-23-sub-block-areas.md)
 
 > Folder: `.ai/specs/cms/`
 > Filename: `2026-11-22-sub-admin-building-blocks.md`
@@ -27,7 +27,7 @@ dead end. The work splits into three layers, as an established CMS splits it:
    differently, it draws on a page of its own from the plugin's exported blocks.
 
 The plugin controls its views, as Medusa controls its dashboard: what is fixed, what the config fills and
-what a host adds is [D41](./2026-11-04-main-spec.md) of the main spec.
+what a host adds is [D41](../2026-11-04-main-spec.md) of the main spec.
 
 Inside the plugin, each screen becomes a loop over the resolved structure that renders a small set of
 building blocks: a table, a section card, a document form. The same blocks are what a host gets later.
@@ -111,7 +111,7 @@ exports the writes for a host's server code; the Admin has no counterpart.
   already takes `filters`, today the store's on its `filterable` fields, and hands them to Query.
 - `src/admin-extensions/registry.ts` - a host's Admin code is stored by name on `globalThis`, so the
   plugin's and the host's copies of the module share it.
-- [a-host-vite-serves-its-own-stale-copy-of-admin-extensions](../../lessons/a-host-vite-serves-its-own-stale-copy-of-admin-extensions.md)
+- [a-host-vite-serves-its-own-stale-copy-of-admin-extensions](../../../lessons/a-host-vite-serves-its-own-stale-copy-of-admin-extensions.md)
   - a host imports `./admin-extensions` from the compiled package and Vite pre-bundles it apart from the
   plugin's Admin.
 - The first host's config (`apps/backend/src/cms/config.ts` in the first host) has `page` (a list),
@@ -139,7 +139,7 @@ exports the writes for a host's server code; the Admin has no counterpart.
   its component's name (`core:<name>`, which a production build minifies). The saved `hidden`,
   `section` and `order` apply to every entry, edit mode gives each a hide toggle, and `disableWidgets`
   only leaves the widgets out
-  ([a-shared-widget-zone-shares-one-saved-layout](../../lessons/a-shared-widget-zone-shares-one-saved-layout.md)).
+  ([a-shared-widget-zone-shares-one-saved-layout](../../../lessons/a-shared-widget-zone-shares-one-saved-layout.md)).
 - `@medusajs/admin-sdk` 2.22.7, and 2.21.2 in the first host, exports `defineLayoutConfig` (a layout's
   `id` and `sections`) beside `defineWidgetConfig`. The admin bundler collects a layout from
   `src/admin/layouts/` and puts it in a plugin's build as `layoutModule`, beside its widgets and routes
@@ -175,7 +175,7 @@ exports the writes for a host's server code; the Admin has no counterpart.
 - A table shows the columns `admin.table` lists, in their order, each under its label: a field's value
   drawn by its type (a select's option label, a relation's title, a media thumbnail, a date, a boolean
   badge), a system column where it is listed, or, from
-  [sub-admin-table-cells](./2026-11-24-sub-admin-table-cells.md), a host's column drawn by its `cell`.
+  [sub-admin-table-cells](../2026-11-24-sub-admin-table-cells.md), a host's column drawn by its `cell`.
   Without `admin.table`, the columns are the title, the status for a collection with drafts, and
   `updated_at`; the published version, shown today, is a system column a table lists. From
   `sub-admin-table-cells`,
@@ -351,7 +351,7 @@ The first host's segments:
 - **A column's `cell`** draws that column in that table; a field's `Cell` draws the field's value
   everywhere, in tables and cards. The column's wins. A column of no field is kept apart from the fields
   because it stores nothing. All three come in
-  [sub-admin-table-cells](./2026-11-24-sub-admin-table-cells.md), under one registration.
+  [sub-admin-table-cells](../2026-11-24-sub-admin-table-cells.md), under one registration.
 - **`useAsTitle`** is the document's title only, as in the common CMS shape. It is no longer the table's first
   column; a table that wants it lists it.
 - **`admin.edit`** is `"page"` by default. `"drawer"` takes no drafts and no areas, as a drawer has no
@@ -442,7 +442,7 @@ The layout also ends what the shared zones cause today. Every singleton's first 
 in `cms.singleton.details`, so arranging one singleton arranged them all; and the document page's form,
 status card and history are entries of `cms.document.details`, which an editor can hide for every
 collection at once
-([a-shared-widget-zone-shares-one-saved-layout](../../lessons/a-shared-widget-zone-shares-one-saved-layout.md)).
+([a-shared-widget-zone-shares-one-saved-layout](../../../lessons/a-shared-widget-zone-shares-one-saved-layout.md)).
 
 A widget's own place is saved in the shared zone under its id, so it stands in the same place on every
 page of its kind. An arrangement saved for today's singleton cards is dropped once by Phase 1a; the
@@ -512,7 +512,7 @@ before its content changes (AGENTS.md), come with the export.
 
 ### The plugin controls its views
 
-The rule is [D41](./2026-11-04-main-spec.md) of the main spec: the CMS's Admin is the plugin's, the
+The rule is [D41](../2026-11-04-main-spec.md) of the main spec: the CMS's Admin is the plugin's, the
 config fills it, and a host adds to it with widgets, a field's `Cell` and component nodes, never removing
 or replacing the plugin's blocks. What this sub-spec adds to it:
 
@@ -520,14 +520,14 @@ or replacing the plugin's blocks. What this sub-spec adds to it:
   editor needs: a list's own table, a singleton's sections, a collection with no other place. The start
   checks in Contracts hold it.
 - **What a host wants drawn otherwise is a page of its own**, built from the blocks
-  [sub-admin-blocks-export](./2026-11-24-sub-admin-blocks-export.md) exports, reads first.
+  [sub-admin-blocks-export](../2026-11-24-sub-admin-blocks-export.md) exports, reads first.
 - **"Used in", "Related" and a page of a document's relations** are sub-specs of their own, built from
   these blocks and the structure's tables; this sub-spec provides the blocks only (user, 2026-11-23).
 
 ### The export and a host's cells
 
-The blocks exported to a host are [sub-admin-blocks-export](./2026-11-24-sub-admin-blocks-export.md), and a host's cells and an
-editor's columns [sub-admin-table-cells](./2026-11-24-sub-admin-table-cells.md): Phases 3 and 4 of this sub-spec until it
+The blocks exported to a host are [sub-admin-blocks-export](../2026-11-24-sub-admin-blocks-export.md), and a host's cells and an
+editor's columns [sub-admin-table-cells](../2026-11-24-sub-admin-table-cells.md): Phases 3 and 4 of this sub-spec until it
 closed (user, 2026-11-24).
 
 ### Alternatives Considered
@@ -747,7 +747,7 @@ the `table` sections; 2f and 2g `admin.routes`, with the Admin's routes and addr
 ## Phasing
 
 Phases 1 and 2. The export and a host's cells were Phases 3 and 4 until they moved to
-[sub-admin-blocks-export](./2026-11-24-sub-admin-blocks-export.md) and [sub-admin-table-cells](./2026-11-24-sub-admin-table-cells.md)
+[sub-admin-blocks-export](../2026-11-24-sub-admin-blocks-export.md) and [sub-admin-table-cells](../2026-11-24-sub-admin-table-cells.md)
 (user, 2026-11-24).
 
 ### Phase 1 - The plugin's pages built from blocks
@@ -1081,7 +1081,7 @@ The first host's config changes in the same sub-phase, with the user's approval:
      - `validateFieldSections` takes the fields and the areas that must sit in a section and, after its
        walk, names those its own walk did not meet. A collection passes all of its own; a block passes
        none, so blocks keep their rule until Phase 3 of
-       [sub-block-areas](./2026-11-23-sub-block-areas.md) passes a block's fields when it has sections.
+       [sub-block-areas](../2026-11-23-sub-block-areas.md) passes a block's fields when it has sections.
        This is the shared "left out" check of Contracts, written here as this phase lands first.
      - `validateSectionKeys` asks every section for a key of text, once in the collection; `general` is
        no longer reserved.
@@ -1145,7 +1145,7 @@ The first host's config changes in the same sub-phase, with the user's approval:
 ### Phase 2d
 
 An editor filters by `select` and `boolean` fields in 2d. A relationship filter an editor picks waits
-for the relationship picker of [sub-relations](./2026-11-22-sub-relations.md)' Phase 2, which it draws
+for the relationship picker of [sub-relations](../2026-11-22-sub-relations.md)' Phase 2, which it draws
 with (user, 2026-11-24): the dashboard's filters take a fixed list of options, and a relation's targets
 are many. A `table` entry's fixed `filter`, with **Add** locked to its value, was built in 2d and removed
 the same day (user, 2026-11-24; "Alternatives Considered"); its steps are left out below.
@@ -1520,7 +1520,7 @@ first host's start stops on its routes' `collection` from P2g.1 to P2g.4, where 
     `admin-cms-collections.spec.ts` updated, not run (2026-11-24). `yarn test:unit` 1121 of 1121.
   - `done` - P2f.3: the moves in two rename-only commits (`6297eaf`, `2985fe7`), folders first and the
     files inside them after, so the one-line `index.ts` files stay renames
-    ([git-loses-the-rename-of-a-one-line-file-whose-line-changes](../../lessons/git-loses-the-rename-of-a-one-line-file-whose-line-changes.md)).
+    ([git-loses-the-rename-of-a-one-line-file-whose-line-changes](../../../lessons/git-loses-the-rename-of-a-one-line-file-whose-line-changes.md)).
   - `done` - P2f.4: **Content** lists the top-level routes in the tree's order, its first column
     "Name" ("Nazwa"); `/cms/<slug>` looks its route up with `useCmsRoute` and calls the API with the
     route's collection, a slug no route has not found; the document page and `@create` stand under a
@@ -1579,12 +1579,12 @@ first host's start stops on its routes' `collection` from P2g.1 to P2g.4, where 
     homepages, its settings' sections the card alone; checked by the user (2026-11-24).
 - `done` - the questions of 2f's and 2g's analysis answered (user, 2026-11-24), recorded under
   "The routes".
-- `done` - Phases 3 and 4 moved to [sub-admin-blocks-export](./2026-11-24-sub-admin-blocks-export.md)
-  and [sub-admin-table-cells](./2026-11-24-sub-admin-table-cells.md), the media thumbnail with the
+- `done` - Phases 3 and 4 moved to [sub-admin-blocks-export](../2026-11-24-sub-admin-blocks-export.md)
+  and [sub-admin-table-cells](../2026-11-24-sub-admin-table-cells.md), the media thumbnail with the
   cells (user, 2026-11-24).
 - `done` - the first host's test widget, `apps/backend/src/admin/widgets/cms-layout-check/`, removed
   (user's approval, 2026-11-24).
-- `in progress` - closure (user, 2026-11-24).
+- `done` - closure (user, 2026-11-24, finished 2026-12-01).
   - `done` - the review of `codee-spec-writing` and `codee-spec-review-medusa`, by the author, not
     independent (2026-11-24): the design sections brought to the state after 2g (Target Behavior,
     "Tables and how a collection is edited", "Which tool for which change", "Building blocks", Edge
@@ -1595,4 +1595,4 @@ first host's start stops on its routes' `collection` from P2g.1 to P2g.4, where 
   - `done` - the HTTP tests, run at the user's request (2026-11-24): `admin-cms-collections.spec.ts`
     10 of 10, `admin-cms-documents.spec.ts` 113 of 113, `documents-without-drafts.spec.ts` 9 of 9,
     `workflows/drafts-off.spec.ts` 12 of 12.
-  - `pending` - the move to `ended/`, with the main spec's references.
+  - `done` - the move to `ended/`, with the main spec's references (2026-12-01).

@@ -6,7 +6,7 @@
 **Related:** [main-spec](./2026-11-04-main-spec.md) (D9, D21),
 [sub-collections-and-documents](./2026-11-04-sub-collections-and-documents.md) (its Phase 5),
 [sub-singletons](./ended/2026-11-18-sub-singletons.md) (its Phase 3),
-[sub-admin-building-blocks](./2026-11-22-sub-admin-building-blocks.md)
+[sub-admin-building-blocks](./ended/2026-11-22-sub-admin-building-blocks.md)
 
 > Folder: `.ai/specs/cms/`
 > Filename: `2026-11-22-sub-relations.md`
@@ -20,7 +20,7 @@ given one. What to do about them at an unpublish or a delete is the host's: it b
 `validate` hook of [sub-workflow-hooks](./2026-11-22-sub-workflow-hooks.md) (user, 2026-11-22). The
 first host's homepage settings are its proof: its hook keeps a page in use as a homepage from
 vanishing. The server comes first; the plugin's own picker and titles wait for
-[sub-admin-building-blocks](./2026-11-22-sub-admin-building-blocks.md), and meanwhile a
+[sub-admin-building-blocks](./ended/2026-11-22-sub-admin-building-blocks.md), and meanwhile a
 host's options hook draws the field. `manyToMany`, which a blog's tags need, and the store's populated
 relations follow in later phases, on the same contract. Takes over 5a, 5c and 5d of
 `sub-collections-and-documents` (user, 2026-11-22).
@@ -379,4 +379,4 @@ Written when each is next, by its goal above.
 - `pending` - **next**: Phase 2, the plugin's picker, after 2a of `sub-admin-building-blocks` and Q1;
   Phases 3 and 4 by their goals.
 - `pending` - Phase 2's picker also draws a table's relationship filter an editor picks, which 2d of
-  [sub-admin-building-blocks](./2026-11-22-sub-admin-building-blocks.md) leaves to it (2026-11-24).
+  [sub-admin-building-blocks](./ended/2026-11-22-sub-admin-building-blocks.md) leaves to it (2026-11-24).

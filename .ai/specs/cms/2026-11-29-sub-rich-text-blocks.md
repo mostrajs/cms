@@ -4,7 +4,7 @@
 **Status:** review
 **Area:** cross-cutting
 **Related:** [main-spec](./2026-11-04-main-spec.md), [sub-rich-text](./2026-11-17-sub-rich-text.md),
-[sub-storefront-rendering](./2026-11-29-sub-storefront-rendering.md)
+[sub-storefront-rendering](./ended/2026-11-29-sub-storefront-rendering.md)
 
 ## TLDR
 
@@ -12,7 +12,7 @@ An editor inserts a block with fields between the paragraphs of a rich text fiel
 in an article. The block is defined in a `BlocksFeature` on the field, with no model, and its values live
 in the document's JSON. The server checks its fields as a block's, and a storefront draws it with the
 host's component for its slug, through the renderers of
-[sub-storefront-rendering](./2026-11-29-sub-storefront-rendering.md).
+[sub-storefront-rendering](./ended/2026-11-29-sub-storefront-rendering.md).
 
 The design below records what is decided and what the review of 2026-11-29 found the design must settle;
 the contracts, phases and steps are written when this sub-spec is next.
@@ -64,7 +64,7 @@ article needs an area of its own and breaks the text in two.
 
 ## Dependencies
 
-- [sub-storefront-rendering](./2026-11-29-sub-storefront-rendering.md) 1b and 1c: the render tree and the
+- [sub-storefront-rendering](./ended/2026-11-29-sub-storefront-rendering.md) 1b and 1c: the render tree and the
   React adapter the blocks render through.
 - `sub-rich-text` 1a-1d (done): the editor, features and `validateRichText`.
 

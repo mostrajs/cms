@@ -1,10 +1,10 @@
 # Package Name, README and Listing
 
 **Date:** 2026-11-24
-**Status:** review
+**Status:** done
 **Area:** tooling
-**Related:** [main-spec](./2026-11-04-main-spec.md),
-[sub-collections-and-documents](./2026-11-04-sub-collections-and-documents.md) (1i, the README's content)
+**Related:** [main-spec](../2026-11-04-main-spec.md),
+[sub-collections-and-documents](../2026-11-04-sub-collections-and-documents.md) (1i, the README's content)
 
 > Folder: `.ai/specs/cms/`
 > Filename: `2026-11-24-sub-package-name-and-readme.md`
@@ -107,7 +107,7 @@ directory and the GitHub repository share. Nothing in the plugin's behaviour cha
 - npm, checked 2026-11-24: `@codee-sh/medusa-plugin-cms`, `medusa-plugin-cms` and `medusa-cms` do not
   exist; `medusa-plugin-content` (0.2.6) belongs to someone else.
 - The repository has no remote yet (`git remote -v` is empty); the GitHub repository is created by the
-  user ([AGENTS.md](../../../AGENTS.md), "Ask First").
+  user ([AGENTS.md](../../../../AGENTS.md), "Ask First").
 - `codee-medusa-plugin-delivery` (codee-skills, added 2026-11-09 in `bc6b0aa`) - its `package.json`
   section sets `publishConfig` and the scripts only. It was written from this plugin's own setup
   (`SDLC.md` and the agent rules 2026-11-08, the scripts and CI 2026-11-09), whose `create-pr.sh` and
@@ -255,13 +255,13 @@ decides, so no npm state needs undoing.
 
 ## Acceptance Criteria
 
-- [ ] A search for `content-cms` and `content_cms` outside `.ai/specs/cms/ended/` finds nothing, in the
+- [x] A search for `content-cms` and `content_cms` outside `.ai/specs/cms/ended/` finds nothing, in the
   plugin and in the first host.
-- [ ] The gate passes, and the first host's backend starts and shows the Content screens.
-- [ ] The README has the sections under "Contracts", and every section it holds today is in a `docs/`
+- [x] The gate passes, and the first host's backend starts and shows the Content screens.
+- [x] The README has the sections under "Contracts", and every section it holds today is in a `docs/`
   file, its text unchanged.
-- [ ] Every relative link and anchor in `README.md`, `CONTRIBUTING.md` and `docs/` resolves.
-- [ ] `npm pack --dry-run` shows the new name, the description and the keywords.
+- [x] Every relative link and anchor in `README.md`, `CONTRIBUTING.md` and `docs/` resolves.
+- [x] `npm pack --dry-run` shows the new name, the description and the keywords.
 
 ## Phasing
 
@@ -408,4 +408,11 @@ deprecated; the first host on the new name.
   `references/agents-rules.md`, follows in `sub-release-process` Phase 4.
 - `done` - P4.1 (2026-11-26, branch `chore/rename-mostra`): the name replaced as P4.1 lists; the
   Admin text namespace, the keyword and the test container kept (Decisions).
-- `pending` - P4.2, P4.3.
+- `done` - P4.2 (user, 2026-11-26): `@mostrajs/cms@0.1.0` published, with the release `v0.1.0`. The old
+  tags are `medusa-plugin-cms-v0.1.0` and `medusa-plugin-cms-v0.1.1`. npm marks the placeholder
+  `@mostrajs/cms@0.0.1` "Placeholder, install 0.1.0 or later", and `@codee-sh/medusa-plugin-cms` "Moved
+  to @mostrajs/cms" (checked 2026-12-01). Releases 0.1.1 to 0.1.3 followed.
+- `done` - P4.3: the first host's backend depends on `@mostrajs/cms` and runs it through yalc. A search
+  of the first host for `content-cms`, `content_cms` and `@codee-sh/medusa-plugin-cms` outside its ended
+  specs finds nothing (2026-12-01).
+- `done` - closed (user, 2026-12-01). The sub-spec moves to `ended/`.

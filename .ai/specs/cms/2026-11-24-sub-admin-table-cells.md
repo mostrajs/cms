@@ -4,7 +4,7 @@
 **Status:** pending
 **Area:** admin
 **Related:** [main-spec](./2026-11-04-main-spec.md),
-[sub-admin-building-blocks](./2026-11-22-sub-admin-building-blocks.md),
+[sub-admin-building-blocks](./ended/2026-11-22-sub-admin-building-blocks.md),
 [sub-admin-blocks-export](./2026-11-24-sub-admin-blocks-export.md)
 
 > Folder: `.ai/specs/cms/`
@@ -16,7 +16,7 @@ A host draws a table's column, or one field's value in the plugin's tables and c
 of its own: a column's `cell`, a column of no field and a field's `Cell`, under one registration. An
 editor shows and hides a table's columns where the store turns on `view_configurations`, `admin.table`'s
 the default set. A media field shows as a thumbnail in a table. It was Phase 4 of
-[sub-admin-building-blocks](./2026-11-22-sub-admin-building-blocks.md), moved here when it closed (user,
+[sub-admin-building-blocks](./ended/2026-11-22-sub-admin-building-blocks.md), moved here when it closed (user,
 2026-11-24), with that sub-spec's deferred media thumbnail. Only its goal is set; it is detailed when it
 is next.
 
