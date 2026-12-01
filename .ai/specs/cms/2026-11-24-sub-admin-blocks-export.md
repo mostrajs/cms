@@ -4,7 +4,7 @@
 **Status:** pending
 **Area:** admin
 **Related:** [main-spec](./2026-11-04-main-spec.md),
-[sub-admin-building-blocks](./2026-11-22-sub-admin-building-blocks.md),
+[sub-admin-building-blocks](./ended/2026-11-22-sub-admin-building-blocks.md),
 [sub-admin-table-cells](./2026-11-24-sub-admin-table-cells.md)
 
 > Folder: `.ai/specs/cms/`
@@ -14,7 +14,7 @@
 
 A host renders the plugin's documents table and forms on a page of its own, such as a product's
 content (D35) on the product's page. The plugin's Admin pages are already drawn from blocks
-([sub-admin-building-blocks](./2026-11-22-sub-admin-building-blocks.md), Phases 1 and 2); this sub-spec
+([sub-admin-building-blocks](./ended/2026-11-22-sub-admin-building-blocks.md), Phases 1 and 2); this sub-spec
 exports them. It was Phase 3 of that sub-spec, moved here when it closed (user, 2026-11-24). Only its
 goal is set; it is detailed when it is next.
 

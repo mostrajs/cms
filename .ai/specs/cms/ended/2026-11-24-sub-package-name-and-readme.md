@@ -3,8 +3,8 @@
 **Date:** 2026-11-24
 **Status:** done
 **Area:** tooling
-**Related:** [main-spec](./2026-11-04-main-spec.md),
-[sub-collections-and-documents](./2026-11-04-sub-collections-and-documents.md) (1i, the README's content)
+**Related:** [main-spec](../2026-11-04-main-spec.md),
+[sub-collections-and-documents](../2026-11-04-sub-collections-and-documents.md) (1i, the README's content)
 
 > Folder: `.ai/specs/cms/`
 > Filename: `2026-11-24-sub-package-name-and-readme.md`
@@ -107,7 +107,7 @@ directory and the GitHub repository share. Nothing in the plugin's behaviour cha
 - npm, checked 2026-11-24: `@codee-sh/medusa-plugin-cms`, `medusa-plugin-cms` and `medusa-cms` do not
   exist; `medusa-plugin-content` (0.2.6) belongs to someone else.
 - The repository has no remote yet (`git remote -v` is empty); the GitHub repository is created by the
-  user ([AGENTS.md](../../../AGENTS.md), "Ask First").
+  user ([AGENTS.md](../../../../AGENTS.md), "Ask First").
 - `codee-medusa-plugin-delivery` (codee-skills, added 2026-11-09 in `bc6b0aa`) - its `package.json`
   section sets `publishConfig` and the scripts only. It was written from this plugin's own setup
   (`SDLC.md` and the agent rules 2026-11-08, the scripts and CI 2026-11-09), whose `create-pr.sh` and

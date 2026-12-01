@@ -3,8 +3,8 @@
 **Date:** 2026-11-29
 **Status:** done
 **Area:** cross-cutting
-**Related:** [main-spec](./2026-11-04-main-spec.md), [sub-rich-text](./2026-11-17-sub-rich-text.md),
-[sub-input-safety](./ended/2026-11-17-sub-input-safety.md)
+**Related:** [main-spec](../2026-11-04-main-spec.md), [sub-rich-text](../2026-11-17-sub-rich-text.md),
+[sub-input-safety](./2026-11-17-sub-input-safety.md)
 
 ## TLDR
 
@@ -23,7 +23,7 @@ host writes no renderer of its own.
    client component, with the host's components for any node.
 
 Any other framework renders the core's HTML; an Astro storefront may also render the React adapter. Blocks
-inside rich text build on this in [sub-rich-text-blocks](./2026-11-29-sub-rich-text-blocks.md).
+inside rich text build on this in [sub-rich-text-blocks](../2026-11-29-sub-rich-text-blocks.md).
 
 ## Decisions
 
@@ -48,7 +48,7 @@ inside rich text build on this in [sub-rich-text-blocks](./2026-11-29-sub-rich-t
   stored, as today; the core takes that object, or the column's text, and returns HTML or the render tree.
 - **Blocks in rich text are a sub-spec of their own (user, 2026-11-29).** They change the format, the
   server's checks, the Admin's editor and the renderers, with a rollback of their own;
-  [sub-rich-text-blocks](./2026-11-29-sub-rich-text-blocks.md) holds them and their decisions.
+  [sub-rich-text-blocks](../2026-11-29-sub-rich-text-blocks.md) holds them and their decisions.
 - **The Admin's libraries stay optional peers (user, 2026-11-29).** `@medusajs/icons`, `@medusajs/ui`,
   `react-hook-form`, `@hookform/resolvers` and `zod` are brought by `@medusajs/dashboard`, which every
   host's backend holds, as `@tanstack/react-query`, `react-i18next` and `react-router-dom` already are

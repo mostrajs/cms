@@ -7,7 +7,7 @@
 [sub-collections-and-documents](./2026-11-04-sub-collections-and-documents.md),
 [sub-cms-translations](./2026-11-06-sub-cms-translations.md),
 [sub-rich-text-features](./ended/2026-11-20-sub-rich-text-features.md),
-[sub-storefront-rendering](./2026-11-29-sub-storefront-rendering.md),
+[sub-storefront-rendering](./ended/2026-11-29-sub-storefront-rendering.md),
 [sub-rich-text-blocks](./2026-11-29-sub-rich-text-blocks.md)
 
 > Folder: `.ai/specs/cms/`
@@ -225,7 +225,7 @@ For Phase 3 (read 2026-11-29):
   and dialogs, and nodes such as images, polls, Excalidraw drawings, sticky notes and equations, live in
   its own source (`packages/lexical-playground/` of `facebook/lexical`). A published package gives a
   node and its commands; the controls are the plugin's to build.
-- [sub-storefront-rendering](./2026-11-29-sub-storefront-rendering.md), `active`, 1a done - the format
+- [sub-storefront-rendering](./ended/2026-11-29-sub-storefront-rendering.md), `active`, 1a done - the format
   grows only by addition, each new node type or format bit with a feature. Its render tree names the
   node types and the marks it renders, `bold` and `italic` among the marks only, and turns a `list` whose
   `listType` is neither `bullet` nor `number` into `kind: "unknown"`; a host that renders by hand reads
@@ -593,7 +593,7 @@ plain text.
   `dependencies` for 3b; `@lexical/extension` moved from `devDependencies` to `dependencies` for 3d, as
   the bundler leaves it out of the Admin bundle and a host does not install a development dependency.
   3a and 3c need no package.
-- 3c and 3d need [sub-storefront-rendering](./2026-11-29-sub-storefront-rendering.md) 1c, the render
+- 3c and 3d need [sub-storefront-rendering](./ended/2026-11-29-sub-storefront-rendering.md) 1c, the render
   core and the React adapter, which each of them extends (New features, Rendering).
 
 ## Acceptance Criteria

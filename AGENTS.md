@@ -125,7 +125,7 @@ rules are in [CODE_REVIEW.md](CODE_REVIEW.md).
   and needs none of them: a required peer would bring Medusa's backend into it. `react` takes every major
   a host may run, the Admin's 18 and a storefront's 19. `dependencies` hold only what no host brings,
   Lexical today. Why:
-  [sub-storefront-rendering](.ai/specs/cms/2026-11-29-sub-storefront-rendering.md).
+  [sub-storefront-rendering](.ai/specs/cms/ended/2026-11-29-sub-storefront-rendering.md).
 - **yarn only.** A pnpm command here moves the dependencies aside. Why:
   [pnpm-in-the-plugin-hides-its-medusa-cli](.ai/lessons/pnpm-in-the-plugin-hides-its-medusa-cli.md).
 
