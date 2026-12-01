@@ -1018,7 +1018,7 @@ are answered.
   loop inside full screen (`useFullScreenFocusLoop`, `findLoopedFocus` with its unit test), the layer a
   modal dialog named after the field, no `aria-pressed` beside the button's changing name, the state in
   `useFullScreenState`, a plain error outside the editor's context, no close on an IME's Escape, and
-  "Otwórz pełny ekran" in Polish. Waits for the user's check of Tab in the host.
+  "Otwórz pełny ekran" in Polish. The user checked Tab and Shift+Tab in the host (2026-12-01).
 - `done` - the review of Phase 3 (`codee-spec-writing`, `codee-spec-review-medusa`, 2026-11-29), its
   findings applied: the popovers above the full-screen layer, the classes a host's Admin holds, the
   blocks' new sub-spec, `patch` changesets, Payload's keys as Open Question 6, the rendering after
