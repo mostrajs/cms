@@ -96,7 +96,8 @@ export const LinkPopover = ({
       </Popover.Anchor>
       <Popover.Content
         align="start"
-        className="flex w-80 flex-col gap-y-3 p-3"
+        // `z-50` lifts it above the editor in full screen, which takes the same layer.
+        className="z-50 flex w-80 flex-col gap-y-3 p-3"
         onCloseAutoFocus={(event) => event.preventDefault()}
       >
         {takesLinks ? (

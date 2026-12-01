@@ -63,6 +63,8 @@ export const BlockTypeMenu = ({
       </DropdownMenu.Trigger>
       {/* The editor takes the focus back, so the menu does not return it to its button. */}
       <DropdownMenu.Content
+        // `z-50` lifts it above the editor in full screen, which takes the same layer.
+        className="z-50"
         onCloseAutoFocus={(event) => event.preventDefault()}
       >
         {options.map((type) => (
