@@ -5,9 +5,9 @@ import type {
   RelationType,
 } from "../model/types/model-description"
 import { validateDmlModel } from "../model/validate-dml-model"
-import { PATH } from "./constants/area-columns"
 import type { DmlModel } from "../config/types/content-type"
 import type { Config } from "../config/types/config"
+import { PATH } from "./constants/config-path"
 
 /**
  * Finds the relation a model reaches the area model by.

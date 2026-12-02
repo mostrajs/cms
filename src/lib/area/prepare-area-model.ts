@@ -2,11 +2,10 @@ import { buildConfigError } from "../config/build-config-error"
 import { validateColumnTypes } from "../model/validate-column-types"
 import { describeModel } from "../model/describe-model"
 import type { ModelDescription } from "../model/types/model-description"
-import type { RegistryAreaModel } from "./types/area"
 import { AREA_COLUMN_TYPES } from "./constants/area-columns"
+import { PATH } from "./constants/config-path"
 import type { DmlModel } from "../config/types/content-type"
-
-const PATH = "area"
+import type { RegistryAreaModel } from "./types/area-model"
 
 /**
  * Checks the area model's `parent_id`, the block or row an area sits in: a nullable text column.

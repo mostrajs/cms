@@ -2,11 +2,11 @@ import { buildConfigError } from "../config/build-config-error"
 import { validateTableFilters } from "./validate-table-filters"
 import {
   DOCUMENT_SYSTEM_COLUMNS,
-  PAGE_SIZE_MAX,
   SORTABLE_SYSTEM_COLUMNS,
 } from "./constants/document-columns"
 import type { CmsTableColumn, CmsTableConfig } from "../config/types/table"
 import type { CollectionConfig } from "../config/types/collection"
+import { PAGE_SIZE_MAX } from "./constants/table"
 
 /**
  * Checks a field a table shows: a field of the collection, a scalar column of the model, and no

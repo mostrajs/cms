@@ -2,11 +2,11 @@ import { MedusaError } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { prepareDocumentWrite } from "../../../lib/document/prepare-document-write"
 import { splitDocumentAreas } from "../../../lib/document/split-document-areas"
-import type { DocumentWrite } from "../../../lib/document/types/document-shape"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
 import type { CmsDocument } from "./list-cms-documents"
 import type { CmsVersionRecord } from "./list-cms-versions"
+import type { DocumentWrite } from "../../../lib/document/types/document-write"
 
 export type PrepareCmsPublishInput = {
   /** The collection's slug. */

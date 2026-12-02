@@ -1,9 +1,9 @@
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { splitDocumentAreas } from "../../../lib/document/split-document-areas"
-import type { SubmittedBlock } from "../../../lib/document/types/document-shape"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { findFreeValue } from "../utils/find-free-value"
 import type { CmsTakenValues } from "./list-cms-taken-values"
+import type { SubmittedBlock } from "../../../lib/document/types/document-write"
 
 export type PrepareCmsDocumentInputInput = {
   /** The collection's slug. */

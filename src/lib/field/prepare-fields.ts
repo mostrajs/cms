@@ -2,11 +2,7 @@ import { normalizeSlug } from "../../shared/slug/normalize-slug"
 import { findFieldColumn } from "./find-field-column"
 import { findRequired } from "./find-required"
 import { prepareField } from "./prepare-field"
-import type {
-  RegistryField,
-  FieldDefaults,
-  PreparedFields,
-} from "./types/field"
+import type { RegistryField } from "./types/field"
 import { validateFieldColumn } from "./validate-field-column"
 import { validateFieldSchema } from "./validate-field-schema"
 import { validateMetadataColumn } from "./validate-metadata-column"
@@ -16,9 +12,11 @@ import { validateRelationshipField } from "./validate-relationship-field"
 import { validateRequiredField } from "./validate-required-field"
 import { validateSlugFields } from "./validate-slug-fields"
 import { validateTextFields } from "./validate-text-fields"
-import { TIMESTAMP_COLUMNS } from "./constants/field-types"
 import type { ModelDescription } from "../model/types/model-description"
 import type { ContentTypeConfig } from "../config/types/content-type"
+import { TIMESTAMP_COLUMNS } from "./constants/timestamp-columns"
+import type { FieldDefaults } from "./types/field-defaults"
+import type { PreparedFields } from "./types/prepared-fields"
 
 type FieldsConfig = Pick<
   ContentTypeConfig,

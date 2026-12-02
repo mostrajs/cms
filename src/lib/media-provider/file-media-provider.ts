@@ -2,13 +2,16 @@ import type { IFileModuleService } from "@medusajs/framework/types"
 import { MedusaError, Modules } from "@medusajs/framework/utils"
 import { isMimeTypeList } from "./is-mime-type-list"
 import { AbstractCmsMediaProvider } from "./abstract-media-provider"
-import type {
-  CmsMedia,
-  CmsMediaUpload,
-  CmsMediaStore,
-  FileMediaProviderOptions,
-} from "./types/media"
-import { DEFAULT_MAX_FILE_SIZE } from "./constants/media-stores"
+import type { CmsMedia, CmsMediaUpload, CmsMediaStore } from "./types/media"
+import { DEFAULT_MAX_FILE_SIZE } from "./constants/file-size"
+
+/** The options of `FileMediaProvider`. */
+export type FileMediaProviderOptions = {
+  /** The largest upload, in bytes; 10 MB when left out. */
+  maxFileSize?: number
+  /** The MIME types an upload may have, exact or `type/*`; any type when left out. */
+  mimeTypes?: string[]
+}
 
 /**
  * The plugin's media provider over Medusa's File Module, with no table of its own: a media field holds

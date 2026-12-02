@@ -4,8 +4,8 @@ import {
   type MedusaResponse,
   validateAndTransformQuery,
 } from "@medusajs/framework/http"
-import type { StoreQuery } from "../../lib/collection/types/collection"
 import { getCollection } from "../../lib/registry/get-collection"
+import type { StoreQuery } from "../../lib/collection/types/store-query"
 
 /**
  * Checks a store request's query with Medusa's `validateAndTransformQuery`, on the schema and query

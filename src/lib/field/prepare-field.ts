@@ -10,9 +10,10 @@ import { isOptionsHookSource } from "./is-options-hook-source"
 import { prepareLinkPolicy } from "./prepare-link-policy"
 import { prepareRichTextFeatures } from "./prepare-rich-text-features"
 import { DEFAULT_FEATURES } from "../../shared/rich-text/features/constants/default-features"
-import type { FieldDefaults, RegistryField } from "./types/field"
-import { DEFAULT_MEDIA_MIME_TYPES } from "./constants/field-types"
+import type { RegistryField } from "./types/field"
 import type { ClientText } from "../config/types/text"
+import { DEFAULT_MEDIA_MIME_TYPES } from "./constants/media-field"
+import type { FieldDefaults } from "./types/field-defaults"
 
 /**
  * Prepares the labels of a select's or a combobox's listed options; a hook's options are the host's to

@@ -9,11 +9,36 @@ import { isDocument } from "../../shared/rich-text/utils/is-document"
 import { isDocumentEmpty } from "../../shared/rich-text/utils/is-document-empty"
 import { validateDocument } from "../../shared/rich-text/validate/validate-document"
 import { DEFAULT_FEATURES } from "../../shared/rich-text/features/constants/default-features"
-import type { AnyField, FieldSchemas, ModelSchemas } from "../field/types/field"
-import type { DocumentSchemaOptions } from "./types/document-shape"
-import { REQUIRED_MESSAGE } from "./constants/tree-columns"
+import type { AnyField } from "../field/types/field"
 import { SLUG_FORMAT } from "../../shared/slug/constants/slug-format"
 import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/constants/link-policy"
+import { REQUIRED_MESSAGE } from "./constants/document-schema"
+import type { DocumentSchemaMode } from "./types/document-schema"
+import type { FieldSchemas, ModelSchemas } from "../field/types/field-schemas"
+
+/** How `buildDocumentSchema` checks a document. */
+export type DocumentSchemaOptions = {
+  /** `shape` for every write, `publish` for a published document. */
+  mode: DocumentSchemaMode
+  /**
+   * The body is checked before the server fills each empty field that has a `from` column, so such a
+   * field is not required yet; the server checks it again once filled.
+   */
+  beforeFill?: boolean
+  /**
+   * The body of an edit, which leaves out the fields it does not change, so a required field is checked
+   * only when the body holds its key; the server checks the whole document again.
+   */
+  partial?: boolean
+  /**
+   * The collection's schemas: each field's and its own `serverValidation` and `serverPublishValidation`. Only the
+   * server has them; the Admin leaves them out, checks a field's word, and asks the server to validate
+   * the rest.
+   */
+  schemas?: ModelSchemas
+  /** Per block type, by its slug, its schemas, as `schemas` holds the collection's. */
+  blockSchemas?: Record<string, ModelSchemas>
+}
 
 type Zod = typeof zod
 

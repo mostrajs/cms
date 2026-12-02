@@ -22,26 +22,3 @@ export type CmsMediaUpload = {
   mimeType: string
   content: Buffer
 }
-
-/** A search of a provider's records. */
-export type CmsMediaListQuery = {
-  q?: string
-  /** The MIME types to keep, exact or `type/*`; any type when left out. */
-  mime_type?: string[]
-  limit: number
-  offset: number
-}
-
-/** One page of a search, with the number of records it matches. */
-export type CmsMediaList = {
-  media: CmsMedia[]
-  count: number
-}
-
-/** The options of `FileMediaProvider`. */
-export type FileMediaProviderOptions = {
-  /** The largest upload, in bytes; 10 MB when left out. */
-  maxFileSize?: number
-  /** The MIME types an upload may have, exact or `type/*`; any type when left out. */
-  mimeTypes?: string[]
-}

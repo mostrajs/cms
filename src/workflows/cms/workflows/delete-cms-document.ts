@@ -5,7 +5,6 @@ import {
   transform,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
-import { DocumentEvents } from "../../../lib/document/constants/tree-columns"
 import { clearCmsCacheStep } from "../steps/clear-cms-cache"
 import { deleteCmsDocumentContentStep } from "../steps/delete-cms-document-content"
 import { deleteCmsVersionsStep } from "../steps/delete-cms-versions"
@@ -13,6 +12,7 @@ import { getCmsDocumentStep } from "../steps/get-cms-document"
 import { listCmsVersionsStep } from "../steps/list-cms-versions"
 import { prepareCmsDeleteStep } from "../steps/prepare-cms-delete"
 import { validateCmsSingletonStep } from "../steps/validate-cms-singleton"
+import { DocumentEvents } from "../../../lib/document/constants/document-events"
 
 export type DeleteCmsDocumentInput = {
   /** The collection's slug. */

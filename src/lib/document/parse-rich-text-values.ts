@@ -1,6 +1,6 @@
-import type { ReadPlacement } from "./types/document-shape"
 import { mapDocumentBlocks } from "./map-document-blocks"
 import { parseRichTextFields } from "./parse-rich-text-fields"
+import type { ReadPlacement } from "./types/read-placement"
 
 /**
  * Turns each `richtext` value of a document and of its blocks, at any depth, into its document, as a

@@ -4,12 +4,11 @@ import { prepareLabels } from "../config/prepare-labels"
 import { validateAreaLink } from "../area/validate-area-link"
 import { prepareFieldSections } from "../layout/prepare-field-sections"
 import { prepareFields } from "../field/prepare-fields"
-import type { FieldDefaults } from "../field/types/field"
 import { validateStatusColumn } from "./validate-status-column"
 import { listStoreColumns } from "./list-store-columns"
 import { prepareCollectionTable } from "./prepare-collection-table"
 import { prepareAdminListFilters } from "./prepare-admin-list-filters"
-import { prepareStoreQuery } from "./prepare-store-query"
+import { prepareStoreQuery, type StoreQueryInput } from "./prepare-store-query"
 import { validateRelationshipTargets } from "./validate-relationship-targets"
 import { validateSingleton } from "./validate-singleton"
 import { validateEditMode } from "./validate-edit-mode"
@@ -18,14 +17,15 @@ import { validateColumnTypes } from "../model/validate-column-types"
 import { validateDmlModel } from "../model/validate-dml-model"
 import { describeModel } from "../model/describe-model"
 import type { ModelDescription } from "../model/types/model-description"
-import type { PreparedCollection, StoreQueryInput } from "./types/collection"
+import type { PreparedCollection } from "./types/collection"
 import {
   DOCUMENT_COLUMNS,
   DOCUMENT_COLUMN_TYPES,
-  NON_SCALAR_TYPES,
 } from "./constants/document-columns"
 import type { CollectionConfig } from "../config/types/collection"
 import type { BlockConfig } from "../config/types/block"
+import { NON_SCALAR_TYPES } from "./constants/table"
+import type { FieldDefaults } from "../field/types/field-defaults"
 
 /**
  * Describes a collection from its model and checks the config against it, its texts prepared.

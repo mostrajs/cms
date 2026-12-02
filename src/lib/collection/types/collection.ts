@@ -1,16 +1,14 @@
-import type { BaseEntity, QueryConfig } from "@medusajs/framework/types"
 import type { z } from "@medusajs/framework/zod"
-import type { RegistryArea, RegistryAreaLink } from "../../area/types/area"
-import type { ClientBlock, RegistryBlock } from "../../block/types/block"
-import type {
-  PreparedFields,
-  RegistryField,
-  RegistryLayoutSection,
-} from "../../field/types/field"
+import type { RegistryArea } from "../../area/types/area"
+import type { ClientBlock } from "../../block/types/block"
 import type { ClientText } from "../../config/types/text"
 import type { Labels } from "../../config/types/content-type"
 import type { CmsTableConfig } from "../../config/types/table"
 import type { CollectionAction } from "../../config/types/collection"
+import type { RegistryAreaLink } from "../../area/types/area-model"
+import type { StoreQuery } from "./store-query"
+import type { PreparedFields } from "../../field/types/prepared-fields"
+import type { RegistryLayoutSection } from "../../layout/types/layout-section"
 
 /**
  * What the Admin is told about a collection: what its table and form show and check, with every block
@@ -37,7 +35,7 @@ export type ClientCollection<TText = string> = Pick<
 }
 
 /** Where the Admin's routes place a collection. */
-export type RegistryCollectionPlace<TText = ClientText> = {
+type RegistryCollectionPlace<TText = ClientText> = {
   /** The slug of the collection's route, which its page and its documents' pages stand at. */
   route: string
   /** The buttons of the table's header, resolved from the node's children and the config's `actions`. */
@@ -91,30 +89,4 @@ export type PreparedCollection<TText = ClientText> = PreparedFields<TText> & {
   storeQuery: StoreQuery
   /** The schema of the Admin list's `filters`, from `prepareAdminListFilters`. */
   adminListFilters: z.ZodType
-}
-
-/** A store route's query: its schema and its query config, as `validateAndTransformQuery` takes them. */
-export type StoreRouteQuery = {
-  schema: z.ZodType
-  config: QueryConfig<BaseEntity>
-}
-
-/** The store routes' queries of a collection: its list and a single document. */
-export type StoreQuery = {
-  list: StoreRouteQuery
-  retrieve: StoreRouteQuery
-}
-
-/** What `prepareStoreQuery` reads of a collection and the registry. */
-export type StoreQueryInput = {
-  /** The collection's fields, each with whether the store leaves it out. */
-  fields: RegistryField[]
-  /** The collection's columns the store answers, from `listStoreColumns`. */
-  columns: string[]
-  /** The collection's areas, with the block types each allows. */
-  areas: RegistryArea[]
-  /** The registry's block types, by slug, with their fields and areas. */
-  blocks: Record<string, Pick<RegistryBlock, "slug" | "fields" | "areas">>
-  /** How many levels of areas a document nests: its own areas are level 1. */
-  maxDepth: number
 }

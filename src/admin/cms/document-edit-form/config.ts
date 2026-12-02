@@ -5,11 +5,9 @@ import { buildDocumentSchema } from "../../../lib/document/build-document-schema
 import { mapDocumentBlocks } from "../../../lib/document/map-document-blocks"
 import { buildFieldDefaults } from "../common/utils/build-field-defaults"
 import type { DocumentFormValues } from "../common/types"
-import type {
-  BlockPlace,
-  DocumentSchemaMode,
-} from "../../../lib/document/types/document-shape"
+import type { BlockPlace } from "../../../lib/document/types/document-shape"
 import type { Field } from "../../../lib/field/types/field"
+import type { DocumentSchemaMode } from "../../../lib/document/types/document-schema"
 
 /**
  * Turns a stored block into the values its card starts from: its id, its type, its fields' values and

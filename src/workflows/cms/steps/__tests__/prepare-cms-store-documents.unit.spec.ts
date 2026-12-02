@@ -1,7 +1,6 @@
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
 import { buildReadPlacement } from "../../../../lib/document/build-read-placement"
-import type { MediaRead } from "../../../../lib/document/types/document-shape"
 import { prepareRegistry } from "../../../../lib/registry/prepare-registry"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
@@ -9,6 +8,7 @@ import {
   type PrepareCmsStoreDocumentsInput,
   prepareCmsStoreDocumentsStep,
 } from "../prepare-cms-store-documents"
+import type { MediaRead } from "../../../../lib/document/types/media-read"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")

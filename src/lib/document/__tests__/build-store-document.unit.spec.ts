@@ -1,10 +1,10 @@
 import { buildTestConfig } from "../../__tests__/fixtures"
-import type { MediaRead } from "../types/document-shape"
 import { prepareRegistry } from "../../registry/prepare-registry"
 import { buildReadDocument } from "../build-read-document"
 import { buildReadPlacement } from "../build-read-placement"
 import { buildStoreDocument } from "../build-store-document"
 import { buildStoreSelection } from "../build-store-selection"
+import type { MediaRead } from "../types/media-read"
 
 const registry = prepareRegistry(buildTestConfig())
 const collection = registry.collections.recipe

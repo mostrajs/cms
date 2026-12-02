@@ -1,11 +1,11 @@
 import { TEST_CONTENT_MODULE } from "../../../../../integration-tests/modules/test-content"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { DocumentWrite } from "../../../../lib/document/types/document-shape"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
   type CreateCmsDocumentContentInput,
   createCmsDocumentContentStep,
 } from "../create-cms-document-content"
+import type { DocumentWrite } from "../../../../lib/document/types/document-write"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")

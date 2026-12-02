@@ -4,13 +4,13 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query"
-import type {
-  CmsMedia,
-  CmsMediaList,
-  CmsMediaListQuery,
-} from "../../../../lib/media-provider/types/media"
+import type { CmsMedia } from "../../../../lib/media-provider/types/media"
 import { sdk } from "../../../lib/client"
 import { queryKeysFactory } from "../../../lib/query-key-factory"
+import type {
+  CmsMediaList,
+  CmsMediaListQuery,
+} from "../../../../lib/media-provider/types/media-list"
 
 export type AdminMediaListResponse = CmsMediaList & {
   limit: number

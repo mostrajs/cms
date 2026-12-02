@@ -1,16 +1,12 @@
 import type { ResolvedRichTextFeature } from "../../../shared/rich-text/types/feature"
 import type {
-  FieldConfig,
   FieldOption,
   FieldStoreConfig,
-  FieldTransform,
-  FieldValidation,
   OptionsHookSource,
 } from "../../config/types/field"
 import type { CmsMediaStore } from "../../media-provider/types/media"
 import type { LinkPolicy } from "../../../shared/sanitize/types/link-policy"
 import type { ClientText } from "../../config/types/text"
-import type { LayoutSectionConfig } from "../../config/types/layout"
 
 export type FieldKind =
   | "text"
@@ -25,24 +21,6 @@ export type FieldKind =
   | "url"
   | "richtext"
   | "relationship"
-
-/** A field's config that takes one of its options: a select or a combobox. */
-export type OptionsFieldConfig = Extract<
-  FieldConfig,
-  { type: "select" | "combobox" }
->
-
-/** A `media` field's config. */
-export type MediaFieldConfig = Extract<FieldConfig, { type: "media" }>
-
-/** A field's config that may hold several values: a media field or a combobox. */
-export type MultipleValuesFieldConfig = Extract<
-  FieldConfig,
-  { type: "media" | "combobox" }
->
-
-/** The keys of a field's or a model's config that hold a schema. */
-export type ValidationKey = "serverValidation" | "serverPublishValidation"
 
 /**
  * A field as the Admin reads it. The registry holds its texts as `ClientText`; a screen reads them as
@@ -104,44 +82,3 @@ export type RegistryField = Field<ClientText>
  * texts are strings, both fit.
  */
 export type AnyField = Field<unknown>
-
-/** What every field of a config falls back to where its own config is silent. */
-export type FieldDefaults = {
-  /** The config's `linkPolicy`, resolved over the default policy: what every `url` field falls back to. */
-  linkPolicy: LinkPolicy
-  /**
-   * The config's `richText.features`, resolved, or the built-in ones: a field's `rootFeatures`, and
-   * its features when it sets none.
-   */
-  richTextFeatures: readonly ResolvedRichTextFeature[]
-}
-
-/** A section of the Admin's form, with its position filled in. */
-export type RegistryLayoutSection<TText = ClientText> =
-  LayoutSectionConfig<TText> & {
-    position: "main" | "side"
-  }
-
-/** A field's schemas, run on the server only: `save` at every save, `publish` besides it at a publish. */
-export type FieldSchemas = {
-  /** The config's `serverValidation`. */
-  save?: FieldValidation
-  /** The config's `serverPublishValidation`. */
-  publish?: FieldValidation
-}
-
-/** A model's schemas, run on the server only: each field's own, and the model's over its fields together. */
-export type ModelSchemas = {
-  /** Per field with any, its schemas. */
-  fields: Record<string, FieldSchemas>
-  /** The model's `serverValidation` and `serverPublishValidation`, which get all its fields at once. */
-  model: FieldSchemas
-}
-
-/** A model's fields, with what the server keeps of their config and the Admin never sees. */
-export type PreparedFields<TText = ClientText> = {
-  fields: Field<TText>[]
-  /** Per slug field, the function that builds its slug: the config's `serverTransform`, or `normalizeSlug`. */
-  slugTransforms: Record<string, FieldTransform>
-  schemas: ModelSchemas
-}

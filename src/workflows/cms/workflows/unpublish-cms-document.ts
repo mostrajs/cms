@@ -5,7 +5,6 @@ import {
   transform,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
-import { DocumentEvents } from "../../../lib/document/constants/tree-columns"
 import { validateCmsDraftsStep } from "../steps/validate-cms-drafts"
 import { clearCmsCacheStep } from "../steps/clear-cms-cache"
 import { getCmsDocumentStep } from "../steps/get-cms-document"
@@ -19,6 +18,7 @@ import {
   completeAdminDocumentRead,
 } from "../utils/build-admin-document"
 import { createCmsDocumentVersionWorkflow } from "./create-cms-document-version"
+import { DocumentEvents } from "../../../lib/document/constants/document-events"
 
 export type UnpublishCmsDocumentInput = {
   /** The collection's slug. */

@@ -1,16 +1,18 @@
-export { DocumentEvents } from "./document/constants/tree-columns"
+export { DocumentEvents } from "./document/constants/document-events"
 export type {
   DocumentCreatedEventData,
   DocumentDeletedEventData,
   DocumentUpdateAction,
   DocumentUpdatedEventData,
-} from "./document/types/document-shape"
+} from "./document/types/document-events"
 export * from "./config/define-config"
 export { translationKey } from "./config/translation-key"
 export { normalizeSlug } from "../shared/slug/normalize-slug"
 export { AbstractCmsMediaProvider } from "./media-provider/abstract-media-provider"
 export { FileMediaProvider } from "./media-provider/file-media-provider"
+export type { FileMediaProviderOptions } from "./media-provider/file-media-provider"
 export type * from "./media-provider/types/media"
+export type * from "./media-provider/types/media-list"
 export { validateConfig } from "./registry/validate-config"
 export type { Field, FieldKind } from "./field/types/field"
 export type { ClientBlock } from "./block/types/block"

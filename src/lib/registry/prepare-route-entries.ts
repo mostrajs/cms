@@ -6,8 +6,8 @@ import {
 } from "./prepare-entry-table"
 import type { RegistryRouteEntry } from "./types/route"
 import type { PlacedRoute } from "./types/route"
-import { LIST_KEYS } from "./constants/translation-namespaces"
 import type { CmsRouteEntryConfig } from "../config/types/route"
+import { LIST_KEYS } from "./constants/route-entry-keys"
 
 /**
  * Resolves a singleton's entry: its key alone, as its sections keep their own columns and headings and

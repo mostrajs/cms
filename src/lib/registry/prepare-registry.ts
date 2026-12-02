@@ -10,16 +10,14 @@ import { prepareLinkPolicy } from "../field/prepare-link-policy"
 import { prepareRichTextFeatures } from "../field/prepare-rich-text-features"
 import { DEFAULT_FEATURES } from "../../shared/rich-text/features/constants/default-features"
 import { validateMediaProviderFields } from "./validate-media-provider-fields"
-import type { Registry } from "./types/route"
 import { prepareRoutes } from "./prepare-routes"
 import { validateContentTypeSlug } from "./validate-content-type-slug"
 import { validateIdPrefixes } from "./validate-id-prefixes"
-import {
-  DEFAULT_MAX_DEPTH,
-  RESERVED_TRANSLATION_NS,
-} from "./constants/translation-namespaces"
+import { RESERVED_TRANSLATION_NS } from "./constants/translation-namespaces"
 import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/constants/link-policy"
 import type { Config } from "../config/types/config"
+import { DEFAULT_MAX_DEPTH } from "./constants/max-depth"
+import type { Registry } from "./types/registry"
 
 /**
  * Checks how deep a document's areas can nest: a positive whole number.

@@ -11,11 +11,11 @@ import { buildStoreReadFields } from "../../../lib/document/build-store-read-fie
 import { buildStoreSelection } from "../../../lib/document/build-store-selection"
 import { formatEntityName } from "../../../lib/model/format-entity-name"
 import { listDocumentBlocks } from "../../../lib/document/list-document-blocks"
-import type { DocumentAreaRow } from "../../../lib/document/types/document-shape"
 import { LOG_PREFIX } from "../../../shared/message/constants/log-prefix"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
 import type { CmsDocument, CmsDocumentStatus } from "./list-cms-documents"
+import type { DocumentAreaRow } from "../../../lib/document/types/document-areas"
 
 type Logger = { warn: (message: string) => void }
 

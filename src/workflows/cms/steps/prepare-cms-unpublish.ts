@@ -1,8 +1,8 @@
 import { MedusaError } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import type { DocumentWrite } from "../../../lib/document/types/document-shape"
 import { getCollection } from "../../../lib/registry/get-collection"
 import type { CmsDocument } from "./list-cms-documents"
+import type { DocumentWrite } from "../../../lib/document/types/document-write"
 
 export type PrepareCmsUnpublishInput = {
   /** The collection's slug. */

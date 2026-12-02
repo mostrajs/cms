@@ -1,6 +1,6 @@
 import { buildConfigError } from "../config/build-config-error"
 import type { ModelColumn } from "../model/types/model-description"
-import type { MultipleValuesFieldConfig } from "./types/field"
+import type { MultipleValuesFieldConfig } from "./types/field-config"
 
 /** What a field holding one value or several holds, as its messages name it. */
 type HeldValues = {

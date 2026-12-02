@@ -2,8 +2,8 @@ import { z } from "@medusajs/framework/zod"
 import { buildTestConfig } from "../../__tests__/fixtures"
 import { prepareRegistry } from "../../registry/prepare-registry"
 import { findDocumentErrors } from "../find-document-errors"
-import type { DocumentSchemaOptions } from "../types/document-shape"
 import type { Config } from "../../config/types/config"
+import type { DocumentSchemaOptions } from "../build-document-schema"
 
 /** A callout's body: a rich text document of one paragraph. */
 const STIR = {

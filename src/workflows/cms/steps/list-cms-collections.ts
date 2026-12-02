@@ -7,8 +7,8 @@ import type {
   RegistryCollection,
 } from "../../../lib/collection/types/collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
-import type { Registry } from "../../../lib/registry/types/route"
 import type { ClientText } from "../../../lib/config/types/text"
+import type { Registry } from "../../../lib/registry/types/registry"
 
 /**
  * A collection as the list answers it, with its number of documents. Its texts are `ClientText` as the

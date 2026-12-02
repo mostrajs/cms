@@ -1,11 +1,9 @@
 import { buildReadDocument } from "../../../lib/document/build-read-document"
 import { mapDocumentBlocks } from "../../../lib/document/map-document-blocks"
-import type {
-  MediaRead,
-  ReadPlacement,
-} from "../../../lib/document/types/document-shape"
 import type { CmsDocument } from "../steps/list-cms-documents"
 import type { CmsVersionRecord } from "../steps/list-cms-versions"
+import type { ReadPlacement } from "../../../lib/document/types/read-placement"
+import type { MediaRead } from "../../../lib/document/types/media-read"
 
 /** A document's row as the Admin reads it, with whether a draft waits to be published. */
 export type AdminDocument = CmsDocument & {

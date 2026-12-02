@@ -1,7 +1,3 @@
-import type { RegistryCollection } from "../../collection/types/collection"
-import type { RegistryMedia } from "../../media/types/media"
-import type { RegistryAreaModel } from "../../area/types/area"
-import type { RegistryBlock } from "../../block/types/block"
 import type { ClientText } from "../../config/types/text"
 import type { CmsTableConfig } from "../../config/types/table"
 import type { CmsRoute, CmsRouteEntryConfig } from "../../config/types/route"
@@ -33,23 +29,6 @@ export type RegistryRoute<TText = ClientText> = {
   parent?: string
   /** The slugs of the routes under this one, in order. */
   children: string[]
-}
-
-export type Registry = {
-  /** The module whose service holds every registered model. */
-  module: string
-  /** The model that ties documents to their blocks; none for a config without areas or blocks. */
-  area?: RegistryAreaModel
-  collections: Record<string, RegistryCollection>
-  /** The Admin's pages, in the tree's order: each route before its children. */
-  routes: RegistryRoute[]
-  blocks: Record<string, RegistryBlock>
-  /** How many levels of areas a document can nest: its own areas are level 1. */
-  maxDepth: number
-  /** The media provider; none for a config without media fields. */
-  media?: RegistryMedia
-  /** The i18next namespace whose keys the config's Admin texts are; none when they are plain text. */
-  translationNs?: string
 }
 
 /** A route of the tree, with the slug of the route whose page its own sits under. */

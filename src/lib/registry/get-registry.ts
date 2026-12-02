@@ -7,7 +7,7 @@ import { CMS_MODULE } from "../../modules/cms"
 import type CmsModuleService from "../../modules/cms/service"
 import { LOG_PREFIX } from "../../shared/message/constants/log-prefix"
 import { prepareRegistry } from "./prepare-registry"
-import type { Registry } from "./types/route"
+import type { Registry } from "./types/registry"
 
 let resolved: { registry: Registry } | { error: Error } | undefined
 

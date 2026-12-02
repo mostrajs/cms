@@ -1,7 +1,6 @@
 import type { IEventBusModuleService, Message } from "@medusajs/framework/types"
 import { Modules } from "@medusajs/framework/utils"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
-import { DocumentEvents } from "../../../../src/lib/document/constants/tree-columns"
 import { createCmsDocumentWorkflow } from "../../../../src/workflows/cms/workflows/create-cms-document"
 import { deleteCmsDocumentWorkflow } from "../../../../src/workflows/cms/workflows/delete-cms-document"
 import { discardCmsDocumentDraftWorkflow } from "../../../../src/workflows/cms/workflows/discard-cms-document-draft"
@@ -9,6 +8,7 @@ import { publishCmsDocumentWorkflow } from "../../../../src/workflows/cms/workfl
 import { restoreCmsDocumentVersionWorkflow } from "../../../../src/workflows/cms/workflows/restore-cms-document-version"
 import { unpublishCmsDocumentWorkflow } from "../../../../src/workflows/cms/workflows/unpublish-cms-document"
 import { updateCmsDocumentWorkflow } from "../../../../src/workflows/cms/workflows/update-cms-document"
+import { DocumentEvents } from "../../../../src/lib/document/constants/document-events"
 
 jest.setTimeout(60 * 1000)
 

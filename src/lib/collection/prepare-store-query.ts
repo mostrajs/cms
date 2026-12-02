@@ -8,12 +8,24 @@ import type { RegistryArea } from "../area/types/area"
 import { buildConfigError } from "../config/build-config-error"
 import type { RegistryField } from "../field/types/field"
 import { listPublicFields } from "../field/list-public-fields"
-import type { StoreQuery, StoreQueryInput } from "./types/collection"
-import {
-  STORE_PAGE_SIZE,
-  STORE_PAGE_SIZE_MAX,
-} from "./constants/document-columns"
 import type { CollectionStoreConfig } from "../config/types/collection"
+import { STORE_PAGE_SIZE, STORE_PAGE_SIZE_MAX } from "./constants/store-query"
+import type { StoreQuery } from "./types/store-query"
+import type { RegistryBlock } from "../block/types/block"
+
+/** What `prepareStoreQuery` reads of a collection and the registry. */
+export type StoreQueryInput = {
+  /** The collection's fields, each with whether the store leaves it out. */
+  fields: RegistryField[]
+  /** The collection's columns the store answers, from `listStoreColumns`. */
+  columns: string[]
+  /** The collection's areas, with the block types each allows. */
+  areas: RegistryArea[]
+  /** The registry's block types, by slug, with their fields and areas. */
+  blocks: Record<string, Pick<RegistryBlock, "slug" | "fields" | "areas">>
+  /** How many levels of areas a document nests: its own areas are level 1. */
+  maxDepth: number
+}
 
 /**
  * Lists the paths a client may select under some areas, as Medusa's `AllowedFieldFilter` matches them:

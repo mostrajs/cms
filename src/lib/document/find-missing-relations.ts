@@ -1,5 +1,5 @@
 import type { AnyField } from "../field/types/field"
-import type { DocumentError } from "./types/document-shape"
+import type { DocumentError } from "./types/document-errors"
 
 /**
  * Finds each relationship field whose id names no live document of its target, at the field's path.

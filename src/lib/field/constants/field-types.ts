@@ -22,14 +22,5 @@ export const FIELD_TYPES: Record<
   relationship: { kind: "relationship", dataTypes: ["text"] },
 }
 
-/** The MIME types a media field's picker takes when its config names none: JPG, PNG and WebP. */
-export const DEFAULT_MEDIA_MIME_TYPES = [
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-]
-
-export const TIMESTAMP_COLUMNS = ["created_at", "updated_at", "deleted_at"]
-
 /** The field types that hold free text and take a recommended length and a placeholder source. */
 export const TEXT_TYPES = ["text", "textarea"]

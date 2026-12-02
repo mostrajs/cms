@@ -301,6 +301,58 @@ with their imports renamed.
 **Exit gate of 1b:** the gate passes, and the host's config typechecks against the plugin after
 `yalc publish`.
 
+### Sub-phase 1c - The rest of `lib/`
+
+1. **P1c.1 - The renames**
+   - **Outcome:** each of the 19 files moves with `git mv` to the file of its largest subject, with only
+     the import paths that keep the build working, in a commit of its own.
+     - `area/`: `constants/area-columns.ts`, `types/area.ts`
+     - `block/`: `constants/block-columns.ts`, `types/block.ts`
+     - `collection/`: `constants/document-columns.ts`, `types/collection.ts`
+     - `document/`: `constants/tree-columns.ts`, `types/document-shape.ts`
+     - `field/`: `constants/field-types.ts`, `types/field.ts`
+     - `layout/`: `constants/container-children.ts`, `types/layout-container.ts`
+     - `media-provider/`: `constants/media-stores.ts`, `types/media.ts`
+     - `media/`: `constants/provider-methods.ts`, `types/media.ts`
+     - `model/`: `types/model-description.ts`
+     - `registry/`: `constants/translation-namespaces.ts`, `types/route.ts`
+   - **Areas:** `src/lib/`, the files that import these, `integration-tests/`.
+   - **Verification:** `git status --short` shows `R`, not `RM`. The gate passes.
+2. **P1c.2 - The subjects, the contracts and the root**
+   - **Outcome:** each file holds one subject, as Proposed Solution and Settled place them.
+     - **`area/`:** `constants/config-path.ts` takes `PATH`, which `prepare-area-model.ts` imports in
+       place of its own copy. `types/area-model.ts` takes `RegistryAreaModel` and `RegistryAreaLink`.
+     - **`collection/`:** `constants/table.ts` takes `PAGE_SIZE_MAX`, `NON_SCALAR_TYPES`, `EDIT_MODES`
+       and `ACTION_TYPES`. `constants/table-filters.ts` takes `FILTER_FIELD_TYPES`, `TABLE_PARAMS` and
+       `ADMIN_FILTER_KINDS`. `constants/store-query.ts` takes the two `STORE_PAGE_SIZE` constants.
+       `types/store-query.ts` takes `StoreRouteQuery` and `StoreQuery`. `StoreQueryInput` moves into
+       `prepare-store-query.ts`. `RegistryCollectionPlace` is no longer exported.
+     - **`document/`:** `constants/document-events.ts`, `constants/document-schema.ts` and
+       `constants/stale-version.ts` take `DocumentEvents`, `REQUIRED_MESSAGE` and
+       `STALE_VERSION_HINT`. `ERROR_LINE` moves into `document-errors.ts`. The types go to
+       `document-errors.ts`, `document-schema.ts`, `document-areas.ts`, `document-write.ts`,
+       `read-placement.ts`, `store-selection.ts`, `media-read.ts` and `document-events.ts` in
+       `types/`. `DocumentSchemaOptions` moves into `build-document-schema.ts`, and
+       `DocumentSubmission` into `prepare-document-write.ts`.
+     - **`field/`:** `constants/media-field.ts` and `constants/timestamp-columns.ts` take their
+       constants. `types/field-config.ts`, `types/field-schemas.ts`, `types/field-defaults.ts` and
+       `types/prepared-fields.ts` take theirs. `RegistryLayoutSection` moves to
+       `layout/types/layout-section.ts`.
+     - **`layout/`:** `constants/own-input-kinds.ts` takes `OWN_INPUT_KINDS`.
+     - **`media-provider/`:** `constants/file-size.ts` takes `DEFAULT_MAX_FILE_SIZE`.
+       `types/media-list.ts` takes `CmsMediaListQuery` and `CmsMediaList`. `FileMediaProviderOptions`
+       moves into `file-media-provider.ts`.
+     - **`media/`:** `constants/config-path.ts` takes `PATH`.
+     - **`registry/`:** `constants/max-depth.ts`, `constants/content-type-slug.ts` and
+       `constants/route-entry-keys.ts` take `DEFAULT_MAX_DEPTH`, `SNAKE_CASE` and `LIST_KEYS`.
+       `types/registry.ts` takes `Registry`.
+     - **The root:** `src/lib/index.ts` exports from the new paths, with named exports in place of
+       `export type * from "./media-provider/types"`.
+   - **Areas:** `src/lib/`, their importers in `src/` and `integration-tests/`.
+   - **Verification:** the gate passes. The names the package root exports are the same as after 1b.
+
+**Exit gate of 1c:** the gate passes, and the host starts and serves its pages after `yalc publish`.
+
 ## Short Tracker
 
 - `in_progress` - **1a, `shared/`** (user, 2026-12-02). P1a.1 and P1a.2 are built. The renames are
@@ -314,4 +366,9 @@ with their imports renamed.
   cycle. The package root loses only `ConfigValue` and `DefaultsValue`. `AGENTS.md` points at the
   folder and lets the contract change until a project depends on a published version. The gate passes,
   with 1295 unit tests. Next: the exit gate, the host's config typechecking after `yalc publish`.
-- `pending` - 1c and 1d, then Phases 2 and 3, each written into steps when it is next.
+- `in_progress` - **1c, the rest of `lib/`** (user, 2026-12-02). P1c.1 and P1c.2 are built. The 19
+  renames are in a commit of their own. `src/lib/` holds no `types.ts` or `constants.ts`, the contracts
+  of Settled sit in their units, and `prepare-area-model.ts` imports `PATH` in place of its own copy.
+  The package root exports the same names as after 1b. The gate passes, with 1295 unit tests. Next: the
+  exit gate, the host starting and serving its pages after `yalc publish`.
+- `pending` - 1d, then Phases 2 and 3, each written into steps when it is next.

@@ -1,7 +1,7 @@
 import type { RegistryBlock } from "../block/types/block"
 import type { RegistryCollection } from "../collection/types/collection"
-import type { Registry } from "../registry/types/route"
 import type { DocumentShape } from "./types/document-shape"
+import type { Registry } from "../registry/types/registry"
 
 /**
  * Tells where a collection's documents hold their blocks, as the server knows it: the collection's

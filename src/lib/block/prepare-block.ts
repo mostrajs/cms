@@ -2,7 +2,6 @@ import { prepareAreas } from "../area/prepare-areas"
 import { buildConfigError } from "../config/build-config-error"
 import { prepareLabels } from "../config/prepare-labels"
 import { prepareFields } from "../field/prepare-fields"
-import type { FieldDefaults } from "../field/types/field"
 import { validateColumnTypes } from "../model/validate-column-types"
 import { validateDmlModel } from "../model/validate-dml-model"
 import { describeModel } from "../model/describe-model"
@@ -13,6 +12,7 @@ import { validateBlockFields } from "./validate-block-fields"
 import { validateBlockRelation } from "./validate-block-relation"
 import { BLOCK_COLUMNS, BLOCK_COLUMN_TYPES } from "./constants/block-columns"
 import type { BlockConfig } from "../config/types/block"
+import type { FieldDefaults } from "../field/types/field-defaults"
 
 /**
  * Checks that a block does not declare its areas under `repeaters`, their earlier key, which a JS

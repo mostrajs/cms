@@ -1,11 +1,6 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
-import type {
-  CmsMedia,
-  CmsMediaList,
-  CmsMediaListQuery,
-  CmsMediaUpload,
-  CmsMediaStore,
-} from "./types/media"
+import type { CmsMedia, CmsMediaUpload, CmsMediaStore } from "./types/media"
+import type { CmsMediaList, CmsMediaListQuery } from "./types/media-list"
 
 /**
  * The base of every media provider: how the CMS reaches the source its media records come from. The

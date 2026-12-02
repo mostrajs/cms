@@ -1,9 +1,9 @@
+import type { DocumentBlock } from "./types/document-areas"
 import type {
-  DocumentBlock,
   StoreAreaSelection,
   StoreBlockSelection,
   StoreSelection,
-} from "./types/document-shape"
+} from "./types/store-selection"
 
 /**
  * Copies the given keys a row holds.
