@@ -1184,14 +1184,14 @@ defaults. The toolbar offers each, a save checks each, and the plugin's renderer
   arrow keys across the toolbar (`useLexicalRovingTabIndexRef`), shortcuts in the buttons' hints, and a
   button removing the formatting a field refuses. Until then a pasted document may need cleaning by
   hand (Risks).
-- `pending` - **Phase 2, the store**: the document as an object in the store read is built, with
+- `done` - **Phase 2, the store** (exit gate, user, 2026-12-02): the document as an object in the store read is built, with
   `sub-collections-and-documents` 1h - the store answers each `richtext` field as its document
   (`build-store-document.unit.spec.ts`, checked 2026-11-21). The renderers came with
   [sub-storefront-rendering](./ended/2026-11-29-sub-storefront-rendering.md), released in 0.1.3. Left:
-  the exit gate, a storefront rendering a page's rich text.
+  nothing; the user's walkthrough: a storefront renders a page's rich text.
 - `in_progress` - **Phase 3, the editor's next additions** (user, 2026-11-29). Its open questions are
-  answered (user, 2026-12-01, Settled). 3c is built to P3c.5 (user, 2026-12-01), whose changeset is
-  written. Next: the user's walkthrough of P3c.5 in the host.
+  answered (user, 2026-12-01, Settled). 3c is done: P3c.5's walkthrough in the host passes (user,
+  2026-12-02), released in 0.2.0. Next: 3b and 3d.
   `sub-storefront-rendering` 1c, which 3c and 3d need, is released. 3e to 3g stay deferred.
 - `done` - 3c / P3c.1 to P3c.4 (2026-12-01). The five features carry `textFormat`, typed by
   `RichTextTextFormatByKey`. They are in the defaults and exported from the package root and
@@ -1208,11 +1208,11 @@ defaults. The toolbar offers each, a save checks each, and the plugin's renderer
   class, as the dashboard holds no `font-semibold` or `italic`: `strong` and `em` draw them. The
   changeset stays a `patch`, and the README's `Upgrading` section is removed, as the changelog
   carries what changes (user, 2026-12-02).
-- `in_progress` - **4a, the rich text entry** (user, 2026-12-02). P4a.1 to P4a.4 are built: the
+- `done` - **4a, the rich text entry** (user, 2026-12-02). P4a.1 to P4a.4 are built: the
   renames in a commit of their own, the new names, `constants.ts`, the check in `validate/`, the entry
   `./shared/rich-text` with a `minor` changeset, and the six tests the review found missing. The gate
-  passes, with 1295 unit tests. Next: the exit gate, the host's storefront rendering rich text through
-  the new entry after `yalc publish`.
+  passes, with 1295 unit tests. Exit gate (user, 2026-12-02): the host's storefront renders rich text
+  through the new entry. Released in 0.2.0.
 - `done` - review of the rich text domain (2026-12-02), its findings fixed (user, 2026-12-02).
   - Lexical draws bold with italic as `strong` alone, so italic takes the class `cms-rich-text-italic`.
   - The dashboard holds no `list-disc`, `list-decimal` or `last:mb-0`, so the lists and the last
