@@ -95,7 +95,7 @@ rules are in [CODE_REVIEW.md](CODE_REVIEW.md).
   files.
 - **MUST add an Admin text in English and Polish at once.** A key goes to `en.json` and `pl.json` of its
   namespace in the same change - `src/admin/i18n/json/` for the Content screens, read through
-  `useCmsTranslation`, and `src/admin/components/manager-form-fields/i18n/json/` for the form toolkit and
+  `useAdminTranslation`, and `src/admin/components/manager-form-fields/i18n/json/` for the form toolkit and
   media, read through `useManagerFormFieldsTranslation`; a count gets every Polish plural form. The
   translations' unit test fails on a key one language lacks.
 - **MUST use in the Admin only Tailwind classes the dashboard or `@medusajs/ui` already use.** A project's
