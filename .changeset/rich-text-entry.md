@@ -5,7 +5,7 @@
 Rich text has an entry of its own, `@mostrajs/cms/shared/rich-text`, with shorter names, and `@mostrajs/cms/shared` keeps the sanitizers and the slug.
 
 **Behaviour changes - read before upgrading**
-- This is a breaking change. Import rich text from `@mostrajs/cms/shared/rich-text`, and rename what you use:
+- Import rich text from `@mostrajs/cms/shared/rich-text`, and rename what you use:
 
   | Before, from `@mostrajs/cms/shared` | Now, from `@mostrajs/cms/shared/rich-text` |
   |---|---|
