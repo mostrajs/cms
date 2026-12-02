@@ -1143,9 +1143,10 @@ defaults. The toolbar offers each, a save checks each, and the plugin's renderer
 
 4. **P3b.4 - Pasted Markdown**
    - **Outcome:** `richtext-editor/extensions/markdown-paste-extension.ts` handles `PASTE_COMMAND` when
-     the clipboard holds plain text and no HTML: `$generateNodesFromMarkdownString` builds the nodes with
-     the field's transformers, and the selection takes them. A paste with HTML keeps Lexical's own
-     handling, which 1e filters. `buildFieldEditorExtension` adds it, and `docs/fields.md` and the
+     the clipboard's plain text holds Markdown: `$generateNodesFromMarkdownString` builds the nodes with
+     the field's transformers, and the selection takes them. Beside HTML, which a browser or an editor
+     copies with the text, only a line a block shortcut starts or a paired mark counts, so a copied page
+     keeps Lexical's own handling, which 1e filters (user, 2026-12-02). `buildFieldEditorExtension` adds it, and `docs/fields.md` and the
      changeset say a paste of Markdown is turned too.
    - **Areas:** `richtext-editor/extensions/`, `docs/fields.md`, `.changeset/`.
    - **Verification:** the gate passes. A unit test on a headless editor pastes `## Title` and a
@@ -1288,14 +1289,22 @@ move a paragraph and a list item; a disabled field shows no handle.
   nothing; the user's walkthrough: a storefront renders a page's rich text.
 - `in_progress` - **Phase 3, the editor's next additions** (user, 2026-11-29). Its open questions are
   answered (user, 2026-12-01, Settled). 3c is done: P3c.5's walkthrough in the host passes (user,
-  2026-12-02), released in 0.2.0. 3b is built to P3b.3 (user, 2026-12-02). Next: the exit gate of
-  3b, the user's walkthrough in the host; then 3d.
+  2026-12-02), released in 0.2.0. 3b is built to P3b.4 (user, 2026-12-02). Next: the exit gate of
+  3b, the user's walkthrough in the host; then 3h, then 3d.
 - `done` - 3b / P3b.1 to P3b.3 (2026-12-02). `@lexical/markdown` 0.53.0 is in `dependencies`, added by
   the user. `listMarkdownTransformers` lists the shortcuts of a field's features, with a heading
   transformer of the plugin's own that refuses a level the field does not offer, and no `LINK`.
   `MarkdownShortcutsExtension` registers them in every field's editor. `docs/fields.md` has "Markdown
   shortcuts", and a `patch` changeset names them. The gate passes, with 1303 unit tests, among them a
   headless editor typing `## `, `# `, `> ` and `- `.
+- `done` - 3b / P3b.4 (2026-12-02). `MarkdownPasteExtension` takes a paste whose plain text holds
+  Markdown and inserts the nodes `$generateNodesFromMarkdownString` builds with the field's
+  transformers. The user's walkthrough found `## Siemka` pasted as text, as nearly every source puts
+  HTML on the clipboard beside the text: Markdown in the text now wins over HTML when a line starts a
+  block shortcut or the text holds `**`, `__`, `~~` or a backtick. Without HTML, several lines or a
+  single `*` or `_` count too. A copied page, a copy from a Lexical editor, and a single line without
+  Markdown, such as a URL pasted over a selection, stay Lexical's. `docs/fields.md` and the changeset
+  name the paste. Five unit tests on a headless editor.
   `sub-storefront-rendering` 1c, which 3c and 3d need, is released. 3e to 3g stay deferred.
 - `done` - 3c / P3c.1 to P3c.4 (2026-12-01). The five features carry `textFormat`, typed by
   `RichTextTextFormatByKey`. They are in the defaults and exported from the package root and
