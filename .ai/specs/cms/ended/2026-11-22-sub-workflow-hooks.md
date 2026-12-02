@@ -1,12 +1,12 @@
 # Workflow Hooks
 
 **Date:** 2026-11-22
-**Status:** active
+**Status:** done
 **Area:** backend
-**Related:** [main-spec](./2026-11-04-main-spec.md), [sub-relations](./2026-11-22-sub-relations.md),
-[sub-singletons](./ended/2026-11-18-sub-singletons.md)
+**Related:** [main-spec](../2026-11-04-main-spec.md), [sub-relations](../2026-11-22-sub-relations.md),
+[sub-singletons](./2026-11-18-sub-singletons.md)
 
-> Folder: `.ai/specs/cms/`
+> Folder: `.ai/specs/cms/ended/`
 > Filename: `2026-11-22-sub-workflow-hooks.md`
 
 ## TLDR
@@ -201,3 +201,4 @@ test; `sub-singletons`' Phase 3 walkthrough refuses a delete through the host's 
 - `done` - Phase 1 exit gate (2026-11-22): the user's walkthrough of `sub-singletons`' Phase 3, the
   host's handler in `src/workflows/hooks/validate-cms-documents.ts` refusing an unpublish and a delete of a
   homepage page through `list-cms-references`, another page passing.
+- `done` - closed (user, 2026-12-02): Phase 1 and its exit gate are done, and no later phase is planned.

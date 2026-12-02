@@ -1377,7 +1377,7 @@ Phase 1, as a singleton requires `drafts: false`. **5a, 5c and 5d** moved to
 another collection, the check that an id is a live document of the target, and the read of what
 references a document - comes before `sub-singletons`' Phase 3; the refusal of an unpublish or a delete
 of a referenced document is the host's, through a hook of
-[sub-workflow-hooks](./2026-11-22-sub-workflow-hooks.md), and the plugin's picker waits for
+[sub-workflow-hooks](./ended/2026-11-22-sub-workflow-hooks.md), and the plugin's picker waits for
 `sub-admin-building-blocks`.
 
 The read of references, `list-cms-references` (user, 2026-11-18), is specified in `sub-relations`, P1b.2.
@@ -2823,7 +2823,7 @@ decisions and what broke a contract. Compacted on 2026-11-12 (user).
   `sub-singletons` (its Phase 1b). P5b.1 committed in `591881f`, P5b.2 to P5b.6 in `2c9f806`. The
   relation slice of 5a and 5c follows before `sub-singletons`' Phase 3 (moved to `sub-relations`, its
   Phase 1, 2026-11-22).
-- `pending` - P5b.6's walkthrough, in the host's first collection without drafts: the page settings of
+- `done` - P5b.6's walkthrough (user, 2026-12-02), in the host's first collection without drafts: the page settings of
   `sub-singletons`, its Phase 1b.
 - `pending`, decided 2026-11-18 (user) for 2a and 2b - the Store API's config: a collection's
   `store?: false | { list?, retrieve? }`, parts of Medusa's `QueryConfig`; a field's
@@ -2831,9 +2831,9 @@ decisions and what broke a contract. Compacted on 2026-11-12 (user).
   derived from the fields, never configured (main spec D20).
 - `done` - 5a, 5c and 5d moved to `sub-relations` (2026-11-22, user), the relation slice after two reviews
   here.
-- `pending` - **next**: P1h.5 and P2a.3, the user's walkthroughs of the store reads in the host (steps
+- `done` - P1h.5 and P2a.3, the user's walkthroughs of the store reads in the host (user, 2026-12-02; steps
   of 1h and 2a written 2026-11-17, the query moved to Medusa's `validateAndTransformQuery` and access
-  the project's the same day); then 1i, the proof and the README. Not started (2026-11-21): 2c, 3b, 3c and
+  the project's the same day). **Next**: 1i, the proof and the README. Not started (2026-11-21): 2c, 3b, 3c and
   Phase 6; 5a, 5c and 5d moved to `sub-relations`. Reviewed 2026-11-18 (`codee-spec-review-medusa`,
   a self-review, not independent): store workflows cached by default and exported, tests of steps and
   workflows added, middlewares tested through their routes only, a project's middleware tested in the

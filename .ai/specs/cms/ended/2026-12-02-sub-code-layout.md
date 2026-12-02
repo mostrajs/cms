@@ -1,14 +1,14 @@
 # Code Layout
 
 **Date:** 2026-12-02
-**Status:** in_progress
+**Status:** done
 **Area:** backend | admin | shared
-**Related:** [main-spec](./2026-11-04-main-spec.md),
-[sub-rich-text](./2026-11-17-sub-rich-text.md),
-[sub-lib-structure-review](./ended/2026-11-21-sub-lib-structure-review.md),
-[sub-skill-code-conventions](./ended/2026-11-21-sub-skill-code-conventions.md)
+**Related:** [main-spec](../2026-11-04-main-spec.md),
+[sub-rich-text](../2026-11-17-sub-rich-text.md),
+[sub-lib-structure-review](./2026-11-21-sub-lib-structure-review.md),
+[sub-skill-code-conventions](./2026-11-21-sub-skill-code-conventions.md)
 
-> Folder: `.ai/specs/cms/`
+> Folder: `.ai/specs/cms/ended/`
 > Filename: `2026-12-02-sub-code-layout.md`
 
 ## TLDR
@@ -64,7 +64,7 @@ User, 2026-12-02:
 - **`AGENTS.md`, "Plugin Contract",** points at `src/lib/config/types/`. The contract changes freely
   until a project depends on a published version, not until the first release to npm.
 
-The split replaces the Settled rule of [sub-rich-text](./2026-11-17-sub-rich-text.md) (2026-12-02) that
+The split replaces the Settled rule of [sub-rich-text](../2026-11-17-sub-rich-text.md) (2026-12-02) that
 put a folder's shared constants in `constants.ts`.
 
 ## Problem
@@ -200,7 +200,7 @@ with their imports renamed.
 ## Dependencies
 
 - codee-skills `c178a33` and `7f38fe6`, installed in the plugin (2026-12-02).
-- 4a of [sub-rich-text](./2026-11-17-sub-rich-text.md), built on the same branch, whose
+- 4a of [sub-rich-text](../2026-11-17-sub-rich-text.md), built on the same branch, whose
   `constants.ts` and `types.ts` this sub-spec splits.
 
 ## Acceptance Criteria
@@ -484,29 +484,29 @@ alone. What keeps `Cms`:
 
 ## Short Tracker
 
-- `in_progress` - **1a, `shared/`** (user, 2026-12-02). P1a.1 and P1a.2 are built. The renames are
+- `done` - **1a, `shared/`** (user, 2026-12-02). P1a.1 and P1a.2 are built. The renames are
   in a commit of their own. `src/shared/` holds no `types.ts` or `constants.ts`, and its three entries
   lose only `RichTextTextFormat` and `ResolvedRichTextFeatureOf`. The gate passes, with 1295 unit tests.
   Beyond the steps: `eslint.config.ts` no longer lists `types` among the server folders, as a domain's
   `types/` shares the name of `src/types/`, which holds only `multer.d.ts`. Next: the exit gate, the
   host's storefront rendering rich text through `./shared/rich-text` after `yalc publish`.
-- `in_progress` - **1b, `lib/config`** (user, 2026-12-02). P1b.1 and P1b.2 are built. The rename to
+- `done` - **1b, `lib/config`** (user, 2026-12-02). P1b.1 and P1b.2 are built. The rename to
   `types/field.ts` is in a commit of its own, and `lib/config/types/` holds the 13 subject files with no
   cycle. The package root loses only `ConfigValue` and `DefaultsValue`. `AGENTS.md` points at the
   folder and lets the contract change until a project depends on a published version. The gate passes,
   with 1295 unit tests. Next: the exit gate, the host's config typechecking after `yalc publish`.
-- `in_progress` - **1c, the rest of `lib/`** (user, 2026-12-02). P1c.1 and P1c.2 are built. The 19
+- `done` - **1c, the rest of `lib/`** (user, 2026-12-02). P1c.1 and P1c.2 are built. The 19
   renames are in a commit of their own. `src/lib/` holds no `types.ts` or `constants.ts`, the contracts
   of Settled sit in their units, and `prepare-area-model.ts` imports `PATH` in place of its own copy.
   The package root exports the same names as after 1b. The gate passes, with 1295 unit tests. Next: the
   exit gate, the host starting and serving its pages after `yalc publish`.
-- `in_progress` - **1d, `admin/` and `admin-extensions/`** (user, 2026-12-02). P1d.1 and P1d.2 are
+- `done` - **1d, `admin/` and `admin-extensions/`** (user, 2026-12-02). P1d.1 and P1d.2 are
   built. The 16 renames are in a commit of their own. Only `document-fields/values/types.ts` is left,
   for Phase 2. `./admin-extensions` loses only `CmsDocumentSource`. The lesson and three lines of active
   specs point at the new paths, the changeset names the removed exports, and `docs/` names none of
   them. The gate passes, with 1295 unit tests. Next: the exit gates of 1a to 1d in the host after
   `yalc publish`.
-- `in_progress` - **Phase 2** (user, 2026-12-02). P2.1 to P2.3 are built. The component moves are in a
+- `done` - **Phase 2** (user, 2026-12-02). P2.1 to P2.3 are built. The component moves are in a
   commit of their own, with the layout's file removed there and mounted again in P2.2, so its history
   follows the component. `document-form-layout/` and `document-field-value/` hold their parts in
   folders with an `index.ts`, `singleton-page/` is gone, and `layouts/cms-two-column-layout.tsx` mounts
@@ -514,7 +514,7 @@ alone. What keeps `Cms`:
   `CmsVersionChangeType` in `src/modules/cms/types/`. `./workflows` exports the same names, the
   `Admin*` types staying private. No `types.ts` or `constants.ts` is left in `src/`. The gate passes,
   with 1295 unit tests. Next: the exit gates of Phases 1 and 2 in the host after `yalc publish`.
-- `in_progress` - **Phase 3** (user, 2026-12-02). P3.1 and P3.2 are built. The six file renames are in
+- `done` - **Phase 3** (user, 2026-12-02). P3.1 and P3.2 are built. The six file renames are in
   a commit of their own. 747 names changed in `src/`, `integration-tests/`, `docs/`, `README.md` and
   `.ai/lessons/`, after the toolkit's `OptionsHook` and `MediaStore` became `FieldOptionsHook` and
   `MediaFieldStore`. No name outside the kept groups carries `Cms`, but the integration tests' own
@@ -522,7 +522,7 @@ alone. What keeps `Cms`:
   export the names the table gives, the `minor` changeset `exports.md` states the rule, and `sync:docs` builds the 15
   pages from the plugin's checkout. The gate passes, with 1295 unit tests. `AGENTS.md` names
   `useAdminTranslation`.
-- `in_progress` - the hosts' imports (2026-12-02). The declarations reached `audo-medusa-b2b` and
+- `done` - the hosts' imports (2026-12-02). The declarations reached `audo-medusa-b2b` and
   `medusa-backend-demo` through `tsc --emitDeclarationOnly` and `yalc publish --push --no-scripts`. Only
   the names each file imports from `@mostrajs/cms` changed, 7 files in one and 5 in the other, so a
   host's own `CmsMedia` or `CmsPage` stays. Their typechecks show no error in the changed files, where
@@ -530,3 +530,5 @@ alone. What keeps `Cms`:
   `import.meta` in Audo's Admin, React's types in the demo's checkout. Their lint and Audo's CMS unit
   tests pass. The hosts' changes are not committed. Next: the exit gates of Phases 1 to 3 in the hosts,
   under the user's `yarn dev`.
+- `done` - the exit gates of Phases 1 to 3 (user, 2026-12-02): the host's walkthrough passes, and
+  0.2.0 releases the change. Closed (user, 2026-12-02).
