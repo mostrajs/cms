@@ -7,15 +7,8 @@ import type {
 import { buildConfigError } from "../config/build-config-error"
 import { prepareConfigValue } from "../config/prepare-config-value"
 import type { ConfigValue } from "../config/types/config-value"
-
-/**
- * Checks that a value is a plain object, as an action and its props are.
- *
- * @param value - The value.
- * @returns Whether it is one.
- */
-const isPlainObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value)
+import { isPlainObject } from "./is-plain-object"
+import { listLastOfEachKey } from "./list-last-of-each-key"
 
 /**
  * Resolves one action: a built-in action's key, and props that are an object when it gives any. No
@@ -81,13 +74,10 @@ const prepareRichTextActionList = (
   actions: unknown,
   path: string
 ): readonly ResolvedRichTextAction[] => {
-  const resolved = validateActionList(actions, path).map((action) =>
-    prepareRichTextAction(action, path)
-  )
-
-  return resolved.filter(
-    (action, index) =>
-      !resolved.slice(index + 1).some((later) => later.key === action.key)
+  return listLastOfEachKey(
+    validateActionList(actions, path).map((action) =>
+      prepareRichTextAction(action, path)
+    )
   )
 }
 

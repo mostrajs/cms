@@ -32,8 +32,11 @@ export type EditorItem = {
   placement: "toolbar" | "actions"
   /** The views it works in. In any other view it shows disabled. Rich text alone when left out. */
   views?: EditorView[]
-  /** Whether it works in a disabled field, as full screen does. */
-  readOnly?: boolean
+  /**
+   * Whether it works in a disabled field: in every view, as full screen does, or in the views listed,
+   * as the way back from the Markdown view does.
+   */
+  readOnly?: boolean | EditorView[]
   /**
    * Whether the item shows for the field, the selection and the view. It always shows when left out.
    *

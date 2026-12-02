@@ -9,21 +9,14 @@ import type {
 import { type LinkPolicy } from "../../shared/sanitize/types/link-policy"
 import { buildConfigError } from "../config/build-config-error"
 import { prepareConfigValue } from "../config/prepare-config-value"
+import { isPlainObject } from "./is-plain-object"
+import { listLastOfEachKey } from "./list-last-of-each-key"
 import { prepareLinkPolicy } from "./prepare-link-policy"
 import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/constants/link-policy"
 import type { ConfigValue } from "../config/types/config-value"
 
 /** Every built-in feature's key. */
 const FEATURE_KEYS = Object.keys(FEATURE_DEFINITIONS) as RichTextFeatureKey[]
-
-/**
- * Checks that a value is a plain object, as a feature and its props are.
- *
- * @param value - The value.
- * @returns Whether it is one.
- */
-const isPlainObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value)
 
 /**
  * Checks the heading feature's `enabledHeadingSizes`: a list of `h1` to `h6`.
@@ -180,13 +173,10 @@ const prepareRichTextFeatureList = (
   features: unknown,
   path: string
 ): readonly ResolvedRichTextFeature[] => {
-  const resolved = validateFeatureList(features, path).map((feature) =>
-    prepareRichTextFeature(feature, path)
-  )
-
-  return resolved.filter(
-    (feature, index) =>
-      !resolved.slice(index + 1).some((later) => later.key === feature.key)
+  return listLastOfEachKey(
+    validateFeatureList(features, path).map((feature) =>
+      prepareRichTextFeature(feature, path)
+    )
   )
 }
 

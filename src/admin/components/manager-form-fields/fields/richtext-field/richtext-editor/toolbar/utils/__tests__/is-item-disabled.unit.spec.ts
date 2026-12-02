@@ -18,6 +18,16 @@ describe("isItemDisabled", () => {
     expect(isItemDisabled({ readOnly: true }, "richText", true)).toBe(false)
   })
 
+  it("enables an item in a disabled field only in the views its readOnly lists", () => {
+    const item = {
+      views: ["richText" as const, "markdown" as const],
+      readOnly: ["markdown" as const],
+    }
+
+    expect(isItemDisabled(item, "markdown", true)).toBe(false)
+    expect(isItemDisabled(item, "richText", true)).toBe(true)
+  })
+
   it("disables a read-only item outside its views, in a disabled field too", () => {
     expect(isItemDisabled({ readOnly: true }, "markdown", true)).toBe(true)
   })

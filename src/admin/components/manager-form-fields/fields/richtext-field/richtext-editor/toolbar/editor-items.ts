@@ -65,6 +65,8 @@ export const EDITOR_ITEMS: EditorItem[] = [
     key: "markdownView",
     placement: "actions",
     views: ["richText", "markdown"],
+    // A field turned disabled with the view open still leads back to rich text.
+    readOnly: ["markdown"],
     isShown: ({ settings: { actions } }) =>
       actions.some(({ key }) => key === "markdownView"),
     Component: MarkdownViewMenuItem,
