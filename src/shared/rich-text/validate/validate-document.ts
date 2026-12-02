@@ -1,3 +1,4 @@
+import { CHILD_TYPES, DEPTH_MESSAGE, NOT_A_DOCUMENT_MESSAGE } from "./constants"
 import { MAX_DEPTH, UNREADABLE_NODE_MESSAGE } from "../constants"
 import { FEATURE_DEFINITIONS } from "../features/feature-definitions"
 import { isDocument } from "../utils/is-document"
@@ -8,29 +9,6 @@ import type { Path, ValidationContext } from "./types"
 import { validateElementAttributes } from "./validate-element-attributes"
 import { validateFeatureNodes } from "./validate-feature-nodes"
 import { validateTextNode } from "./validate-text-node"
-
-/** The message of a value that is not a document at all. */
-export const NOT_A_DOCUMENT_MESSAGE = "This value is not a rich text document"
-
-/** The message of a node deeper than a document may nest, which a renderer would drop. */
-const DEPTH_MESSAGE = `Move this element up: rich text nests at most ${MAX_DEPTH} levels`
-
-const INLINE_TYPES = ["text", "linebreak", "link", "autolink"]
-
-/**
- * Per node type, the types it may hold; a type missing here holds nothing. A type neither plain nor
- * registered by a feature is refused wherever it sits.
- */
-const CHILD_TYPES: Record<string, string[]> = {
-  root: ["paragraph", "heading", "quote", "list"],
-  paragraph: INLINE_TYPES,
-  heading: INLINE_TYPES,
-  quote: INLINE_TYPES,
-  list: ["listitem"],
-  listitem: [...INLINE_TYPES, "list"],
-  link: ["text", "linebreak"],
-  autolink: ["text", "linebreak"],
-}
 
 /**
  * Checks a node and everything it holds: a type the field's features allow, in a place its parent may

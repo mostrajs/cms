@@ -1,3 +1,4 @@
+import { PLAIN_TYPES, UNOWNED_NODE_MESSAGES } from "./constants"
 import { UNREADABLE_NODE_MESSAGE } from "../constants"
 import { FEATURE_DEFINITIONS } from "../features/feature-definitions"
 import { findFeature } from "../utils/find-feature"
@@ -7,14 +8,6 @@ import type {
   RichTextNode,
 } from "../types"
 import type { ValidationContext } from "./types"
-
-/** The node types every field takes, which no feature registers. */
-const PLAIN_TYPES = ["paragraph", "text", "linebreak"]
-
-/** Per node type features register, the message of a node of it no feature owns. */
-const UNOWNED_NODE_MESSAGES: Record<string, string> = {
-  list: "Use a bulleted or a numbered list",
-}
 
 /** Every built-in feature's definition. */
 const DEFINITIONS = Object.values(

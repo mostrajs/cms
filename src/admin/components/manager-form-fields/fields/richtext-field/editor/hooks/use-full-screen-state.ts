@@ -1,5 +1,5 @@
 import { type RefObject, useCallback, useMemo, useState } from "react"
-import type { FullScreenState } from "./use-full-screen"
+import type { FullScreenState } from "../types"
 import { useFullScreenEscape } from "./use-full-screen-escape"
 import { useFullScreenFocusLoop } from "./use-full-screen-focus-loop"
 

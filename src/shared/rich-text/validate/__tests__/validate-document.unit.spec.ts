@@ -4,7 +4,8 @@ import type {
   RichTextNode,
   RichTextSettings,
 } from "../../types"
-import { NOT_A_DOCUMENT_MESSAGE, validateDocument } from "../validate-document"
+import { NOT_A_DOCUMENT_MESSAGE } from "../constants"
+import { validateDocument } from "../validate-document"
 
 /** Every built-in feature, resolved as the registry resolves the defaults. */
 const FEATURES: ResolvedRichTextFeature[] = [

@@ -1,3 +1,4 @@
+import { VOID_TAGS } from "./constants"
 import { escapeHtml } from "../../sanitize/escape-html"
 import { buildRenderTree } from "./build-render-tree"
 import type {
@@ -6,9 +7,6 @@ import type {
   RenderNode,
   RichTextHtmlOptions,
 } from "./types"
-
-/** The elements of the format that hold no content and take no closing tag. */
-const VOID_TAGS = new Set(["br"])
 
 /**
  * Writes an element of the tree as the plugin's default HTML: its tag, its attributes escaped and

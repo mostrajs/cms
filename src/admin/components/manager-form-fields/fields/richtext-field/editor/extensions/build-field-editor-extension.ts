@@ -6,12 +6,9 @@ import { configExtension, defineExtension } from "lexical"
 import { validateUrl } from "../../../../../../../shared/sanitize/validate-url"
 import { findFeature } from "../../../../../../../shared/rich-text/utils/find-feature"
 import type { RichTextSettings } from "../../../../../../../shared/rich-text/types"
-import { EDITOR_THEME } from "../constants"
+import { EDITOR_THEME, HISTORY_MAX_DEPTH } from "../constants"
 import { throwEditorError } from "../utils/throw-editor-error"
 import { FeatureGuardExtension } from "./feature-guard-extension"
-
-/** The most undo steps a field keeps, each a whole editor state. */
-const HISTORY_MAX_DEPTH = 100
 
 /**
  * The nodes no extension below brings, registered whatever the field allows, so a stored document always

@@ -1,10 +1,8 @@
+import { FIXED_ELEMENTS, LIST_TAGS, MARKS } from "./constants"
 import { LOG_PREFIX } from "../../message/constants"
 import { isSafeLinkUrl } from "../../sanitize/is-safe-link-url"
 import { validateUrl } from "../../sanitize/validate-url"
 import { HEADINGS } from "../features/heading-feature"
-import { NUMBER_LIST_TYPE } from "../features/ordered-list-feature"
-import { FEATURE_DEFINITIONS } from "../features/feature-definitions"
-import { BULLET_LIST_TYPE } from "../features/unordered-list-feature"
 import { parseDocument } from "../utils/parse-document"
 import { MAX_DEPTH } from "../constants"
 import type { RichTextNode } from "../types"
@@ -17,65 +15,6 @@ import type {
 
 /** The depth limit as a reason to report, apart from every node type, which is text. */
 const DEPTH_REASON = Symbol("depth")
-
-/**
- * The marks of a text node's `format`, from the outside in: bold, italic, underline, strikethrough,
- * subscript or superscript, then inline code, whose `code` holds only text. The bits are the features'
- * own.
- */
-const MARKS: { key: RenderKey; bit: number; tag: string }[] = [
-  {
-    key: "bold",
-    bit: FEATURE_DEFINITIONS.bold.formatBit ?? 0,
-    tag: "strong",
-  },
-  {
-    key: "italic",
-    bit: FEATURE_DEFINITIONS.italic.formatBit ?? 0,
-    tag: "em",
-  },
-  {
-    key: "underline",
-    bit: FEATURE_DEFINITIONS.underline.formatBit ?? 0,
-    tag: "u",
-  },
-  {
-    key: "strikethrough",
-    bit: FEATURE_DEFINITIONS.strikethrough.formatBit ?? 0,
-    tag: "s",
-  },
-  {
-    key: "subscript",
-    bit: FEATURE_DEFINITIONS.subscript.formatBit ?? 0,
-    tag: "sub",
-  },
-  {
-    key: "superscript",
-    bit: FEATURE_DEFINITIONS.superscript.formatBit ?? 0,
-    tag: "sup",
-  },
-  {
-    key: "inlineCode",
-    bit: FEATURE_DEFINITIONS.inlineCode.formatBit ?? 0,
-    tag: "code",
-  },
-]
-
-/**
- * The node types whose element does not depend on the node. A `Map`, as a stored type such as
- * `constructor` must never reach an object's prototype.
- */
-const FIXED_ELEMENTS = new Map<string, { key: RenderKey; tag: string }>([
-  ["paragraph", { key: "paragraph", tag: "p" }],
-  ["quote", { key: "quote", tag: "blockquote" }],
-  ["listitem", { key: "listitem", tag: "li" }],
-])
-
-/** The element of each list type the list features own. */
-const LIST_TAGS = new Map([
-  [BULLET_LIST_TYPE, "ul"],
-  [NUMBER_LIST_TYPE, "ol"],
-])
 
 /** What one render carries down the tree. */
 type BuildContext = {

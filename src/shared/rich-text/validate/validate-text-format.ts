@@ -1,22 +1,8 @@
+import { FORMAT_NAMES } from "./constants"
 import { formatWordList } from "../../message/format-word-list"
 import { FORMAT_BITS, UNREADABLE_NODE_MESSAGE } from "../constants"
 import { pushError } from "./push-error"
 import type { Path, ValidationContext } from "./types"
-
-/** Each text format by its bit, with the word a message names it by. */
-const FORMAT_NAMES: [number, string][] = [
-  [FORMAT_BITS.bold, "bold"],
-  [FORMAT_BITS.italic, "italic"],
-  [FORMAT_BITS.strikethrough, "strikethrough"],
-  [FORMAT_BITS.underline, "underline"],
-  [FORMAT_BITS.code, "inline code"],
-  [FORMAT_BITS.subscript, "subscript"],
-  [FORMAT_BITS.superscript, "superscript"],
-  [FORMAT_BITS.highlight, "highlight"],
-  [FORMAT_BITS.lowercase, "lowercase"],
-  [FORMAT_BITS.uppercase, "uppercase"],
-  [FORMAT_BITS.capitalize, "capitalize"],
-]
 
 /** Every bit Lexical gives a format; a `format` past them holds a bit no format has. */
 const KNOWN_FORMATS = Object.values(FORMAT_BITS).reduce(
