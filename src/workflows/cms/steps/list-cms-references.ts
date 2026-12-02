@@ -2,18 +2,12 @@ import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { formatEntityName } from "../../../lib/model/format-entity-name"
 import { getRegistry } from "../../../lib/registry/get-registry"
+import type { CmsReference } from "../types/reference"
 
 export type ListCmsReferencesInput = {
   /** The slug of the collection the document belongs to. */
   collection: string
   /** The document's id. */
-  id: string
-}
-
-/** A live row pointing at a document: its collection, the relationship field, and its own id. */
-export type CmsReference = {
-  collection: string
-  field: string
   id: string
 }
 

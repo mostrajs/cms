@@ -10,16 +10,7 @@ import { buildStoreSelection } from "../../../lib/document/build-store-selection
 import { formatEntityName } from "../../../lib/model/format-entity-name"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
-
-export type CmsDocumentStatus = "draft" | "published"
-
-/** A document as a list returns it: the row's columns, without relations or areas. */
-export type CmsDocument = {
-  id: string
-  status: CmsDocumentStatus
-  updated_at: string | Date
-  [column: string]: unknown
-}
+import type { CmsDocumentStatus, CmsDocument } from "../types/document"
 
 export type ListCmsDocumentsInput = {
   /** The collection's slug. */

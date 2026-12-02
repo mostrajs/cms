@@ -394,6 +394,54 @@ with their imports renamed.
 **Exit gate of 1d:** the gate passes, and the host's Admin edits and saves a document after
 `yalc publish`.
 
+### Phase 2 - Component folders, workflows and modules
+
+Medusa reads each file of `src/admin/layouts/` as a layout and needs its default export and its
+`config` there (`@medusajs/admin-vite-plugin`, `generateLayouts`), so that folder takes no `index.ts`.
+Its file mounts the layout component, as a route's page mounts its own.
+
+1. **P2.1 - The renames**
+   - **Outcome:** each component moves with `git mv` into the folder of the component that renders it,
+     with only the import paths that keep the build working, in a commit of its own.
+     - **`common/document-form-layout/`:** `document-form-layout.tsx`, with `document-field/` holding
+       `document-field.tsx` and `checked-document-field.tsx`. `document-fields/index.ts` becomes its
+       `index.ts`.
+     - **`common/document-field-value/`:** `document-field-value.tsx`, with `text-value.tsx`,
+       `media-value.tsx` and `select-value.tsx` beside it, `combobox-value/` holding
+       `combobox-value.tsx` and `hook-option-labels.tsx`, `relationship-value/` holding
+       `relationship-value.tsx` and `relation-titles.tsx`, and `types/document-value-props.ts` from
+       `values/types.ts`.
+     - **`singleton-page/`:** `singleton-section-card.tsx` moves into `route-page/`, its one user, and
+       `hooks/use-singleton-documents.ts` into `common/hooks/`, as `route-page/` and a route's page use
+       it.
+     - **`layouts/cms-two-column-layout.tsx`** moves to `cms/two-column-layout/two-column-layout.tsx`.
+       A new `layouts/cms-two-column-layout.tsx` keeps the `config` and default-exports the component.
+   - **Areas:** `src/admin/cms/`, `src/admin/layouts/`, `src/admin/routes/`.
+   - **Verification:** `git status --short` shows `R`, not `RM`, for each moved file. The gate passes.
+2. **P2.2 - The entries of the component folders**
+   - **Outcome:** `document-form-layout/`, `document-form-layout/document-field/`,
+     `document-field-value/`, `combobox-value/`, `relationship-value/` and `two-column-layout/` each
+     have an `index.ts` that exports their component, and their users import through it.
+     `singleton-page/index.ts` is removed. The layout component is `TwoColumnLayout`, as its folder
+     already says CMS.
+   - **Areas:** `src/admin/cms/`, `src/admin/layouts/`, `src/admin/routes/`.
+   - **Verification:** the gate passes. No folder under `src/admin/cms/` holds two components without
+     a folder each.
+3. **P2.3 - The data shapes of the workflows and the module**
+   - **Outcome:** the shapes the steps and the Admin read leave the files of the steps that return
+     them for `src/workflows/cms/types/`: `document.ts` (`CmsDocument`, `CmsDocumentStatus`),
+     `version-record.ts`, `version-snapshot.ts`, `collection.ts` (`CmsCollectionOptions`,
+     `CmsCollectionWithCount`), `reference.ts`, `related-documents.ts`, `taken-values.ts`,
+     `prepared-document.ts`, `store-document.ts` and `admin-document.ts` (the four `Admin*` types of
+     `utils/build-admin-document.ts`). `CmsVersionChangeType` moves to
+     `src/modules/cms/types/version-change-type.ts`. Each step's and workflow's `*Input` and `*Output`
+     stay in its file. `src/workflows/index.ts` exports the new files.
+   - **Areas:** `src/workflows/cms/`, `src/modules/cms/`, their importers.
+   - **Verification:** the gate passes. `./workflows` exports the same names as before.
+
+**Exit gate of Phase 2:** the gate passes, and the host's Admin lists, edits and saves a document, and
+shows a singleton's sections, after `yalc publish`.
+
 ## Short Tracker
 
 - `in_progress` - **1a, `shared/`** (user, 2026-12-02). P1a.1 and P1a.2 are built. The renames are
@@ -418,4 +466,13 @@ with their imports renamed.
   specs point at the new paths, a `patch` changeset lists the removed exports, and `docs/` names none of
   them. The gate passes, with 1295 unit tests. Next: the exit gates of 1a to 1d in the host after
   `yalc publish`.
-- `pending` - Phases 2 and 3, each written into steps when it is next.
+- `in_progress` - **Phase 2** (user, 2026-12-02). P2.1 to P2.3 are built. The component moves are in a
+  commit of their own, with the layout's file removed there and mounted again in P2.2, so its history
+  follows the component. `document-form-layout/` and `document-field-value/` hold their parts in
+  folders with an `index.ts`, `singleton-page/` is gone, and `layouts/cms-two-column-layout.tsx` mounts
+  `TwoColumnLayout`. The workflows' data shapes sit in `src/workflows/cms/types/`, and
+  `CmsVersionChangeType` in `src/modules/cms/types/`. `./workflows` exports the same names, the
+  `Admin*` types staying private. No `types.ts` or `constants.ts` is left in `src/`. The gate passes,
+  with 1295 unit tests. Next: the exit gates of Phases 1 and 2 in the host after `yalc publish`.
+- `pending` - Phase 3, written into steps when it is next. Its eight clashing names need a new noun
+  each, which the user chooses.

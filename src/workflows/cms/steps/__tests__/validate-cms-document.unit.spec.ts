@@ -3,12 +3,12 @@ import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
 import { buildReadPlacement } from "../../../../lib/document/build-read-placement"
 import { prepareRegistry } from "../../../../lib/registry/prepare-registry"
 import { CMS_MODULE } from "../../../../modules/cms"
-import type { CmsTakenValues } from "../list-cms-taken-values"
 import {
   type ValidateCmsDocumentInput,
   validateCmsDocumentStep,
 } from "../validate-cms-document"
 import type { Config } from "../../../../lib/config/types/config"
+import type { CmsTakenValues } from "../../types/taken-values"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")

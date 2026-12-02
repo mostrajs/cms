@@ -1,8 +1,8 @@
 import { RouteDrawer, useRouteModal } from "@medusajs/dashboard/components"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
-import type { AdminDocument } from "../../../workflows/cms/utils/build-admin-document"
 import type { SectionCard } from "../page-sections/utils/list-section-cards"
 import { DocumentDrawerForm } from "./document-drawer-form"
+import type { AdminDocument } from "../../../workflows/cms/types/admin-document"
 
 type DocumentDrawerRouteFormProps = {
   collection: ClientCollection

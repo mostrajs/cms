@@ -3,8 +3,8 @@ import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { prepareDocumentWrite } from "../../../lib/document/prepare-document-write"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
-import type { PreparedCmsDocument } from "./prepare-cms-document-input"
 import type { DocumentWrite } from "../../../lib/document/types/document-write"
+import type { PreparedCmsDocument } from "../types/prepared-document"
 
 export type PrepareCmsWriteInput = {
   /** The collection's slug. */

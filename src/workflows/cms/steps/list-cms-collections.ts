@@ -9,13 +9,7 @@ import type {
 import { getRegistry } from "../../../lib/registry/get-registry"
 import type { ClientText } from "../../../lib/config/types/text"
 import type { Registry } from "../../../lib/registry/types/registry"
-
-/**
- * A collection as the list answers it, with its number of documents. Its texts are `ClientText` as the
- * server answers them, and strings once the Admin translated them.
- */
-export type CmsCollectionWithCount<TText = ClientText> =
-  ClientCollection<TText> & { count: number }
+import type { CmsCollectionWithCount } from "../types/collection"
 
 type ListAndCount = (
   filters: Record<string, unknown>,

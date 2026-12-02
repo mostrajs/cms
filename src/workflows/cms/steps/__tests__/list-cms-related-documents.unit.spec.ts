@@ -2,10 +2,10 @@ import { TEST_CONTENT_MODULE } from "../../../../../integration-tests/modules/te
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
-  type CmsRelatedDocuments,
   type ListCmsRelatedDocumentsInput,
   listCmsRelatedDocumentsStep,
 } from "../list-cms-related-documents"
+import type { CmsRelatedDocuments } from "../../types/related-documents"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")

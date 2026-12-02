@@ -1,7 +1,7 @@
 import { MedusaError } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import type { CmsDocument } from "./list-cms-documents"
-import type { CmsVersionRecord } from "./list-cms-versions"
+import type { CmsDocument } from "../types/document"
+import type { CmsVersionRecord } from "../types/version-record"
 
 export type PrepareCmsDiscardInput = {
   /** The document as stored. */

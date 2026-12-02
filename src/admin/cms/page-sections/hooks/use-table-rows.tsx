@@ -2,12 +2,12 @@ import { PencilSquare, Trash } from "@medusajs/icons"
 import { useCallback } from "react"
 import { useNavigate } from "react-router-dom"
 import type { ClientCollection } from "../../../../lib/collection/types/collection"
-import type { CmsDocument } from "../../../../workflows/cms/steps/list-cms-documents"
 import { useCmsTranslation } from "../../../hooks/use-cms-translation"
 import { buildCmsPath } from "../../common/utils/build-cms-path"
 import type { DocumentRowAction } from "../../document-list-table/types/document-row-action"
 import { buildTableRowPath } from "../utils/build-table-row-path"
 import { useDeleteTableDocument } from "./use-delete-table-document"
+import type { CmsDocument } from "../../../../workflows/cms/types/document"
 
 /**
  * Decides how the rows of a collection's table are edited, as its `admin.edit` says, wherever the table

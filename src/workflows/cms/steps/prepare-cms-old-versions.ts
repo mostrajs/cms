@@ -1,7 +1,7 @@
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { CMS_MODULE } from "../../../modules/cms"
 import type CmsModuleService from "../../../modules/cms/service"
-import type { CmsVersionRecord } from "./list-cms-versions"
+import type { CmsVersionRecord } from "../types/version-record"
 
 export type PrepareCmsOldVersionsInput = {
   /** A document's live versions, newest first. */

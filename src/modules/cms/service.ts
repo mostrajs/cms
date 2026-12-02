@@ -5,7 +5,8 @@ import {
   MedusaContext,
   MedusaService,
 } from "@medusajs/framework/utils"
-import { CmsVersion, type CmsVersionChangeType } from "./models"
+import { CmsVersion } from "./models"
+import type { CmsVersionChangeType } from "./types/version-change-type"
 import type { Config } from "../../lib/config/types/config"
 
 type CmsModuleOptions = {

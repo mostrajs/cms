@@ -3,8 +3,8 @@ import { Badge, Button, Container, Heading, Text, clx } from "@medusajs/ui"
 import { useState } from "react"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
-import type { CmsVersionRecord } from "../../../workflows/cms/steps/list-cms-versions"
 import { useDocumentVersions } from "../../hooks/api/documents/documents"
+import type { CmsVersionRecord } from "../../../workflows/cms/types/version-record"
 
 /** How many versions the section shows at first, and adds with each **Show more**. */
 const PAGE_SIZE = 10

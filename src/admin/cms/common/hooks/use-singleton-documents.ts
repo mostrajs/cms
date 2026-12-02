@@ -1,9 +1,9 @@
 import { useQueries } from "@tanstack/react-query"
-import type { AdminDocument } from "../../../../workflows/cms/utils/build-admin-document"
 import {
   documentListQuery,
   documentQuery,
 } from "../../../hooks/api/documents/documents"
+import type { AdminDocument } from "../../../../workflows/cms/types/admin-document"
 
 /** A singleton holds one document at most, so one row says whether it exists and which it is. */
 const SINGLETON_QUERY = { limit: 1, offset: 0 }

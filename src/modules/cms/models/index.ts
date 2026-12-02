@@ -1,1 +1,1 @@
-export { CmsVersion, type CmsVersionChangeType } from "./cms-version"
+export { CmsVersion } from "./cms-version"

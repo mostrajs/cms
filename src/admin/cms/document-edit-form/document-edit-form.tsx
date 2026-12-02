@@ -6,10 +6,6 @@ import { useForm } from "react-hook-form"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
 import { isStaleVersionMessage } from "../../../lib/document/stale-version"
-import type {
-  AdminDocument,
-  AdminLatestVersion,
-} from "../../../workflows/cms/utils/build-admin-document"
 import { MediaFieldsProvider } from "../../components/media"
 import {
   useRefreshDocument,
@@ -41,6 +37,10 @@ import { DocumentEditHeader } from "./document-edit-header"
 import { DocumentSectionCard } from "./document-section-card"
 import { StaleVersionAlert } from "./stale-version-alert"
 import type { CmsDocumentWidgetData } from "../../../admin-extensions/types/widget-data"
+import type {
+  AdminDocument,
+  AdminLatestVersion,
+} from "../../../workflows/cms/types/admin-document"
 
 type DocumentEditFormProps = {
   collection: ClientCollection

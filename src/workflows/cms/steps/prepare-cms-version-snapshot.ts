@@ -13,6 +13,7 @@ import { getRegistry } from "../../../lib/registry/get-registry"
 import { LOG_PREFIX } from "../../../shared/message/constants/log-prefix"
 import type { SubmittedBlock } from "../../../lib/document/types/document-write"
 import type { Registry } from "../../../lib/registry/types/registry"
+import type { CmsVersionSnapshot } from "../types/version-snapshot"
 
 export type PrepareCmsVersionSnapshotInput = {
   /** The collection's slug. */
@@ -29,13 +30,6 @@ export type PrepareCmsVersionSnapshotInput = {
   previous?: Record<string, unknown> | null
   /** A restored snapshot, whose keys the config no longer holds are logged as left out. */
   restored?: boolean
-}
-
-export type CmsVersionSnapshot = {
-  /** The document's editable fields and its areas, as JSON stores them. */
-  snapshot: Record<string, unknown>
-  /** The fields and areas whose value differs from `previous`. */
-  changed_fields: string[]
 }
 
 type Logger = { warn: (message: string) => void }

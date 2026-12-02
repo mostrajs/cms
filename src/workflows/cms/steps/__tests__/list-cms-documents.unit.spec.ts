@@ -2,11 +2,11 @@ import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
-  type CmsDocument,
   type ListCmsDocumentsInput,
   type ListCmsDocumentsOutput,
   listCmsDocumentsStep,
 } from "../list-cms-documents"
+import type { CmsDocument } from "../../types/document"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")

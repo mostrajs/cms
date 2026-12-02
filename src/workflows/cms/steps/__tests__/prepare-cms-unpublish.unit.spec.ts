@@ -1,11 +1,11 @@
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
 import { CMS_MODULE } from "../../../../modules/cms"
-import type { CmsDocument } from "../list-cms-documents"
 import {
   type PrepareCmsUnpublishInput,
   prepareCmsUnpublishStep,
 } from "../prepare-cms-unpublish"
 import type { DocumentWrite } from "../../../../lib/document/types/document-write"
+import type { CmsDocument } from "../../types/document"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")

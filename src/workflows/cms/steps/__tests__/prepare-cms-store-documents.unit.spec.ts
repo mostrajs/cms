@@ -4,11 +4,11 @@ import { buildReadPlacement } from "../../../../lib/document/build-read-placemen
 import { prepareRegistry } from "../../../../lib/registry/prepare-registry"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
-  type CmsStoreDocument,
   type PrepareCmsStoreDocumentsInput,
   prepareCmsStoreDocumentsStep,
 } from "../prepare-cms-store-documents"
 import type { MediaRead } from "../../../../lib/document/types/media-read"
+import type { CmsStoreDocument } from "../../types/store-document"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")

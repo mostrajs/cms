@@ -5,7 +5,6 @@ import { useMemo } from "react"
 import { useForm } from "react-hook-form"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
-import type { AdminDocument } from "../../../workflows/cms/utils/build-admin-document"
 import { MediaFieldsProvider } from "../../components/media"
 import {
   documentsQueryKeys,
@@ -29,6 +28,7 @@ import {
   buildUpdatePayload,
 } from "../document-edit-form/config"
 import type { SectionCard } from "../page-sections/utils/list-section-cards"
+import type { AdminDocument } from "../../../workflows/cms/types/admin-document"
 
 type DocumentDrawerFormProps = {
   collection: ClientCollection

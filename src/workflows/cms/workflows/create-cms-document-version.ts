@@ -3,7 +3,7 @@ import {
   transform,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
-import type { CmsVersionChangeType } from "../../../modules/cms/models"
+import type { CmsVersionChangeType } from "../../../modules/cms/types/version-change-type"
 import { createCmsVersionStep } from "../steps/create-cms-version"
 import { deleteCmsVersionsStep } from "../steps/delete-cms-versions"
 import { listCmsVersionsStep } from "../steps/list-cms-versions"

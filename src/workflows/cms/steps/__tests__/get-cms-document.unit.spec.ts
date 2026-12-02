@@ -5,9 +5,9 @@ import {
   type GetCmsDocumentInput,
   getCmsDocumentStep,
 } from "../get-cms-document"
-import type { CmsDocument } from "../list-cms-documents"
 import type { LayoutSectionConfig } from "../../../../lib/config/types/layout"
 import type { Config } from "../../../../lib/config/types/config"
+import type { CmsDocument } from "../../types/document"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")

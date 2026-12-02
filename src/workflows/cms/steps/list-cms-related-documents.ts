@@ -1,6 +1,7 @@
 import { pluralize } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { getCollection } from "../../../lib/registry/get-collection"
+import type { CmsRelatedDocuments } from "../types/related-documents"
 
 export type ListCmsRelatedDocumentsInput = {
   /** The collection's slug. */
@@ -8,9 +9,6 @@ export type ListCmsRelatedDocumentsInput = {
   /** The values to check, a body's or a version's. */
   document: Record<string, unknown>
 }
-
-/** Per relationship field holding an id, the live documents of its target among the ids it holds. */
-export type CmsRelatedDocuments = Record<string, string[]>
 
 type List = (
   filters: Record<string, unknown>,

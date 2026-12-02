@@ -2,8 +2,8 @@ import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { splitDocumentAreas } from "../../../lib/document/split-document-areas"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { findFreeValue } from "../utils/find-free-value"
-import type { CmsTakenValues } from "./list-cms-taken-values"
-import type { SubmittedBlock } from "../../../lib/document/types/document-write"
+import type { CmsTakenValues } from "../types/taken-values"
+import type { PreparedCmsDocument } from "../types/prepared-document"
 
 export type PrepareCmsDocumentInputInput = {
   /** The collection's slug. */
@@ -15,16 +15,6 @@ export type PrepareCmsDocumentInputInput = {
   taken: CmsTakenValues
   /** The document as stored, when an existing one is edited. */
   stored?: Record<string, unknown>
-}
-
-/** A document ready for validation: the editor's values and areas, and the authorship the plugin stamps. */
-export type PreparedCmsDocument = {
-  values: Record<string, unknown>
-  /** Each area the body holds, under its name; an area left out is kept as stored. */
-  areas: Record<string, SubmittedBlock[]>
-  /** Set for a new document only; an edit keeps the stored author. */
-  created_by?: string
-  updated_by: string
 }
 
 /**

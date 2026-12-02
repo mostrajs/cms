@@ -4,7 +4,6 @@ import { useMemo } from "react"
 import { useForm } from "react-hook-form"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
-import type { AdminDocument } from "../../../workflows/cms/utils/build-admin-document"
 import { MediaFieldsProvider } from "../../components/media"
 import { useCreateDocument } from "../../hooks/api/documents/documents"
 import { DocumentValidation } from "../common/document-validation"
@@ -23,6 +22,7 @@ import {
   buildCreateSchema,
   getCreateFields,
 } from "./config"
+import type { AdminDocument } from "../../../workflows/cms/types/admin-document"
 
 type DocumentCreateFormProps = {
   collection: ClientCollection

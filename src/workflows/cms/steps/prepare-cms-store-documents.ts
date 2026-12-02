@@ -9,14 +9,9 @@ import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
 import type { StoreQuery } from "../../../lib/collection/types/store-query"
 import type { MediaRead } from "../../../lib/document/types/media-read"
+import type { CmsStoreDocument } from "../types/store-document"
 
 type Logger = { warn: (message: string) => void }
-
-/** A published document as the store answers it. */
-export type CmsStoreDocument = {
-  id: string
-  [column: string]: unknown
-}
 
 export type PrepareCmsStoreDocumentsInput = {
   /** The collection's slug, for the log. */

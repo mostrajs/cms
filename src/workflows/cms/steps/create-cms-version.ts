@@ -2,7 +2,7 @@ import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { CMS_MODULE } from "../../../modules/cms"
 import type CmsModuleService from "../../../modules/cms/service"
 import type { CreateCmsVersionInput } from "../../../modules/cms/service"
-import type { CmsVersionRecord } from "./list-cms-versions"
+import type { CmsVersionRecord } from "../types/version-record"
 
 /** What the compensation undoes: the version created, and the one that was latest before it. */
 type CreatedVersion = { id: string; previous_latest_id: string | null }

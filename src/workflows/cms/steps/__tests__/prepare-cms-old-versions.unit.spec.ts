@@ -1,10 +1,10 @@
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
 import { CMS_MODULE } from "../../../../modules/cms"
-import type { CmsVersionRecord } from "../list-cms-versions"
 import {
   type PrepareCmsOldVersionsInput,
   prepareCmsOldVersionsStep,
 } from "../prepare-cms-old-versions"
+import type { CmsVersionRecord } from "../../types/version-record"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")

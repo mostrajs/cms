@@ -14,8 +14,8 @@ import { listDocumentBlocks } from "../../../lib/document/list-document-blocks"
 import { LOG_PREFIX } from "../../../shared/message/constants/log-prefix"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
-import type { CmsDocument, CmsDocumentStatus } from "./list-cms-documents"
 import type { DocumentAreaRow } from "../../../lib/document/types/document-areas"
+import type { CmsDocument, CmsDocumentStatus } from "../types/document"
 
 type Logger = { warn: (message: string) => void }
 

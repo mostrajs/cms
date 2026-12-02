@@ -8,8 +8,8 @@ import {
   usePrompt,
 } from "@medusajs/ui"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"
-import type { AdminDocument } from "../../../workflows/cms/utils/build-admin-document"
 import { useDocumentStatus } from "../../hooks/api/documents/documents"
+import type { AdminDocument } from "../../../workflows/cms/types/admin-document"
 
 type DocumentStatusSectionProps = {
   /** The collection's slug. */

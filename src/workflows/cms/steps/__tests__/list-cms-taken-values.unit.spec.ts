@@ -2,11 +2,11 @@ import { TEST_CONTENT_MODULE } from "../../../../../integration-tests/modules/te
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
-  type CmsTakenValues,
   type ListCmsTakenValuesInput,
   listCmsTakenValuesStep,
 } from "../list-cms-taken-values"
 import type { Config } from "../../../../lib/config/types/config"
+import type { CmsTakenValues } from "../../types/taken-values"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")

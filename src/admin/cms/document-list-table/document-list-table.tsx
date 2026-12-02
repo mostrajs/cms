@@ -1,7 +1,6 @@
 import { DataTable } from "@medusajs/dashboard/components"
 import { Container } from "@medusajs/ui"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
-import type { CmsDocument } from "../../../workflows/cms/steps/list-cms-documents"
 import { useDocuments } from "../../hooks/api/documents/documents"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"
 import type { HeaderAction } from "../common/utils/build-header-actions"
@@ -10,6 +9,7 @@ import { useDocumentFilters } from "./filters"
 import type { DocumentRowAction } from "./types/document-row-action"
 import { useDocumentTableQuery } from "./use-document-table-query"
 import type { CmsTableConfig } from "../../../lib/config/types/table"
+import type { CmsDocument } from "../../../workflows/cms/types/document"
 
 /** The page before the first read, kept as one list so the columns are not rebuilt for it. */
 const NO_DOCUMENTS: CmsDocument[] = []

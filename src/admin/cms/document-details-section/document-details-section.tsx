@@ -2,8 +2,8 @@ import { SectionRow } from "@medusajs/dashboard/components"
 import { useDate, useUser } from "@medusajs/dashboard/hooks"
 import { Container, Heading } from "@medusajs/ui"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"
-import type { CmsDocument } from "../../../workflows/cms/steps/list-cms-documents"
-import type { AdminLatestVersion } from "../../../workflows/cms/utils/build-admin-document"
+import type { CmsDocument } from "../../../workflows/cms/types/document"
+import type { AdminLatestVersion } from "../../../workflows/cms/types/admin-document"
 
 type DocumentDetailsSectionProps = {
   /** The document's row. */

@@ -1,5 +1,3 @@
-import type { CmsDocument } from "../../steps/list-cms-documents"
-import type { CmsVersionRecord } from "../../steps/list-cms-versions"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
 import { buildReadPlacement } from "../../../../lib/document/build-read-placement"
 import { prepareRegistry } from "../../../../lib/registry/prepare-registry"
@@ -9,6 +7,8 @@ import {
   listAdminReadDocuments,
   completeAdminDocumentRead,
 } from "../build-admin-document"
+import type { CmsDocument } from "../../types/document"
+import type { CmsVersionRecord } from "../../types/version-record"
 
 /**
  * Builds a recipe's row.

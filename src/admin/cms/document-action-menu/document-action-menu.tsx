@@ -5,12 +5,12 @@ import { useCmsTranslation } from "../../hooks/use-cms-translation"
 import { useNavigate } from "react-router-dom"
 import { isStaleVersionMessage } from "../../../lib/document/stale-version"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
-import type { AdminDocument } from "../../../workflows/cms/utils/build-admin-document"
 import { buildCmsPath } from "../common/utils/build-cms-path"
 import {
   useDocumentVersionAction,
   useDeleteDocument,
 } from "../../hooks/api/documents/documents"
+import type { AdminDocument } from "../../../workflows/cms/types/admin-document"
 
 type DocumentActionMenuProps = {
   /** The collection, whose route's page a delete returns to. */

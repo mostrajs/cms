@@ -4,9 +4,9 @@ import { prepareDocumentWrite } from "../../../lib/document/prepare-document-wri
 import { splitDocumentAreas } from "../../../lib/document/split-document-areas"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
-import type { CmsDocument } from "./list-cms-documents"
-import type { CmsVersionRecord } from "./list-cms-versions"
 import type { DocumentWrite } from "../../../lib/document/types/document-write"
+import type { CmsDocument } from "../types/document"
+import type { CmsVersionRecord } from "../types/version-record"
 
 export type PrepareCmsPublishInput = {
   /** The collection's slug. */

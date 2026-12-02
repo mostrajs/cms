@@ -1,7 +1,7 @@
 import { MedusaError } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { formatStaleVersionMessage } from "../../../lib/document/stale-version"
-import type { CmsVersionRecord } from "./list-cms-versions"
+import type { CmsVersionRecord } from "../types/version-record"
 
 export type ValidateCmsBaseVersionInput = {
   /** The document's latest version, or none for a document saved before versions. */

@@ -7,8 +7,6 @@ import { findMissingRelations } from "../../../lib/document/find-missing-relatio
 import { parseRichTextFields } from "../../../lib/document/parse-rich-text-fields"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
-import type { CmsRelatedDocuments } from "./list-cms-related-documents"
-import type { CmsTakenValues } from "./list-cms-taken-values"
 import { buildDocumentShape } from "../../../lib/document/build-document-shape"
 import { listDocumentBlocks } from "../../../lib/document/list-document-blocks"
 import type { DocumentShape } from "../../../lib/document/types/document-shape"
@@ -16,6 +14,8 @@ import type { DocumentError } from "../../../lib/document/types/document-errors"
 import type { DocumentSchemaMode } from "../../../lib/document/types/document-schema"
 import type { SubmittedBlock } from "../../../lib/document/types/document-write"
 import type { MediaRead } from "../../../lib/document/types/media-read"
+import type { CmsRelatedDocuments } from "../types/related-documents"
+import type { CmsTakenValues } from "../types/taken-values"
 
 export type ValidateCmsDocumentInput = {
   /** The collection's slug. */

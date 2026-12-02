@@ -1,5 +1,5 @@
-import type { CmsDocument } from "../../../../../workflows/cms/steps/list-cms-documents"
 import { listPageValues } from "../list-page-values"
+import type { CmsDocument } from "../../../../../workflows/cms/types/document"
 
 /**
  * Builds a page's document with one field.
