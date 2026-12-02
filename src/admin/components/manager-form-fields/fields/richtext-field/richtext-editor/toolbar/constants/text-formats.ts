@@ -1,5 +1,4 @@
-import type { TextFormat } from "../types/toolbar-control"
-
+import type { TextFormat } from "../types/text-format"
 /**
  * The text formats, in the toolbar's order. Bold and italic draw their letters with an inline style, as
  * neither the dashboard nor `@medusajs/ui` holds `font-semibold`, `italic` or `font-serif`.

@@ -1,7 +1,8 @@
 import { listTextFormats } from "../list-text-formats"
 import type { ResolvedRichTextFeature } from "../../../../../../../../../shared/rich-text/types/feature"
 import { TEXT_FORMATS } from "../../constants/text-formats"
-import type { SelectionState, TextFormatKey } from "../../types/toolbar-control"
+import type { TextFormatKey } from "../../types/text-format"
+import type { SelectionState } from "../../types/selection-state"
 
 /**
  * Builds the selection state of a caret whose text has the given formats.

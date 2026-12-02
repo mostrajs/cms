@@ -1,4 +1,8 @@
 export { defineCmsFieldComponent, defineCmsOptionsHook } from "./registry"
 export { useBlockPlace } from "./use-block-place"
 export { useDocumentValue } from "./use-document-value"
+export type * from "./types/block-place"
+export type * from "./types/document-value"
 export type * from "./types/field-component"
+export type * from "./types/options-hook"
+export type * from "./types/widget-data"

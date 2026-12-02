@@ -1,5 +1,5 @@
-import type { CmsOptionsHook } from "../../../../../admin-extensions/types/field-component"
 import { labelOptionValues } from "../../utils/label-option-values"
+import type { CmsOptionsHook } from "../../../../../admin-extensions/types/options-hook"
 
 type HookOptionLabelsProps = {
   /** The host's hook that gives the field its options. */

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react"
-import type { MediaRecord, MediaStore } from "../types/media-source"
 import { createPendingMediaValue } from "../utils/pending-media-value"
+import type { MediaRecord, MediaStore } from "../types/media-record"
 
 /** A file chosen in a media field, kept until a save uploads it. */
 type PendingMedia = {

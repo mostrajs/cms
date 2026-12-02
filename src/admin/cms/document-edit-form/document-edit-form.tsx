@@ -3,7 +3,6 @@ import { Form, LayoutComposer } from "@medusajs/dashboard/components"
 import { Container, toast } from "@medusajs/ui"
 import { type ReactNode, useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
-import type { CmsDocumentWidgetData } from "../../../admin-extensions/types/field-component"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
 import { isStaleVersionMessage } from "../../../lib/document/stale-version"
@@ -41,6 +40,7 @@ import {
 import { DocumentEditHeader } from "./document-edit-header"
 import { DocumentSectionCard } from "./document-section-card"
 import { StaleVersionAlert } from "./stale-version-alert"
+import type { CmsDocumentWidgetData } from "../../../admin-extensions/types/widget-data"
 
 type DocumentEditFormProps = {
   collection: ClientCollection

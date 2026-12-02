@@ -1,7 +1,7 @@
 import { $createHeadingNode, $createQuoteNode } from "@lexical/rich-text"
 import { $setBlocksType } from "@lexical/selection"
 import { $createParagraphNode, $getSelection, $isRangeSelection } from "lexical"
-import type { RichTextBlockType } from "../../types/toolbar-control"
+import type { RichTextBlockType } from "../../types/block-type"
 
 /**
  * Creates the node a block type stands for.

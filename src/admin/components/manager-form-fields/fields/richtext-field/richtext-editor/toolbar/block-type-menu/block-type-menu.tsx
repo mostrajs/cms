@@ -2,12 +2,10 @@ import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext
 import { ChevronDownMini } from "@medusajs/icons"
 import { Button, DropdownMenu } from "@medusajs/ui"
 import { useManagerFormFieldsTranslation } from "../../../../../hooks/use-manager-form-fields-translation"
-import type {
-  RichTextBlockType,
-  ToolbarControlProps,
-} from "../types/toolbar-control"
+import type { ToolbarControlProps } from "../types/toolbar-control"
 import { listBlockTypeOptions } from "../utils/list-block-type-options"
 import { $setBlockType } from "./utils/set-block-type"
+import type { RichTextBlockType } from "../types/block-type"
 
 /**
  * The menu turning the selected blocks into a paragraph, a heading of one of the field's levels, or a

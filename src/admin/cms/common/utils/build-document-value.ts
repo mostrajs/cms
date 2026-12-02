@@ -1,11 +1,11 @@
-import type {
-  CmsBlockValue,
-  CmsDocumentValue,
-} from "../../../../admin-extensions/types/field-component"
 import type { ClientBlock } from "../../../../lib/block/types/block"
 import type { ClientCollection } from "../../../../lib/collection/types/collection"
 import { mapDocumentBlocks } from "../../../../lib/document/map-document-blocks"
 import type { BlockPlace } from "../../../../lib/document/types/document-shape"
+import type {
+  CmsBlockValue,
+  CmsDocumentValue,
+} from "../../../../admin-extensions/types/document-value"
 
 /**
  * Picks the values of the fields a config lists, of those the form holds.

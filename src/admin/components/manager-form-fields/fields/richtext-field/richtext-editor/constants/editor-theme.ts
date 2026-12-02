@@ -35,9 +35,6 @@ export const EDITOR_THEME: EditorThemeClasses = {
   },
 }
 
-/** The most undo steps a field keeps, each a whole editor state. */
-export const HISTORY_MAX_DEPTH = 100
-
 /**
  * The rules of the theme's classes the dashboard holds no class for. The editor renders them in a
  * `style` element, as the Admin's Tailwind generates no class only the plugin uses. Each class is the

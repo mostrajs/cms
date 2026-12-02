@@ -1,7 +1,6 @@
 import { Spinner } from "@medusajs/icons"
 import { LayoutComposer } from "@medusajs/dashboard/components"
 import { useMemo } from "react"
-import type { CmsRouteWidgetData } from "../../../admin-extensions/types/field-component"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
 import type { RegistryRoute } from "../../../lib/registry/types/route"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"
@@ -12,6 +11,7 @@ import { RouteListTable } from "../route-list-table"
 import { useSingletonDocuments } from "../singleton-page"
 import { SingletonSectionCard } from "../singleton-page/singleton-section-card"
 import { ListEntry } from "./list-entry"
+import type { CmsRouteWidgetData } from "../../../admin-extensions/types/widget-data"
 
 type RoutePageProps = {
   route: RegistryRoute<string>

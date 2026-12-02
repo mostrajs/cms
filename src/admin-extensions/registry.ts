@@ -1,11 +1,11 @@
 import { type Context, createContext } from "react"
 import type {
   AnyCmsFieldComponent,
-  CmsBlockPlace,
-  CmsDocumentSource,
   CmsFieldComponentLoader,
-  CmsOptionsHook,
 } from "./types/field-component"
+import type { CmsOptionsHook } from "./types/options-hook"
+import type { CmsDocumentSource } from "./types/document-source"
+import type { CmsBlockPlace } from "./types/block-place"
 
 /**
  * Where the store sits on `globalThis`. The plugin's Admin and a host's Admin load this module as two

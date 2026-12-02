@@ -1,9 +1,6 @@
 import { findFeature } from "../../../../../../../../shared/rich-text/utils/find-feature"
 import type { ResolvedRichTextFeature } from "../../../../../../../../shared/rich-text/types/feature"
-import type {
-  CurrentBlockType,
-  RichTextBlockType,
-} from "../types/toolbar-control"
+import type { CurrentBlockType, RichTextBlockType } from "../types/block-type"
 
 /** What the block type control offers, and whether it shows at all. */
 export type BlockTypeOptions = {

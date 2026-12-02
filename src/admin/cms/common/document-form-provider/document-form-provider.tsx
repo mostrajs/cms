@@ -7,11 +7,11 @@ import {
 } from "react"
 import type { UseFormReturn } from "react-hook-form"
 import { getCmsDocumentContext } from "../../../../admin-extensions/registry"
-import type { CmsDocumentSource } from "../../../../admin-extensions/types/field-component"
 import type { ClientCollection } from "../../../../lib/collection/types/collection"
 import type { DocumentFormValues } from "../types/document-form"
 import { buildDocumentValue } from "../utils/build-document-value"
 import type { DocumentError } from "../../../../lib/document/types/document-errors"
+import type { CmsDocumentSource } from "../../../../admin-extensions/types/document-source"
 
 /** What the fields of one document form share. */
 type DocumentFormContextValue = {

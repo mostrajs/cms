@@ -1,12 +1,12 @@
 import { ArrowUpTray, Photo, Trash } from "@medusajs/icons"
 import { useRef, useState } from "react"
 import { useManagerFormFieldsTranslation } from "../../manager-form-fields/hooks/use-manager-form-fields-translation"
-import type { MediaRecord } from "../types/media-source"
 import { MediaAddControls } from "../media-add-controls"
 import { MediaFileInput } from "../media-file-input"
 import { MediaLibraryModal } from "../media-library-modal"
 import { MediaRow } from "../media-row"
 import { useMediaFileCheck } from "../hooks/use-media-file-check"
+import type { MediaRecord } from "../types/media-record"
 
 export type MediaPickerFieldProps = {
   value: MediaRecord | null

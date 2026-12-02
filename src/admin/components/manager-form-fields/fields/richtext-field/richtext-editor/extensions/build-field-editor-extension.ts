@@ -5,10 +5,11 @@ import { RichTextExtension } from "@lexical/rich-text"
 import { configExtension, defineExtension } from "lexical"
 import { validateUrl } from "../../../../../../../shared/sanitize/validate-url"
 import { findFeature } from "../../../../../../../shared/rich-text/utils/find-feature"
-import { EDITOR_THEME, HISTORY_MAX_DEPTH } from "../constants/editor-theme"
+import { EDITOR_THEME } from "../constants/editor-theme"
 import { throwEditorError } from "../utils/throw-editor-error"
 import { FeatureGuardExtension } from "./feature-guard-extension"
 import type { RichTextSettings } from "../../../../../../../shared/rich-text/types/settings"
+import { HISTORY_MAX_DEPTH } from "../constants/history"
 
 /**
  * The nodes no extension below brings, registered whatever the field allows, so a stored document always

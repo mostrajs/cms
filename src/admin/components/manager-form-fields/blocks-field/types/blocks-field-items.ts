@@ -18,7 +18,7 @@ export type BlocksFieldRenderBlock = (props: {
 }) => ReactNode
 
 /** An item of a `BlocksField`: its id once saved, its type, and its own values. */
-export type BlocksFieldItem = {
+type BlocksFieldItem = {
   id?: string
   block_type: string
   [key: string]: unknown

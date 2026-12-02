@@ -466,7 +466,7 @@ Every content type has the same core (main spec D19): `slug`, `model`, `labels`,
 module whose service holds every model, each under its name (`ContentPage`), which Medusa requires, so
 one service writes a document. A key of `fields` is a column, or a relation's id key
 (`category_ids`). Config
-types (`src/lib/config/types.ts`, no runtime imports - the Admin reads the same types):
+types (`src/lib/config/types/`, no runtime imports - the Admin reads the same types):
 
 | Type | Keys |
 |---|---|

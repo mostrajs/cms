@@ -353,6 +353,47 @@ with their imports renamed.
 
 **Exit gate of 1c:** the gate passes, and the host starts and serves its pages after `yalc publish`.
 
+### Sub-phase 1d - `admin/` and `admin-extensions/`
+
+1. **P1d.1 - The renames**
+   - **Outcome:** each of the 15 files but `document-fields/values/types.ts` moves with `git mv` to the
+     file of its largest subject, with only the import paths that keep the build working, in a commit of
+     its own.
+     - `admin-extensions/types/field-component.ts`
+     - `admin/cms/`: `common/types/document-form.ts`, `document-list-table/types/document-row-action.ts`,
+       `page-layout/types/page-blocks.ts`, `route-list-table/types/route-row.ts`
+     - `manager-form-fields/`: `types/field-config.ts`, `fields/types/input-props.ts`,
+       `layout/types/layout-config.ts`, `blocks-field/types/blocks-field-items.ts`
+     - `richtext-field/`: `constants/editor-height.ts`, `richtext-editor/constants/editor-theme.ts`,
+       `richtext-editor/types/full-screen.ts`, `toolbar/constants/text-formats.ts` with its test in
+       `toolbar/constants/__tests__/text-formats.unit.spec.ts`, `toolbar/types/toolbar-control.ts`
+     - `admin/components/media/types/media-source.ts`
+   - **Areas:** `src/admin/`, `src/admin-extensions/`, their importers.
+   - **Verification:** `git status --short` shows `R`, not `RM`. The gate passes.
+2. **P1d.2 - The subjects, the entry and the paths outside `src/`**
+   - **Outcome:** each file holds one subject.
+     - **`admin-extensions/types/`:** `options-hook.ts`, `document-value.ts`, `document-source.ts`,
+       `block-place.ts` and `widget-data.ts` take their types. `index.ts` exports each file but
+       `document-source.ts`.
+     - **The toolkit:** `types/options-hook.ts` takes `OptionsHook`, and `types/custom-field.ts` the four
+       custom field types. `layout/types/keyed-item.ts` takes `KeyedItem`, and
+       `layout/layout-component/types/layout-component-entry.ts` takes `LayoutComponentEntry`.
+       `BlocksFieldItem` is no longer exported, nor re-exported from `blocks-field/index.ts`.
+     - **The rich text field:** `richtext-editor/constants/history.ts` takes `HISTORY_MAX_DEPTH`.
+       `toolbar/types/` gets `text-format.ts`, `block-type.ts` and `selection-state.ts`.
+     - **The media input:** `media/types/media-record.ts` takes `MediaStore` and `MediaRecord`.
+       `MediaListQuery`, `MediaListPage` and `MediaListResult` are no longer exported.
+     - **Outside `src/`:** the lesson on the editor's styles and the lines of active specs that
+       describe the current contract point at the new paths: `sub-rich-text-blocks` (50, 53) and
+       `sub-collections-and-documents` (469). The lines of steps already built keep theirs.
+     - **The changeset:** a `patch` lists the exports Phase 1 removes.
+   - **Areas:** `src/admin/`, `src/admin-extensions/`, `.ai/lessons/`, `.ai/specs/cms/`, `.changeset/`.
+   - **Verification:** the gate passes. `./admin-extensions` exports the same names, less
+     `CmsDocumentSource`. `docs/` and `README.md` name none of the removed exports.
+
+**Exit gate of 1d:** the gate passes, and the host's Admin edits and saves a document after
+`yalc publish`.
+
 ## Short Tracker
 
 - `in_progress` - **1a, `shared/`** (user, 2026-12-02). P1a.1 and P1a.2 are built. The renames are
@@ -371,4 +412,10 @@ with their imports renamed.
   of Settled sit in their units, and `prepare-area-model.ts` imports `PATH` in place of its own copy.
   The package root exports the same names as after 1b. The gate passes, with 1295 unit tests. Next: the
   exit gate, the host starting and serving its pages after `yalc publish`.
-- `pending` - 1d, then Phases 2 and 3, each written into steps when it is next.
+- `in_progress` - **1d, `admin/` and `admin-extensions/`** (user, 2026-12-02). P1d.1 and P1d.2 are
+  built. The 16 renames are in a commit of their own. Only `document-fields/values/types.ts` is left,
+  for Phase 2. `./admin-extensions` loses only `CmsDocumentSource`. The lesson and three lines of active
+  specs point at the new paths, a `patch` changeset lists the removed exports, and `docs/` names none of
+  them. The gate passes, with 1295 unit tests. Next: the exit gates of 1a to 1d in the host after
+  `yalc publish`.
+- `pending` - Phases 2 and 3, each written into steps when it is next.

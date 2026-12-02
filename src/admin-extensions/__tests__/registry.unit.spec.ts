@@ -2,8 +2,8 @@ import { ADMIN_EXTENSIONS_STORE_KEY } from "../registry"
 import type {
   CmsFieldComponent,
   CmsFieldComponentLoader,
-  CmsOptionsHook,
 } from "../types/field-component"
+import type { CmsOptionsHook } from "../types/options-hook"
 
 /** A copy of the registry module of its own, as a second bundle would load it. */
 type RegistryModule = typeof import("../registry")

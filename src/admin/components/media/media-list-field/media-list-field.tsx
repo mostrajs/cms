@@ -2,11 +2,11 @@ import { ArrowDownMini, ArrowUpMini, Trash } from "@medusajs/icons"
 import { Text } from "@medusajs/ui"
 import { useState } from "react"
 import { useManagerFormFieldsTranslation } from "../../manager-form-fields/hooks/use-manager-form-fields-translation"
-import type { MediaRecord } from "../types/media-source"
 import { MediaAddControls } from "../media-add-controls"
 import { MediaLibraryModal } from "../media-library-modal"
 import { MediaRow } from "../media-row"
 import { useMediaFileCheck } from "../hooks/use-media-file-check"
+import type { MediaRecord } from "../types/media-record"
 
 export type MediaListFieldProps = {
   value: MediaRecord[]

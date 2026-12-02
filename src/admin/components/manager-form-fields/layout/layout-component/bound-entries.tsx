@@ -6,7 +6,7 @@ import {
   useController,
 } from "react-hook-form"
 import type { ComponentFieldBinding } from "../../utils/build-component-props"
-import type { LayoutComponentEntry } from "../types/layout-config"
+import type { LayoutComponentEntry } from "./types/layout-component-entry"
 
 type BoundEntriesProps<TValues extends FieldValues> = {
   form: UseFormReturn<TValues>

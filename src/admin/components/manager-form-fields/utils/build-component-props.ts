@@ -3,11 +3,11 @@ import type {
   FieldBinding,
   FormControlAttributes,
 } from "../fields/types/input-props"
+import type { ManagerFormFieldConfig } from "../types/field-config"
 import type {
   ComponentFieldConfig,
   CustomFieldProps,
-  ManagerFormFieldConfig,
-} from "../types/field-config"
+} from "../types/custom-field"
 
 /** A field a component edits, bound to the form: its key, its config, its binding, its error and its input's attributes. */
 export type ComponentFieldBinding = {

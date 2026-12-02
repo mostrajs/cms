@@ -1,5 +1,3 @@
-import type { ManagerFormFieldConfig } from "../../types/field-config"
-
 /** Items side by side in a form. */
 export type LayoutRowConfig = {
   type: "row"
@@ -75,16 +73,4 @@ export type LayoutSectionConfig = {
   fields: LayoutItemConfig[]
   /** The column the section sits in; `main` when left out. */
   position?: "main" | "side"
-}
-
-/** An item a component node edits, and the key its component reads it under. */
-export type KeyedItem<TItem> = {
-  key: string
-  item: TItem
-}
-
-/** A field of a component node, described for the toolkit: the key its component reads it under, and its config. */
-export type LayoutComponentEntry = {
-  key: string
-  config: ManagerFormFieldConfig
 }

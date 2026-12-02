@@ -1,19 +1,7 @@
-/** What a media field's value names a record by: its id or its URL. */
-export type MediaStore = "id" | "url"
-
-/** A file as a media source answers it. */
-export type MediaRecord = {
-  id: string
-  url: string
-  filename?: string
-  mime_type?: string
-  /** The file's size in bytes. */
-  size?: number
-  thumbnail_url?: string
-}
+import type { MediaRecord } from "./media-record"
 
 /** One page of a library search. */
-export type MediaListQuery = {
+type MediaListQuery = {
   q?: string
   /** The MIME types to keep; any type when left out. */
   mime_type?: string[]
@@ -22,13 +10,13 @@ export type MediaListQuery = {
 }
 
 /** One page of a library search, with the number of records it matches. */
-export type MediaListPage = {
+type MediaListPage = {
   media: MediaRecord[]
   count: number
 }
 
 /** What a library page reads: its records, and whether it is loading or failed. */
-export type MediaListResult = {
+type MediaListResult = {
   data?: MediaListPage
   isPending: boolean
   error: unknown

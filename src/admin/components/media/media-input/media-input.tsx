@@ -1,8 +1,8 @@
 import { useMediaFields } from "../media-fields-provider"
 import { MediaListField } from "../media-list-field"
 import { MediaPickerField } from "../media-picker-field"
-import type { MediaRecord, MediaStore } from "../types/media-source"
 import { isPendingMediaValue } from "../utils/pending-media-value"
+import type { MediaRecord, MediaStore } from "../types/media-record"
 
 type MediaInputProps = {
   /** The field's form path, which also names its stacked library. */

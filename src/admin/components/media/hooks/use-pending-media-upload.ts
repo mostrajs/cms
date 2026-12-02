@@ -6,8 +6,8 @@ import type {
 } from "react-hook-form"
 import { useManagerFormFieldsTranslation } from "../../manager-form-fields/hooks/use-manager-form-fields-translation"
 import type { MediaRecordStore } from "./use-media-record-store"
-import type { MediaRecord } from "../types/media-source"
 import { uploadPendingMedia } from "../utils/upload-pending-media"
+import type { MediaRecord } from "../types/media-record"
 
 type UsePendingMediaUploadInput<TValues extends FieldValues> = {
   form: UseFormReturn<TValues>
