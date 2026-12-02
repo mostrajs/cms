@@ -3,11 +3,11 @@ import type { ToolbarControl } from "./types/toolbar-control"
 import { BlockTypeMenu } from "./block-type-menu"
 import { listBlockTypeOptions } from "./utils/list-block-type-options"
 import { listTextFormats } from "./utils/list-text-formats"
-import { FormatButtons } from "./format-buttons"
-import { FullScreenButton } from "./full-screen-button"
-import { HistoryButtons } from "./history-buttons"
+import { FormatButtons } from "./format-buttons/format-buttons"
+import { FullScreenButton } from "./full-screen-button/full-screen-button"
+import { HistoryButtons } from "./history-buttons/history-buttons"
 import { LinkPopover } from "./link-popover"
-import { ListButtons } from "./list-buttons"
+import { ListButtons } from "./list-buttons/list-buttons"
 
 /**
  * The toolbar's controls, in its order: undo and redo, the block type menu, the text formats, the lists,

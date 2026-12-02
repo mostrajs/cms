@@ -1,9 +1,9 @@
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext"
 import { ArrowsPointingOut, ArrowsReduceDiagonal } from "@medusajs/icons"
 import { useEffect, useRef } from "react"
-import { useManagerFormFieldsTranslation } from "../../../../hooks/use-manager-form-fields-translation"
-import { useFullScreen } from "../hooks/use-full-screen"
-import { ToolbarButton } from "./toolbar-button"
+import { useManagerFormFieldsTranslation } from "../../../../../hooks/use-manager-form-fields-translation"
+import { useFullScreen } from "../../hooks/use-full-screen"
+import { ToolbarButton } from "../toolbar-button/toolbar-button"
 
 /**
  * Opens the editor over the whole Admin and closes it again. It shows in a disabled field too, which
