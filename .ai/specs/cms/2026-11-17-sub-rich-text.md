@@ -41,7 +41,8 @@ User, 2026-12-02, after the review of the rich text domain:
 - **The folder's shared constants go to `constants.ts`,** as its shared types go to `types.ts`: the
   depth limit, Lexical's format bits, which the format features take, and the message of an
   unreadable node. A constant one file uses stays in it, as where each node type may sit stays in the
-  check's walk.
+  check's walk. [sub-code-layout](./2026-12-02-sub-code-layout.md) splits both files into `constants/`
+  and `types/`, one file per subject (user, 2026-12-02).
 - **The check splits by its rules, in `validate/`,** a unit read through its entry as `render/` is:
   the walk, a text node's rules, an element's attributes, and which features own a node.
   `render/build-render-tree.ts` stays one file, as its builders recurse through each other.

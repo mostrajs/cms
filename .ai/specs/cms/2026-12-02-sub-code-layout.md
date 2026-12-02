@@ -1,0 +1,286 @@
+# Code Layout
+
+**Date:** 2026-12-02
+**Status:** review
+**Area:** backend | admin | shared
+**Related:** [main-spec](./2026-11-04-main-spec.md),
+[sub-rich-text](./2026-11-17-sub-rich-text.md),
+[sub-lib-structure-review](./ended/2026-11-21-sub-lib-structure-review.md),
+[sub-skill-code-conventions](./ended/2026-11-21-sub-skill-code-conventions.md)
+
+> Folder: `.ai/specs/cms/`
+> Filename: `2026-12-02-sub-code-layout.md`
+
+## TLDR
+
+The codee-skills now keep a domain's types and constants in `types/` and `constants/`, one file per
+subject, and a unit's own in the unit's file (`codee-ts-code-conventions`, `code-layout.md`). The plugin
+still holds 50 `types.ts` and `constants.ts` files. Phase 1 splits them, area by area, and removes the
+public exports nothing needs. Phase 2 gives the Admin's grouped components a folder each and applies
+the same split to `src/workflows` and `src/modules`. Phase 3 drops the `Cms` prefix from public names,
+except where Medusa holds the name in one namespace for the whole app. No behavior changes.
+
+## Settled
+
+User, 2026-12-02:
+
+- **`types/` and `constants/` do not count as subfolders** for the rule that a domain with subfolders
+  keeps its helpers in `utils/`. A domain of `lib/` with only these two keeps its functions flat
+  (`code-layout.md`, codee-skills `c178a33`).
+- **A unit's contract stays in the unit's file for good.** `DocumentSubmission`,
+  `DocumentSchemaOptions`, `StoreQueryInput` and `FileMediaProviderOptions` move to the file of the
+  function or class they describe, and another caller imports them from there. React's props and the
+  options of `buildRenderTree` and `formatHtml` move the same way.
+- **A message, a limit or a rule of a domain goes to `constants/`, even while one unit reads it.**
+  `STALE_VERSION_HINT`, both `PATH` constants, `DEFAULT_MAX_FILE_SIZE` and `LIST_KEYS` get files in
+  their domain's `constants/`. `prepare-area-model.ts` drops its own copy of `PATH = "area"`.
+  `ERROR_LINE` stays in `document-errors.ts`, as that file writes and reads the format it describes.
+- **The public API sheds what nothing needs.** The plugin is published as 0.1.3, but no project
+  depends on it yet, so its contract may change.
+  - `ConfigValue` and `DefaultsValue` leave the package root.
+  - `RichTextTextFormat` is removed.
+  - `ResolvedRichTextFeatureOf` is no longer exported.
+  - `CmsDocumentSource` leaves `./admin-extensions`.
+  - `INLINE_TYPES`, `BlocksFieldItem`, `MediaListQuery`, `MediaListPage`, `MediaListResult` and
+    `RegistryCollectionPlace` are no longer exported. None of them is public.
+  - `RenderTextNode`, `RenderUnknownNode` and `HtmlComponent` stay public, as a host types its own
+    renderer with them.
+- **The form toolkit stays independent of `lib/`.** Its `Layout*Config`, `OptionsHook`, `MediaStore`
+  and `MediaListQuery` keep their own declarations beside the config's.
+- **Public names drop the `Cms` prefix**, and a host that has a clashing name aliases it on import.
+  Three groups keep a longer name (`function-and-file-names.md` and `step-and-workflow-names.md`,
+  codee-skills `c178a33` and `7f38fe6`):
+  - Workflow and step ids keep the prefix, with the exports named after them and their input and
+    output types, as Medusa holds the ids of the app and of every plugin in one namespace.
+  - The names Medusa generates from the `cms_version` model keep the prefix, such as `listCmsVersions`
+    and `CmsVersion`.
+  - The names that would clash without the prefix get a new name. `CmsText` and `CmsDocument` would clash with
+    DOM's `Text` and `Document`. `useCmsTranslation` would clash with `react-i18next`. `CmsBlockPlace`
+    would clash with `BlockPlace` in `lib/document`, and `useCmsCollections` with `useCollections`.
+    `CmsOptionsHook`, `CmsMediaStore` and `CmsMediaListQuery` would clash with the toolkit's types.
+    Each takes a noun that says more about its role, chosen in Phase 3.
+- **`document-fields/values/types.ts` splits with Phase 2,** as the `values/` folder itself changes
+  there.
+- **`AGENTS.md`, "Plugin Contract",** points at `src/lib/config/types/`. The contract changes freely
+  until a project depends on a published version, not until the first release to npm.
+
+The split replaces the Settled rule of [sub-rich-text](./2026-11-17-sub-rich-text.md) (2026-12-02) that
+put a folder's shared constants in `constants.ts`.
+
+## Problem
+
+`code-layout.md` at codee-skills `04c67c9` names `types.ts` and `constants.ts` as files named after a
+kind of code. Each one collects declarations that share only their kind, and grows without a limit.
+`src/lib/config/types.ts` holds 764 lines, with 44 exported types and 10 private ones. A reader looking
+for a block's config opens a file that also holds the media provider, the routes and the rich text
+settings.
+
+## Current State and Evidence
+
+- **50 files** under `src/`: 20 in `lib/`, 14 in `shared/`, 15 in `admin/` and 1 in
+  `admin-extensions/` (`find src -name types.ts -o -name constants.ts`).
+- **`src/lib/index.ts:18`** exports the config's types with `export type * from "./config/types"`. 89
+  imports in 89 files read that file, one of them in `integration-tests/`.
+- **`package.json` `exports`** maps the package root and `./workflows`, `./admin-extensions`,
+  `./shared`, `./shared/rich-text` and `./shared/rich-text/renderers/react`. Its `"./*"` also reaches
+  any built file, such as `lib/config/types`. `AGENTS.md`, "Plugin Contract", leaves those deep paths
+  out of the contract.
+- **The hosts** (`audo-medusa-b2b`, `medusa-backend-demo`) import only through the mapped entries, and
+  none of the names Settled removes. They use `CmsMedia`, `CmsMediaList`, `CmsMediaListQuery`,
+  `CmsMediaStore`, `CmsMediaUpload`, `CmsOptionsHook`, `CmsOptionsHookInput`, `CmsOptionsHookResult`,
+  `CmsFieldComponentProps`, `CmsRouteWidgetData`, `CmsText`, `AbstractCmsMediaProvider`,
+  `defineCmsFieldComponent` and `defineCmsOptionsHook`, which Phase 3 renames.
+- **The docs** live in the plugin's `docs/` and `README.md`. mostra-docs builds its pages from them
+  with `scripts/sync-docs.ts`, from the latest release tag or from `CMS_DOCS_DIR`, and keeps no copy in
+  git. The script fails when a link points at a missing file or heading. `docs/` names none of the
+  exports Settled removes and no `types.ts` or `constants.ts` path. It names 75 `Cms` names across 11
+  pages: the workflows and steps, which keep them, and `CmsText`, `CmsRouteWidgetData`,
+  `CmsDocumentWidgetData`, `CmsMedia`, `defineCmsOptionsHook`, `defineCmsFieldComponent` and others,
+  which Phase 3 renames.
+- **`@medusajs/orchestration`**, `WorkflowManager.register`, throws `Workflow with id "..." and step
+  definition already exists` when an id is registered twice with different steps.
+- **Duplicates the toolkit keeps:** `manager-form-fields/layout/types.ts` declares the eight
+  `Layout*Config` types with `string` labels, beside the generic ones in `lib/config/types.ts`.
+  `manager-form-fields/types.ts` declares `OptionsHook`, which has the shape of `CmsOptionsHook`.
+- **References to the old paths outside `src/`:**
+  `.ai/lessons/the-admin-styles-no-class-only-the-plugin-uses.md:35`,
+  `2026-11-29-sub-rich-text-blocks.md:50,53`, `2026-11-04-sub-collections-and-documents.md:469,2557`
+  and `2026-11-23-sub-block-areas.md:65,306`. The lines of steps already built keep their paths, as
+  they describe history.
+
+## Target Behavior
+
+- No file under `src/` is named `types.ts` or `constants.ts`.
+- Each domain keeps its types and constants in `types/<subject>.ts` and `constants/<subject>.ts`, with
+  no `index.ts` in either folder.
+- A unit's contract sits in the unit's file.
+- Each public entry exports the same names as before, less the ones Settled removes, until Phase 3
+  renames them.
+- The plugin behaves as before: the same tests pass, with their imports changed.
+
+## Proposed Solution
+
+### The split
+
+Each area's subjects were mapped from its files and their importers (2026-12-02). The mapping of each
+sub-phase is written into its steps when the sub-phase is next. The other areas keep only their goal
+here.
+
+- **`shared/`.** 14 files become 26 subject files. `rich-text/renderers/react/types.ts` moves into
+  `rich-text.ts`. The render options move into `build-render-tree.ts`, and the HTML options and
+  components into `format-html.ts`.
+- **`lib/config/types.ts`.** It becomes 13 files in `lib/config/types/`: `config-value`, `text`,
+  `field`, `content-type`, `layout`, `table`, `route`, `area`, `collection`, `block`, `media`,
+  `rich-text` and `config`.
+  - The 10 private types are the members of the `FieldConfig` union and stay private in `field.ts`.
+  - `table.ts` stands apart from `collection.ts`, so `route.ts` does not import `collection.ts`. The
+    files form no cycle.
+- **The rest of `lib/`.** 19 files become 40 subject files, and the contracts of Settled move to their
+  units. `RegistryLayoutSection` moves from `field/` to `layout/types/layout-section.ts`, as
+  `layout/prepare-field-sections.ts` builds it.
+- **`admin/` and `admin-extensions/`.** 15 files become about 28 subject files. The toolkit's
+  `index.ts` files re-export from the new paths.
+  - `DocumentRowAction`, `BlocksFieldRenderBlock` and `ToolbarControlProps` stay in `types/`,
+    although one unit reads each. Moving them into that unit's file would make an import cycle.
+
+### The order
+
+`lib/config` imports `shared/`, the rest of `lib/` imports `lib/config`, and the Admin imports all
+three. The sub-phases follow that order, so each one changes only the imports of what it moves.
+
+Each sub-phase commits its renames first (`AGENTS.md`). A file with one subject moves with `git mv` to
+its new path. A file with several moves to the file of its largest subject, and a second commit splits
+the other subjects out. The largest part keeps its history.
+
+### Alternatives Considered
+
+- **One commit for the whole plugin:** it would be a diff of about 300 files that no one can review,
+  with history lost on every split.
+- **Keep the 50 files and name them after their folder:** the skill names `types.ts` and
+  `constants.ts` as files of a kind of code, and a folder of several subjects would still hold one file.
+- **The toolkit imports the config's layout and options types:** rejected (user, 2026-12-02). The
+  toolkit stays usable without the CMS.
+
+## Contracts
+
+- **Package root.** It exports each file of `lib/config/types/` but `config-value.ts`, and the
+  other types from their new paths. `export type * from "./media-provider/types"` becomes named
+  exports from `types/media.ts`, `types/media-list.ts` and `file-media-provider.ts`.
+- **`./shared`, `./shared/rich-text` and `./shared/rich-text/renderers/react`.** They export the
+  same names from the new paths, less the removals of Settled. `RichTextError` is exported by name,
+  so that `Path` beside it stays private.
+- **`./admin-extensions`.** It exports each file of `types/` but `document-source.ts`.
+- **Phase 3.** It renames the public names of Settled. A `minor` changeset lists each old name with
+  its new one. `docs/` and `README.md` use the new names, following `codee-medusa-plugin-docs`, and
+  mostra-docs takes them at the next release through `sync:docs`.
+
+## Edge Cases and Failure Scenarios
+
+| Scenario | Expected behavior | Verification |
+|---|---|---|
+| An import still points at a removed `types.ts` | The typecheck fails on it | `yarn typecheck`, `yarn typecheck:admin` |
+| A public entry loses a name Settled keeps | The entry's list of names differs from the expected one | The names of each entry, read with the TypeScript compiler before and after |
+| A split file becomes `RM` instead of `R` | Its history is lost | `git status --short` before the renames' commit |
+| A new subject file imports one that imports it back | The lint rule for cycles or the typecheck fails | `yarn lint` |
+| A renamed heading in `docs/` breaks a link to it | `sync:docs` fails and writes nothing | `CMS_DOCS_DIR=<plugin> yarn sync:docs` in mostra-docs |
+
+## Risks, Rollout, and Rollback
+
+| Risk / failure scenario | Severity | Affected area | Mitigation | Residual risk |
+|---|---|---|---|---|
+| A host deep-imports a moved path through `"./*"` | low | hosts | The two known hosts use only the mapped entries | An unknown project's deep import breaks |
+| Phase 3 renames break the hosts' imports | medium | hosts | The changeset lists each old and new name, and the hosts change their imports when they take the release | None once the hosts are updated |
+| A rename commit carries content changes | low | history | `git status --short` shows `R` before each renames' commit | None |
+
+**Rollout:** each sub-phase merges on its own. The hosts take Phase 1 with no change. They take Phase 3
+with their imports renamed.
+
+**Rollback:** a revert of the sub-phase's commits. No data or schema changes.
+
+## Dependencies
+
+- codee-skills `c178a33` and `7f38fe6`, installed in the plugin (2026-12-02).
+- 4a of [sub-rich-text](./2026-11-17-sub-rich-text.md), built on the same branch, whose
+  `constants.ts` and `types.ts` this sub-spec splits.
+
+## Acceptance Criteria
+
+- [ ] No `types.ts` or `constants.ts` is left under `src/`.
+- [ ] Each public entry exports the names Contracts lists.
+- [ ] `yarn lint`, `yarn typecheck`, `yarn typecheck:admin`, `yarn format:check` and `yarn test:unit`
+      pass after each sub-phase.
+- [ ] The hosts' Admin and storefront work after Phase 1 with no change in the hosts.
+- [ ] After Phase 3, no public name carries `Cms` outside the three groups of Settled.
+- [ ] `docs/` and `README.md` name no removed or renamed export, and `sync:docs` in mostra-docs passes
+      on the plugin's checkout.
+
+## Phasing
+
+| Sub-phase | Goal | The user can try |
+|---|---|---|
+| **1a `shared/`** | The split of `shared/`, its contracts in their units, the removals of Settled in its entries | A storefront renders rich text through `./shared/rich-text` |
+| **1b `lib/config`** | 13 files in `lib/config/types/`, the package root, "Plugin Contract" in `AGENTS.md` | A host's config typechecks as before |
+| **1c The rest of `lib/`** | The split, the contracts and constants of Settled, the root's paths | The host starts and serves its pages |
+| **1d `admin/` and `admin-extensions/`** | The split without `values/`, `./admin-extensions` without `CmsDocumentSource`, the lesson's and specs' paths, a changeset of the removals, `docs/` checked for the removed names | The host's Admin edits and saves a document |
+| **2 Component folders** | `document-fields/` and `values/` give each component a folder, with `values/types.ts` split. `singleton-page/` and `layouts/` get their component file and `index.ts`. The split reaches `src/workflows` and `src/modules` | The host's Admin edits and saves a document |
+| **3 Without `Cms`** | Public names without the prefix, new nouns for the clashing names, `docs/` and `README.md` with the new names, a `minor` changeset | A host builds against the new names, and mostra-docs syncs the docs from the plugin's checkout |
+
+## Implementation Plan
+
+### Sub-phase 1a - `shared/`
+
+1. **P1a.1 - The renames**
+   - **Outcome:** each file moves with `git mv` to its subject's path, with only the import paths that
+     keep the build working, in a commit of its own.
+     - `i18n/constants.ts` to `i18n/constants/i18n-namespaces.ts`
+     - `media/constants.ts` to `media/constants/mime-type.ts`
+     - `message/constants.ts` to `message/constants/log-prefix.ts`
+     - `slug/constants.ts` to `slug/constants/letter-replacements.ts`
+     - `sanitize/types.ts` to `sanitize/types/link-policy.ts`
+     - `sanitize/constants.ts` to `sanitize/constants/url.ts`
+     - `rich-text/constants.ts` to `rich-text/constants/format-bits.ts`
+     - `rich-text/types.ts` to `rich-text/types/feature.ts`
+     - `rich-text/features/constants.ts` to `rich-text/features/constants/default-features.ts`, with
+       its test to `features/constants/__tests__/default-features.unit.spec.ts`
+     - `rich-text/render/constants.ts` to `rich-text/render/constants/elements.ts`
+     - `rich-text/render/types.ts` to `rich-text/render/types/render-tree.ts`
+     - `rich-text/validate/types.ts` to `rich-text/validate/types/validation-context.ts`
+     - `rich-text/validate/constants.ts` to `rich-text/validate/constants/validation-messages.ts`
+   - **Areas:** `src/shared/`, and the imports of these files in `src/lib/`, `src/admin/` and
+     `src/workflows/`.
+   - **Verification:** `git status --short` shows `R`, not `RM`. `yarn typecheck`,
+     `yarn typecheck:admin` and `yarn test:unit` pass.
+2. **P1a.2 - The subjects, the contracts and the entries**
+   - **Outcome:** each file holds one subject.
+     - **`slug/constants/`:** `slug-format.ts` takes `SLUG_FORMAT`.
+     - **`sanitize/constants/`:** `link-policy.ts` takes `DEFAULT_LINK_POLICY`, `control-characters.ts`
+       the three control-character constants, and `html-entities.ts` takes `HTML_ENTITIES`.
+     - **`rich-text/constants/`:** `max-depth.ts` takes `MAX_DEPTH`, and `unreadable-node.ts` takes
+       `UNREADABLE_NODE_MESSAGE`.
+     - **`rich-text/types/`:** `document.ts`, `feature-definition.ts`, `text-format.ts` and
+       `settings.ts` take their types. `NoProps` stays private in `feature.ts`.
+     - **`validate/types/validation-error.ts`:** takes `RichTextError` and `Path`.
+     - **`validate/constants/node-types.ts`:** takes `INLINE_TYPES`, no longer exported,
+       `CHILD_TYPES` and `PLAIN_TYPES`.
+     - **The contracts:** `RichTextRenderOptions` moves into `build-render-tree.ts`.
+       `RichTextHtmlOptions`, `HtmlComponents`, `HtmlComponent` and `HtmlComponentProps` move into
+       `format-html.ts`. The React renderer's props move into `rich-text.ts`, and
+       `renderers/react/types.ts` is removed.
+     - **The removals:** `RichTextTextFormat` is removed, and `ResolvedRichTextFeatureOf` is no longer
+       exported.
+     - **The entries:** `src/shared/index.ts`, `src/shared/rich-text/index.ts` and
+       `src/shared/rich-text/renderers/react/index.ts` export from the new paths, with `RichTextError`
+       exported by name.
+   - **Areas:** `src/shared/`, its importers.
+   - **Verification:** the gate (`yarn lint`, `yarn typecheck`, `yarn typecheck:admin`,
+     `yarn format:check` and `yarn test:unit`) passes. The TypeScript compiler reads the names of the
+     three entries before and after. The lists differ only by `RichTextTextFormat` and
+     `ResolvedRichTextFeatureOf`.
+
+**Exit gate of 1a:** the gate passes, and the host's storefront renders rich text through
+`./shared/rich-text` after `yalc publish`.
+
+## Short Tracker
+
+- `pending` - **1a, `shared/`**: P1a.1, the renames, once this sub-spec is approved.
+- `pending` - 1b to 1d, then Phases 2 and 3, each written into steps when it is next.
