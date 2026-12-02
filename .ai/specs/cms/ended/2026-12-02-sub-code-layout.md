@@ -3,12 +3,12 @@
 **Date:** 2026-12-02
 **Status:** in_progress
 **Area:** backend | admin | shared
-**Related:** [main-spec](./2026-11-04-main-spec.md),
-[sub-rich-text](./2026-11-17-sub-rich-text.md),
-[sub-lib-structure-review](./ended/2026-11-21-sub-lib-structure-review.md),
-[sub-skill-code-conventions](./ended/2026-11-21-sub-skill-code-conventions.md)
+**Related:** [main-spec](../2026-11-04-main-spec.md),
+[sub-rich-text](../2026-11-17-sub-rich-text.md),
+[sub-lib-structure-review](./2026-11-21-sub-lib-structure-review.md),
+[sub-skill-code-conventions](./2026-11-21-sub-skill-code-conventions.md)
 
-> Folder: `.ai/specs/cms/`
+> Folder: `.ai/specs/cms/ended/`
 > Filename: `2026-12-02-sub-code-layout.md`
 
 ## TLDR
@@ -64,7 +64,7 @@ User, 2026-12-02:
 - **`AGENTS.md`, "Plugin Contract",** points at `src/lib/config/types/`. The contract changes freely
   until a project depends on a published version, not until the first release to npm.
 
-The split replaces the Settled rule of [sub-rich-text](./2026-11-17-sub-rich-text.md) (2026-12-02) that
+The split replaces the Settled rule of [sub-rich-text](../2026-11-17-sub-rich-text.md) (2026-12-02) that
 put a folder's shared constants in `constants.ts`.
 
 ## Problem
@@ -200,7 +200,7 @@ with their imports renamed.
 ## Dependencies
 
 - codee-skills `c178a33` and `7f38fe6`, installed in the plugin (2026-12-02).
-- 4a of [sub-rich-text](./2026-11-17-sub-rich-text.md), built on the same branch, whose
+- 4a of [sub-rich-text](../2026-11-17-sub-rich-text.md), built on the same branch, whose
   `constants.ts` and `types.ts` this sub-spec splits.
 
 ## Acceptance Criteria
