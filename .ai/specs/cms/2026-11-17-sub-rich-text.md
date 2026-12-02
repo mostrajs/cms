@@ -29,6 +29,15 @@ adds nothing of a Notion-like block editor (Settled, 2026-11-29).
 
 ## Settled
 
+User, 2026-12-02, before the steps of 3b and 3d:
+
+- **3b comes before 3d.** The user adds `@lexical/markdown` 0.53.0 to `dependencies` for 3b, and moves
+  `@lexical/extension` there for 3d, as the agent runs no `yarn install`.
+- **The horizontal rule is `@lexical/extension`'s,** through `HorizontalRuleExtension`, on the Extension
+  API the editor moved to in 1c. `@lexical/react`'s `HorizontalRuleNode` is not registered.
+- **A checklist item draws its box with a class of the plugin's own,** in a rule of `EDITOR_STYLES`, as
+  the list markers do: the dashboard holds no class that draws a box.
+
 User, 2026-12-02, after the review of the rich text domain:
 
 - **Rich text gets an entry of its own, `@mostrajs/cms/shared/rich-text`, and leaves `./shared`.** A
@@ -1097,6 +1106,34 @@ defaults. The toolbar offers each, a save checks each, and the plugin's renderer
 **Exit gate of 3c:** the gate (`yarn lint`, `yarn typecheck`, `yarn typecheck:admin`,
 `yarn format:check`, and `yarn test:unit`) passes, and the host's walkthrough passes.
 
+### Sub-phase 3b - Markdown shortcuts
+
+1. **P3b.1 - The dependency**
+   - **Outcome:** `@lexical/markdown` is in `dependencies` at exactly 0.53.0, beside the other Lexical
+     packages, added by the user.
+   - **Areas:** `package.json`, `yarn.lock`.
+   - **Verification:** `yarn typecheck:admin` resolves `@lexical/markdown`. The lint boundary keeps it
+     inside the editor's folder, as it keeps every `@lexical/*` import.
+2. **P3b.2 - The transformers of a field**
+   - **Outcome:** `richtext-editor/utils/list-markdown-transformers.ts` lists the transformers a field's
+     features allow: a heading transformer of the plugin's own for the field's levels only, the bulleted
+     and numbered lists, the quote, and the text formats Markdown writes, bold, italic, strikethrough and
+     inline code. A feature the field lacks adds nothing, and `[text](url)` makes no link.
+   - **Areas:** `richtext-editor/utils/`.
+   - **Verification:** a unit test per feature set: the defaults, a field of `bold` alone, and headings
+     limited to `h2` and `h3`, which turns `# ` into nothing.
+3. **P3b.3 - The extension**
+   - **Outcome:** `richtext-editor/extensions/markdown-shortcuts-extension.ts` registers
+     `registerMarkdownShortcuts` with the field's transformers, and `buildFieldEditorExtension` adds it.
+     `docs/fields.md` names the shortcuts, and a `patch` changeset says the editor takes them.
+   - **Areas:** `richtext-editor/extensions/`, `docs/fields.md`, `.changeset/`.
+   - **Verification:** the gate passes. A unit test on a headless editor turns `## ` into an `h2` and
+     leaves `> ` as text in a field without `blockquote`.
+
+**Exit gate of 3b:** the gate passes, and in the host `## `, `- `, `1. `, `> `, `**bold**` and `` `code` ``
+typed into a field make a heading, two lists, a quote, bold text and inline code, while a field without
+a feature leaves its shortcut as text.
+
 ### Sub-phase 4a - The rich text entry
 
 1. **P4a.1 - The renames**
@@ -1191,7 +1228,8 @@ defaults. The toolbar offers each, a save checks each, and the plugin's renderer
   nothing; the user's walkthrough: a storefront renders a page's rich text.
 - `in_progress` - **Phase 3, the editor's next additions** (user, 2026-11-29). Its open questions are
   answered (user, 2026-12-01, Settled). 3c is done: P3c.5's walkthrough in the host passes (user,
-  2026-12-02), released in 0.2.0. Next: 3b and 3d.
+  2026-12-02), released in 0.2.0. Next: 3b, its steps written (user, 2026-12-02), from P3b.1, the
+  dependency the user adds; then 3d.
   `sub-storefront-rendering` 1c, which 3c and 3d need, is released. 3e to 3g stay deferred.
 - `done` - 3c / P3c.1 to P3c.4 (2026-12-01). The five features carry `textFormat`, typed by
   `RichTextTextFormatByKey`. They are in the defaults and exported from the package root and
