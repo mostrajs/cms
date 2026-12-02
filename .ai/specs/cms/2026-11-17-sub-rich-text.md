@@ -44,8 +44,16 @@ User, 2026-12-02, before the steps of 3b and 3d:
   `website-notion` example builds it on 0.53.0, and Alt+Shift+Up and Down for the keyboard. This
   amends the Settled of 2026-11-29 for the drag handle only: the slash menu and the "+" button stay out.
 - **3g also takes a host's own toolbar actions,** registered through the Admin extension registry, as
-  the playground's actions bar shows. The playground's own actions are not built: the raw Markdown
-  view, the JSON import and export, sharing, speech and the read-only lock.
+  the playground's actions bar shows. Of the playground's own actions, only the Markdown view is built,
+  in 3i: the JSON import and export, sharing, speech and the read-only lock are not.
+- **3i edits a field as Markdown,** from an "Actions" menu at the end of the toolbar, which 3g's actions
+  join later. The view is a text area holding the document's Markdown, not the playground's code
+  block, and each change in it turns into the document at once with the field's transformers, so the
+  form always holds a valid document and a save stores the same in either view. Links show as
+  `[text](url)`, which the server checks on a save. The action is disabled while the document holds a
+  format Markdown cannot write, underline, subscript or superscript, so nothing is lost. In the view,
+  the toolbar's formats, block type menu, lists, link, undo and redo are disabled but shown, full
+  screen works, and the menu offers the way back to rich text.
 
 User, 2026-12-02, after the review of the rich text domain:
 
@@ -722,6 +730,7 @@ plain text.
 | **3e Images** (deferred) | Images from the media library | An image inserted and rendered |
 | **3f Commerce links** (deferred) | Links to products and categories | A product link inserted and rendered |
 | **3h Moving blocks** | A drag handle beside each top-level block, through `DraggableBlockPlugin_EXPERIMENTAL` of `@lexical/react`; Alt+Shift+Up and Down move the block or the list item holding the caret (Settled, 2026-12-02) | A paragraph, a heading, a list and a quote dragged above and below each other, and a list item moved with the keyboard |
+| **3i Markdown view** | An "Actions" menu; the field edited as Markdown in a text area, synced to the document, with the toolbar disabled but full screen (Settled, 2026-12-02); after 3h | A description switched to Markdown, edited, saved and reloaded as rich text; the action disabled in a document with underline |
 | **3g A host's own features** (deferred) | Through the Admin extension registry, with a host's own toolbar actions; a host's blocks come with `BlocksFeature` of [sub-rich-text-blocks](./2026-11-29-sub-rich-text-blocks.md) | A host's feature in the toolbar |
 | **4a The rich text entry** | `@mostrajs/cms/shared/rich-text` with the shorter names, `constants.ts`, the check split in `validate/` (Settled, 2026-12-02) | A storefront renders and checks rich text through the new entry |
 
