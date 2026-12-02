@@ -66,8 +66,8 @@ User, 2026-11-20:
 - **Features carry their options, in the common CMS shape:** factories such as `HeadingFeature({
   enabledHeadingSizes })` and `LinkFeature({ linkPolicy })`, with that shape's keys and
   `{ defaultFeatures, rootFeatures }`; `headings` and a field's `linkPolicy` move into their features.
-  Specified in [sub-rich-text-features](./ended/2026-11-20-sub-rich-text-features.md), which replaces the
-  words, `headings` and `linkPolicy` of Features, Config and Contracts below when its 1a is done.
+  Specified in [sub-rich-text-features](./ended/2026-11-20-sub-rich-text-features.md). Features, Config
+  and Contracts below show that shape (2026-12-02).
 
 User, 2026-11-16 and 2026-11-17:
 
@@ -76,7 +76,9 @@ User, 2026-11-16 and 2026-11-17:
   module keeps a translation as the field's value under its name, whatever the text holds
   (`@medusajs/translation` 2.22.7 `dist/models/translation.js:32`); a `json` column cannot be translated.
 - **Store output:** the Lexical document as an object; no HTML is built or stored. The README gives a
-  small React renderer.
+  small React renderer. (Replaced by the renderers of
+  [sub-storefront-rendering](./ended/2026-11-29-sub-storefront-rendering.md), `RichText` and
+  `formatHtml`.)
 - **Features:** global defaults under the config's top-level `richText`, beside `media` and `maxDepth`;
   a field replaces or extends them; the server checks a document against its field's features.
   Features are named, so a later one - images from the library, links to products, a host's own - joins
@@ -222,11 +224,11 @@ For Phase 3 (read 2026-11-29):
   and dialogs, and nodes such as images, polls, Excalidraw drawings, sticky notes and equations, live in
   its own source (`packages/lexical-playground/` of `facebook/lexical`). A published package gives a
   node and its commands; the controls are the plugin's to build.
-- [sub-storefront-rendering](./ended/2026-11-29-sub-storefront-rendering.md), `active`, 1a done - the format
+- [sub-storefront-rendering](./ended/2026-11-29-sub-storefront-rendering.md), ended, released in 0.1.3 - the format
   grows only by addition, each new node type or format bit with a feature. Its render tree names the
   node types and the marks it renders, `bold` and `italic` among the marks only, and turns a `list` whose
   `listType` is neither `bullet` nor `number` into `kind: "unknown"`; a host that renders by hand reads
-  the table in `docs/fields.md`.
+  the table in `docs/rendering-rich-text.md`.
 - Payload `packages/richtext-lexical/src/lexical/config/server/default.ts` (`main`, read 2026-11-29) -
   `defaultEditorFeatures` holds, in order, bold, italic, underline, strikethrough, subscript,
   superscript, inline code, paragraph, heading, align, indent, both lists, checklist, link,
@@ -239,15 +241,17 @@ For Phase 3 (read 2026-11-29):
 
 - `fields: { body: { type: "richtext", label: "Body" } }` on a `text` column gives a Lexical editor with
   a toolbar of the field's features; no model change.
-- With no `richText` in the config, a field gets every built-in feature and headings `h2` to `h4`;
-  `richText` sets those defaults for every `richtext` field, and a field's own `features` or `headings`
-  replaces each. Its links follow the config's `linkPolicy` (D36), or the field's own `linkPolicy`.
+- With no `richText` in the config, a field gets every built-in feature, headings `h2` to `h4` and
+  links by the default link policy. `richText.features` sets those defaults for every `richtext` field,
+  and a field's own `features` replaces them. Heading sizes and a link policy are props of their
+  features, `HeadingFeature({ enabledHeadingSizes })` and `LinkFeature({ linkPolicy })`. The config's
+  `linkPolicy` is the `url` fields' only.
 - `features` on a field is a list, which replaces the defaults, or a function of the defaults, which
   the registry runs once at start; the Admin's projection carries the resulting list.
 - The Admin API and the store API return the document as an object; a write takes it as one; the column
   holds its JSON string.
 - A save is refused at the field's path when the document does not parse, holds a node or a format of a
-  feature the field does not have, a heading level outside its `headings`, a link its link policy refuses,
+  feature the field does not have, a heading level outside its `enabledHeadingSizes`, a link its link policy refuses,
   or inline CSS.
 - An empty editor saves `null`, so a schema that refuses `null` makes the field required.
 - A column that held plain text before `richtext` was set reads as one paragraph per line.
@@ -265,16 +269,29 @@ For Phase 3 (read 2026-11-29):
 ### Features
 
 A **feature** is a named part of the editor and of the check: the toolbar's controls, the Lexical nodes
-it adds, and what the server accepts of them. The built-in features:
+it adds, and what the server accepts of them. A factory builds each one, with its props, and its
+definition in `src/shared/rich-text/features/` holds what the check and the editor read. The built-in
+features:
 
-| Feature | Toolbar | What it allows in a document |
-|---|---|---|
-| `bold` | **B** | bit 1 of a `text` node's `format` |
-| `italic` | *I* | bit 2 of a `text` node's `format` |
-| `heading` | a block type menu | `heading` nodes whose `tag` is in `headings` |
-| `list` | bulleted and numbered list | `list` with `listType` `bullet` or `number`, `listitem` |
-| `quote` | the block type menu | `quote` |
-| `link` | a link button and a URL popover | `link` and `autolink`, whose `url` the field's link policy allows |
+| Factory | Key | Toolbar | What it allows in a document |
+|---|---|---|---|
+| `BoldFeature()` | `bold` | **B** | bit 1 of a `text` node's `format` |
+| `ItalicFeature()` | `italic` | *I* | bit 2 |
+| `StrikethroughFeature()` | `strikethrough` | a format button | bit 4 |
+| `UnderlineFeature()` | `underline` | a format button | bit 8 |
+| `InlineCodeFeature()` | `inlineCode` | a format button | bit 16 |
+| `SubscriptFeature()` | `subscript` | a format button | bit 32, never with bit 64 |
+| `SuperscriptFeature()` | `superscript` | a format button | bit 64, never with bit 32 |
+| `HeadingFeature({ enabledHeadingSizes })` | `heading` | the block type menu | `heading` nodes whose `tag` is in `enabledHeadingSizes`, all six levels when it is left out |
+| `UnorderedListFeature()` | `unorderedList` | a bulleted list button | `list` with `listType` `bullet`, and its `listitem`s |
+| `OrderedListFeature()` | `orderedList` | a numbered list button | `list` with `listType` `number`, and its `listitem`s |
+| `BlockquoteFeature()` | `blockquote` | the block type menu | `quote` |
+| `LinkFeature({ linkPolicy })` | `link` | a link button and a URL popover | `link` and `autolink`, whose `url` the feature's link policy allows |
+
+The bits are Lexical's (`lexical` 0.53.0 `LexicalConstants.ts`), and each format feature names its
+Lexical format in `textFormat`, which the editor's selection state and format guard read.
+`DEFAULT_RICH_TEXT_FEATURES` holds every feature, headings `h2` to `h4`, and links by the default link
+policy.
 
 Always allowed: `root`, `paragraph`, `text` and `linebreak`. A `text` node's `style` must be empty, and
 its `format` may hold only the bits of the field's features; a `link`'s `target` may be `_blank` or
@@ -302,26 +319,40 @@ than tab or line feed is refused too (D36).
 
 ```ts
 richText: {
-  features: ["bold", "italic", "heading", "list", "quote", "link"],
-  headings: ["h2", "h3", "h4"],
+  // the built-in features, with links to https and mailto only
+  features: ({ defaultFeatures }) => [
+    ...defaultFeatures.filter(({ key }) => key !== "link"),
+    LinkFeature({ linkPolicy: { protocols: ["https", "mailto"] } }),
+  ],
 },
-// main spec D36, shared with `url` fields
+// main spec D36, for `url` fields only
 linkPolicy: { protocols: ["http", "https", "mailto", "tel"], relative: true },
-// a field
-lead: { type: "richtext", label: "Lead", features: ["bold", "italic", "link"] },
-answer: {
+// a field: a list replaces the config's features
+lead: {
   type: "richtext",
-  label: "Answer",
-  features: ({ defaultFeatures }) =>
-    defaultFeatures.filter((feature) => feature !== "heading"),
+  label: "Lead",
+  features: [BoldFeature(), ItalicFeature(), LinkFeature()],
+},
+// a field: the config's features, with two heading levels
+body: {
+  type: "richtext",
+  label: "Body",
+  features: ({ rootFeatures }) => [
+    ...rootFeatures.filter(({ key }) => key !== "heading"),
+    HeadingFeature({ enabledHeadingSizes: ["h2", "h3"] }),
+  ],
 },
 ```
 
-- The registry resolves each `richtext` field once: its `features` and `headings`, else `richText`'s,
-  else the built-in defaults, and its `linkPolicy`, else the config's `linkPolicy` (D36). It refuses an unknown
-  feature, a heading level outside `h1` to `h6`, `headings` that are empty while `heading` is a feature,
-  and a `features` function that throws or returns anything but a list of known features; the link
-  policy's own refusals are `sub-input-safety`'s.
+- The registry resolves each `richtext` field once, at start. A field takes its own `features`, else
+  the config's `richText.features`, else `DEFAULT_RICH_TEXT_FEATURES`.
+- `features` is a list or a function. A list replaces what the field would fall back to. A function
+  gets a copy of `{ defaultFeatures }` in the config and of `{ defaultFeatures, rootFeatures }` on a
+  field, `rootFeatures` being the config's. Every list is typed `readonly`, so a function builds a new
+  one. Of two features with one key, the last wins.
+- The registry refuses a value that is not one of the plugin's features, props that are not an
+  object, `enabledHeadingSizes` that is not a list of `h1` to `h6`, and a `features` function that
+  throws or returns anything but a list. The link policy's own refusals are `sub-input-safety`'s.
 - It refuses `richtext` on a column that is not `text`, on a `searchable` column, as a slug's `from`,
   as `useAsTitle`, in `defaultColumns`, and in a layout's component node: a component edits plain
   values, and a document is not one. `filterable` (Phase 2b of `sub-collections-and-documents`) refuses
@@ -335,10 +366,10 @@ plain JSON and the Admin runs the same check:
 - **`parseRichText(value)`** turns a stored text, a document object or `null` into a document or
   `null`; a text that is not a document, because the column held plain text, becomes one paragraph per
   line.
-- **`validateRichText(document, field)`** answers `{ path, message }` errors against the field's
-  resolved features and the rules above.
+- **`validateRichText(document, settings)`** answers `{ path, message }` errors against the field's
+  resolved features, `settings.features`, and the rules above.
 - **`isRichTextEmpty(document)`** is true for a document without text: what an empty editor saves.
-- **`toPlainText(document)`** gives the text without formatting, one line per block, for a rollback
+- **`formatPlainText(document)`** gives the text without formatting, one line per block, for a rollback
   script and for a later search or excerpt.
 
 **Where the value changes form.** Inside the workflows a `richtext` value stays the column's text, so
@@ -367,9 +398,10 @@ document at the edges only:
 ### Admin
 
 - **Toolkit:** a `richtext` input in `src/admin/components/manager-form-fields/fields/richtext-field/`
-  holds Lexical and the toolbar, and imports nothing of the CMS: it gets `features`, `headings` and
-  `linkPolicy` from `ManagerFormFieldConfig.richText`, typed by `RichTextSettings` of `src/shared/`,
-  which the toolkit may import (AGENTS.md).
+  holds Lexical and the toolbar, and imports nothing of the CMS: it gets the field's resolved
+  `features`, each with its props, such as a heading's sizes and a link's policy, from
+  `ManagerFormFieldConfig.richText`, typed by `RichTextSettings` of `src/shared/`, which the toolkit
+  may import (AGENTS.md).
   `RichTextField` loads `richtext-editor.tsx`, the only module importing Lexical, through a
   module-level `React.lazy`, so a page without a `richtext` field loads no Lexical; a lint rule refuses
   a static import of Lexical or of the editor anywhere else in `src/`. It registers **every** built-in node, so a stored document always loads, shows only the
@@ -380,26 +412,37 @@ document at the edges only:
 - **Features in the editor:** the editor's root extension always holds `ListExtension` and
   `LinkExtension`, so a stored list or link can be removed whatever the field allows; what is added is
   decided by the field's features - `LinkExtension`'s `validateUrl` makes a link only with `link` and a
-  URL the link policy allows, and a format guard extension stops a text format (the bits of
-  `RICH_TEXT_FORMAT_BITS`, shared with the server), a list or an alignment the field lacks, unless the
-  command removes it.
+  URL the link policy allows, and a format guard extension stops a text format (by the `textFormat` of
+  each format feature, whose bit the server checks), a list or an alignment the field lacks, unless the
+  command removes it. The block type menu offers only the field's block types.
+- **Disabled:** the editor is built once per mounted field, read-only when the field is disabled.
+  `EditablePlugin` follows a `disabled` that changes later, so the text and the toolbar change
+  together.
 - **Toolbar:** `Toolbar` knows no control itself; it renders, in order, every `ToolbarControl` it is
   given - a name, `isShown(settings, selection)` and a component taking `ToolbarControlProps`
   (settings, selection, disabled). `TOOLBAR_CONTROLS` lists the built-in ones: history, block type,
   text formats (one table entry per format), lists, link. A control shows when the field has one of its
   features or the selection holds what it sets, so a stored document can be cleaned up. A new feature's
   controls join as one more entry; a host's own feature (Phase 3) adds its entry and its extensions.
-- **Files:** `richtext-field/` holds the field (`richtext-field.tsx`, the lazy entry) and the editor
-  (`richtext-editor.tsx`); under `editor/`, `types.ts`, `theme.ts` (the classes of what the editor
-  renders), `extensions/` the root extension and the guard, `hooks/` the selection state and the Cmd+K
-  shortcut, `utils/` the block type options and change, the text formats, the link selection's restore
-  and the editor's `onError`, and `toolbar/` the components only, with
-  `toolbar-controls.ts`, the toolbar's list of controls (AGENTS.md, one component per `.tsx`). The files importing Lexical sit in `richtext-field/editor/`,
-  imported by `richtext-editor.tsx` alone, so they stay in its lazy chunk.
+- **Files:** `richtext-field/` holds the field (`richtext-field.tsx`, the lazy entry), the editor
+  (`richtext-editor.tsx`) and `editor-min-height.ts`. The files importing Lexical sit in
+  `richtext-field/editor/`, imported by `richtext-editor.tsx` alone, so they stay in its lazy chunk.
+  Under `editor/`:
+  - `types.ts`, and `theme.ts`, the classes of what the editor renders
+  - `editor-styles.ts`, the rules of the plugin's own classes where the dashboard holds none: italic,
+    underline with strikethrough, the lists' markers and the last paragraph's margin
+    ([lesson](../../lessons/the-admin-styles-no-class-only-the-plugin-uses.md))
+  - `editable-plugin.tsx`, which follows a later `disabled`
+  - `extensions/`, the root extension and the guard
+  - `hooks/`, the selection state, the Cmd+K shortcut, and the full-screen state, Escape and focus loop
+  - `utils/`, the block type options and change, the text formats, the link selection's restore, the
+    full-screen helpers and the editor's `onError`
+  - `toolbar/`, the components, with `toolbar-controls.ts`, the toolbar's list of controls, and
+    `text-formats.ts`, its formats (AGENTS.md, one component per `.tsx`)
 - **CMS:** `build-field-config.ts` maps a `richtext` field's resolved features into that config.
 - A document saved before a field lost a feature still loads; its save is refused at the field's path,
   naming the formatting, until the editor removes it.
-- The version view writes a `richtext` value as `toPlainText`, shortened.
+- The version view writes a `richtext` value as `formatPlainText`, shortened.
 
 ### Phase 3 - the editor's next additions
 
@@ -474,7 +517,7 @@ the key.
   a list item outside a checklist. The rules of where a node sits gain `horizontalrule` at the root.
 - **Rendering:** 3c and 3d come after `sub-storefront-rendering` 1c, so the render core and the React
   adapter exist. Each of them carries a step of its own adding its marks or nodes to the render tree,
-  their default HTML and React components, and their rows in `docs/fields.md`; the markup follows the
+  their default HTML and React components, and their rows in `docs/rendering-rich-text.md`; the markup follows the
   core's rules in `sub-storefront-rendering`. Until that step, a checklist would render as
   `kind: "unknown"`.
 - **Open before the steps of 3d:** how a checklist item shows its box in the Admin, as Lexical's theme
@@ -520,19 +563,22 @@ reads as paragraphs and is stored as a document at the next save.
 
 ## Contracts
 
-- **Config:** `Config.richText?: RichTextConfig` (`features?`, `headings?`), beside `Config.linkPolicy` of
-  `sub-input-safety`;
-  `RichTextField = FieldBase & { type: "richtext"; features?: RichTextFeature[] | ((defaults:
-  RichTextFeature[]) => RichTextFeature[]); headings?: RichTextHeading[]; linkPolicy?: Partial<LinkPolicy> }`.
+- **Config:** `Config.richText?: RichTextConfig`, whose `features?` is a `ConfigValue` of
+  `RichTextFeature[]` with `{ defaultFeatures }`, beside `Config.linkPolicy` of `sub-input-safety`,
+  which is the `url` fields' only. `RichTextField = FieldBase & { type: "richtext"; features?:
+  ConfigValue<RichTextFeature[], { defaultFeatures, rootFeatures }> }`. The factories,
   `RichTextFeature`, `RichTextHeading` and `RichTextDocument` are exported from the package root for a
   host's config and storefront types.
-- **Projection:** a `richtext` field carries its resolved `features`, `headings` and `linkPolicy`.
+- **Projection:** a `richtext` field carries its resolved `features`, each with its props.
 - **Admin and store APIs:** the value is `{ root: { type: "root", children: [...] } }` or `null`; the
   `validate` route takes it as a write does.
 - **Compatibility:** changing `type: "text"` to `"richtext"` on a live field changes its store value
-  from a string to an object, a breaking change for that field's storefront code, stated in the README;
-  the README's renderer escapes text through React, and says a storefront building HTML itself must
-  treat the document as untrusted.
+  from a string to an object, a breaking change for that field's storefront code.
+  `docs/store-api.md` states the value is an object. The plugin's renderers, `RichText` and
+  `formatHtml`, escape every text and attribute (`docs/rendering-rich-text.md`).
+- **Types:** the resolved feature lists are `readonly`: `DEFAULT_RICH_TEXT_FEATURES`,
+  `RichTextSettings.features`, and the `defaultFeatures` and `rootFeatures` a `features` function gets.
+  A `features` function builds a new list.
 - **Phase 3:** the new factories are exported where the built-in ones are, and `RichTextFeatureKey`
   grows by their keys, a `patch` changeset each, as an additive change below 1.0 is (AGENTS.md, "Plugin
   Contract"). A field that uses the defaults shows the five formats' buttons after the upgrade, which
@@ -547,7 +593,7 @@ reads as paragraphs and is stored as a document at the next save.
 | Scenario | Expected behavior | Verification |
 |---|---|---|
 | A value that is not a document, has an unknown node, or a link to another scheme or `//host` | 400 at the field's path | unit test of `validateRichText`; HTTP test |
-| A heading in a field without `heading`, a level outside `headings`, an underline bit, inline CSS | 400 at the field's path, naming the formatting | unit test of `validateRichText` |
+| A heading in a field without `heading`, a level outside `enabledHeadingSizes`, a format bit no feature of the field adds, inline CSS | 400 at the field's path, naming the formatting | unit test of `validateRichText` |
 | An aligned paragraph, an indented paragraph, a paragraph's `textStyle` | 400 at the field's path; a nested list item's indent passes | unit test of `validateRichText` |
 | A required field holds an empty editor's document | 400 at the field's path; `null` stored for an optional one | unit test of the schema |
 | `richtext` set on a column already holding plain text | read as one paragraph per line; the next save stores a document | unit test of `parseRichText` |
@@ -572,17 +618,17 @@ reads as paragraphs and is stored as a document at the next save.
 |---|---|---|---|---|
 | Lexical does not resolve or build in the host's Vite, through yalc or npm | medium | admin | 1a is a probe of the bare editor in the host, before any field | Another editor would need a converter for stored documents |
 | Lexical is before 1.0, so a minor version can change the document format | medium | content | Exact versions; the server reads only its listed nodes, without Lexical | An upgrade is tested against stored documents |
-| `richtext` turned on for a live field changes its store value | medium | api | Released with the storefront's renderer; stated in the README | A storefront deployed alone breaks on that field |
-| A large document with the rest of a page passes 2 MB | low | api | The limit stays; the README names it | A very long article is split into blocks |
+| `richtext` turned on for a live field changes its store value | medium | api | Released with the storefront's renderer | A storefront deployed alone breaks on that field |
+| A large document with the rest of a page passes 2 MB | low | api | The limit stays | A very long article is split into blocks |
 | Without 1e's paste filter, a paste from a word processor brings formatting the field refuses | low | admin | The save answers 400 at the field's path, naming the formatting; the guard lets the editor remove it | The editor cleans a paste up by hand until 1e |
 | An ancestor of the editor gets a `transform`, a `filter` or `contain`, so `fixed` is placed against it and full screen fills the Drawer only | medium | admin | The walkthrough of 3a opens full screen in a Drawer, a stacked modal and the document page | A later dashboard release that animates with a lasting `transform` needs the fallback, a FocusModal with a second editor and its history restarted |
 | On the document page, a popover in a Portal shows under the full-screen layer's `z-50` | medium | admin | The link popover and the block type menu take `z-50` too (Full-screen mode); the walkthrough checks both on the document page and in a Drawer | A popover a later control adds without `z-50` hides in full screen |
-| A new feature reaches a storefront that renders by hand | medium | storefront | A format the renderer ignores leaves the text unstyled; the rule and the checklist stay outside the defaults; `docs/fields.md` lists each format and node | A host that turns a node on updates its renderer, or uses the plugin's |
+| A new feature reaches a storefront that renders by hand | medium | storefront | A format the renderer ignores leaves the text unstyled; the rule and the checklist stay outside the defaults; `docs/rendering-rich-text.md` lists each format and node | A host that turns a node on updates its renderer, or uses the plugin's |
 
 **Rollout:** a new field type; nothing changes until a host sets `type: "richtext"`. Lexical becomes the
 plugin's first `dependencies` entry, installed with the plugin.
 
-**Rollback:** set the field back to `textarea`; a script through `toPlainText` turns its column into
+**Rollback:** set the field back to `textarea`; a script through `formatPlainText` turns its column into
 plain text.
 
 ## Dependencies
@@ -626,7 +672,7 @@ plain text.
 | **1c Extension API** | The editor on `LexicalExtensionComposer`, `RichTextExtension` and `HistoryExtension`, with no deprecated or legacy Lexical API left | The description edits, bolds, undoes and saves as before |
 | **1d Toolbar** | Each feature's extensions and controls, the format guard, undo and redo, the block type menu, lists, the link popover | Headings, lists, quotes and links edited; Cmd+U and a feature the field lacks do nothing |
 | **1e Paste and versions** | The paste filter on pasted nodes, the version view as plain text | A paste from a word processor keeps only the field's features; a version lists its text |
-| **2 Store** | The object in the store read, with `sub-collections-and-documents` 1h; the README's renderer | A storefront renders a page's rich text |
+| **2 Store** | The object in the store read, with `sub-collections-and-documents` 1h; the renderers of `sub-storefront-rendering` | A storefront renders a page's rich text |
 | **3a Full screen** | The full-screen mode | A long description edited over the whole Admin, Escape closing it and not the Drawer |
 | **3b Markdown shortcuts** | `MarkdownShortcutsExtension` from the field's features; `@lexical/markdown` | `## `, `- `, `> ` and `**bold**` typed into a heading, a list, a quote and bold text |
 | **3c Text formats** | Underline, strikethrough, inline code, subscript, superscript in the defaults (Settled, 2026-12-01), rendered by the core; after `sub-storefront-rendering` 1c | A field given them formats, saves and renders; one without them refuses each |
@@ -698,7 +744,7 @@ edited in the Admin with the 1a editor, whose toolbar is **B** only until 1d.
 2. **P1b.2 - `src/shared/rich-text/`**
    - **Outcome:** `RichTextFeature`, `RichTextHeading`, `RichTextDocument` and `RichTextSettings`
      (`features`, `headings`, `linkPolicy`) with the built-in features and the default headings;
-     `parseRichText`, `validateRichText`, `isRichTextEmpty` and `toPlainText`, one file each, following
+     `parseRichText`, `validateRichText`, `isRichTextEmpty` and `formatPlainText`, one file each, following
      Features and Value. The functions are exported through `./shared`, the types from the package root
      too.
    - **Areas:** `src/shared/rich-text/`, `src/shared/index.ts`, `src/index.ts`
@@ -844,7 +890,8 @@ type menu, lists and links.
    - **Outcome:** `richtext-field/editor/` holds the feature table - per built-in feature its extensions
      and the text formats it adds - and a format guard extension, configured with the field's features
      and headings, that handles `FORMAT_TEXT_COMMAND` for a format the field lacks, unless the selection
-     already has it, and refuses a block type or a list the field lacks. The editor's root extension
+     already has it, and refuses a list or an alignment the field lacks. The block type menu offers only
+     the field's block types, so the guard holds no rule for them. The editor's root extension
      depends on `RichTextExtension`, `HistoryExtension` with `maxDepth: 100`, the extensions of the field's
      features - `ListExtension`, and `LinkExtension` with `validateUrl` from `src/shared/` and the field's
      link policy - and the guard. The toolbar is still **B**.
@@ -892,7 +939,7 @@ Then the steps of 1e are written.
 Deferred (user, 2026-11-17): its steps are written when it is taken up. Its goal: a paste filter, as an extension handling
 `SELECTION_INSERT_CLIPBOARD_NODES_COMMAND` of `lexical` 0.53.0, that keeps of the pasted nodes only
 what the field's features allow, so a stored document still loads whole; and the version view writing a
-`richtext` value as `toPlainText`, shortened. Verified by the user's walkthrough in the host.
+`richtext` value as `formatPlainText`, shortened. Verified by the user's walkthrough in the host.
 
 ### Sub-phase 3a - Full screen
 
@@ -906,8 +953,9 @@ so a long text is edited at full size (Proposed Solution, "Full-screen mode").
      its toggle, through a context; its wrapper switches between the card and the full-screen layer as
      "Full-screen mode" sets it out - `fixed inset-0 z-50`, the label in a slot of its own, the
      `max-w-[720px] mx-auto` column, `overscroll-behavior` inline. The element is the same in both
-     states. `FullScreenButton` is the last entry of `TOOLBAR_CONTROLS`, always shown; its icon, its
-     accessible name and `aria-pressed` follow the state; closing full screen moves the focus to it. The
+     states. `FullScreenButton` is the last entry of `TOOLBAR_CONTROLS`, always shown. Its icon and its
+     accessible name follow the state, with no `aria-pressed` (Full-screen mode), and closing full
+     screen moves the focus to it. The
      link popover's and the block type menu's content take `z-50`.
    - **Areas:** `richtext-field/richtext-editor.tsx`, `richtext-field/editor/hooks/use-full-screen.ts`
      (the context and its hook), `richtext-field/editor/toolbar/full-screen-button.tsx`,
@@ -1078,8 +1126,9 @@ defaults. The toolbar offers each, a save checks each, and the plugin's renderer
   hand (Risks).
 - `pending` - **Phase 2, the store**: the document as an object in the store read is built, with
   `sub-collections-and-documents` 1h - the store answers each `richtext` field as its document
-  (`build-store-document.unit.spec.ts`, checked 2026-11-21). Left: the README's renderer, and the exit
-  gate, a storefront rendering a page's rich text.
+  (`build-store-document.unit.spec.ts`, checked 2026-11-21). The renderers came with
+  [sub-storefront-rendering](./ended/2026-11-29-sub-storefront-rendering.md), released in 0.1.3. Left:
+  the exit gate, a storefront rendering a page's rich text.
 - `in_progress` - **Phase 3, the editor's next additions** (user, 2026-11-29). Its open questions are
   answered (user, 2026-12-01, Settled). 3c is built to P3c.5 (user, 2026-12-01), whose changeset is
   written. Next: the user's walkthrough of P3c.5 in the host.
@@ -1106,6 +1155,11 @@ defaults. The toolbar offers each, a save checks each, and the plugin's renderer
   - The editor follows a `disabled` that changes after it mounts.
   - The resolved feature lists, `DEFAULT_RICH_TEXT_FEATURES` included, are typed `readonly`.
   - The changeset's snippet points at the config's `richText.features` only.
+  - The spec names the code as it is: `formatPlainText`, `validateRichText(document, settings)`, the
+    feature props, the editor's files, the guard without a block type rule, the full-screen button
+    without `aria-pressed`, and the renderers of `sub-storefront-rendering` in place of the README's.
+  - Features, Config and Contracts show the factories and their props, in place of the feature names,
+    `headings` and `linkPolicy` that `sub-rich-text-features` replaced.
 - `done` - 3a / P3a.1 and P3a.2 (approved by the user, 2026-12-01): `FullScreenContext` and
   `useFullScreen` in `editor/hooks/use-full-screen.ts`, `FullScreenButton` last in `TOOLBAR_CONTROLS`,
   the wrapper switching between the card and `fixed inset-0 z-50`, the label in its own slot, the text

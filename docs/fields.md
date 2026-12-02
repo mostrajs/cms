@@ -413,8 +413,14 @@ summary: { type: "richtext", label: "Summary" },
 - **What you read.** The Admin and the Store API give you the document as an object.
 - **Where Lexical runs.** Lexical runs in the Admin only. The server checks a document against the features of its field without Lexical.
 - **No stored HTML.** The plugin stores no HTML. Your storefront renders the document with the plugin's renderers or your own, as [Rendering rich text](./rendering-rich-text.md) shows.
-
 A rich text field works in a collection and in a block. A table cannot show it as a column.
+
+### Turning an existing field into rich text
+
+You can change a field's `type` from `"text"` or `"textarea"` to `"richtext"` with no change to the model. The stored text still loads, as one paragraph per line.
+
+> [!WARNING]
+> The change breaks the storefront code that reads the field. The Store API returns the field as an object, where it returned a string. Update that code in the same release, for example with [the plugin's renderers](./rendering-rich-text.md).
 
 ### Features
 

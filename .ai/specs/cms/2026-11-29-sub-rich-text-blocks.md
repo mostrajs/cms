@@ -77,4 +77,4 @@ article needs an area of its own and breaks the text in two.
 
 ## Short Tracker
 
-- `pending` - the design of 1a, once sub-storefront-rendering 1c is done.
+- `pending` - the design of 1a. Its prerequisite, sub-storefront-rendering 1c, is released in 0.1.3.
