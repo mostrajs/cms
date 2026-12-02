@@ -9,7 +9,7 @@ import type {
 import {
   DEFAULT_LINK_POLICY,
   type LinkPolicy,
-} from "../../shared/sanitize/link-policy"
+} from "../../shared/sanitize/validate-link-policy"
 import { buildConfigError } from "../config/build-config-error"
 import { prepareConfigValue } from "../config/prepare-config-value"
 import type { ConfigValue } from "../config/types"

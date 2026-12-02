@@ -1,4 +1,4 @@
-import type { LinkPolicy } from "../../sanitize/link-policy"
+import type { LinkPolicy } from "../../sanitize/validate-link-policy"
 import type { RichTextNode } from "../types"
 
 /** The key a host's component is found by: a node type of the format, or a text mark. */

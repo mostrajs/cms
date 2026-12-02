@@ -12,8 +12,8 @@ import { prepareRichTextFeatures } from "../field/prepare-rich-text-features"
 import {
   CMS_I18N_NS,
   MANAGER_FORM_FIELDS_I18N_NS,
-} from "../../shared/admin-i18n-ns"
-import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/link-policy"
+} from "../../shared/i18n/constants"
+import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/validate-link-policy"
 import { DEFAULT_FEATURES } from "../../shared/rich-text/features/constants"
 import { validateMediaProviderFields } from "./validate-media-provider-fields"
 import type { Registry } from "./types"

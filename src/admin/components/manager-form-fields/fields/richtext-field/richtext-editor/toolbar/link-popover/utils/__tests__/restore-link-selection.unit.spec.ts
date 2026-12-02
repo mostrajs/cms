@@ -10,8 +10,8 @@ import {
   type BaseSelection,
   type LexicalEditor,
 } from "lexical"
-import { DEFAULT_FEATURES } from "../../../../../../../../shared/rich-text/features/constants"
-import { buildFieldEditorExtension } from "../../extensions/build-field-editor-extension"
+import { DEFAULT_FEATURES } from "../../../../../../../../../../shared/rich-text/features/constants"
+import { buildFieldEditorExtension } from "../../../../extensions/build-field-editor-extension"
 import { $restoreLinkSelection } from "../restore-link-selection"
 
 /**

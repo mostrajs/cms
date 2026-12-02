@@ -7,7 +7,7 @@ import {
 import {
   DocumentEvents,
   type DocumentUpdatedEventData,
-} from "../../../lib/document-events"
+} from "../../../lib/document/constants"
 import { validateCmsDraftsStep } from "../steps/validate-cms-drafts"
 import { getCmsDocumentStep } from "../steps/get-cms-document"
 import { listCmsVersionsStep } from "../steps/list-cms-versions"

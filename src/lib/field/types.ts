@@ -9,7 +9,7 @@ import type {
   OptionsHookSource,
 } from "../config/types"
 import type { CmsMediaStore } from "../media-provider/types"
-import type { LinkPolicy } from "../../shared/sanitize/link-policy"
+import type { LinkPolicy } from "../../shared/sanitize/validate-link-policy"
 import type { ResolvedRichTextFeature } from "../../shared/rich-text/types"
 
 export type FieldKind =

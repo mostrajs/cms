@@ -1,7 +1,7 @@
 import type { IEventBusModuleService, Message } from "@medusajs/framework/types"
 import { Modules } from "@medusajs/framework/utils"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
-import { DocumentEvents } from "../../../../src/lib/document-events"
+import { DocumentEvents } from "../../../../src/lib/document/constants"
 import { createCmsDocumentWorkflow } from "../../../../src/workflows/cms/workflows/create-cms-document"
 import { deleteCmsDocumentWorkflow } from "../../../../src/workflows/cms/workflows/delete-cms-document"
 import { discardCmsDocumentDraftWorkflow } from "../../../../src/workflows/cms/workflows/discard-cms-document-draft"

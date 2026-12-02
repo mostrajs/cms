@@ -1,7 +1,7 @@
 import {
   type LinkPolicy,
   validateLinkPolicy,
-} from "../../shared/sanitize/link-policy"
+} from "../../shared/sanitize/validate-link-policy"
 import { buildConfigError } from "../config/build-config-error"
 
 /**

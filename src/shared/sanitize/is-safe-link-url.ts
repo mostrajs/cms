@@ -1,5 +1,5 @@
 import { findUrlScheme } from "./find-url-scheme"
-import { UNSAFE_SCHEMES } from "./link-policy"
+import { UNSAFE_SCHEMES } from "./validate-link-policy"
 import { validateUrl } from "./validate-url"
 
 /**

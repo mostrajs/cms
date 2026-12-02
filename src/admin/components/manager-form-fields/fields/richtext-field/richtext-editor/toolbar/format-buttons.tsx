@@ -2,8 +2,8 @@ import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext
 import { FORMAT_TEXT_COMMAND } from "lexical"
 import { useManagerFormFieldsTranslation } from "../../../../hooks/use-manager-form-fields-translation"
 import type { ToolbarControlProps } from "../types"
-import { getTextFormat } from "../utils/get-text-format"
-import { listTextFormats } from "../utils/list-text-formats"
+import { getTextFormat } from "./utils/get-text-format"
+import { listTextFormats } from "./utils/list-text-formats"
 import { ToolbarButton } from "./toolbar-button"
 
 /**

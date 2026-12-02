@@ -1,5 +1,5 @@
-import { TEXT_FORMATS } from "../../toolbar/constants"
-import type { TextFormatKey } from "../../types"
+import { TEXT_FORMATS } from "../../constants"
+import type { TextFormatKey } from "../../../types"
 import { getTextFormat } from "../get-text-format"
 
 describe("getTextFormat", () => {

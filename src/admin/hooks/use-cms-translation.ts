@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next"
-import { CMS_I18N_NS } from "../../shared/admin-i18n-ns"
+import { CMS_I18N_NS } from "../../shared/i18n/constants"
 
 /**
  * Gives the CMS screens' `t`: a key is looked up in the plugin's namespace, then in the dashboard's

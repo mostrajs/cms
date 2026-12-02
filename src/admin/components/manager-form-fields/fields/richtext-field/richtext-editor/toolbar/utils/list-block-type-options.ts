@@ -1,6 +1,6 @@
-import { findFeature } from "../../../../../../../shared/rich-text/utils/find-feature"
-import type { ResolvedRichTextFeature } from "../../../../../../../shared/rich-text/types"
-import type { CurrentBlockType, RichTextBlockType } from "../types"
+import { findFeature } from "../../../../../../../../shared/rich-text/utils/find-feature"
+import type { ResolvedRichTextFeature } from "../../../../../../../../shared/rich-text/types"
+import type { CurrentBlockType, RichTextBlockType } from "../../types"
 
 /** What the block type control offers, and whether it shows at all. */
 export type BlockTypeOptions = {

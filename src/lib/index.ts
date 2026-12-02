@@ -1,4 +1,4 @@
-export * from "./document-events"
+export * from "./document/constants"
 export * from "./config/define-config"
 export { translationKey } from "./config/translation-key"
 export { normalizeSlug } from "../shared/slug/normalize-slug"

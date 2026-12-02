@@ -3,7 +3,7 @@ import type { DmlEntity } from "@medusajs/framework/utils"
 import type { z } from "@medusajs/framework/zod"
 import type { AbstractCmsMediaProvider } from "../media-provider/abstract-media-provider"
 import type { CmsMediaStore } from "../media-provider/types"
-import type { LinkPolicy } from "../../shared/sanitize/link-policy"
+import type { LinkPolicy } from "../../shared/sanitize/validate-link-policy"
 import type {
   ResolvedRichTextFeature,
   RichTextFeature,

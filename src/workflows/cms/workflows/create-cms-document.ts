@@ -9,7 +9,7 @@ import {
 import {
   type DocumentCreatedEventData,
   DocumentEvents,
-} from "../../../lib/document-events"
+} from "../../../lib/document/constants"
 import { clearCmsCacheStep } from "../steps/clear-cms-cache"
 import { createCmsDocumentContentStep } from "../steps/create-cms-document-content"
 import { getCmsCollectionStep } from "../steps/get-cms-collection"

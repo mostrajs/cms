@@ -1,4 +1,4 @@
-import { DEFAULT_LINK_POLICY } from "../../../sanitize/link-policy"
+import { DEFAULT_LINK_POLICY } from "../../../sanitize/validate-link-policy"
 import { DEFAULT_FEATURES } from "../constants"
 
 describe("DEFAULT_FEATURES", () => {

@@ -1,6 +1,6 @@
-import type { ResolvedRichTextFeature } from "../../../../../../../../shared/rich-text/types"
-import { TEXT_FORMATS } from "../../toolbar/constants"
-import type { SelectionState, TextFormatKey } from "../../types"
+import type { ResolvedRichTextFeature } from "../../../../../../../../../shared/rich-text/types"
+import { TEXT_FORMATS } from "../../constants"
+import type { SelectionState, TextFormatKey } from "../../../types"
 import { listTextFormats } from "../list-text-formats"
 
 /**

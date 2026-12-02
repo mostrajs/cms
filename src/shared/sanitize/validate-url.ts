@@ -1,7 +1,7 @@
 import { formatWordList } from "../message/format-word-list"
 import { findUrlScheme } from "./find-url-scheme"
 import { hasControlCharacters } from "./has-control-characters"
-import type { LinkPolicy } from "./link-policy"
+import type { LinkPolicy } from "./validate-link-policy"
 
 /** The schemes whose links name a host after `//`. */
 const HOST_SCHEMES = ["http", "https"]
