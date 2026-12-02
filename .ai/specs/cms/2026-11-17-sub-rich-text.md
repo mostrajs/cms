@@ -29,6 +29,34 @@ adds nothing of a Notion-like block editor (Settled, 2026-11-29).
 
 ## Settled
 
+User, 2026-12-02, after the review of the steps of 3i:
+
+- **The Markdown view is an action the host turns on.** `features` and `admin.actions` are separate
+  lists, as they do different jobs: the features decide what a document may hold and which toolbar
+  controls show, and the actions are the items of the "Actions" menu. By main spec D33 an action is an
+  editor hint, as it changes nothing a save accepts, so it sits under `admin`. `admin.actions` takes the
+  shape of `features`, on a field and in the config's `richText.admin.actions`, with the factory
+  `MarkdownViewAction()`. No action is on by default, and a field without one shows no "Actions" menu.
+- **One kind of item for the toolbar and the menu,** so anyone can add to either later. `ToolbarControl`
+  becomes `EditorItem`, with a `placement`, the `views` it works in, and `readOnly` for an item that
+  works in a disabled field. The toolbar and the menu work out `disabled` in one place, so in the
+  Markdown view the rich text controls show disabled without knowing the view exists. A host's own item
+  in 3g has the same type.
+- **Full screen, the drag handle and the Markdown shortcuts stay always on.** None of them becomes an
+  action or gets a switch.
+
+User, 2026-12-02, before the steps of 3i:
+
+- **The Markdown view blocks nothing, as the playground does.** Opening the view writes the document as
+  Markdown and reads it straight back with the field's transformers, and each change in the text area
+  does the same. Underline, subscript and superscript, which Markdown cannot write, leave their text
+  unformatted, and nothing warns. What the field no longer allows stays as its Markdown in a paragraph,
+  such as `## Title` or `**bold**`, which a save accepts. This replaces the disabled action of the
+  Settled before the steps of 3b and 3d.
+- **A visit to the view is one undo step.** The update that opens the view enters the history, and each
+  change after it merges into that entry with `HISTORY_MERGE_TAG`. Back in rich text, one Cmd+Z returns
+  the document to how it was before the view opened, formats included.
+
 User, 2026-12-02, before the steps of 3b and 3d:
 
 - **3b comes before 3d.** The user adds `@lexical/markdown` 0.53.0 to `dependencies` for 3b, and moves
@@ -51,8 +79,8 @@ User, 2026-12-02, before the steps of 3b and 3d:
   join later. The view is a text area holding the document's Markdown, not the playground's code
   block, and each change in it turns into the document at once with the field's transformers, so the
   form always holds a valid document and a save stores the same in either view. Links show as
-  `[text](url)`, which the server checks on a save. The action is disabled while the document holds a
-  format Markdown cannot write, underline, subscript or superscript, so nothing is lost. In the view,
+  `[text](url)`, which the server checks on a save. What Markdown cannot write is settled before the
+  steps of 3i. In the view,
   the toolbar's formats, block type menu, lists, link, undo and redo are disabled but shown, full
   screen works, and the menu offers the way back to rich text.
 
@@ -389,6 +417,8 @@ body: {
 },
 ```
 
+- A field's editor actions, such as the Markdown view, sit under `admin.actions`, and every field's
+  default under `richText.admin.actions` (Markdown view).
 - The registry resolves each `richtext` field once, at start. A field takes its own `features`, else
   the config's `richText.features`, else `DEFAULT_FEATURES`.
 - `features` is a list or a function. A list replaces what the field would fall back to. A function
@@ -469,6 +499,7 @@ document at the edges only:
   text formats (one table entry per format), lists, link. A control shows when the field has one of its
   features or the selection holds what it sets, so a stored document can be cleaned up. A new feature's
   controls join as one more entry; a host's own feature (Phase 3) adds its entry and its extensions.
+  3i turns `ToolbarControl` into `EditorItem`, for the toolbar and the "Actions" menu (Markdown view).
 - **Files:** `richtext-field/` holds the field (`richtext-field.tsx`, the lazy entry), its placeholder
   (`editor-placeholder.tsx`), `constants.ts` with the editor's height, and the editor's folder,
   `richtext-editor/`, which `RichTextField` loads lazily through its `index.ts`. Only that folder imports
@@ -540,6 +571,136 @@ document at the edges only:
   `> ` into nothing.
 - `[text](url)` is not a shortcut: Lexical's `LINK` transformer makes a link past `validateUrl`, so a
   link is made through the popover only.
+
+#### Markdown view (3i)
+
+The Lexical playground's `ActionsPlugin` (v0.53.0) turns the document into Markdown inside a `CodeNode`
+and reads it back when the editor leaves Markdown, with every transformer it has. The format refuses a
+code block, and a save in the middle would store one, so this editor shows a text area instead and keeps
+the document current at each change (Settled, 2026-12-02).
+
+**Actions in the config.** The view is the first action, an item of the "Actions" menu that a host turns
+on. `features` and `admin.actions` are separate lists (Settled, 2026-12-02): the features decide what a
+document may hold and which toolbar controls show, and the actions are menu items. By main spec D33 an
+action is an editor hint, as it changes nothing a save accepts, so it sits under `admin`.
+
+```ts
+richText: {
+  features: [...],
+  // every field's default
+  admin: { actions: [MarkdownViewAction()] },
+},
+body: {
+  type: "richtext",
+  label: "Body",
+  // a field: the config's actions, or its own list
+  admin: { actions: ({ rootActions }) => [...rootActions, MarkdownViewAction()] },
+},
+```
+
+- `RichTextConfig.admin.actions` and a `richtext` field's `admin.actions` are a `ConfigValue` of
+  `RichTextAction[]`, as `features` are. A list replaces what the field would fall back to. A function
+  runs once at start and gets `{ defaultActions }` in the config, and `{ defaultActions, rootActions }`
+  on a field. Of two actions with one key, the last wins.
+- `DEFAULT_ACTIONS` is empty, so no field shows the menu until the host turns an action on.
+- `MarkdownViewAction()` is the one factory, with the key `markdownView` and no props. An action keeps
+  a feature's shape, `{ key, props }`, so a later action takes options without a new config key.
+  `RichTextActionKey` lists the keys.
+- The registry resolves the actions once at start, in `prepareRichTextActions`, beside
+  `prepareRichTextFeatures`. It refuses a value that is not one of the plugin's actions, and a function
+  that throws or returns anything but a list, so Medusa does not start. It never checks a document
+  against an action.
+- The prepared field carries the resolved `actions`, and `build-field-config.ts` hands them to the
+  toolkit in `ManagerFormFieldConfig.richText`, typed by the toolkit's `RichTextEditorSettings`:
+  `RichTextSettings` with the actions. `RichTextSettings`, which `validateDocument` reads, keeps the
+  features only.
+- Full screen, the drag handle and the Markdown shortcuts are not actions and stay always on (Settled).
+
+**Editor items.** The toolbar and the menu take one kind of entry, so a later control or action, the
+plugin's or a host's, joins as one entry (Settled, 2026-12-02). `ToolbarControl` becomes `EditorItem`:
+
+```ts
+type EditorView = "richText" | "markdown"
+
+type EditorItem = {
+  /** Unique among the editor's items. */
+  key: string
+  /** Where it shows: the toolbar, or the "Actions" menu. */
+  placement: "toolbar" | "actions"
+  /** The views it works in. In any other view it shows disabled. Default: ["richText"]. */
+  views?: EditorView[]
+  /** Whether it works in a disabled field, as full screen does. Default: false. */
+  readOnly?: boolean
+  /** Whether it shows for the field, the selection and the view. Default: always. */
+  isShown?: (context: EditorItemContext) => boolean
+  Component: ComponentType<EditorItemProps>
+}
+```
+
+- `EditorItemContext` holds the field's settings, the selection and the view. `EditorItemProps` adds
+  `disabled`.
+- `EDITOR_ITEMS` lists the built-in items in their order: undo and redo, the block type menu, the text
+  formats, the lists, the link, full screen, the "Actions" menu, then the Markdown view's menu item.
+- The toolbar renders the shown items of `placement: "toolbar"`, and the menu those of `"actions"`.
+  Both work out `disabled` in one place: an item is disabled when the view is not among its `views`, or
+  when the field is disabled and the item is not `readOnly`. No control knows the Markdown view, so a
+  rich text control shows disabled in it without a change of its own.
+- Full screen declares both views and `readOnly`, and takes the `disabled` it is given. The "Actions"
+  menu is a toolbar item of both views, shown when one of the field's actions is.
+- An action's item shows when the field's `actions` hold its key. A feature's control shows when the
+  field has the feature or the selection holds what it sets, as before.
+- A host registers its own `EditorItem` in its Admin in 3g and names it in its config, as a hook in
+  `options` is named (D33). 3i builds the type and the list only.
+- A second view, such as HTML source, adds one member to `EditorView` and one component in place of
+  the editable area.
+
+**The view:**
+
+- **Control:** the Markdown view's item, `placement: "actions"`, works in both views. It reads "Edit as
+  Markdown", and "Edit as rich text" in the view, so the way back always works.
+- **The menu** is built from `DropdownMenu` of `@medusajs/ui`, not from `ActionMenu` of
+  `@medusajs/dashboard/components`, which `codee-medusa-admin-dashboard` otherwise asks for.
+  `ActionMenu` takes no `className` for its content (`@medusajs/dashboard` `dist/components.js:1409`), so
+  its menu could not take `z-50` and would show under the full-screen layer on the document page (Risks).
+  It also gives the focus back to its trigger, while leaving the view moves the focus to the editable
+  area. The trigger is a `ToolbarButton` with `EllipsisHorizontal`, the icon `ActionMenu` draws, named
+  "Actions". The content takes `z-50`, and its `onCloseAutoFocus` prevents the default, as the block
+  type menu's does.
+- **Transformers:** two lists. `MARKDOWN_EXPORT_TRANSFORMERS` writes every node and format the editor
+  loads: headings, the quote, both lists, bold, italic, strikethrough, inline code, and `LINK`.
+  `listMarkdownViewTransformers(features)` reads back only the field's own, the transformers of
+  `listMarkdownTransformers` with `LINK` when the field has `link`. So something the field lacks is
+  written as Markdown and read back as that text.
+- **The conversion** runs in two functions of `markdown-view/utils/`, which the view's state only calls:
+  - `openMarkdownView(editor, features)` runs one `editor.update` tagged `HISTORY_PUSH_TAG`, which gives
+    the visit its own history entry. It writes the document with the export list, reads the result
+    straight back with the field's list, and returns the Markdown the text area starts with.
+  - `applyMarkdown(editor, markdown, features)` reads the whole text back in an `editor.update` tagged
+    `HISTORY_MERGE_TAG`, which merges it into that entry.
+  - Both end with `$setSelection(null)`. `$convertFromMarkdownString` selects the root's start when the
+    editor holds a selection (`@lexical/markdown` `src/index.ts:80-82`). That would move the browser's
+    selection into the hidden editable area and could take the focus from the text area.
+- **The form:** `OnChangePlugin` hands each document to the form, as it does for typing, so a save in
+  the view stores the same as one in rich text. An empty text area makes an empty document, which the
+  field stores as `null`.
+- **Links:** `[text](url)` makes a link in a field with `link`, without the popover's check. A save with
+  a URL outside the link policy answers 400 at the field's path (Settled).
+- **Leaving the view** converts nothing, as the document is already current, and moves the focus to the
+  editable area. The view is not remembered: a reload opens rich text.
+- **State:** `useEditorViewState` holds the view and the text area's text, and opens and closes the
+  view. `richtext-editor.tsx` provides it through `EditorViewContext`, as it provides full screen.
+- **Layout:**
+  - The text area takes the place of `ContentEditable` inside the anchor, in the card and in the
+    full-screen column. It takes `px-3 py-2` and the editable area's text classes, as no drag handle
+    needs room on its left.
+  - Its height follows its text: it is set from its `scrollHeight` at each change, from
+    `EDITOR_MIN_HEIGHT` up.
+  - It is `readOnly` while the field is disabled, which a field can become with the view open.
+  - `ContentEditable` stays mounted with `hidden`, so React keeps the editor. The attributes of
+    `Form.Control` and `onBlur` go to whichever of the two shows. The drag handle does not render in
+    the view.
+- **Full screen:** `FOCUSABLE_SELECTOR` gains `textarea:not([disabled])`, so Tab loops through the text
+  area. Escape in the text area closes full screen, as the focus is inside the wrapper.
 
 #### New features (3c and 3d)
 
@@ -638,6 +799,11 @@ reads as paragraphs and is stored as a document at the next save.
   stay outside the defaults, so no field gains them unasked. A host's exhaustive `switch` over
   `RichTextFeatureKey` fails its typecheck until it handles the new keys. The full-screen mode and the
   Markdown shortcuts change no contract.
+- **3i:** `MarkdownViewAction`, `RichTextAction` and `RichTextActionKey` are exported where the
+  features' factories are. `RichTextConfig` gains `admin.actions`, a `richtext` field's `admin` gains
+  `actions`, and the projection's rich text settings gain the resolved actions. The change is additive,
+  a `patch` changeset. No action is on by default, so no field changes after the upgrade.
+  `EditorItem` is internal until 3g exports it for a host's items.
 
 ## Edge Cases and Failure Scenarios
 
@@ -662,6 +828,13 @@ reads as paragraphs and is stored as a document at the next save.
 | `### ` in a field whose headings are `h2` only, `> ` in a field without `blockquote` | the text stays as typed | unit test of the shortcut extension |
 | A text node with both subscript and superscript, `checked` on a bulleted list's item, a `horizontalrule` inside a list | 400 at the field's path | unit test of `validateDocument` |
 | A stored checklist or horizontal rule in a field without the feature | it loads; the save is refused until it is removed | unit test of `validateDocument`; Admin walkthrough |
+| The Markdown view opened on text with underline, subscript or superscript | the text stays, unformatted. One Cmd+Z back in rich text restores the formats | headless editor test, Admin walkthrough |
+| The Markdown view opened on a heading, bold text or a list the field lacks | it stays as its Markdown in a paragraph, such as `## Title`, which a save accepts | headless editor test |
+| `[text](javascript:alert(1))` typed in the Markdown view of a field with `link` | the form holds the link, and the save answers 400 at the field's path | headless editor test, Admin walkthrough |
+| A save while the Markdown view is open | the document the Markdown makes is stored, and a reload opens rich text | Admin walkthrough |
+| A field with no actions, in its own `admin.actions` or the config's | no "Actions" menu | unit test of `prepareRegistry`, Admin walkthrough |
+| `admin.actions` holding a value that is not one of the plugin's actions, or a function that throws | Medusa does not start, naming the field | unit test of `prepareRegistry` |
+| The field becomes disabled while the Markdown view is open | the text area turns read-only, and the menu still leads back to rich text | Admin walkthrough |
 
 ## Risks, Rollout, and Rollback
 
@@ -675,6 +848,7 @@ reads as paragraphs and is stored as a document at the next save.
 | An ancestor of the editor gets a `transform`, a `filter` or `contain`, so `fixed` is placed against it and full screen fills the Drawer only | medium | admin | The walkthrough of 3a opens full screen in a Drawer, a stacked modal and the document page | A later dashboard release that animates with a lasting `transform` needs the fallback, a FocusModal with a second editor and its history restarted |
 | On the document page, a popover in a Portal shows under the full-screen layer's `z-50` | medium | admin | The link popover and the block type menu take `z-50` too (Full-screen mode); the walkthrough checks both on the document page and in a Drawer | A popover a later control adds without `z-50` hides in full screen |
 | A new feature reaches a storefront that renders by hand | medium | storefront | A format the renderer ignores leaves the text unstyled; the rule and the checklist stay outside the defaults; `docs/rendering-rich-text.md` lists each format and node | A host that turns a node on updates its renderer, or uses the plugin's |
+| Opening the Markdown view drops underline, subscript and superscript with no warning (Settled, 2026-12-02) | low | admin | One Cmd+Z back in rich text restores them, and `docs/fields.md` names the formats Markdown drops | An editor who saves before undoing loses the formats |
 
 **Rollout:** a new field type; nothing changes until a host sets `type: "richtext"`. Lexical becomes the
 plugin's first `dependencies` entry, installed with the plugin.
@@ -711,8 +885,9 @@ plain text.
       `changed_fields`.
 - [ ] A page without a `richtext` field loads no Lexical.
 - [ ] Phase 3: the editor opens over the whole Admin and closes with its text, selection and history
-      kept; Markdown shortcuts apply only the field's features; each new feature is offered and saved
-      only in a field that has it, and the plugin's renderers draw its nodes and marks.
+      kept; Markdown shortcuts apply only the field's features; a field whose actions hold the Markdown
+      view is edited as Markdown and saves the document its Markdown makes; each new feature is offered
+      and saved only in a field that has it, and the plugin's renderers draw its nodes and marks.
 
 ## Phasing
 
@@ -731,12 +906,12 @@ plain text.
 | **3e Images** (deferred) | Images from the media library | An image inserted and rendered |
 | **3f Commerce links** (deferred) | Links to products and categories | A product link inserted and rendered |
 | **3h Moving paragraphs** | A drag handle beside each top-level block, through `DraggableBlockPlugin_EXPERIMENTAL` of `@lexical/react` (Settled, 2026-12-02) | A paragraph, a heading, a list and a quote dragged above and below each other |
-| **3i Markdown view** | An "Actions" menu; the field edited as Markdown in a text area, synced to the document, with the toolbar disabled but full screen (Settled, 2026-12-02); after 3h | A description switched to Markdown, edited, saved and reloaded as rich text; the action disabled in a document with underline |
+| **3i Markdown view** | `admin.actions` with `MarkdownViewAction()`, off by default, `EditorItem` for the toolbar and the "Actions" menu, the field edited as Markdown in a text area, read back into the document when the view opens and at each change, with the rich text controls disabled but full screen (Settled, 2026-12-02), after 3h | The view turned on for a field, a description switched to Markdown, edited, saved and reloaded as rich text, and superscript gone after the switch and back with one Cmd+Z |
 | **3g A host's own features** (deferred) | Through the Admin extension registry, with a host's own toolbar actions; a host's blocks come with `BlocksFeature` of [sub-rich-text-blocks](./2026-11-29-sub-rich-text-blocks.md) | A host's feature in the toolbar |
 | **4a The rich text entry** | `@mostrajs/cms/shared/rich-text` with the shorter names, `constants.ts`, the check split in `validate/` (Settled, 2026-12-02) | A storefront renders and checks rich text through the new entry |
 
-Later sub-phases get their steps when they are next. 3a is done. 3c comes next, as it needs no package.
-3b waits for the approval of `@lexical/markdown`, and 3d for `@lexical/extension` in `dependencies`.
+Later sub-phases get their steps when they are next. 3a, 3c and 4a are done. 3b and 3h are built and wait
+for their exit gates, 3i has its steps, and 3d follows 3i, once `@lexical/extension` is in `dependencies`.
 
 ## Implementation Plan
 
@@ -1200,6 +1375,120 @@ editor is editable. The handle and the line are ours, and its API is marked expe
 dragged above and below each other in the card, in full screen and in a Drawer;
 a disabled field shows no handle.
 
+### Sub-phase 3i - Markdown view
+
+**Goal:** a host turns the Markdown view on for a `richtext` field, which is then edited as Markdown in
+a text area and saved as the same document. The toolbar and the "Actions" menu take one kind of item
+(Proposed Solution, "Markdown view").
+
+**Prerequisites:** 3b, for `@lexical/markdown` and `listMarkdownTransformers`, and 3h, for the anchor
+the text area sits in. No package and no Open Question.
+
+1. **P3i.1 - The actions in the config**
+   - **Outcome:**
+     - `RichTextAction`, `ResolvedRichTextAction` and `RichTextActionKey` in
+       `src/shared/rich-text/types/action.ts`.
+     - `MarkdownViewAction()` in `src/shared/rich-text/actions/markdown-view-action.ts`, and an empty
+       `DEFAULT_ACTIONS` in `src/shared/rich-text/actions/constants/`. Both are exported where
+       `BoldFeature` is.
+     - `RichTextConfig` gains `admin.actions`, and a `richtext` field's `admin` becomes
+       `RichTextFieldAdminConfig` with `actions`.
+     - `prepareRichTextActions` in `src/lib/field/` resolves them, and `prepareField` keeps them on the
+       prepared field.
+     - `build-field-config.ts` hands them to the toolkit, whose `ManagerFormFieldConfig.richText` takes
+       `RichTextEditorSettings`.
+   - **Areas:** `src/shared/rich-text/`, `src/lib/config/types/rich-text.ts`,
+     `src/lib/config/types/field.ts`, `src/lib/field/`, `src/lib/index.ts`,
+     `src/admin/cms/common/utils/build-field-config.ts`, the toolkit's `types/field-config.ts` and
+     `richtext-field/types/`.
+   - **Verification:** unit tests of `prepareRegistry`:
+     - A field without actions has none.
+     - The config's list reaches a field without its own.
+     - A field's function gets `{ defaultActions, rootActions }`.
+     - A value that is not one of the plugin's actions, and a function that throws, stop the start.
+
+     A test of `buildFieldConfig` passes the actions on. Then `yarn typecheck` and
+     `yarn typecheck:admin`.
+
+2. **P3i.2 - The conversion**
+   - **Outcome:** `MARKDOWN_EXPORT_TRANSFORMERS` in `richtext-editor/markdown-view/constants/`, and
+     `listMarkdownViewTransformers`, `openMarkdownView` and `applyMarkdown` in `markdown-view/utils/`,
+     as "Markdown view" sets them out: their history tags, and no selection after either.
+   - **Areas:** `richtext-editor/markdown-view/constants/`, `richtext-editor/markdown-view/utils/`.
+   - **Verification:** a unit test of `listMarkdownViewTransformers` with the defaults, and with and
+     without `link`. Tests on a headless editor with `HistoryExtension`:
+     - A document of the default features comes back unchanged from `openMarkdownView`: two heading
+       levels, a nested list, a quote, the four formats Markdown writes, a link, and a line break inside
+       a paragraph. The conversion keeps Lexical's defaults: a single newline is a line break and an
+       empty line starts a paragraph, which a script on 0.53.0 confirmed (2026-12-02). The test catches
+       a Lexical upgrade that changes it.
+     - Underline and superscript leave their text unformatted.
+     - In a field without features, a heading becomes a paragraph `## Title`, and bold text becomes
+       `**bold**`. In a field with `italic` but not `bold`, Lexical's `*` reads `**bold**` as italic
+       twice, so the text stays and no mark does.
+     - `[a](https://example.com)` makes a link with `link` and stays text without it.
+     - An empty text makes an empty document.
+     - After `openMarkdownView` and two `applyMarkdown` calls, the editor holds no selection, and one
+       `UNDO_COMMAND` returns the document from before the view opened.
+
+3. **P3i.3 - Editor items**
+   - **Outcome:**
+     - First, in a commit of its own, `toolbar/toolbar-controls.ts` becomes `toolbar/editor-items.ts`
+       and `toolbar/types/toolbar-control.ts` becomes `toolbar/types/editor-item.ts`, through `git mv`,
+       with only the import paths that keep the build working (AGENTS.md).
+     - Then `ToolbarControl` becomes `EditorItem`, `ToolbarControlProps` becomes `EditorItemProps`,
+       and `TOOLBAR_CONTROLS` becomes `EDITOR_ITEMS`, with `placement`, `views`, `readOnly` and an
+       optional `isShown`.
+     - `EditorViewContext`, `useEditorView` and `useEditorViewState` hold the view, `"richText"` only
+       until P3i.4.
+     - `Toolbar` renders the shown items of `placement: "toolbar"`. A pure `isItemDisabled` in
+       `toolbar/utils/` works out `disabled` from the item, the view and the field.
+     - Full screen declares both views and `readOnly`, and takes the `disabled` it is given.
+   - **Areas:** `richtext-editor/toolbar/`, `richtext-editor/hooks/`, `richtext-editor.tsx`.
+   - **Verification:** `git status --short` shows `R`, not `RM`, before the rename's commit. A unit test
+     of `isItemDisabled`: an item outside its views, a disabled field with and without `readOnly`. The
+     gate passes, and the toolbar works as before in the host.
+
+4. **P3i.4 - The view**
+   - **Outcome:** `markdown-view/markdown-view.tsx`, with its `index.ts`, renders the text area.
+     `useEditorViewState` opens the view through `openMarkdownView`, applies each change through
+     `applyMarkdown`, and closes it. `richtext-editor.tsx` shows the text area in place of the hidden
+     `ContentEditable`, as "Layout" sets it out, and leaves out the drag handle in the view.
+     `FOCUSABLE_SELECTOR` gains `textarea:not([disabled])`. Each class is one the dashboard holds:
+     `hidden`, `resize-none`, `bg-transparent` and `w-full` are in its `dist/app.css`.
+   - **Areas:** `richtext-editor/markdown-view/`, `richtext-editor/hooks/`, `richtext-editor.tsx`,
+     `hooks/use-full-screen-focus-loop.ts`.
+   - **Verification:** the gate passes. The walkthrough of the exit gate checks the view, as P3i.5
+     brings the item that opens it.
+
+5. **P3i.5 - The Actions menu**
+   - **Outcome:** `toolbar/actions-menu/`, a toolbar item of both views, renders the shown items of
+     `placement: "actions"` as menu items, built as "The view" sets out. `toolbar/markdown-view-item/`
+     is the Markdown view's item, shown when the field's `actions` hold `markdownView`. Each folder has
+     its `index.ts`. Their labels, "Actions", "Edit as Markdown" and "Edit as rich text", are in
+     `en.json` and `pl.json` (`codee-ui-copy`).
+   - **Areas:** `richtext-editor/toolbar/`, the toolkit's `i18n/json/`.
+   - **Verification:** a unit test that each `RichTextActionKey` has an item in `EDITOR_ITEMS`. The gate
+     passes, with the translations' test.
+
+6. **P3i.6 - The docs**
+   - **Outcome:** `docs/fields.md` gets "Markdown view" after "Markdown shortcuts". It shows how a host
+     turns the view on, in `richText.admin.actions` and in a field's `admin.actions`. It says that a
+     save stores the same document, and that underline, subscript and superscript are dropped, with one
+     Cmd+Z to undo. A `patch` changeset names `MarkdownViewAction()` and `admin.actions`.
+   - **Areas:** `docs/fields.md`, `.changeset/`.
+   - **Verification:** the gate passes. The user reads the docs.
+
+**Exit gate of 3i:** the gate passes, and the user's walkthrough in the host passes:
+- A field without actions shows no "Actions" menu. With `MarkdownViewAction()` in the config or on the
+  field, it does.
+- A description is switched to Markdown, edited, saved, and reloaded as rich text with the edits.
+- Superscript is gone after the switch and back, and one Cmd+Z restores it.
+- In the view the rich text controls show disabled, full screen works, and the menu leads back.
+- The view works in the card, in full screen and in a Drawer. In full screen, Tab loops through the
+  text area and Escape closes full screen.
+- A disabled field's menu is disabled.
+
 ### Sub-phase 4a - The rich text entry
 
 1. **P4a.1 - The renames**
@@ -1296,6 +1585,25 @@ a disabled field shows no handle.
   answered (user, 2026-12-01, Settled). 3c is done: P3c.5's walkthrough in the host passes (user,
   2026-12-02), released in 0.2.0. 3b is built to P3b.4 and 3h to P3h.3 (user, 2026-12-02). Next:
   the exit gates of 3b and 3h, the user's walkthrough in the host; then 3i, then 3d.
+- `pending` - **3i, the Markdown view.** Its steps are written (2026-12-02), with the two Settled
+  groups of 3i. Nothing blocks the view, and a visit to it is one undo step. The view is an action in
+  `admin.actions`, off by default, and the toolbar and the menu take `EditorItem`. The review of the
+  steps (author, not independent, 2026-12-02) is applied: no selection after a conversion, the reason
+  for `DropdownMenu` over `ActionMenu`, the conversion's history tags tested in its own functions, the
+  text area's padding, height and read-only state. The user approved the steps (2026-12-02).
+- `done` - 3i / P3i.1 (2026-12-02). `MarkdownViewAction()`, the action types and an empty
+  `DEFAULT_ACTIONS` are in `src/shared/rich-text/actions/` and `types/action.ts`, exported from the
+  package root and `./shared/rich-text`. `prepareRichTextActions` resolves `richText.admin.actions` and
+  a field's `admin.actions`, and `buildFieldConfig` hands the actions to the toolkit's
+  `RichTextEditorSettings`. Beyond the step: `ACTION_KEYS`, the keys the registry checks against, as no
+  definition table holds them on the server. The gate passes, with 1321 unit tests.
+- `done` - 3i / P3i.2 (2026-12-02). `MARKDOWN_EXPORT_TRANSFORMERS`, `listMarkdownViewTransformers`,
+  `openMarkdownView` and `applyMarkdown` in `richtext-editor/markdown-view/`, both updates `discrete`, so
+  the text area and the document change together. Eight unit tests, six of them on a headless editor.
+  Found on the way: `HistoryExtension` is off where there is no `window`, so the test turns it on
+  ([lesson](../../lessons/lexical-history-is-off-where-there-is-no-window.md)); and in a field with
+  `italic` but not `bold`, `**bold**` turns into plain text rather than staying as its Markdown. The gate
+  passes, with 1329 unit tests. Next: P3i.3.
 - `done` - 3b / P3b.1 to P3b.3 (2026-12-02). `@lexical/markdown` 0.53.0 is in `dependencies`, added by
   the user. `listMarkdownTransformers` lists the shortcuts of a field's features, with a heading
   transformer of the plugin's own that refuses a level the field does not offer, and no `LINK`.
