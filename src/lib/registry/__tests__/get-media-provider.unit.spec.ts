@@ -1,4 +1,4 @@
-import type { Config } from "../../config/types"
+import type { Config } from "../../config/types/field"
 import { FileMediaProvider } from "../../media-provider/file-media-provider"
 import { buildTestConfig } from "../../__tests__/fixtures"
 

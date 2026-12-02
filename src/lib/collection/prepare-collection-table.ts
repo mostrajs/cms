@@ -2,7 +2,7 @@ import type {
   ClientText,
   CmsTableConfig,
   CollectionConfig,
-} from "../config/types"
+} from "../config/types/field"
 import { prepareTableLabels } from "./prepare-table-labels"
 
 /**

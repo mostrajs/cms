@@ -1,5 +1,5 @@
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { Config } from "../../../../lib/config/types"
+import type { Config } from "../../../../lib/config/types/field"
 import { FileMediaProvider } from "../../../../lib/media-provider/file-media-provider"
 import type {
   CmsMediaList,

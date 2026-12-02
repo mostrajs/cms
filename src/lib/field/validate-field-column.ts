@@ -1,5 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { FieldConfig } from "../config/types"
+import type { FieldConfig } from "../config/types/field"
 import type { ModelColumn } from "../model/types"
 import { FIELD_TYPES } from "./constants"
 import { validateFieldOptions } from "./validate-field-options"

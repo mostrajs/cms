@@ -3,7 +3,7 @@ import type {
   ClientText,
   CmsTableConfig,
   CollectionConfig,
-} from "../config/types"
+} from "../config/types/field"
 import type { PreparedCollection } from "../collection/types"
 import { prepareTableLabels } from "../collection/prepare-table-labels"
 import { validateTable } from "../collection/validate-table-columns"

@@ -1,4 +1,4 @@
-import type { Config } from "../config/types"
+import type { Config } from "../config/types/field"
 import { prepareRegistry } from "./prepare-registry"
 
 /**

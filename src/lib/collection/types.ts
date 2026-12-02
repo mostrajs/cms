@@ -7,7 +7,7 @@ import type {
   CmsTableConfig,
   CollectionAction,
   Labels,
-} from "../config/types"
+} from "../config/types/field"
 import type {
   PreparedFields,
   RegistryField,

@@ -1,5 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { LayoutSectionConfig } from "../config/types"
+import type { LayoutSectionConfig } from "../config/types/field"
 import { validateFieldSections } from "./validate-field-sections"
 import { validateSectionKeys } from "./validate-section-keys"
 import { prepareLayoutTexts } from "./prepare-layout-texts"

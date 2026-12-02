@@ -3,7 +3,7 @@ import type {
   CollectionConfig,
   Config,
   LayoutSectionConfig,
-} from "../../config/types"
+} from "../../config/types/field"
 import { prepareRegistry } from "../../registry/prepare-registry"
 
 /**

@@ -1,4 +1,4 @@
-import type { CollectionAction } from "../../../../../lib/config/types"
+import type { CollectionAction } from "../../../../../lib/config/types/field"
 import { buildHeaderActions } from "../build-header-actions"
 
 /**

@@ -1,6 +1,6 @@
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { Config } from "../../../../lib/config/types"
+import type { Config } from "../../../../lib/config/types/field"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
   type CmsVersionSnapshot,

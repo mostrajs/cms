@@ -4,7 +4,7 @@ import type {
   CmsText,
   LayoutItemConfig,
   LayoutSectionConfig,
-} from "../config/types"
+} from "../config/types/field"
 
 /** A node that holds items under a label: a section, a tab, a group, a collapsible. */
 type LayoutBox = {

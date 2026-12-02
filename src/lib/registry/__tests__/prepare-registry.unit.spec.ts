@@ -23,7 +23,7 @@ import type {
   Config,
   LayoutItemConfig,
   LayoutSectionConfig,
-} from "../../config/types"
+} from "../../config/types/field"
 import { FileMediaProvider } from "../../media-provider/file-media-provider"
 import { buildTestConfig, TestSection } from "../../__tests__/fixtures"
 

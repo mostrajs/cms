@@ -1,5 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { CmsRoute, CmsRouteEntryConfig } from "../config/types"
+import type { CmsRoute, CmsRouteEntryConfig } from "../config/types/field"
 import type { PreparedCollection } from "../collection/types"
 import { validateContentTypeSlug } from "./validate-content-type-slug"
 import { PlacedRoute } from "./types"

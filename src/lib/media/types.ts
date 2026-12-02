@@ -1,4 +1,4 @@
-import type { MediaProviderClass } from "../config/types"
+import type { MediaProviderClass } from "../config/types/field"
 import type { CmsMediaStore } from "../media-provider/types"
 
 /** The config's media provider, checked: what the CMS creates and tells the Admin. */

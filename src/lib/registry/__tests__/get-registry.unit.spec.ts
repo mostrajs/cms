@@ -1,4 +1,4 @@
-import type { Config } from "../../config/types"
+import type { Config } from "../../config/types/field"
 import { buildTestConfig } from "../../__tests__/fixtures"
 
 /**

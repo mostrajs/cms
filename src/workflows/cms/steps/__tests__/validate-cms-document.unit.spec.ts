@@ -1,6 +1,6 @@
 import { z } from "@medusajs/framework/zod"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { Config } from "../../../../lib/config/types"
+import type { Config } from "../../../../lib/config/types/field"
 import { buildReadPlacement } from "../../../../lib/document/build-read-placement"
 import { prepareRegistry } from "../../../../lib/registry/prepare-registry"
 import { CMS_MODULE } from "../../../../modules/cms"

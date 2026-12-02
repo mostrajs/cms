@@ -1,4 +1,4 @@
-import type { CmsText, LayoutSectionConfig } from "../../config/types"
+import type { CmsText, LayoutSectionConfig } from "../../config/types/field"
 import { prepareLayoutTexts } from "../prepare-layout-texts"
 
 /**

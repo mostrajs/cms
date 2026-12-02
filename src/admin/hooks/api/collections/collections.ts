@@ -1,5 +1,5 @@
 import { queryOptions, useQuery } from "@tanstack/react-query"
-import type { ClientText } from "../../../../lib/config/types"
+import type { ClientText } from "../../../../lib/config/types/field"
 import type { ClientMediaProvider } from "../../../../lib/media/types"
 import type { RegistryRoute } from "../../../../lib/registry/types"
 import type { CmsCollectionWithCount } from "../../../../workflows/cms/steps/list-cms-collections"

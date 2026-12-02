@@ -4,7 +4,7 @@ import type {
   FieldConfig,
   FieldOption,
   OptionsHookSource,
-} from "../config/types"
+} from "../config/types/field"
 import type { ModelColumn } from "../model/types"
 import { FIELD_TYPES } from "./constants"
 import { isOptionsHookSource } from "./is-options-hook-source"

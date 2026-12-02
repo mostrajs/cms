@@ -1,7 +1,7 @@
 import { buildConfigError } from "../config/build-config-error"
 import { validateColumnTypes } from "../model/validate-column-types"
 import { describeModel } from "../model/describe-model"
-import type { DmlModel } from "../config/types"
+import type { DmlModel } from "../config/types/field"
 import type { ModelDescription } from "../model/types"
 import type { RegistryAreaModel } from "./types"
 import { AREA_COLUMN_TYPES } from "./constants"

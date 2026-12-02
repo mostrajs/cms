@@ -6,7 +6,7 @@ import type {
 import { buildConfigError } from "../config/build-config-error"
 import { prepareCmsText } from "../config/prepare-cms-text"
 import { prepareConfigValue } from "../config/prepare-config-value"
-import type { ClientText, CmsRoute, Config } from "../config/types"
+import type { ClientText, CmsRoute, Config } from "../config/types/field"
 import type { EntryTableContext } from "./prepare-entry-table"
 import { prepareRouteEntries } from "./prepare-route-entries"
 import type { RegistryRoute } from "./types"

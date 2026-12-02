@@ -3,7 +3,7 @@ import type {
   CmsTableColumn,
   CmsTableConfig,
   CollectionConfig,
-} from "../config/types"
+} from "../config/types/field"
 import { validateTableFilters } from "./validate-table-filters"
 import {
   DOCUMENT_SYSTEM_COLUMNS,

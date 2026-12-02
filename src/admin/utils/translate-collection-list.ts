@@ -2,7 +2,7 @@ import type {
   ClientText,
   TranslatedText,
   TranslationOptions,
-} from "../../lib/config/types"
+} from "../../lib/config/types/field"
 import type { AdminCollectionsResponse } from "../hooks/api/collections/collections"
 
 /** i18next's `t`, as far as the walk calls it. */

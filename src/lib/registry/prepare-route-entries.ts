@@ -1,6 +1,6 @@
 import { buildConfigError } from "../config/build-config-error"
 import { prepareCmsText } from "../config/prepare-cms-text"
-import type { CmsRouteEntryConfig } from "../config/types"
+import type { CmsRouteEntryConfig } from "../config/types/field"
 import {
   type EntryTableContext,
   prepareEntryTable,

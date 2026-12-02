@@ -1,5 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { BlockConfig } from "../config/types"
+import type { BlockConfig } from "../config/types/field"
 
 /**
  * Checks that a block holds no relationship field: the references of a document are read from the

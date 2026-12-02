@@ -4,7 +4,7 @@ import type {
   CmsRoute,
   CmsRouteEntryConfig,
   CmsTableConfig,
-} from "../config/types"
+} from "../config/types/field"
 import type { RegistryMedia } from "../media/types"
 import type { RegistryAreaModel } from "../area/types"
 import type { RegistryBlock } from "../block/types"

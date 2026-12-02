@@ -1,5 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { OptionsHookSource } from "../config/types"
+import type { OptionsHookSource } from "../config/types/field"
 import type { ModelColumn } from "../model/types"
 
 /**

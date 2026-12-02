@@ -1,6 +1,9 @@
 import { buildConfigError } from "../config/build-config-error"
 import { describeText } from "../config/describe-text"
-import type { ClientText, LayoutBlockSectionConfig } from "../config/types"
+import type {
+  ClientText,
+  LayoutBlockSectionConfig,
+} from "../config/types/field"
 import { validateFieldSections } from "../layout/validate-field-sections"
 import { prepareLayoutTexts } from "../layout/prepare-layout-texts"
 import type { RegistryField } from "../field/types"

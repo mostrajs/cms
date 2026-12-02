@@ -1,4 +1,4 @@
-import type { CmsTableConfig, CollectionConfig } from "../../config/types"
+import type { CmsTableConfig, CollectionConfig } from "../../config/types/field"
 import { validateTableFilters } from "../validate-table-filters"
 
 /** A collection with a field of each kind the check reads; only `fields` matters to it. */

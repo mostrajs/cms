@@ -2,7 +2,10 @@ import { useDate } from "@medusajs/dashboard/hooks"
 import { createDataTableColumnHelper, StatusBadge } from "@medusajs/ui"
 import { useMemo } from "react"
 import type { ClientCollection } from "../../../lib/collection/types"
-import type { CmsTableColumn, CmsTableConfig } from "../../../lib/config/types"
+import type {
+  CmsTableColumn,
+  CmsTableConfig,
+} from "../../../lib/config/types/field"
 import type { CmsDocument } from "../../../workflows/cms/steps/list-cms-documents"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"
 import { DocumentFieldValue } from "../common/document-fields"

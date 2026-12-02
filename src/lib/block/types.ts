@@ -3,7 +3,7 @@ import type {
   ClientText,
   LayoutBlockSectionConfig,
   Labels,
-} from "../config/types"
+} from "../config/types/field"
 import type { PreparedFields } from "../field/types"
 
 /** A block type, written through the generated methods of `key`. */

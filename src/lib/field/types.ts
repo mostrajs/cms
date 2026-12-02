@@ -8,7 +8,7 @@ import type {
   FieldTransform,
   FieldValidation,
   OptionsHookSource,
-} from "../config/types"
+} from "../config/types/field"
 import type { CmsMediaStore } from "../media-provider/types"
 import type { LinkPolicy } from "../../shared/sanitize/types/link-policy"
 

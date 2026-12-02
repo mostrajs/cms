@@ -3,7 +3,7 @@ import { describeModel } from "../model/describe-model"
 import type { ModelRelation, RelationType } from "../model/types"
 import { validateDmlModel } from "../model/validate-dml-model"
 import { PATH } from "./constants"
-import type { Config, DmlModel } from "../config/types"
+import type { Config, DmlModel } from "../config/types/field"
 
 /**
  * Finds the relation a model reaches the area model by.

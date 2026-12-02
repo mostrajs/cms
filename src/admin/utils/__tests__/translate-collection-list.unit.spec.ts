@@ -1,5 +1,8 @@
 import type { ClientBlock } from "../../../lib/block/types"
-import type { ClientText, TranslatedText } from "../../../lib/config/types"
+import type {
+  ClientText,
+  TranslatedText,
+} from "../../../lib/config/types/field"
 import type { Field, RegistryLayoutSection } from "../../../lib/field/types"
 import type { CmsCollectionWithCount } from "../../../workflows/cms/steps/list-cms-collections"
 import {

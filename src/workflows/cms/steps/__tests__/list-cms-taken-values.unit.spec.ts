@@ -1,6 +1,6 @@
 import { TEST_CONTENT_MODULE } from "../../../../../integration-tests/modules/test-content"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { Config } from "../../../../lib/config/types"
+import type { Config } from "../../../../lib/config/types/field"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
   type CmsTakenValues,

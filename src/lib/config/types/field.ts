@@ -1,13 +1,13 @@
 import type { MedusaContainer, QueryConfig } from "@medusajs/framework/types"
 import type { DmlEntity } from "@medusajs/framework/utils"
 import type { z } from "@medusajs/framework/zod"
-import type { AbstractCmsMediaProvider } from "../media-provider/abstract-media-provider"
-import type { CmsMediaStore } from "../media-provider/types"
-import type { LinkPolicy } from "../../shared/sanitize/types/link-policy"
+import type { AbstractCmsMediaProvider } from "../../media-provider/abstract-media-provider"
+import type { CmsMediaStore } from "../../media-provider/types"
+import type { LinkPolicy } from "../../../shared/sanitize/types/link-policy"
 import type {
   ResolvedRichTextFeature,
   RichTextFeature,
-} from "../../shared/rich-text/types/feature"
+} from "../../../shared/rich-text/types/feature"
 
 /** A DML model of the host project, as `model.define()` returns it. */
 export type DmlModel = DmlEntity<any, any>

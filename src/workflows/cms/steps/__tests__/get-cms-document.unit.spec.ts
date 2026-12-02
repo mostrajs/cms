@@ -1,6 +1,9 @@
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { Config, LayoutSectionConfig } from "../../../../lib/config/types"
+import type {
+  Config,
+  LayoutSectionConfig,
+} from "../../../../lib/config/types/field"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
   type GetCmsDocumentInput,

@@ -1,4 +1,4 @@
-import type { ClientText } from "./types"
+import type { ClientText } from "./types/field"
 
 /**
  * Describes a prepared text as a startup error quotes it: the text, or the translation's key.

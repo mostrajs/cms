@@ -2,7 +2,7 @@ import { pluralize } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { listReachableBlocks } from "../../../lib/block/list-reachable-blocks"
 import type { ClientBlock, RegistryBlock } from "../../../lib/block/types"
-import type { ClientText } from "../../../lib/config/types"
+import type { ClientText } from "../../../lib/config/types/field"
 import type {
   ClientCollection,
   RegistryCollection,

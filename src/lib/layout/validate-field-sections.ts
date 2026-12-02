@@ -5,7 +5,7 @@ import type {
   LayoutItemConfig,
   LayoutSectionConfig,
   LayoutTabConfig,
-} from "../config/types"
+} from "../config/types/field"
 import type { RegistryField } from "../field/types"
 import { validateComponentField } from "./validate-component-field"
 import { validateComponentNode } from "./validate-component-node"

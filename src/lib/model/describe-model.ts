@@ -1,6 +1,6 @@
 import type { RelationshipMetadata } from "@medusajs/framework/types"
 import { getForeignKey } from "@medusajs/framework/utils"
-import type { DmlModel } from "../config/types"
+import type { DmlModel } from "../config/types/field"
 import type {
   ModelColumn,
   ModelDescription,

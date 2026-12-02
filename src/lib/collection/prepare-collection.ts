@@ -17,7 +17,7 @@ import { validateTableColumns } from "./validate-table-columns"
 import { validateColumnTypes } from "../model/validate-column-types"
 import { validateDmlModel } from "../model/validate-dml-model"
 import { describeModel } from "../model/describe-model"
-import type { BlockConfig, CollectionConfig } from "../config/types"
+import type { BlockConfig, CollectionConfig } from "../config/types/field"
 import type { ModelDescription } from "../model/types"
 import type { PreparedCollection, StoreQueryInput } from "./types"
 import {

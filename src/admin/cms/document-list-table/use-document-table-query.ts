@@ -1,5 +1,5 @@
 import { useQueryParams } from "@medusajs/dashboard/hooks"
-import type { CmsTableConfig } from "../../../lib/config/types"
+import type { CmsTableConfig } from "../../../lib/config/types/field"
 import type { AdminDocumentsQuery } from "../../hooks/api/documents/documents"
 import { buildDocumentTableQuery } from "./utils/build-document-table-query"
 

@@ -1,5 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { FieldConfig } from "../config/types"
+import type { FieldConfig } from "../config/types/field"
 import type { ModelDescription } from "../model/types"
 
 /**

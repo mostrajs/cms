@@ -1,4 +1,4 @@
-import type { FieldOption, OptionsHookSource } from "../config/types"
+import type { FieldOption, OptionsHookSource } from "../config/types/field"
 
 /**
  * Tells whether a select's options come from a hook of the host's Admin rather than from a list.

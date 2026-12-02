@@ -1,5 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { ClientText, LayoutComponentConfig } from "../config/types"
+import type { ClientText, LayoutComponentConfig } from "../config/types/field"
 
 /**
  * Checks a component node's own shape: the name of its component, and one field or more, as a list or

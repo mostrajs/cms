@@ -1,4 +1,4 @@
-import type { CmsText, CmsTranslate } from "./types"
+import type { CmsText, CmsTranslate } from "./types/field"
 
 /**
  * Names a translation as a text of the config, so a label reads as the value it stands for:

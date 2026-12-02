@@ -3,7 +3,7 @@ import type {
   ClientText,
   CmsTableColumn,
   CmsTableConfig,
-} from "../config/types"
+} from "../config/types/field"
 
 /**
  * Prepares a column's label, when it has one.

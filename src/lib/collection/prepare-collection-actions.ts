@@ -5,7 +5,7 @@ import type {
   ClientText,
   CollectionAction,
   CollectionConfig,
-} from "../config/types"
+} from "../config/types/field"
 import { ACTION_TYPES } from "./constants"
 
 /** What an action may name: the collections on a route, and the routes. */

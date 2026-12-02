@@ -1,6 +1,11 @@
 import { buildConfigError } from "./build-config-error"
 import { prepareConfigValue } from "./prepare-config-value"
-import type { ClientText, CmsText, CmsTranslate, TranslatedText } from "./types"
+import type {
+  ClientText,
+  CmsText,
+  CmsTranslate,
+  TranslatedText,
+} from "./types/field"
 
 /**
  * Tells whether every option of a translation is a text, a number or a boolean, which the Admin hands

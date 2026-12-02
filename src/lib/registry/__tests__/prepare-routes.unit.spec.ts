@@ -1,5 +1,9 @@
 import { buildTestConfig } from "../../__tests__/fixtures"
-import type { CmsRoute, Config, LayoutSectionConfig } from "../../config/types"
+import type {
+  CmsRoute,
+  Config,
+  LayoutSectionConfig,
+} from "../../config/types/field"
 import { prepareRegistry } from "../prepare-registry"
 import type { RegistryRoute } from "../types"
 

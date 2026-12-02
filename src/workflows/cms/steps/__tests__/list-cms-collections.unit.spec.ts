@@ -1,6 +1,9 @@
 import { TEST_CONTENT_MODULE } from "../../../../../integration-tests/modules/test-content"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { Config, LayoutSectionConfig } from "../../../../lib/config/types"
+import type {
+  Config,
+  LayoutSectionConfig,
+} from "../../../../lib/config/types/field"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
   type CmsCollectionWithCount,

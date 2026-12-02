@@ -1,4 +1,4 @@
-import type { DmlModel } from "../config/types"
+import type { DmlModel } from "../config/types/field"
 
 export type ModelColumn = {
   name: string
