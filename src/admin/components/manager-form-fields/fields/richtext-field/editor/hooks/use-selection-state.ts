@@ -12,7 +12,7 @@ import {
 import { useEffect, useState } from "react"
 import type { CurrentBlockType, SelectionState, TextFormatKey } from "../types"
 import { getTextFormat } from "../utils/get-text-format"
-import { TEXT_FORMATS } from "../toolbar/text-formats"
+import { TEXT_FORMATS } from "../toolbar/constants"
 
 /**
  * Builds each format feature's state, in the toolbar's order.

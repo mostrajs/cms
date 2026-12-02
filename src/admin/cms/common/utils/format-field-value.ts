@@ -1,5 +1,5 @@
 import type { FieldKind } from "../../../../lib/field/types"
-import { formatPlainText } from "../../../../shared/rich-text/format-plain-text"
+import { formatPlainText } from "../../../../shared/rich-text/utils/format-plain-text"
 import type { RichTextDocument } from "../../../../shared/rich-text/types"
 
 /** What an empty value shows. */

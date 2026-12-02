@@ -1,6 +1,6 @@
 import { buildConfigError } from "../config/build-config-error"
 import type { MediaConfig, MediaProviderClass } from "../config/types"
-import { MEDIA_STORES } from "../media-provider/media-stores"
+import { MEDIA_STORES } from "../media-provider/constants"
 import type { RegistryMedia } from "./types"
 
 const PATH = "media.provider"

@@ -1,11 +1,11 @@
-import { LOG_PREFIX } from "../../message/log-prefix"
+import { LOG_PREFIX } from "../../message/constants"
 import { isSafeLinkUrl } from "../../sanitize/is-safe-link-url"
 import { validateUrl } from "../../sanitize/validate-url"
 import { HEADINGS } from "../features/heading-feature"
 import { NUMBER_LIST_TYPE } from "../features/ordered-list-feature"
 import { FEATURE_DEFINITIONS } from "../features/feature-definitions"
 import { BULLET_LIST_TYPE } from "../features/unordered-list-feature"
-import { parseDocument } from "../parse-document"
+import { parseDocument } from "../utils/parse-document"
 import { MAX_DEPTH } from "../constants"
 import type { RichTextNode } from "../types"
 import type {

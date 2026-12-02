@@ -1,4 +1,4 @@
-import type { RichTextDocument, RichTextNode } from "./types"
+import type { RichTextDocument, RichTextNode } from "../types"
 
 /**
  * Writes the text an inline node holds: a text node's text, a line break, or a link's text.

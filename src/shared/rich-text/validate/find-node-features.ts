@@ -1,6 +1,6 @@
 import { UNREADABLE_NODE_MESSAGE } from "../constants"
 import { FEATURE_DEFINITIONS } from "../features/feature-definitions"
-import { findFeature } from "../find-feature"
+import { findFeature } from "../utils/find-feature"
 import type {
   ResolvedRichTextFeature,
   RichTextFeatureDefinition,

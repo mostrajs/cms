@@ -1,4 +1,4 @@
-import { TEXT_FORMATS } from "../../toolbar/text-formats"
+import { TEXT_FORMATS } from "../../toolbar/constants"
 import type { TextFormatKey } from "../../types"
 import { getTextFormat } from "../get-text-format"
 

@@ -1,4 +1,4 @@
-import type { RichTextDocument, RichTextNode } from "./types"
+import type { RichTextDocument, RichTextNode } from "../types"
 
 /**
  * Tells whether a node holds text, itself or in any node under it. It walks with a stack, not by

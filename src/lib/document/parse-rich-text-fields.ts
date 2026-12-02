@@ -1,4 +1,4 @@
-import { parseDocument } from "../../shared/rich-text/parse-document"
+import { parseDocument } from "../../shared/rich-text/utils/parse-document"
 import type { RegistryField } from "../field/types"
 
 /**

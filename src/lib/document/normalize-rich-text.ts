@@ -1,5 +1,5 @@
-import { isDocumentEmpty } from "../../shared/rich-text/is-document-empty"
-import { parseDocument } from "../../shared/rich-text/parse-document"
+import { isDocumentEmpty } from "../../shared/rich-text/utils/is-document-empty"
+import { parseDocument } from "../../shared/rich-text/utils/parse-document"
 import type { RichTextDocument } from "../../shared/rich-text/types"
 
 /**

@@ -1,6 +1,6 @@
-import { findFeature } from "../../../../../../../shared/rich-text/find-feature"
+import { findFeature } from "../../../../../../../shared/rich-text/utils/find-feature"
 import type { RichTextSettings } from "../../../../../../../shared/rich-text/types"
-import { TEXT_FORMATS } from "../toolbar/text-formats"
+import { TEXT_FORMATS } from "../toolbar/constants"
 import type { SelectionState, TextFormat } from "../types"
 
 /**

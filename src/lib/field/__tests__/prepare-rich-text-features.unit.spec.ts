@@ -1,5 +1,5 @@
 import { BoldFeature } from "../../../shared/rich-text/features/bold-feature"
-import { DEFAULT_FEATURES } from "../../../shared/rich-text/features/default-features"
+import { DEFAULT_FEATURES } from "../../../shared/rich-text/features/constants"
 import { HeadingFeature } from "../../../shared/rich-text/features/heading-feature"
 import { LinkFeature } from "../../../shared/rich-text/features/link-feature"
 import type { RichTextFeature } from "../../../shared/rich-text/types"

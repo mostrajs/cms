@@ -1,7 +1,7 @@
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { buildReadPlacement } from "../../../lib/document/build-read-placement"
 import { listMediaSlots } from "../../../lib/document/list-media-slots"
-import { MEDIA_STORES } from "../../../lib/media-provider/media-stores"
+import { MEDIA_STORES } from "../../../lib/media-provider/constants"
 import type { CmsMediaStore } from "../../../lib/media-provider/types"
 import type { MediaRead, MediaRecords } from "../../../lib/document/types"
 import { getCollection } from "../../../lib/registry/get-collection"

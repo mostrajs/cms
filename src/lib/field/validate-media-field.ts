@@ -1,5 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-import { MEDIA_STORES } from "../media-provider/media-stores"
+import { MEDIA_STORES } from "../media-provider/constants"
 import { isMimeTypeList } from "../media-provider/is-mime-type-list"
 import type { ModelColumn } from "../model/types"
 import type { MediaFieldConfig } from "./types"

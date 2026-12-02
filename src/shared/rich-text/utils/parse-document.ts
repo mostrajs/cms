@@ -1,5 +1,5 @@
 import { isDocument } from "./is-document"
-import type { RichTextDocument, RichTextNode } from "./types"
+import type { RichTextDocument, RichTextNode } from "../types"
 
 /**
  * Builds a paragraph holding one line of plain text, as Lexical serializes it.

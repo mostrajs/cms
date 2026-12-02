@@ -6,7 +6,7 @@ import {
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext"
 import { ListBullet } from "@medusajs/icons"
 import { useManagerFormFieldsTranslation } from "../../../../hooks/use-manager-form-fields-translation"
-import { findFeature } from "../../../../../../../shared/rich-text/find-feature"
+import { findFeature } from "../../../../../../../shared/rich-text/utils/find-feature"
 import type { ToolbarControlProps } from "../types"
 import { ToolbarButton } from "./toolbar-button"
 

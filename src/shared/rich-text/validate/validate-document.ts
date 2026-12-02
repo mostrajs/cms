@@ -1,6 +1,6 @@
 import { MAX_DEPTH, UNREADABLE_NODE_MESSAGE } from "../constants"
 import { FEATURE_DEFINITIONS } from "../features/feature-definitions"
-import { isDocument } from "../is-document"
+import { isDocument } from "../utils/is-document"
 import type { RichTextError, RichTextNode, RichTextSettings } from "../types"
 import { findNodeFeatures } from "./find-node-features"
 import { pushError } from "./push-error"

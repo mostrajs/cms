@@ -1,4 +1,4 @@
-import { findFeature } from "../../../../../../../shared/rich-text/find-feature"
+import { findFeature } from "../../../../../../../shared/rich-text/utils/find-feature"
 import type { ToolbarControl } from "../types"
 import { BlockTypeMenu } from "./block-type-menu"
 import { listBlockTypeOptions } from "../utils/list-block-type-options"

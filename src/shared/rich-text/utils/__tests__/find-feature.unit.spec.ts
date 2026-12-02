@@ -1,5 +1,5 @@
 import { findFeature } from "../find-feature"
-import type { ResolvedRichTextFeature } from "../types"
+import type { ResolvedRichTextFeature } from "../../types"
 
 const features: ResolvedRichTextFeature[] = [
   { key: "bold", props: {} },

@@ -1,7 +1,7 @@
 import { buildConfigError } from "../config/build-config-error"
 import type { FieldConfig } from "../config/types"
 import type { ModelColumn } from "../model/types"
-import { FIELD_TYPES } from "./field-types"
+import { FIELD_TYPES } from "./constants"
 import { validateFieldOptions } from "./validate-field-options"
 import { validateMediaField } from "./validate-media-field"
 import { validateMultipleValues } from "./validate-multiple-values"
