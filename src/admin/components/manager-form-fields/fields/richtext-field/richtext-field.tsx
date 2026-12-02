@@ -5,7 +5,7 @@ import type { ManagerFormInputProps } from "../types"
 import { EditorPlaceholder } from "./editor-placeholder"
 
 // The only way into Lexical: the editor and Lexical load as their own chunk when a field first shows.
-const RichTextEditor = lazy(() => import("./richtext-editor/richtext-editor"))
+const RichTextEditor = lazy(() => import("./richtext-editor"))
 
 /**
  * The input of a `richtext` field: a Lexical editor bound to the form's value, a serialized document.

@@ -419,7 +419,7 @@ document at the edges only:
   `features`, each with its props, such as a heading's sizes and a link's policy, from
   `ManagerFormFieldConfig.richText`, typed by `RichTextSettings` of `src/shared/`, which the toolkit
   may import (AGENTS.md).
-  `RichTextField` loads `richtext-editor.tsx`, the only module importing Lexical, through a
+  `RichTextField` loads `richtext-editor/`, the only folder importing Lexical, through a
   module-level `React.lazy`, so a page without a `richtext` field loads no Lexical; a lint rule refuses
   a static import of Lexical or of the editor anywhere else in `src/`. It registers **every** built-in node, so a stored document always loads, shows only the
   field's features in its toolbar, and on a paste drops the formats and nodes the field does not allow.
@@ -441,23 +441,23 @@ document at the edges only:
   text formats (one table entry per format), lists, link. A control shows when the field has one of its
   features or the selection holds what it sets, so a stored document can be cleaned up. A new feature's
   controls join as one more entry; a host's own feature (Phase 3) adds its entry and its extensions.
-- **Files:** `richtext-field/` holds the field (`richtext-field.tsx`, the lazy entry), the editor
-  (`richtext-editor.tsx`) and `constants.ts`, with the editor's height. The files importing Lexical sit in
-  `richtext-field/editor/`, imported by `richtext-editor.tsx` alone, so they stay in its lazy chunk.
-  Under `editor/`:
+- **Files:** `richtext-field/` holds the field (`richtext-field.tsx`, the lazy entry), its placeholder
+  (`editor-placeholder.tsx`), `constants.ts` with the editor's height, and the editor's folder,
+  `richtext-editor/`, which `RichTextField` loads lazily through its `index.ts`. Only that folder imports
+  Lexical, so Lexical stays in its chunk. Under `richtext-editor/`:
+  - `richtext-editor.tsx`, the editor, and `editable-plugin.tsx`, which follows a later `disabled`
   - `types.ts`, the editor's types, the full-screen state's among them
   - `constants.ts`: `EDITOR_THEME`, the classes of what the editor renders, `EDITOR_STYLES`, the rules
     of the plugin's own classes where the dashboard holds none (italic, underline with strikethrough,
     the lists' markers and the last paragraph's margin,
     [lesson](../../lessons/the-admin-styles-no-class-only-the-plugin-uses.md)), and
     `HISTORY_MAX_DEPTH`
-  - `editable-plugin.tsx`, which follows a later `disabled`
   - `extensions/`, the root extension and the guard
   - `hooks/`, the selection state, the Cmd+K shortcut, and the full-screen state, Escape and focus loop
   - `utils/`, the block type options and change, the text formats, the link selection's restore, the
     full-screen helpers and the editor's `onError`
-  - `toolbar/`, the components, with `toolbar-controls.ts`, the toolbar's list of controls, and
-    `constants.ts`, its text formats (AGENTS.md, one component per `.tsx`)
+  - `toolbar/`, the toolbar's folder: `toolbar.tsx`, its controls as components, `toolbar-controls.ts`,
+    the list of controls, and `constants.ts`, its text formats (AGENTS.md, one component per `.tsx`)
 - **CMS:** `build-field-config.ts` maps a `richtext` field's resolved features into that config.
 - A document saved before a field lost a feature still loads; its save is refused at the field's path,
   naming the formatting, until the editor removes it.

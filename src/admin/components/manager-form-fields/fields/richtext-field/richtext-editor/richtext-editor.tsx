@@ -15,8 +15,7 @@ import { EDITOR_STYLES } from "./constants"
 import { buildFieldEditorExtension } from "./extensions/build-field-editor-extension"
 import { FullScreenContext } from "./hooks/use-full-screen"
 import { useFullScreenState } from "./hooks/use-full-screen-state"
-import { Toolbar } from "./toolbar/toolbar"
-import { TOOLBAR_CONTROLS } from "./toolbar/toolbar-controls"
+import { Toolbar, TOOLBAR_CONTROLS } from "./toolbar"
 
 /**
  * A Lexical editor bound to a form's value, a serialized document: the toolbar of the field's features,
