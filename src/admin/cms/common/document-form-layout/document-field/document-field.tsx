@@ -1,8 +1,8 @@
 import { memo } from "react"
-import type { Field } from "../../../../lib/field/types/field"
-import { ManagerFormField } from "../../../components/manager-form-fields"
-import { buildFieldConfig } from "../utils/build-field-config"
-import { useDocumentForm } from "../document-form-provider"
+import type { Field } from "../../../../../lib/field/types/field"
+import { ManagerFormField } from "../../../../components/manager-form-fields"
+import { buildFieldConfig } from "../../utils/build-field-config"
+import { useDocumentForm } from "../../document-form-provider"
 import { CheckedDocumentField } from "./checked-document-field"
 
 export type DocumentFieldProps = {

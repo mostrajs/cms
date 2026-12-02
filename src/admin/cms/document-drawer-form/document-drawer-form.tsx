@@ -12,7 +12,7 @@ import {
   useCreateDocument,
   useUpdateDocument,
 } from "../../hooks/api/documents/documents"
-import { DocumentFormLayout } from "../common/document-fields"
+import { DocumentFormLayout } from "../common/document-form-layout/index"
 import { DocumentFormProvider } from "../common/document-form-provider"
 import { DocumentValidation } from "../common/document-validation"
 import { useDocumentFormChecks } from "../common/hooks/use-document-form-checks"

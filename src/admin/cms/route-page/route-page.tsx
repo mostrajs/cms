@@ -9,7 +9,7 @@ import { PageBlocksContext } from "../page-layout/page-blocks-context"
 import { listSectionCards } from "../page-sections/utils/list-section-cards"
 import { RouteListTable } from "../route-list-table"
 import { useSingletonDocuments } from "../singleton-page"
-import { SingletonSectionCard } from "../singleton-page/singleton-section-card"
+import { SingletonSectionCard } from "./singleton-section-card"
 import { ListEntry } from "./list-entry"
 import type { CmsRouteWidgetData } from "../../../admin-extensions/types/widget-data"
 

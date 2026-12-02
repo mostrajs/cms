@@ -1,1 +1,1 @@
-export * from "./hooks/use-singleton-documents"
+export * from "../common/hooks/use-singleton-documents"

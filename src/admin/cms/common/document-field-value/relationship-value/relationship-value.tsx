@@ -1,8 +1,8 @@
 import { isOptionsHookSource } from "../../../../../lib/field/is-options-hook-source"
 import { EMPTY_FIELD_VALUE } from "../../utils/format-field-value"
-import { ComboboxValue } from "./combobox-value"
+import { ComboboxValue } from "../combobox-value/combobox-value"
 import { RelationTitles } from "./relation-titles"
-import type { DocumentValueProps } from "./types"
+import type { DocumentValueProps } from "../types/document-value-props"
 
 /**
  * The read-only view of a `relationship` field: by the labels of its host's options hook, as a

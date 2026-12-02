@@ -1,11 +1,11 @@
 import type { ComponentType } from "react"
 import type { FieldKind } from "../../../../lib/field/types/field"
-import { ComboboxValue } from "./values/combobox-value"
-import { MediaValue } from "./values/media-value"
-import { RelationshipValue } from "./values/relationship-value"
-import { SelectValue } from "./values/select-value"
-import { TextValue } from "./values/text-value"
-import type { DocumentValueProps } from "./values/types"
+import { ComboboxValue } from "./combobox-value/combobox-value"
+import { MediaValue } from "./media-value"
+import { RelationshipValue } from "./relationship-value/relationship-value"
+import { SelectValue } from "./select-value"
+import { TextValue } from "./text-value"
+import type { DocumentValueProps } from "./types/document-value-props"
 
 /** The read-only view of each field kind, one file each in `values/`, as the form keeps its inputs. */
 const DOCUMENT_FIELD_VALUES: Record<

@@ -3,7 +3,7 @@ import { isOptionsHookSource } from "../../../../../lib/field/is-options-hook-so
 import { ExtensionErrorBoundary } from "../../../../components/manager-form-fields/extension-error-boundary"
 import { labelOptionValues } from "../../utils/label-option-values"
 import { HookOptionLabels } from "./hook-option-labels"
-import type { DocumentValueProps } from "./types"
+import type { DocumentValueProps } from "../types/document-value-props"
 
 /**
  * The read-only view of a `combobox` or a `relationship` field, as its input finds its options: the

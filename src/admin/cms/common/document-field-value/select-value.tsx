@@ -1,6 +1,6 @@
-import { isOptionsHookSource } from "../../../../../lib/field/is-options-hook-source"
-import { labelOptionValues } from "../../utils/label-option-values"
-import type { DocumentValueProps } from "./types"
+import { isOptionsHookSource } from "../../../../lib/field/is-options-hook-source"
+import { labelOptionValues } from "../utils/label-option-values"
+import type { DocumentValueProps } from "./types/document-value-props"
 
 /**
  * The read-only view of a `select` field: its value by the label of the option its config lists.

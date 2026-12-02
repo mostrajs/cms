@@ -1,7 +1,7 @@
 import { defineLayoutConfig } from "@medusajs/admin-sdk"
 import type { LayoutComponentProps } from "@medusajs/dashboard/components"
 import { clx } from "@medusajs/ui"
-import { usePageBlocks } from "../cms/page-layout/use-page-blocks"
+import { usePageBlocks } from "../page-layout/use-page-blocks"
 
 /**
  * Lays a CMS page out in two columns, as the dashboard's `core:two-column` does. Each column draws the

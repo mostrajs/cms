@@ -1,11 +1,11 @@
 import { Button, Text } from "@medusajs/ui"
 import { useState } from "react"
-import { useCmsTranslation } from "../../../hooks/use-cms-translation"
-import { ManagerFormField } from "../../../components/manager-form-fields"
-import { useSlugFill } from "../hooks/use-slug-fill"
-import { useTakenValueCheck } from "../hooks/use-taken-value-check"
-import { buildFieldConfig } from "../utils/build-field-config"
-import { useDocumentForm } from "../document-form-provider"
+import { useCmsTranslation } from "../../../../hooks/use-cms-translation"
+import { ManagerFormField } from "../../../../components/manager-form-fields"
+import { useSlugFill } from "../../hooks/use-slug-fill"
+import { useTakenValueCheck } from "../../hooks/use-taken-value-check"
+import { buildFieldConfig } from "../../utils/build-field-config"
+import { useDocumentForm } from "../../document-form-provider"
 import type { DocumentFieldProps } from "./document-field"
 
 /**

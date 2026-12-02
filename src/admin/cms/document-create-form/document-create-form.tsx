@@ -8,7 +8,7 @@ import type { AdminDocument } from "../../../workflows/cms/utils/build-admin-doc
 import { MediaFieldsProvider } from "../../components/media"
 import { useCreateDocument } from "../../hooks/api/documents/documents"
 import { DocumentValidation } from "../common/document-validation"
-import { DocumentFormLayout } from "../common/document-fields"
+import { DocumentFormLayout } from "../common/document-form-layout/index"
 import { DocumentFormProvider } from "../common/document-form-provider"
 import { sectionDocumentFields } from "../common/utils/section-document-fields"
 import { setServerErrors } from "../common/utils/set-server-errors"

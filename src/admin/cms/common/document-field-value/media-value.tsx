@@ -1,7 +1,7 @@
-import { MediaThumbnail } from "../../../../components/media/media-thumbnail"
-import { EMPTY_FIELD_VALUE } from "../../utils/format-field-value"
-import type { DocumentValueProps } from "./types"
-import type { MediaRecord } from "../../../../components/media/types/media-record"
+import { MediaThumbnail } from "../../../components/media/media-thumbnail"
+import { EMPTY_FIELD_VALUE } from "../utils/format-field-value"
+import type { DocumentValueProps } from "./types/document-value-props"
+import type { MediaRecord } from "../../../components/media/types/media-record"
 
 /**
  * The read-only view of a `media` field: a thumbnail per record the read holds. A value that is not a
