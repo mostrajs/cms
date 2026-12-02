@@ -25,8 +25,8 @@
       "sourceType": "github"
     },
     "codee-medusa-admin-dashboard": {
-      "commit": "7f38fe6c4c3646da219153b88949ff3d879c64b3",
-      "computedHash": "98f6429e6dd4d34a88fe9fe8fac4662e17ff8f344382b191a1a5e250aa9b1f04",
+      "commit": "c0587fd650be2e5e90734799341bdc732243cc57",
+      "computedHash": "63a221656d338387df692a85f42185eb0b8bdcac540cf3212ca9a0087a193e5f",
       "installMode": "copy",
       "skillPath": "frameworks/medusa/codee-medusa-admin-dashboard/SKILL.md",
       "source": "codee-sh/codee-skills",
