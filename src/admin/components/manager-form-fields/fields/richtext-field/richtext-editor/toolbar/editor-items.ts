@@ -8,13 +8,15 @@ import { FullScreenButton } from "./full-screen-button"
 import { HistoryButtons } from "./history-buttons"
 import { LinkPopover } from "./link-popover"
 import { ListButtons } from "./list-buttons"
+import { MarkdownViewMenuItem } from "./markdown-view-menu-item"
 
 /**
  * The editor's items, in their order: undo and redo, the block type menu, the text formats, the lists,
- * the link, and full screen, all on the toolbar. Each feature's item shows when the field has one of
- * its features or the selection holds what it sets. Full screen belongs to no feature: it always shows,
- * in every view and in a disabled field. A new feature's controls or a new action join as one more
- * entry.
+ * the link, and full screen on the toolbar, then the Markdown view in the "Actions" menu. Each feature's
+ * item shows when the field has one of its features or the selection holds what it sets, and an
+ * action's when the field turned it on. Full screen belongs to no feature: it always shows, in every
+ * view and in a disabled field. A new feature's controls or a new action join as one more entry. Keys
+ * are camelCase, as the config's feature and action keys are, and an action's item takes its action's.
  */
 export const EDITOR_ITEMS: EditorItem[] = [
   {
@@ -23,7 +25,7 @@ export const EDITOR_ITEMS: EditorItem[] = [
     Component: HistoryButtons,
   },
   {
-    key: "block-type",
+    key: "blockType",
     placement: "toolbar",
     isShown: ({ settings: { features }, selection }) =>
       listBlockTypeOptions(features, selection.block).visible,
@@ -53,10 +55,18 @@ export const EDITOR_ITEMS: EditorItem[] = [
     Component: LinkPopover,
   },
   {
-    key: "full-screen",
+    key: "fullScreen",
     placement: "toolbar",
     views: ["richText", "markdown"],
     readOnly: true,
     Component: FullScreenButton,
+  },
+  {
+    key: "markdownView",
+    placement: "actions",
+    views: ["richText", "markdown"],
+    isShown: ({ settings: { actions } }) =>
+      actions.some(({ key }) => key === "markdownView"),
+    Component: MarkdownViewMenuItem,
   },
 ]
