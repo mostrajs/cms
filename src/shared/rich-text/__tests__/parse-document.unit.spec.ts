@@ -1,4 +1,4 @@
-import { parseRichText } from "../parse-rich-text"
+import { parseRichText } from "../parse-document"
 
 const document = {
   root: {

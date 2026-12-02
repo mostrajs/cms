@@ -1,5 +1,5 @@
 import { DEFAULT_LINK_POLICY } from "../../../sanitize/link-policy"
-import { DEFAULT_RICH_TEXT_FEATURES } from "../default-rich-text-features"
+import { DEFAULT_RICH_TEXT_FEATURES } from "../default-features"
 
 describe("DEFAULT_RICH_TEXT_FEATURES", () => {
   it("lists every built-in feature once, in the toolbar's order", () => {

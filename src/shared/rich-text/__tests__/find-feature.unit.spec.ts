@@ -1,4 +1,4 @@
-import { findRichTextFeature } from "../find-rich-text-feature"
+import { findRichTextFeature } from "../find-feature"
 import type { ResolvedRichTextFeature } from "../types"
 
 const features: ResolvedRichTextFeature[] = [

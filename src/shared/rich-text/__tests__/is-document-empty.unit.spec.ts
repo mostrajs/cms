@@ -1,4 +1,4 @@
-import { isRichTextEmpty } from "../is-rich-text-empty"
+import { isRichTextEmpty } from "../is-document-empty"
 import type { RichTextDocument, RichTextNode } from "../types"
 
 /**

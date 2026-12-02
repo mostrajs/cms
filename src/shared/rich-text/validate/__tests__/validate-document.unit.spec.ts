@@ -1,10 +1,10 @@
-import { DEFAULT_LINK_POLICY } from "../../sanitize/link-policy"
+import { DEFAULT_LINK_POLICY } from "../../../sanitize/link-policy"
 import type {
   ResolvedRichTextFeature,
   RichTextNode,
   RichTextSettings,
-} from "../types"
-import { NOT_A_DOCUMENT_MESSAGE, validateRichText } from "../validate-rich-text"
+} from "../../types"
+import { NOT_A_DOCUMENT_MESSAGE, validateRichText } from "../validate-document"
 
 /** Every built-in feature, resolved as the registry resolves the defaults. */
 const FEATURES: ResolvedRichTextFeature[] = [

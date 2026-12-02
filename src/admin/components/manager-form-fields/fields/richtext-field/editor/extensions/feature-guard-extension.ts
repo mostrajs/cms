@@ -13,8 +13,8 @@ import {
   safeCast,
   type TextFormatType,
 } from "lexical"
-import { RICH_TEXT_FEATURE_DEFINITIONS } from "../../../../../../../shared/rich-text/features/rich-text-feature-definitions"
-import { findRichTextFeature } from "../../../../../../../shared/rich-text/find-rich-text-feature"
+import { RICH_TEXT_FEATURE_DEFINITIONS } from "../../../../../../../shared/rich-text/features/feature-definitions"
+import { findRichTextFeature } from "../../../../../../../shared/rich-text/find-feature"
 import type { ResolvedRichTextFeature } from "../../../../../../../shared/rich-text/types"
 
 /** What the guard lets through: the field's features. */

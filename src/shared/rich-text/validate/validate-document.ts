@@ -1,17 +1,17 @@
-import { CONTROL_CHARACTERS_MESSAGE } from "../sanitize/build-text-schema"
-import { hasControlCharacters } from "../sanitize/has-control-characters"
-import { RICH_TEXT_FEATURE_DEFINITIONS } from "./features/rich-text-feature-definitions"
-import { findRichTextFeature } from "./find-rich-text-feature"
-import { isRichTextDocument } from "./is-rich-text-document"
-import { formatWordList } from "../message/format-word-list"
+import { CONTROL_CHARACTERS_MESSAGE } from "../../sanitize/build-text-schema"
+import { hasControlCharacters } from "../../sanitize/has-control-characters"
+import { RICH_TEXT_FEATURE_DEFINITIONS } from "../features/feature-definitions"
+import { findRichTextFeature } from "../find-feature"
+import { isRichTextDocument } from "../is-document"
+import { formatWordList } from "../../message/format-word-list"
 import type {
   ResolvedRichTextFeature,
   RichTextError,
   RichTextFeatureDefinition,
   RichTextNode,
   RichTextSettings,
-} from "./types"
-import { UNREADABLE_NODE_MESSAGE } from "./unreadable-node-message"
+} from "../types"
+import { UNREADABLE_NODE_MESSAGE } from "../constants"
 
 type Path = RichTextError["path"]
 

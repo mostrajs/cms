@@ -1,4 +1,4 @@
-import { findRichTextFeature } from "../../../../../../../shared/rich-text/find-rich-text-feature"
+import { findRichTextFeature } from "../../../../../../../shared/rich-text/find-feature"
 import type { ResolvedRichTextFeature } from "../../../../../../../shared/rich-text/types"
 import type { CurrentBlockType, RichTextBlockType } from "../types"
 

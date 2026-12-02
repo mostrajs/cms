@@ -22,7 +22,7 @@ export { SubscriptFeature } from "../shared/rich-text/features/subscript-feature
 export { SuperscriptFeature } from "../shared/rich-text/features/superscript-feature"
 export { UnderlineFeature } from "../shared/rich-text/features/underline-feature"
 export { UnorderedListFeature } from "../shared/rich-text/features/unordered-list-feature"
-export { findRichTextFeature } from "../shared/rich-text/find-rich-text-feature"
+export { findRichTextFeature } from "../shared/rich-text/find-feature"
 export type {
   ResolvedRichTextFeature,
   RichTextDocument,

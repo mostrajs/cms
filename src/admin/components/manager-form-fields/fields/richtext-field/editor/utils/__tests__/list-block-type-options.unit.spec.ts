@@ -1,5 +1,5 @@
 import type { ResolvedRichTextFeature } from "../../../../../../../../shared/rich-text/types"
-import { getBlockTypeOptions } from "../get-block-type-options"
+import { getBlockTypeOptions } from "../list-block-type-options"
 
 const BOLD: ResolvedRichTextFeature = { key: "bold", props: {} }
 const QUOTE: ResolvedRichTextFeature = { key: "blockquote", props: {} }

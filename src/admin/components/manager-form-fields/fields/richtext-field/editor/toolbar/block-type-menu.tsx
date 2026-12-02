@@ -3,7 +3,7 @@ import { ChevronDownMini } from "@medusajs/icons"
 import { Button, DropdownMenu } from "@medusajs/ui"
 import { useManagerFormFieldsTranslation } from "../../../../hooks/use-manager-form-fields-translation"
 import type { RichTextBlockType, ToolbarControlProps } from "../types"
-import { getBlockTypeOptions } from "../utils/get-block-type-options"
+import { getBlockTypeOptions } from "../utils/list-block-type-options"
 import { $setBlockType } from "../utils/set-block-type"
 
 /**

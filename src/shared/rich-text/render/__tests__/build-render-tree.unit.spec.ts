@@ -1,5 +1,5 @@
 import type { RichTextNode } from "../../types"
-import { buildRichTextRenderTree } from "../build-rich-text-render-tree"
+import { buildRichTextRenderTree } from "../build-render-tree"
 import type { RenderElementNode, RenderNode } from "../types"
 
 /**

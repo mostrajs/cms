@@ -1,4 +1,4 @@
-import { isRichTextDocument } from "./is-rich-text-document"
+import { isRichTextDocument } from "./is-document"
 import type { RichTextDocument, RichTextNode } from "./types"
 
 /**

@@ -3,10 +3,10 @@ import { isSafeLinkUrl } from "../../sanitize/is-safe-link-url"
 import { validateUrl } from "../../sanitize/validate-url"
 import { RICH_TEXT_HEADINGS } from "../features/heading-feature"
 import { NUMBER_LIST_TYPE } from "../features/ordered-list-feature"
-import { RICH_TEXT_FEATURE_DEFINITIONS } from "../features/rich-text-feature-definitions"
+import { RICH_TEXT_FEATURE_DEFINITIONS } from "../features/feature-definitions"
 import { BULLET_LIST_TYPE } from "../features/unordered-list-feature"
-import { parseRichText } from "../parse-rich-text"
-import { RICH_TEXT_MAX_DEPTH } from "../validate-rich-text"
+import { parseRichText } from "../parse-document"
+import { RICH_TEXT_MAX_DEPTH } from "../validate/validate-document"
 import type { RichTextNode } from "../types"
 import type {
   RenderElementNode,

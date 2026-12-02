@@ -10,7 +10,7 @@ import { FIELD_TYPES } from "./field-types"
 import { isOptionsHookSource } from "./is-options-hook-source"
 import { prepareLinkPolicy } from "./prepare-link-policy"
 import { prepareRichTextFeatures } from "./prepare-rich-text-features"
-import { DEFAULT_RICH_TEXT_FEATURES } from "../../shared/rich-text/features/default-rich-text-features"
+import { DEFAULT_RICH_TEXT_FEATURES } from "../../shared/rich-text/features/default-features"
 import type { FieldDefaults, RegistryField } from "./types"
 
 /** The MIME types a media field's picker takes when its config names none: JPG, PNG and WebP. */

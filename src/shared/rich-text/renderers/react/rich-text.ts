@@ -4,7 +4,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react"
-import { buildRichTextRenderTree } from "../../render/build-rich-text-render-tree"
+import { buildRichTextRenderTree } from "../../render/build-render-tree"
 import type { RenderNode } from "../../render/types"
 import type { ReactRichTextComponents, RichTextProps } from "./types"
 

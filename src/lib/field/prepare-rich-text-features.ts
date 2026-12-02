@@ -1,4 +1,4 @@
-import { RICH_TEXT_FEATURE_DEFINITIONS } from "../../shared/rich-text/features/rich-text-feature-definitions"
+import { RICH_TEXT_FEATURE_DEFINITIONS } from "../../shared/rich-text/features/feature-definitions"
 import { RICH_TEXT_HEADINGS } from "../../shared/rich-text/features/heading-feature"
 import type {
   ResolvedRichTextFeature,
