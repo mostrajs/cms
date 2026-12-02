@@ -88,6 +88,7 @@
     "linkRemove": "Usuń link",
     "linkNotAllowed": "To pole nie przyjmuje linków. Usuń ten link.",
     "openFullScreen": "Otwórz pełny ekran",
-    "closeFullScreen": "Zamknij pełny ekran"
+    "closeFullScreen": "Zamknij pełny ekran",
+    "dragBlock": "Przeciągnij, aby przenieść"
   }
 }

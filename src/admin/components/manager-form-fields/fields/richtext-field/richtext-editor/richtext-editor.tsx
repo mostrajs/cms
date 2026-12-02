@@ -9,6 +9,7 @@ import { isDocumentEmpty } from "../../../../../../shared/rich-text/utils/is-doc
 import { DEFAULT_FEATURES } from "../../../../../../shared/rich-text/features/constants/default-features"
 import type { ManagerFormInputProps } from "../../types/input-props"
 import { EDITOR_MIN_HEIGHT } from "../constants/editor-height"
+import { BlockDragHandle } from "./block-drag-handle"
 import { EditablePlugin } from "./editable-plugin"
 import { EDITOR_STYLES } from "./constants/editor-theme"
 import { buildFieldEditorExtension } from "./extensions/build-field-editor-extension"
@@ -43,6 +44,8 @@ const RichTextEditor = ({
   const wrapper = useRef<HTMLDivElement>(null)
   const fullScreen = useFullScreenState(wrapper)
   const { isFullScreen } = fullScreen
+  // The element around the editable area, where the block drag handle is placed once it is mounted.
+  const [anchor, setAnchor] = useState<HTMLDivElement | null>(null)
   // Built once per mounted field: a new extension would build a new editor and drop what was typed.
   const [extension] = useState(() =>
     buildFieldEditorExtension({
@@ -98,17 +101,27 @@ const RichTextEditor = ({
             // Inline, as the dashboard's styles hold no `overscroll-*` class.
             style={isFullScreen ? { overscrollBehavior: "contain" } : undefined}
           >
-            <ContentEditable
-              {...control}
-              onBlur={field.onBlur}
+            <div
+              ref={setAnchor}
               className={clx(
-                "txt-small text-ui-fg-base px-3 py-2 outline-none",
+                "relative",
                 isFullScreen && "mx-auto w-full max-w-[720px]"
               )}
-              // Inline, as the dashboard's styles hold no class of this height.
-              style={{ minHeight: EDITOR_MIN_HEIGHT }}
-            />
+            >
+              <ContentEditable
+                {...control}
+                onBlur={field.onBlur}
+                className={clx(
+                  "txt-small text-ui-fg-base py-2 outline-none",
+                  // Room on the left for the block drag handle, which a disabled field does not show.
+                  config.disabled ? "px-3" : "pl-8 pr-3"
+                )}
+                // Inline, as the dashboard's styles hold no class of this height.
+                style={{ minHeight: EDITOR_MIN_HEIGHT }}
+              />
+            </div>
           </div>
+          {anchor && <BlockDragHandle anchorElem={anchor} />}
           <OnChangePlugin ignoreSelectionChange onChange={onChange} />
           <EditablePlugin disabled={config.disabled} />
           <style>{EDITOR_STYLES}</style>
