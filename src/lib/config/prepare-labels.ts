@@ -1,5 +1,5 @@
 import { buildConfigError } from "./build-config-error"
-import { prepareCmsText } from "./prepare-cms-text"
+import { prepareCmsText } from "./prepare-config-text"
 import type { ClientText } from "./types/text"
 import type { Labels } from "./types/content-type"
 

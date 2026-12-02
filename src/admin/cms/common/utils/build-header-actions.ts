@@ -1,6 +1,6 @@
 import type { ClientCollection } from "../../../../lib/collection/types/collection"
 import type { RegistryRoute } from "../../../../lib/registry/types/route"
-import { buildCmsPath } from "./build-cms-path"
+import { buildCmsPath } from "./build-path"
 import { collectionPageLabel } from "./collection-page-label"
 
 /** A button in the header of a `DataTable`: its label and where it goes. */

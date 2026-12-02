@@ -1,7 +1,7 @@
 import { ActionMenu, SectionRow } from "@medusajs/dashboard/components"
 import { PencilSquare } from "@medusajs/icons"
 import { Container, Heading, Text } from "@medusajs/ui"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
+import { useCmsTranslation } from "../../hooks/use-admin-translation"
 import { DocumentFieldValue } from "../common/document-field-value"
 import type { SectionCard } from "../page-sections/utils/list-section-cards"
 

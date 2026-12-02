@@ -1,4 +1,4 @@
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
+import { useCmsTranslation } from "../../hooks/use-admin-translation"
 
 /**
  * Names the Content page in the breadcrumbs, in the Admin's language.

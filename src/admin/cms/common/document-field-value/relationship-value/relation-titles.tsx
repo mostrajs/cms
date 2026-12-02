@@ -1,8 +1,8 @@
 import { Text } from "@medusajs/ui"
 import { Fragment } from "react"
 import { useDocuments } from "../../../../hooks/api/documents/documents"
-import { useCmsCollection } from "../../../../hooks/use-cms-collection"
-import { useCmsTranslation } from "../../../../hooks/use-cms-translation"
+import { useCmsCollection } from "../../../../hooks/use-collection"
+import { useCmsTranslation } from "../../../../hooks/use-admin-translation"
 
 type RelationTitlesProps = {
   /** The target collection's slug. */

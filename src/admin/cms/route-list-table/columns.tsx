@@ -1,6 +1,6 @@
 import { createDataTableColumnHelper } from "@medusajs/ui"
 import { useMemo } from "react"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
+import { useCmsTranslation } from "../../hooks/use-admin-translation"
 import type { RouteRow } from "./types/route-row"
 
 const columnHelper = createDataTableColumnHelper<RouteRow>()

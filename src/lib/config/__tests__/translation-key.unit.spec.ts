@@ -1,4 +1,4 @@
-import { prepareCmsText } from "../prepare-cms-text"
+import { prepareCmsText } from "../prepare-config-text"
 import { translationKey } from "../translation-key"
 
 const WHERE = 'collection "page": label singular'

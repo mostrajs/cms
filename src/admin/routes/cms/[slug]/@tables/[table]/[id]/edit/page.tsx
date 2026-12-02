@@ -3,13 +3,13 @@ import { Heading } from "@medusajs/ui"
 import { useMemo } from "react"
 import { useParams } from "react-router-dom"
 import { DocumentDrawerRouteForm } from "../../../../../../../cms/document-drawer-form"
-import { buildCmsPath } from "../../../../../../../cms/common/utils/build-cms-path"
+import { buildCmsPath } from "../../../../../../../cms/common/utils/build-path"
 import { findPageTable } from "../../../../../../../cms/common/utils/find-page-table"
 import { listSectionCards } from "../../../../../../../cms/page-sections/utils/list-section-cards"
 import { useDocument } from "../../../../../../../hooks/api/documents/documents"
-import { useCmsCollection } from "../../../../../../../hooks/use-cms-collection"
-import { useCmsRoute } from "../../../../../../../hooks/use-cms-route"
-import { useCmsTranslation } from "../../../../../../../hooks/use-cms-translation"
+import { useCmsCollection } from "../../../../../../../hooks/use-collection"
+import { useCmsRoute } from "../../../../../../../hooks/use-route"
+import { useCmsTranslation } from "../../../../../../../hooks/use-admin-translation"
 
 /**
  * The drawer over a route's page that edits a row of one of the page's tables, named by its key, of a

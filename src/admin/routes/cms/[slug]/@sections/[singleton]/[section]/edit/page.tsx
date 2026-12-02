@@ -4,8 +4,8 @@ import { useParams } from "react-router-dom"
 import { listSectionCards } from "../../../../../../../cms/page-sections/utils/list-section-cards"
 import { useSingletonDocuments } from "../../../../../../../cms/common/hooks/use-singleton-documents"
 import { DocumentDrawerRouteForm } from "../../../../../../../cms/document-drawer-form"
-import { buildCmsPath } from "../../../../../../../cms/common/utils/build-cms-path"
-import { useCmsRoute } from "../../../../../../../hooks/use-cms-route"
+import { buildCmsPath } from "../../../../../../../cms/common/utils/build-path"
+import { useCmsRoute } from "../../../../../../../hooks/use-route"
 
 /**
  * The drawer over a route's page that edits one section of a singleton the route shows, the singleton

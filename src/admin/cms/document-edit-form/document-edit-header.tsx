@@ -1,5 +1,5 @@
 import { Button, Heading, Text } from "@medusajs/ui"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
+import { useCmsTranslation } from "../../hooks/use-admin-translation"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
 import { DocumentActionMenu } from "../document-action-menu"
 import type { AdminDocument } from "../../../workflows/cms/types/admin-document"

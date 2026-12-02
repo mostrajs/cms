@@ -2,7 +2,7 @@ import { Spinner } from "@medusajs/icons"
 import { useParams } from "react-router-dom"
 import { DocumentDetailsSection } from "../../../../../cms/document-details-section"
 import { DocumentEditForm } from "../../../../../cms/document-edit-form"
-import { useCmsRoute } from "../../../../../hooks/use-cms-route"
+import { useCmsRoute } from "../../../../../hooks/use-route"
 import { useDocument } from "../../../../../hooks/api/documents/documents"
 
 /**

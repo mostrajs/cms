@@ -1,6 +1,6 @@
 import { useCallback, useRef } from "react"
 import type { UseFormReturn } from "react-hook-form"
-import { useCmsTranslation } from "../../../hooks/use-cms-translation"
+import { useCmsTranslation } from "../../../hooks/use-admin-translation"
 import type { DocumentFormValues } from "../types/document-form"
 import type { DocumentError } from "../../../../lib/document/types/document-errors"
 

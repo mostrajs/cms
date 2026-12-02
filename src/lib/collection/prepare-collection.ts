@@ -1,5 +1,5 @@
 import { prepareAreas } from "../area/prepare-areas"
-import { prepareCmsText } from "../config/prepare-cms-text"
+import { prepareCmsText } from "../config/prepare-config-text"
 import { prepareLabels } from "../config/prepare-labels"
 import { validateAreaLink } from "../area/validate-area-link"
 import { prepareFieldSections } from "../layout/prepare-field-sections"

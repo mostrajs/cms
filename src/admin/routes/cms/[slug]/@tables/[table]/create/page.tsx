@@ -1,10 +1,10 @@
 import { RouteFocusModal } from "@medusajs/dashboard/components"
 import { useParams } from "react-router-dom"
 import { DocumentCreateRouteForm } from "../../../../../../cms/document-create-form"
-import { buildCmsPath } from "../../../../../../cms/common/utils/build-cms-path"
+import { buildCmsPath } from "../../../../../../cms/common/utils/build-path"
 import { findPageTable } from "../../../../../../cms/common/utils/find-page-table"
-import { useCmsCollection } from "../../../../../../hooks/use-cms-collection"
-import { useCmsRoute } from "../../../../../../hooks/use-cms-route"
+import { useCmsCollection } from "../../../../../../hooks/use-collection"
+import { useCmsRoute } from "../../../../../../hooks/use-route"
 
 /**
  * The modal over a route's page that creates a document from **Add** of one of the page's tables, named

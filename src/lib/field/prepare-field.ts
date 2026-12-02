@@ -1,4 +1,4 @@
-import { prepareCmsText } from "../config/prepare-cms-text"
+import { prepareCmsText } from "../config/prepare-config-text"
 import type {
   FieldConfig,
   FieldOption,

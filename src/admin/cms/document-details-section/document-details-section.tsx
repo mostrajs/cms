@@ -1,7 +1,7 @@
 import { SectionRow } from "@medusajs/dashboard/components"
 import { useDate, useUser } from "@medusajs/dashboard/hooks"
 import { Container, Heading } from "@medusajs/ui"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
+import { useCmsTranslation } from "../../hooks/use-admin-translation"
 import type { CmsDocument } from "../../../workflows/cms/types/document"
 import type { AdminLatestVersion } from "../../../workflows/cms/types/admin-document"
 

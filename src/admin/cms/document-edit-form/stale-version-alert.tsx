@@ -1,5 +1,5 @@
 import { Alert, Button, Text } from "@medusajs/ui"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
+import { useCmsTranslation } from "../../hooks/use-admin-translation"
 
 type StaleVersionAlertProps = {
   /** The server's message for a save or publish from an outdated form. */

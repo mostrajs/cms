@@ -1,6 +1,6 @@
 import { useDate } from "@medusajs/dashboard/hooks"
 import { useMemo } from "react"
-import { useCmsTranslation } from "../../../hooks/use-cms-translation"
+import { useCmsTranslation } from "../../../hooks/use-admin-translation"
 import type { FieldValueFormatters } from "../utils/format-field-value"
 
 /**

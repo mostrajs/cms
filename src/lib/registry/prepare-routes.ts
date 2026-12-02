@@ -4,7 +4,7 @@ import type {
   RegistryCollection,
 } from "../collection/types/collection"
 import { buildConfigError } from "../config/build-config-error"
-import { prepareCmsText } from "../config/prepare-cms-text"
+import { prepareCmsText } from "../config/prepare-config-text"
 import { prepareConfigValue } from "../config/prepare-config-value"
 import type { EntryTableContext } from "./prepare-entry-table"
 import { prepareRouteEntries } from "./prepare-route-entries"

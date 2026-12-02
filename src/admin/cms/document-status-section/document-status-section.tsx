@@ -7,7 +7,7 @@ import {
   toast,
   usePrompt,
 } from "@medusajs/ui"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
+import { useCmsTranslation } from "../../hooks/use-admin-translation"
 import { useDocumentStatus } from "../../hooks/api/documents/documents"
 import type { AdminDocument } from "../../../workflows/cms/types/admin-document"
 

@@ -1,8 +1,8 @@
 import { TriangleRightMini } from "@medusajs/icons"
 import { Fragment } from "react"
 import { Link, useMatches } from "react-router-dom"
-import { useCmsCollections } from "../../hooks/use-cms-collections"
-import { buildCmsPath } from "../common/utils/build-cms-path"
+import { useCmsCollections } from "../../hooks/use-collection-list"
+import { buildCmsPath } from "../common/utils/build-path"
 import { listRouteChain } from "../common/utils/list-route-chain"
 
 type RouteBreadcrumbProps = {

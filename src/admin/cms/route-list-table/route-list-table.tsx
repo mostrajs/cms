@@ -1,7 +1,7 @@
 import { DataTable } from "@medusajs/dashboard/components"
 import { Container } from "@medusajs/ui"
-import { useCmsCollections } from "../../hooks/use-cms-collections"
-import { buildCmsPath } from "../common/utils/build-cms-path"
+import { useCmsCollections } from "../../hooks/use-collection-list"
+import { buildCmsPath } from "../common/utils/build-path"
 import { useRouteColumns } from "./columns"
 import type { RouteRow } from "./types/route-row"
 

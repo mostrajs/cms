@@ -1,4 +1,4 @@
-import { prepareCmsText } from "../config/prepare-cms-text"
+import { prepareCmsText } from "../config/prepare-config-text"
 import type { ClientText } from "../config/types/text"
 import type { CmsTableColumn, CmsTableConfig } from "../config/types/table"
 

@@ -1,11 +1,11 @@
 import { ActionMenu } from "@medusajs/dashboard/components"
 import { ArrowUturnLeft, Trash } from "@medusajs/icons"
 import { toast, usePrompt } from "@medusajs/ui"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
+import { useCmsTranslation } from "../../hooks/use-admin-translation"
 import { useNavigate } from "react-router-dom"
 import { isStaleVersionMessage } from "../../../lib/document/stale-version"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
-import { buildCmsPath } from "../common/utils/build-cms-path"
+import { buildCmsPath } from "../common/utils/build-path"
 import {
   useDocumentVersionAction,
   useDeleteDocument,

@@ -1,7 +1,7 @@
 import { useDate, useUser } from "@medusajs/dashboard/hooks"
 import { Badge, Button, Container, Heading, Text, clx } from "@medusajs/ui"
 import { useState } from "react"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
+import { useCmsTranslation } from "../../hooks/use-admin-translation"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
 import { useDocumentVersions } from "../../hooks/api/documents/documents"
 import type { CmsVersionRecord } from "../../../workflows/cms/types/version-record"

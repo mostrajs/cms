@@ -4,8 +4,8 @@ import type {
   RegistryRoute,
   RegistryRouteEntry,
 } from "../../../lib/registry/types/route"
-import { useCmsCollections } from "../../hooks/use-cms-collections"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
+import { useCmsCollections } from "../../hooks/use-collection-list"
+import { useCmsTranslation } from "../../hooks/use-admin-translation"
 import { buildHeaderActions } from "../common/utils/build-header-actions"
 import { DocumentListTable } from "../document-list-table"
 import { useTableRows } from "../page-sections/hooks/use-table-rows"

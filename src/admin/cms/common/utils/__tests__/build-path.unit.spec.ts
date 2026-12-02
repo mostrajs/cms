@@ -1,4 +1,4 @@
-import { buildCmsPath } from "../build-cms-path"
+import { buildCmsPath } from "../build-path"
 
 describe("buildCmsPath", () => {
   it("builds a route's page, and a path under it", () => {

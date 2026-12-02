@@ -1,6 +1,6 @@
 import { Button, Text } from "@medusajs/ui"
 import { useState } from "react"
-import { useCmsTranslation } from "../../../../hooks/use-cms-translation"
+import { useCmsTranslation } from "../../../../hooks/use-admin-translation"
 import { ManagerFormField } from "../../../../components/manager-form-fields"
 import { useSlugFill } from "../../hooks/use-slug-fill"
 import { useTakenValueCheck } from "../../hooks/use-taken-value-check"

@@ -1,6 +1,6 @@
 import { toast, usePrompt } from "@medusajs/ui"
 import { useDeleteDocument } from "../../../hooks/api/documents/documents"
-import { useCmsTranslation } from "../../../hooks/use-cms-translation"
+import { useCmsTranslation } from "../../../hooks/use-admin-translation"
 
 /**
  * Deletes a row of a drawer-edited collection's table once the editor confirms. Such a collection has

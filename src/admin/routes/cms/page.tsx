@@ -1,6 +1,6 @@
 import { defineRouteConfig } from "@medusajs/admin-sdk"
 import { RouteListTable } from "../../cms/route-list-table"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
+import { useCmsTranslation } from "../../hooks/use-admin-translation"
 import { ContentBreadcrumb } from "../../cms/content-breadcrumb"
 
 /**
