@@ -1,4 +1,7 @@
-import type { RichTextFeatureDefinition, RichTextFeatureOf } from "../types"
+import type {
+  RichTextFeatureDefinition,
+  RichTextFeatureOf,
+} from "../types/feature"
 
 /**
  * Quotes, Lexical's `quote` node.

@@ -1,4 +1,4 @@
-import { VOID_TAGS } from "./constants"
+import { VOID_TAGS } from "./constants/elements"
 import { escapeHtml } from "../../sanitize/escape-html"
 import { buildRenderTree } from "./build-render-tree"
 import type {
@@ -6,7 +6,7 @@ import type {
   HtmlComponents,
   RenderNode,
   RichTextHtmlOptions,
-} from "./types"
+} from "./types/render-tree"
 
 /**
  * Writes an element of the tree as the plugin's default HTML: its tag, its attributes escaped and

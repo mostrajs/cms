@@ -1,4 +1,4 @@
-import { FORMAT_BITS, MAX_DEPTH } from "../constants"
+import { FORMAT_BITS, MAX_DEPTH } from "../../constants/format-bits"
 
 /** The message of a value that is not a document at all. */
 export const NOT_A_DOCUMENT_MESSAGE = "This value is not a rich text document"

@@ -4,7 +4,7 @@ import type {
   RichTextFeatureOf,
   RichTextFeatureProps,
   RichTextHeading,
-} from "../types"
+} from "../types/feature"
 
 /** Every heading level there is, in order. */
 export const HEADINGS: RichTextHeading[] = ["h1", "h2", "h3", "h4", "h5", "h6"]

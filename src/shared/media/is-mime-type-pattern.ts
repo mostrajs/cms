@@ -1,4 +1,4 @@
-import { MIME_TYPE_PATTERN } from "./constants"
+import { MIME_TYPE_PATTERN } from "./constants/mime-type"
 
 /**
  * Tells whether a value is a MIME type a config may list: `image/png`, or `image/*` for every subtype.

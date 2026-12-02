@@ -1,17 +1,17 @@
-import { FIXED_ELEMENTS, LIST_TAGS, MARKS } from "./constants"
-import { LOG_PREFIX } from "../../message/constants"
+import { FIXED_ELEMENTS, LIST_TAGS, MARKS } from "./constants/elements"
+import { LOG_PREFIX } from "../../message/constants/log-prefix"
 import { isSafeLinkUrl } from "../../sanitize/is-safe-link-url"
 import { validateUrl } from "../../sanitize/validate-url"
 import { HEADINGS } from "../features/heading-feature"
 import { parseDocument } from "../utils/parse-document"
-import { MAX_DEPTH } from "../constants"
-import type { RichTextNode } from "../types"
+import { MAX_DEPTH } from "../constants/format-bits"
+import type { RichTextNode } from "../types/feature"
 import type {
   RenderElementNode,
   RenderKey,
   RenderNode,
   RichTextRenderOptions,
-} from "./types"
+} from "./types/render-tree"
 
 /** The depth limit as a reason to report, apart from every node type, which is text. */
 const DEPTH_REASON = Symbol("depth")

@@ -13,7 +13,7 @@ import { UnderlineFeature } from "../../../shared/rich-text/features/underline-f
 import type {
   ResolvedRichTextFeature,
   RichTextFeature,
-} from "../../../shared/rich-text/types"
+} from "../../../shared/rich-text/types/feature"
 import { normalizeSlug } from "../../../shared/slug/normalize-slug"
 import type {
   CmsText,

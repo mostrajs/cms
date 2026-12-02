@@ -1,9 +1,9 @@
 import { BoldFeature } from "../../../shared/rich-text/features/bold-feature"
-import { DEFAULT_FEATURES } from "../../../shared/rich-text/features/constants"
+import { DEFAULT_FEATURES } from "../../../shared/rich-text/features/constants/default-features"
 import { HeadingFeature } from "../../../shared/rich-text/features/heading-feature"
 import { LinkFeature } from "../../../shared/rich-text/features/link-feature"
-import type { RichTextFeature } from "../../../shared/rich-text/types"
-import { DEFAULT_LINK_POLICY } from "../../../shared/sanitize/constants"
+import type { RichTextFeature } from "../../../shared/rich-text/types/feature"
+import { DEFAULT_LINK_POLICY } from "../../../shared/sanitize/constants/url"
 import { prepareRichTextFeatures } from "../prepare-rich-text-features"
 
 const PATH = "config: richText"

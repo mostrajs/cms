@@ -1,6 +1,6 @@
-import type { RichTextNode } from "../../types"
+import type { RichTextNode } from "../../types/feature"
 import { buildRenderTree } from "../build-render-tree"
-import type { RenderElementNode, RenderNode } from "../types"
+import type { RenderElementNode, RenderNode } from "../types/render-tree"
 
 /**
  * Gets a render node that must be an element, so a test reads its children without a condition.

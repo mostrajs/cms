@@ -1,5 +1,5 @@
 import { isDocumentEmpty } from "../is-document-empty"
-import type { RichTextDocument, RichTextNode } from "../../types"
+import type { RichTextDocument, RichTextNode } from "../../types/feature"
 
 /**
  * Builds a document of blocks.

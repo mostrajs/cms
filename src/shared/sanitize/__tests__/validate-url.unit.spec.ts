@@ -1,5 +1,5 @@
 import { validateUrl } from "../validate-url"
-import { DEFAULT_LINK_POLICY } from "../constants"
+import { DEFAULT_LINK_POLICY } from "../constants/url"
 
 const REFUSED = "Use a link starting with http://, https://, mailto:, tel: or /"
 

@@ -1,6 +1,6 @@
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
-import type { RichTextNode } from "../../../types"
+import type { RichTextNode } from "../../../types/feature"
 import { RichText } from "../rich-text"
 import type { ReactRichTextComponentProps, RichTextProps } from "../types"
 

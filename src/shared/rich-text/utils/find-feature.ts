@@ -1,4 +1,7 @@
-import type { ResolvedRichTextFeature, RichTextFeatureKey } from "../types"
+import type {
+  ResolvedRichTextFeature,
+  RichTextFeatureKey,
+} from "../types/feature"
 
 /**
  * Finds a field's feature of one key, with its options.

@@ -1,6 +1,6 @@
-import type { RichTextNode } from "../types"
+import type { RichTextNode } from "../types/feature"
 import { pushError } from "./push-error"
-import type { Path, ValidationContext } from "./types"
+import type { Path, ValidationContext } from "./types/validation-context"
 import { validateTextFormat } from "./validate-text-format"
 import { validateTextStyle } from "./validate-text-style"
 

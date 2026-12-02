@@ -1,4 +1,7 @@
-import type { RichTextFeatureDefinition, RichTextFeatureOf } from "../types"
+import type {
+  RichTextFeatureDefinition,
+  RichTextFeatureOf,
+} from "../types/feature"
 
 /** The `listType` of a bulleted list. */
 export const BULLET_LIST_TYPE = "bullet"

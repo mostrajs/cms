@@ -1,4 +1,4 @@
-import { HTML_ENTITIES } from "./constants"
+import { HTML_ENTITIES } from "./constants/url"
 
 /**
  * Escapes a text for HTML, so it shows as written in an element or in a quoted attribute value: `<b>`

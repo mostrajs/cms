@@ -1,11 +1,19 @@
-import { CHILD_TYPES, DEPTH_MESSAGE, NOT_A_DOCUMENT_MESSAGE } from "./constants"
-import { MAX_DEPTH, UNREADABLE_NODE_MESSAGE } from "../constants"
+import {
+  CHILD_TYPES,
+  DEPTH_MESSAGE,
+  NOT_A_DOCUMENT_MESSAGE,
+} from "./constants/validation-messages"
+import { MAX_DEPTH, UNREADABLE_NODE_MESSAGE } from "../constants/format-bits"
 import { FEATURE_DEFINITIONS } from "../features/feature-definitions"
 import { isDocument } from "../utils/is-document"
-import type { RichTextError, RichTextNode, RichTextSettings } from "../types"
+import type {
+  RichTextError,
+  RichTextNode,
+  RichTextSettings,
+} from "../types/feature"
 import { findNodeFeatures } from "./find-node-features"
 import { pushError } from "./push-error"
-import type { Path, ValidationContext } from "./types"
+import type { Path, ValidationContext } from "./types/validation-context"
 import { validateElementAttributes } from "./validate-element-attributes"
 import { validateFeatureNodes } from "./validate-feature-nodes"
 import { validateTextNode } from "./validate-text-node"

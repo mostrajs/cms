@@ -1,8 +1,8 @@
 import { formatWordList } from "../message/format-word-list"
 import { findUrlScheme } from "./find-url-scheme"
 import { hasControlCharacters } from "./has-control-characters"
-import type { LinkPolicy } from "./types"
-import { HOST, HOST_SCHEMES } from "./constants"
+import type { LinkPolicy } from "./types/link-policy"
+import { HOST, HOST_SCHEMES } from "./constants/url"
 
 /**
  * Writes the forms of link a policy allows, for the message of a refused one.

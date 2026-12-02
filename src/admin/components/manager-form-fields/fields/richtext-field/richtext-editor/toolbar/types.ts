@@ -3,7 +3,7 @@ import type {
   RichTextHeading,
   RichTextSettings,
   RichTextTextFormatByKey,
-} from "../../../../../../../shared/rich-text/types"
+} from "../../../../../../../shared/rich-text/types/feature"
 
 /** The key of a feature that adds a text format, which the toolbar toggles. */
 export type TextFormatKey = keyof RichTextTextFormatByKey

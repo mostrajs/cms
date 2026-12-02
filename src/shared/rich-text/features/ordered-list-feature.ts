@@ -1,4 +1,7 @@
-import type { RichTextFeatureDefinition, RichTextFeatureOf } from "../types"
+import type {
+  RichTextFeatureDefinition,
+  RichTextFeatureOf,
+} from "../types/feature"
 
 /** The `listType` of a numbered list. */
 export const NUMBER_LIST_TYPE = "number"

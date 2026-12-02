@@ -15,11 +15,11 @@ import {
   type LexicalEditor,
   type TextFormatType,
 } from "lexical"
-import { DEFAULT_LINK_POLICY } from "../../../../../../../../shared/sanitize/constants"
+import { DEFAULT_LINK_POLICY } from "../../../../../../../../shared/sanitize/constants/url"
 import type {
   ResolvedRichTextFeature,
   RichTextFeatureKey,
-} from "../../../../../../../../shared/rich-text/types"
+} from "../../../../../../../../shared/rich-text/types/feature"
 import { buildFieldEditorExtension } from "../build-field-editor-extension"
 
 /**

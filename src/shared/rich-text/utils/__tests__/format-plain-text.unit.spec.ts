@@ -1,5 +1,5 @@
 import { formatPlainText } from "../format-plain-text"
-import type { RichTextNode } from "../../types"
+import type { RichTextNode } from "../../types/feature"
 
 /**
  * Builds a text node.

@@ -1,4 +1,7 @@
-import type { RichTextFeatureDefinition, RichTextFeatureKey } from "../types"
+import type {
+  RichTextFeatureDefinition,
+  RichTextFeatureKey,
+} from "../types/feature"
 import { BLOCKQUOTE_FEATURE_DEFINITION } from "./blockquote-feature"
 import { BOLD_FEATURE_DEFINITION } from "./bold-feature"
 import { HEADING_FEATURE_DEFINITION } from "./heading-feature"

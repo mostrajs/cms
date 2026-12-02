@@ -35,4 +35,4 @@ export type {
   RichTextFeature,
   RichTextFeatureKey,
   RichTextHeading,
-} from "../shared/rich-text/types"
+} from "../shared/rich-text/types/feature"

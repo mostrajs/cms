@@ -1,5 +1,5 @@
 import { pushError } from "./push-error"
-import type { Path, ValidationContext } from "./types"
+import type { Path, ValidationContext } from "./types/validation-context"
 
 /**
  * Checks a `style` or a `textStyle`, which must be empty: a field takes no inline CSS.

@@ -1,6 +1,6 @@
 import type { ReactNode, RefCallback } from "react"
 import type { MediaStore } from "../media/types"
-import type { RichTextSettings } from "../../../shared/rich-text/types"
+import type { RichTextSettings } from "../../../shared/rich-text/types/feature"
 
 export type ManagerFormFieldType =
   | "text"

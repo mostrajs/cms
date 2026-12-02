@@ -10,7 +10,7 @@ import { FIELD_TYPES } from "./constants"
 import { isOptionsHookSource } from "./is-options-hook-source"
 import { prepareLinkPolicy } from "./prepare-link-policy"
 import { prepareRichTextFeatures } from "./prepare-rich-text-features"
-import { DEFAULT_FEATURES } from "../../shared/rich-text/features/constants"
+import { DEFAULT_FEATURES } from "../../shared/rich-text/features/constants/default-features"
 import type { FieldDefaults, RegistryField } from "./types"
 import { DEFAULT_MEDIA_MIME_TYPES } from "./constants"
 

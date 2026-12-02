@@ -1,5 +1,5 @@
-import { SCHEME_NAME, UNSAFE_SCHEMES } from "./constants"
-import { LinkPolicy } from "./types"
+import { SCHEME_NAME, UNSAFE_SCHEMES } from "./constants/url"
+import { LinkPolicy } from "./types/link-policy"
 
 /**
  * Finds why a link policy cannot be used: a protocol that is not a lowercase scheme name, one that runs

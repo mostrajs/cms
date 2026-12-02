@@ -1,7 +1,7 @@
-import { FORMAT_BITS } from "../constants"
-import { NUMBER_LIST_TYPE } from "../features/ordered-list-feature"
-import { BULLET_LIST_TYPE } from "../features/unordered-list-feature"
-import type { RenderKey } from "./types"
+import { FORMAT_BITS } from "../../constants/format-bits"
+import { NUMBER_LIST_TYPE } from "../../features/ordered-list-feature"
+import { BULLET_LIST_TYPE } from "../../features/unordered-list-feature"
+import type { RenderKey } from "../types/render-tree"
 
 /**
  * The marks of a text node's `format`, from the outside in: bold, italic, underline, strikethrough,

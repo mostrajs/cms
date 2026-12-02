@@ -1,4 +1,4 @@
-import { SCHEME } from "./constants"
+import { SCHEME } from "./constants/url"
 
 /**
  * Finds a link's scheme, as it starts the link: nothing is trimmed or decoded, so a link that starts

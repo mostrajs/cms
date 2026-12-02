@@ -1,4 +1,4 @@
-import type { ResolvedRichTextFeature } from "../../shared/rich-text/types"
+import type { ResolvedRichTextFeature } from "../../shared/rich-text/types/feature"
 import type {
   ClientText,
   FieldConfig,
@@ -10,7 +10,7 @@ import type {
   OptionsHookSource,
 } from "../config/types"
 import type { CmsMediaStore } from "../media-provider/types"
-import type { LinkPolicy } from "../../shared/sanitize/types"
+import type { LinkPolicy } from "../../shared/sanitize/types/link-policy"
 
 export type FieldKind =
   | "text"

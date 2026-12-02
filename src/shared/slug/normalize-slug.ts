@@ -1,4 +1,4 @@
-import { LETTER_REPLACEMENTS } from "./constants"
+import { LETTER_REPLACEMENTS } from "./constants/letter-replacements"
 
 const REPLACED_LETTERS = new RegExp(
   `[${Object.keys(LETTER_REPLACEMENTS).join("")}]`,

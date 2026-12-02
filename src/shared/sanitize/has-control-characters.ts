@@ -1,7 +1,7 @@
 import {
   CONTROL_CHARACTERS,
   CONTROL_CHARACTERS_BUT_LINE_BREAKS,
-} from "./constants"
+} from "./constants/url"
 
 /**
  * Tells whether a text holds a control character: `U+0000` to `U+001F` or `U+007F`. PostgreSQL refuses

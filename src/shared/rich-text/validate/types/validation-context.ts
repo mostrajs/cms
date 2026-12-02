@@ -1,4 +1,4 @@
-import type { RichTextError, RichTextSettings } from "../types"
+import type { RichTextError, RichTextSettings } from "../../types/feature"
 
 /** Where a node sits in its document, as an error names it. */
 export type Path = RichTextError["path"]

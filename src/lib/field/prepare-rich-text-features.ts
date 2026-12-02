@@ -5,9 +5,9 @@ import type {
   RichTextFeature,
   RichTextFeatureKey,
   RichTextHeading,
-} from "../../shared/rich-text/types"
-import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/constants"
-import { type LinkPolicy } from "../../shared/sanitize/types"
+} from "../../shared/rich-text/types/feature"
+import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/constants/url"
+import { type LinkPolicy } from "../../shared/sanitize/types/link-policy"
 import { buildConfigError } from "../config/build-config-error"
 import { prepareConfigValue } from "../config/prepare-config-value"
 import type { ConfigValue } from "../config/types"

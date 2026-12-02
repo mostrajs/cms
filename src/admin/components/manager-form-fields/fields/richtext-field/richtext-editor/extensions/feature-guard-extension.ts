@@ -15,7 +15,7 @@ import {
 } from "lexical"
 import { FEATURE_DEFINITIONS } from "../../../../../../../shared/rich-text/features/feature-definitions"
 import { findFeature } from "../../../../../../../shared/rich-text/utils/find-feature"
-import type { ResolvedRichTextFeature } from "../../../../../../../shared/rich-text/types"
+import type { ResolvedRichTextFeature } from "../../../../../../../shared/rich-text/types/feature"
 
 /** What the guard lets through: the field's features. */
 export type FeatureGuardConfig = {

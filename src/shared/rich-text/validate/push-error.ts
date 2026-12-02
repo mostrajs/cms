@@ -1,4 +1,4 @@
-import type { Path, ValidationContext } from "./types"
+import type { Path, ValidationContext } from "./types/validation-context"
 
 /**
  * Adds an error at a node.

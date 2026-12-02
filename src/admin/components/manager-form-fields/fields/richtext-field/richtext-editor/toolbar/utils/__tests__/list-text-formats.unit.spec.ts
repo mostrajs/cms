@@ -1,5 +1,5 @@
 import { listTextFormats } from "../list-text-formats"
-import type { ResolvedRichTextFeature } from "../../../../../../../../../shared/rich-text/types"
+import type { ResolvedRichTextFeature } from "../../../../../../../../../shared/rich-text/types/feature"
 import { TEXT_FORMATS } from "../../constants"
 import type { SelectionState, TextFormatKey } from "../../types"
 

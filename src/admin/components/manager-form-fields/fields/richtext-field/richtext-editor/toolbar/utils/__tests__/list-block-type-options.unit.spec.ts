@@ -1,4 +1,4 @@
-import type { ResolvedRichTextFeature } from "../../../../../../../../../shared/rich-text/types"
+import type { ResolvedRichTextFeature } from "../../../../../../../../../shared/rich-text/types/feature"
 import { listBlockTypeOptions } from "../list-block-type-options"
 
 const BOLD: ResolvedRichTextFeature = { key: "bold", props: {} }

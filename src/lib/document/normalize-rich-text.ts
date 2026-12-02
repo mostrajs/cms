@@ -1,6 +1,6 @@
 import { isDocumentEmpty } from "../../shared/rich-text/utils/is-document-empty"
 import { parseDocument } from "../../shared/rich-text/utils/parse-document"
-import type { RichTextDocument } from "../../shared/rich-text/types"
+import type { RichTextDocument } from "../../shared/rich-text/types/feature"
 
 /**
  * Turns a `richtext` value - a document, the column's JSON or plain text - into the document a write

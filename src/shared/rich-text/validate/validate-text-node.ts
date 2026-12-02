@@ -1,11 +1,11 @@
 import { hasControlCharacters } from "../../sanitize/has-control-characters"
-import { UNREADABLE_NODE_MESSAGE } from "../constants"
-import type { RichTextNode } from "../types"
+import { UNREADABLE_NODE_MESSAGE } from "../constants/format-bits"
+import type { RichTextNode } from "../types/feature"
 import { pushError } from "./push-error"
-import type { Path, ValidationContext } from "./types"
+import type { Path, ValidationContext } from "./types/validation-context"
 import { validateTextFormat } from "./validate-text-format"
 import { validateTextStyle } from "./validate-text-style"
-import { CONTROL_CHARACTERS_MESSAGE } from "../../sanitize/constants"
+import { CONTROL_CHARACTERS_MESSAGE } from "../../sanitize/constants/url"
 
 /**
  * Checks a text node: a text without control characters, the formats of the field's features only, and

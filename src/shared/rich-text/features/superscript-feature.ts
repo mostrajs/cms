@@ -1,5 +1,8 @@
-import { FORMAT_BITS } from "../constants"
-import type { RichTextFeatureDefinition, RichTextFeatureOf } from "../types"
+import { FORMAT_BITS } from "../constants/format-bits"
+import type {
+  RichTextFeatureDefinition,
+  RichTextFeatureOf,
+} from "../types/feature"
 
 /**
  * Superscript text, never with subscript, Lexical's format bit 64.

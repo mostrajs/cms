@@ -1,7 +1,7 @@
 import {
   CMS_I18N_NS,
   MANAGER_FORM_FIELDS_I18N_NS,
-} from "../../shared/i18n/constants"
+} from "../../shared/i18n/constants/i18n-namespaces"
 
 /** The keys of a list's entry that a singleton's entry leaves out: its column, heading and table. */
 export const LIST_KEYS = [

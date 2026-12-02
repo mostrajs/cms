@@ -1,6 +1,6 @@
 import { z } from "zod"
 import { buildTextSchema } from "../build-text-schema"
-import { CONTROL_CHARACTERS_MESSAGE } from "../constants"
+import { CONTROL_CHARACTERS_MESSAGE } from "../constants/url"
 
 describe("buildTextSchema", () => {
   it("takes a text without control characters as it is", () => {

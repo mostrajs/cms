@@ -1,5 +1,5 @@
 import { escapeHtml } from "../../../sanitize/escape-html"
-import type { RichTextNode } from "../../types"
+import type { RichTextNode } from "../../types/feature"
 import { formatHtml } from "../format-html"
 
 /**

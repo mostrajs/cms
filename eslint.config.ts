@@ -50,8 +50,9 @@ const SHARED_FILES = "src/shared/**/*.ts"
 // src/shared/: src/shared/rich-text/renderers/<framework>/.
 const RENDERER_FILES = "src/shared/rich-text/renderers/**/*.{ts,tsx}"
 
-// The plugin's folders that code a storefront imports never reaches: all but src/shared/.
-const SERVER_FOLDERS = "lib|api|workflows|admin|admin-extensions|modules|types"
+// The plugin's folders that code a storefront imports never reaches: all but src/shared/. src/types/
+// holds only ambient declarations, and a domain's own types/ folder shares its name, so it is not listed.
+const SERVER_FOLDERS = "lib|api|workflows|admin|admin-extensions|modules"
 
 // src/shared/ holds the helpers the plugin and the code outside it - a storefront - both use, so it
 // imports nothing of Medusa or of the plugin's other folders (main spec D36), and no framework.

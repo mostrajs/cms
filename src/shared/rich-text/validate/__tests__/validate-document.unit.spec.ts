@@ -1,11 +1,11 @@
 import { validateDocument } from "../validate-document"
-import { DEFAULT_LINK_POLICY } from "../../../sanitize/constants"
+import { DEFAULT_LINK_POLICY } from "../../../sanitize/constants/url"
 import type {
   ResolvedRichTextFeature,
   RichTextNode,
   RichTextSettings,
-} from "../../types"
-import { NOT_A_DOCUMENT_MESSAGE } from "../constants"
+} from "../../types/feature"
+import { NOT_A_DOCUMENT_MESSAGE } from "../constants/validation-messages"
 
 /** Every built-in feature, resolved as the registry resolves the defaults. */
 const FEATURES: ResolvedRichTextFeature[] = [

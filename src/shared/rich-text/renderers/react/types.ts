@@ -1,6 +1,9 @@
 import type { ComponentType, ReactNode } from "react"
-import type { RenderKey, RichTextRenderOptions } from "../../render/types"
-import type { RichTextNode } from "../../types"
+import type {
+  RenderKey,
+  RichTextRenderOptions,
+} from "../../render/types/render-tree"
+import type { RichTextNode } from "../../types/feature"
 
 /** What a host's React component gets for one element of the render tree. */
 export type ReactRichTextComponentProps = {

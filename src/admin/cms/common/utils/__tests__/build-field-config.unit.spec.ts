@@ -4,7 +4,7 @@ import {
 } from "../../../../../admin-extensions/registry"
 import type { CmsOptionsHook } from "../../../../../admin-extensions/types"
 import type { Field } from "../../../../../lib/field/types"
-import type { ResolvedRichTextFeature } from "../../../../../shared/rich-text/types"
+import type { ResolvedRichTextFeature } from "../../../../../shared/rich-text/types/feature"
 import { buildFieldConfig } from "../build-field-config"
 
 afterEach(() => {

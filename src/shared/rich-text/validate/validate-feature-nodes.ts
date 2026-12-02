@@ -3,9 +3,9 @@ import type {
   ResolvedRichTextFeature,
   RichTextFeatureDefinition,
   RichTextNode,
-} from "../types"
+} from "../types/feature"
 import { pushError } from "./push-error"
-import type { Path, ValidationContext } from "./types"
+import type { Path, ValidationContext } from "./types/validation-context"
 
 /**
  * Runs the check of each of the field's features owning a node against the feature's options: a

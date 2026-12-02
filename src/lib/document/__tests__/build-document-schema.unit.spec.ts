@@ -1,6 +1,6 @@
 import { z } from "zod"
 import { buildDocumentSchema } from "../build-document-schema"
-import { CONTROL_CHARACTERS_MESSAGE } from "../../../shared/sanitize/constants"
+import { CONTROL_CHARACTERS_MESSAGE } from "../../../shared/sanitize/constants/url"
 import { BoldFeature } from "../../../shared/rich-text/features/bold-feature"
 import { LinkFeature } from "../../../shared/rich-text/features/link-feature"
 import { prepareRegistry } from "../../registry/prepare-registry"
