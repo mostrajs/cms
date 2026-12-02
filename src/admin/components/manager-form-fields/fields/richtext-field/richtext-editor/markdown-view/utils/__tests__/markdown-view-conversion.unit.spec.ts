@@ -14,6 +14,8 @@ import {
   configExtension,
   defineExtension,
   type LexicalEditor,
+  HISTORY_MERGE_TAG,
+  HISTORY_PUSH_TAG,
   UNDO_COMMAND,
 } from "lexical"
 import { DEFAULT_FEATURES } from "../../../../../../../../../shared/rich-text/features/constants/default-features"
@@ -22,7 +24,7 @@ import type { RichTextDocument } from "../../../../../../../../../shared/rich-te
 import type { ResolvedRichTextFeature } from "../../../../../../../../../shared/rich-text/types/feature"
 import { MARKDOWN_EXPORT_TRANSFORMERS } from "../../constants/export-transformers"
 import { applyMarkdown } from "../apply-markdown"
-import { openMarkdownView } from "../open-markdown-view"
+import { formatMarkdown } from "../format-markdown"
 
 /** A document of every default feature Markdown writes, as Markdown. */
 const DEFAULT_DOCUMENT_MARKDOWN = [
@@ -92,12 +94,31 @@ const blockTextsOf = (editor: LexicalEditor) =>
       .map((block) => block.getTextContent())
   )
 
-describe("openMarkdownView and applyMarkdown", () => {
+/**
+ * Opens the Markdown view as its menu item does: the document written as Markdown and read straight
+ * back, in a history entry of its own.
+ *
+ * @param editor - The editor.
+ * @param features - The field's features.
+ * @returns The Markdown the text area starts with.
+ */
+const openView = (
+  editor: LexicalEditor,
+  features: readonly ResolvedRichTextFeature[]
+): string => {
+  const markdown = formatMarkdown(editor)
+
+  applyMarkdown(editor, markdown, features, HISTORY_PUSH_TAG)
+
+  return markdown
+}
+
+describe("formatMarkdown and applyMarkdown", () => {
   it("bring a document of the default features back unchanged, a line break included", () => {
     const editor = buildEditor(DEFAULT_DOCUMENT_MARKDOWN)
     const before = documentOf(editor)
 
-    const markdown = openMarkdownView(editor, DEFAULT_FEATURES)
+    const markdown = openView(editor, DEFAULT_FEATURES)
 
     expect(markdown).toBe(DEFAULT_DOCUMENT_MARKDOWN)
     expect(documentOf(editor)).toEqual(before)
@@ -142,7 +163,7 @@ describe("openMarkdownView and applyMarkdown", () => {
       { discrete: true }
     )
 
-    expect(openMarkdownView(editor, DEFAULT_FEATURES)).toBe("under x2")
+    expect(openView(editor, DEFAULT_FEATURES)).toBe("under x2")
     expect(
       editor.read(() =>
         $getRoot()
@@ -157,7 +178,7 @@ describe("openMarkdownView and applyMarkdown", () => {
     const editor = buildEditor("## Title\n\n**bold**")
     const features: ResolvedRichTextFeature[] = []
 
-    openMarkdownView(editor, features)
+    openView(editor, features)
 
     expect(
       editor.read(() =>
@@ -174,8 +195,18 @@ describe("openMarkdownView and applyMarkdown", () => {
     const withoutLink = buildEditor("")
     const features = DEFAULT_FEATURES.filter(({ key }) => key !== "link")
 
-    applyMarkdown(withLink, "[a](https://example.com)", DEFAULT_FEATURES)
-    applyMarkdown(withoutLink, "[a](https://example.com)", features)
+    applyMarkdown(
+      withLink,
+      "[a](https://example.com)",
+      DEFAULT_FEATURES,
+      HISTORY_MERGE_TAG
+    )
+    applyMarkdown(
+      withoutLink,
+      "[a](https://example.com)",
+      features,
+      HISTORY_MERGE_TAG
+    )
 
     expect(
       withLink.read(() =>
@@ -194,7 +225,7 @@ describe("openMarkdownView and applyMarkdown", () => {
   it("makes an empty document of an empty text", () => {
     const editor = buildEditor("Some text")
 
-    applyMarkdown(editor, "", DEFAULT_FEATURES)
+    applyMarkdown(editor, "", DEFAULT_FEATURES, HISTORY_MERGE_TAG)
 
     expect(isDocumentEmpty(documentOf(editor))).toBe(true)
   })
@@ -203,9 +234,14 @@ describe("openMarkdownView and applyMarkdown", () => {
     const editor = buildEditor("Before *the view*")
     const before = documentOf(editor)
 
-    openMarkdownView(editor, DEFAULT_FEATURES)
-    applyMarkdown(editor, "Before", DEFAULT_FEATURES)
-    applyMarkdown(editor, "Before the edit", DEFAULT_FEATURES)
+    openView(editor, DEFAULT_FEATURES)
+    applyMarkdown(editor, "Before", DEFAULT_FEATURES, HISTORY_MERGE_TAG)
+    applyMarkdown(
+      editor,
+      "Before the edit",
+      DEFAULT_FEATURES,
+      HISTORY_MERGE_TAG
+    )
 
     expect(editor.read(() => $getSelection())).toBeNull()
     expect(blockTextsOf(editor)).toEqual(["Before the edit"])
