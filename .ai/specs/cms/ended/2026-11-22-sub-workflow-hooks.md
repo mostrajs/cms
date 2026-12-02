@@ -3,10 +3,10 @@
 **Date:** 2026-11-22
 **Status:** active
 **Area:** backend
-**Related:** [main-spec](./2026-11-04-main-spec.md), [sub-relations](./2026-11-22-sub-relations.md),
-[sub-singletons](./ended/2026-11-18-sub-singletons.md)
+**Related:** [main-spec](../2026-11-04-main-spec.md), [sub-relations](../2026-11-22-sub-relations.md),
+[sub-singletons](./2026-11-18-sub-singletons.md)
 
-> Folder: `.ai/specs/cms/`
+> Folder: `.ai/specs/cms/ended/`
 > Filename: `2026-11-22-sub-workflow-hooks.md`
 
 ## TLDR

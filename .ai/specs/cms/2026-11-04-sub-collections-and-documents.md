@@ -1377,7 +1377,7 @@ Phase 1, as a singleton requires `drafts: false`. **5a, 5c and 5d** moved to
 another collection, the check that an id is a live document of the target, and the read of what
 references a document - comes before `sub-singletons`' Phase 3; the refusal of an unpublish or a delete
 of a referenced document is the host's, through a hook of
-[sub-workflow-hooks](./2026-11-22-sub-workflow-hooks.md), and the plugin's picker waits for
+[sub-workflow-hooks](./ended/2026-11-22-sub-workflow-hooks.md), and the plugin's picker waits for
 `sub-admin-building-blocks`.
 
 The read of references, `list-cms-references` (user, 2026-11-18), is specified in `sub-relations`, P1b.2.

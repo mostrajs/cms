@@ -17,7 +17,7 @@ A collection's field may point at a document of another registered collection: a
 on a `belongsTo`'s foreign key, `{ type: "relationship", relationTo: "page", label }`. The server checks
 at every write that the id names a live document of the target, and answers which documents point at a
 given one. What to do about them at an unpublish or a delete is the host's: it blocks through a
-`validate` hook of [sub-workflow-hooks](./2026-11-22-sub-workflow-hooks.md) (user, 2026-11-22). The
+`validate` hook of [sub-workflow-hooks](./ended/2026-11-22-sub-workflow-hooks.md) (user, 2026-11-22). The
 first host's homepage settings are its proof: its hook keeps a page in use as a homepage from
 vanishing. The server comes first; the plugin's own picker and titles wait for
 [sub-admin-building-blocks](./ended/2026-11-22-sub-admin-building-blocks.md), and meanwhile a
