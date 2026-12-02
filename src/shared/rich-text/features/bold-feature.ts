@@ -1,3 +1,4 @@
+import { FORMAT_BITS } from "../constants"
 import type { RichTextFeatureDefinition, RichTextFeatureOf } from "../types"
 
 /**
@@ -14,6 +15,6 @@ export const BoldFeature = (): RichTextFeatureOf<"bold"> => ({
 export const BOLD_FEATURE_DEFINITION: RichTextFeatureDefinition<"bold"> = {
   key: "bold",
   nodeTypes: [],
-  formatBit: 1,
+  formatBit: FORMAT_BITS.bold,
   textFormat: "bold",
 }

@@ -7,10 +7,10 @@ import { SLUG_FORMAT } from "../../shared/slug/normalize-slug"
 import { buildTextSchema } from "../../shared/sanitize/build-text-schema"
 import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/link-policy"
 import { validateUrl } from "../../shared/sanitize/validate-url"
-import { isRichTextDocument } from "../../shared/rich-text/is-document"
-import { isRichTextEmpty } from "../../shared/rich-text/is-document-empty"
-import { validateRichText } from "../../shared/rich-text/validate/validate-document"
-import { DEFAULT_RICH_TEXT_FEATURES } from "../../shared/rich-text/features/default-features"
+import { isDocument } from "../../shared/rich-text/is-document"
+import { isDocumentEmpty } from "../../shared/rich-text/is-document-empty"
+import { validateDocument } from "../../shared/rich-text/validate/validate-document"
+import { DEFAULT_FEATURES } from "../../shared/rich-text/features/default-features"
 import type { AnyField, FieldSchemas, ModelSchemas } from "../field/types"
 import type { DocumentSchemaOptions } from "./types"
 
@@ -163,8 +163,8 @@ const buildValueSchema = (z: Zod, field: AnyField): zod.ZodType => {
       )
     case "richtext":
       return z.unknown().superRefine((document, context) => {
-        const [error] = validateRichText(document, {
-          features: field.features ?? DEFAULT_RICH_TEXT_FEATURES,
+        const [error] = validateDocument(document, {
+          features: field.features ?? DEFAULT_FEATURES,
         })
 
         if (error) {
@@ -187,11 +187,7 @@ const isFilled = (field: AnyField, value: unknown): boolean =>
   value !== null &&
   value !== "" &&
   !(Array.isArray(value) && value.length === 0) &&
-  !(
-    field.kind === "richtext" &&
-    isRichTextDocument(value) &&
-    isRichTextEmpty(value)
-  )
+  !(field.kind === "richtext" && isDocument(value) && isDocumentEmpty(value))
 
 /**
  * Builds the shape of an object's fields, each optional and nullable.

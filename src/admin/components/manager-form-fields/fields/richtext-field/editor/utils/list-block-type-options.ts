@@ -1,4 +1,4 @@
-import { findRichTextFeature } from "../../../../../../../shared/rich-text/find-feature"
+import { findFeature } from "../../../../../../../shared/rich-text/find-feature"
 import type { ResolvedRichTextFeature } from "../../../../../../../shared/rich-text/types"
 import type { CurrentBlockType, RichTextBlockType } from "../types"
 
@@ -19,17 +19,15 @@ export type BlockTypeOptions = {
  * @param current - The block the selection sits in, or nothing without a selection.
  * @returns The options, and whether the control shows.
  */
-export const getBlockTypeOptions = (
+export const listBlockTypeOptions = (
   features: readonly ResolvedRichTextFeature[],
   current: CurrentBlockType | null
 ): BlockTypeOptions => {
-  const heading = findRichTextFeature(features, "heading")
+  const heading = findFeature(features, "heading")
   const options: RichTextBlockType[] = [
     "paragraph",
     ...(heading?.props.enabledHeadingSizes ?? []),
-    ...(findRichTextFeature(features, "blockquote")
-      ? (["quote"] as const)
-      : []),
+    ...(findFeature(features, "blockquote") ? (["quote"] as const) : []),
   ]
   const outside =
     current !== null &&

@@ -5,7 +5,7 @@ import { InlineCodeFeature } from "../inline-code-feature"
 import { ItalicFeature } from "../italic-feature"
 import { LinkFeature } from "../link-feature"
 import { OrderedListFeature } from "../ordered-list-feature"
-import { RICH_TEXT_FEATURE_DEFINITIONS } from "../feature-definitions"
+import { FEATURE_DEFINITIONS } from "../feature-definitions"
 import { StrikethroughFeature } from "../strikethrough-feature"
 import { SubscriptFeature } from "../subscript-feature"
 import { SuperscriptFeature } from "../superscript-feature"
@@ -58,7 +58,7 @@ describe("rich text feature factories", () => {
   ] as const)(
     "gives the format feature %s Lexical's bit %i and its name %s",
     (key, formatBit, textFormat) => {
-      expect(RICH_TEXT_FEATURE_DEFINITIONS[key]).toMatchObject({
+      expect(FEATURE_DEFINITIONS[key]).toMatchObject({
         formatBit,
         textFormat,
         nodeTypes: [],
@@ -67,15 +67,13 @@ describe("rich text feature factories", () => {
   )
 
   it("defines every feature under its own key", () => {
-    for (const [key, definition] of Object.entries(
-      RICH_TEXT_FEATURE_DEFINITIONS
-    )) {
+    for (const [key, definition] of Object.entries(FEATURE_DEFINITIONS)) {
       expect(definition.key).toBe(key)
     }
   })
 
   it("gives each list feature the list of its own listType and either list item", () => {
-    const { unorderedList, orderedList } = RICH_TEXT_FEATURE_DEFINITIONS
+    const { unorderedList, orderedList } = FEATURE_DEFINITIONS
     const bullet = { type: "list", listType: "bullet" }
     const number = { type: "list", listType: "number" }
     const item = { type: "listitem" }

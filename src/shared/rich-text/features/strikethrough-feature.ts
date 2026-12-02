@@ -1,3 +1,4 @@
+import { FORMAT_BITS } from "../constants"
 import type { RichTextFeatureDefinition, RichTextFeatureOf } from "../types"
 
 /**
@@ -15,6 +16,6 @@ export const STRIKETHROUGH_FEATURE_DEFINITION: RichTextFeatureDefinition<"strike
   {
     key: "strikethrough",
     nodeTypes: [],
-    formatBit: 4,
+    formatBit: FORMAT_BITS.strikethrough,
     textFormat: "strikethrough",
   }

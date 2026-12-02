@@ -449,7 +449,7 @@ A field takes the first of these that is set:
 
 1. the field's own `features`
 2. the config's `richText.features`
-3. the built-in features, `DEFAULT_RICH_TEXT_FEATURES` from `@mostrajs/cms/shared` (every feature above, headings `h2` to `h4`, and links by the default link policy)
+3. the built-in features, `DEFAULT_FEATURES` from `@mostrajs/cms/shared/rich-text` (every feature above, headings `h2` to `h4`, and links by the default link policy)
 
 | Option | Type | Default | Description |
 |---|---|---|---|

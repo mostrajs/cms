@@ -1,9 +1,9 @@
 import { DEFAULT_LINK_POLICY } from "../../../sanitize/link-policy"
-import { DEFAULT_RICH_TEXT_FEATURES } from "../default-features"
+import { DEFAULT_FEATURES } from "../default-features"
 
-describe("DEFAULT_RICH_TEXT_FEATURES", () => {
+describe("DEFAULT_FEATURES", () => {
   it("lists every built-in feature once, in the toolbar's order", () => {
-    expect(DEFAULT_RICH_TEXT_FEATURES.map((feature) => feature.key)).toEqual([
+    expect(DEFAULT_FEATURES.map((feature) => feature.key)).toEqual([
       "bold",
       "italic",
       "underline",
@@ -20,11 +20,11 @@ describe("DEFAULT_RICH_TEXT_FEATURES", () => {
   })
 
   it("offers headings h2 to h4 and links by the default policy", () => {
-    expect(DEFAULT_RICH_TEXT_FEATURES).toContainEqual({
+    expect(DEFAULT_FEATURES).toContainEqual({
       key: "heading",
       props: { enabledHeadingSizes: ["h2", "h3", "h4"] },
     })
-    expect(DEFAULT_RICH_TEXT_FEATURES).toContainEqual({
+    expect(DEFAULT_FEATURES).toContainEqual({
       key: "link",
       props: { linkPolicy: DEFAULT_LINK_POLICY },
     })

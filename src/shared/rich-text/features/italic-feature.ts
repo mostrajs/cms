@@ -1,3 +1,4 @@
+import { FORMAT_BITS } from "../constants"
 import type { RichTextFeatureDefinition, RichTextFeatureOf } from "../types"
 
 /**
@@ -14,6 +15,6 @@ export const ItalicFeature = (): RichTextFeatureOf<"italic"> => ({
 export const ITALIC_FEATURE_DEFINITION: RichTextFeatureDefinition<"italic"> = {
   key: "italic",
   nodeTypes: [],
-  formatBit: 2,
+  formatBit: FORMAT_BITS.italic,
   textFormat: "italic",
 }

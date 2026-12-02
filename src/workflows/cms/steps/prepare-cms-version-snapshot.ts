@@ -58,7 +58,10 @@ const normalizeStoredValue = (value: unknown): unknown =>
  * @param value - The value.
  * @returns The value as JSON stores it.
  */
-const toSnapshotValue = (field: RegistryField, value: unknown): unknown =>
+const normalizeSnapshotValue = (
+  field: RegistryField,
+  value: unknown
+): unknown =>
   normalizeStoredValue(
     field.kind === "richtext" ? normalizeRichText(value) : value
   )
@@ -91,7 +94,10 @@ const buildBlockSnapshot = (
     ...Object.fromEntries(
       type.fields
         .filter(({ name }) => name in block)
-        .map((field) => [field.name, toSnapshotValue(field, block[field.name])])
+        .map((field) => [
+          field.name,
+          normalizeSnapshotValue(field, block[field.name]),
+        ])
     ),
     ...Object.fromEntries(
       type.areas
@@ -142,7 +148,7 @@ export const prepareCmsVersionSnapshotStep = createStep(
         .filter(({ name }) => name in input.document)
         .map((field) => [
           field.name,
-          toSnapshotValue(field, input.document[field.name]),
+          normalizeSnapshotValue(field, input.document[field.name]),
         ]),
       ...areaNames
         .filter((name) => name in input.document)
@@ -185,7 +191,7 @@ export const prepareCmsVersionSnapshotStep = createStep(
                   (field) =>
                     !deepEqualObj(
                       snapshot[field.name] ?? null,
-                      toSnapshotValue(field, previous[field.name])
+                      normalizeSnapshotValue(field, previous[field.name])
                     )
                 )
                 .map(({ name }) => name),

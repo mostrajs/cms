@@ -18,6 +18,6 @@ A rich text field offers underline, strikethrough, inline code, subscript, and s
 - A storefront that renders rich text by hand and ignores the new format bits shows such text unstyled. [The rich text format](https://github.com/mostrajs/cms/blob/develop/docs/rendering-rich-text.md#the-rich-text-format) lists every bit.
 
 **Features**
-- `UnderlineFeature()`, `StrikethroughFeature()`, `InlineCodeFeature()`, `SubscriptFeature()`, and `SuperscriptFeature()`, from the package root and `@mostrajs/cms/shared`.
+- `UnderlineFeature()`, `StrikethroughFeature()`, `InlineCodeFeature()`, `SubscriptFeature()`, and `SuperscriptFeature()`, from the package root and `@mostrajs/cms/shared/rich-text`.
 - The render keys `underline`, `strikethrough`, `inlineCode`, `subscript`, and `superscript`, for your own component of each.
 - A save refuses a text that is both subscript and superscript.

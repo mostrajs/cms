@@ -1,9 +1,9 @@
-import { RICH_TEXT_FEATURE_DEFINITIONS } from "../../../../../../../../shared/rich-text/features/feature-definitions"
+import { FEATURE_DEFINITIONS } from "../../../../../../../../shared/rich-text/features/feature-definitions"
 import { TEXT_FORMATS } from "../text-formats"
 
 describe("TEXT_FORMATS", () => {
   it("holds one button for every feature that adds a text format, and no other", () => {
-    const formatFeatureKeys = Object.values(RICH_TEXT_FEATURE_DEFINITIONS)
+    const formatFeatureKeys = Object.values(FEATURE_DEFINITIONS)
       .filter((definition) => definition.textFormat !== undefined)
       .map((definition) => definition.key)
 

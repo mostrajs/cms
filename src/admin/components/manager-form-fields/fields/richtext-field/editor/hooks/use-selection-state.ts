@@ -41,7 +41,7 @@ const NO_SELECTION: SelectionState = {
  * @param node - The selection's anchor node.
  * @returns The block's type.
  */
-const $readBlockType = (node: LexicalNode): CurrentBlockType => {
+const $describeBlockType = (node: LexicalNode): CurrentBlockType => {
   const block = $isRootNode(node) ? null : node.getTopLevelElement()
 
   if ($isHeadingNode(block)) {
@@ -79,7 +79,7 @@ const buildSelectionState = (editorState: EditorState): SelectionState =>
       formats: buildFormatStates((key) =>
         selection.hasFormat(getTextFormat(key))
       ),
-      block: $readBlockType(anchor),
+      block: $describeBlockType(anchor),
       listType:
         listType === "bullet" || listType === "number" ? listType : null,
       link: link ? { url: link.getURL(), target: link.getTarget() } : null,

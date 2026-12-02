@@ -1,4 +1,4 @@
-import { isRichTextEmpty } from "../is-document-empty"
+import { isDocumentEmpty } from "../is-document-empty"
 import type { RichTextDocument, RichTextNode } from "../types"
 
 /**
@@ -11,7 +11,7 @@ const buildDocument = (...blocks: RichTextNode[]): RichTextDocument => ({
   root: { type: "root", children: blocks },
 })
 
-describe("isRichTextEmpty", () => {
+describe("isDocumentEmpty", () => {
   it.each([
     ["nothing", null],
     ["a root without blocks", buildDocument()],
@@ -24,7 +24,7 @@ describe("isRichTextEmpty", () => {
       }),
     ],
   ])("is true for %s", (_name, document) => {
-    expect(isRichTextEmpty(document)).toBe(true)
+    expect(isDocumentEmpty(document)).toBe(true)
   })
 
   it("is false for a text deep in a list's link", () => {
@@ -38,7 +38,7 @@ describe("isRichTextEmpty", () => {
       ],
     })
 
-    expect(isRichTextEmpty(document)).toBe(false)
+    expect(isDocumentEmpty(document)).toBe(false)
   })
 
   it("is false for a single space, which an editor typed", () => {
@@ -47,7 +47,7 @@ describe("isRichTextEmpty", () => {
       children: [{ type: "text", text: " " }],
     })
 
-    expect(isRichTextEmpty(document)).toBe(false)
+    expect(isDocumentEmpty(document)).toBe(false)
   })
 
   it("walks a document nested thousands of levels deep without overflowing the stack", () => {
@@ -57,6 +57,6 @@ describe("isRichTextEmpty", () => {
       node = { type: "listitem", children: [node] }
     }
 
-    expect(isRichTextEmpty(buildDocument(node))).toBe(false)
+    expect(isDocumentEmpty(buildDocument(node))).toBe(false)
   })
 })

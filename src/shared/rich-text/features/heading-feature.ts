@@ -7,14 +7,7 @@ import type {
 } from "../types"
 
 /** Every heading level there is, in order. */
-export const RICH_TEXT_HEADINGS: RichTextHeading[] = [
-  "h1",
-  "h2",
-  "h3",
-  "h4",
-  "h5",
-  "h6",
-]
+export const HEADINGS: RichTextHeading[] = ["h1", "h2", "h3", "h4", "h5", "h6"]
 
 /** The message of a heading in a field without the feature, or with no level. */
 const MISSING_MESSAGE = "Remove the headings: this field does not allow them"

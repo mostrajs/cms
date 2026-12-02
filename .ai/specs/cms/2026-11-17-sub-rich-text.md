@@ -29,6 +29,23 @@ adds nothing of a Notion-like block editor (Settled, 2026-11-29).
 
 ## Settled
 
+User, 2026-12-02, after the review of the rich text domain:
+
+- **Rich text gets an entry of its own, `@mostrajs/cms/shared/rich-text`, and leaves `./shared`.** A
+  name does not repeat its folder (`codee-ts-code-conventions`), so the entry drops "rich text" from
+  its names: `validateDocument`, `parseDocument`, `isDocumentEmpty`, `isDocument`, `buildRenderTree`,
+  `findFeature`, `DEFAULT_FEATURES`, `HEADINGS`. `formatPlainText`, `formatHtml` and the factories keep
+  their names. The types keep the `RichText` prefix, as `Document` and `Node` are DOM's. `./shared`
+  keeps the sanitizers and the slug. No alias keeps an old name: the change is breaking, a `minor`
+  below 1.0, and its changeset lists each old name with its new one.
+- **The folder's shared constants go to `constants.ts`,** as its shared types go to `types.ts`: the
+  depth limit, Lexical's format bits, which the format features take, and the message of an
+  unreadable node. A constant one file uses stays in it, as where each node type may sit stays in the
+  check's walk.
+- **The check splits by its rules, in `validate/`,** a unit read through its entry as `render/` is:
+  the walk, a text node's rules, an element's attributes, and which features own a node.
+  `render/build-render-tree.ts` stays one file, as its builders recurse through each other.
+
 User, 2026-12-01, answering the open questions of Phase 3:
 
 - **The five text formats join the defaults, and the new nodes do not.** Underline, strikethrough,
@@ -290,7 +307,7 @@ features:
 
 The bits are Lexical's (`lexical` 0.53.0 `LexicalConstants.ts`), and each format feature names its
 Lexical format in `textFormat`, which the editor's selection state and format guard read.
-`DEFAULT_RICH_TEXT_FEATURES` holds every feature, headings `h2` to `h4`, and links by the default link
+`DEFAULT_FEATURES` holds every feature, headings `h2` to `h4`, and links by the default link
 policy.
 
 Always allowed: `root`, `paragraph`, `text` and `linebreak`. A `text` node's `style` must be empty, and
@@ -345,7 +362,7 @@ body: {
 ```
 
 - The registry resolves each `richtext` field once, at start. A field takes its own `features`, else
-  the config's `richText.features`, else `DEFAULT_RICH_TEXT_FEATURES`.
+  the config's `richText.features`, else `DEFAULT_FEATURES`.
 - `features` is a list or a function. A list replaces what the field would fall back to. A function
   gets a copy of `{ defaultFeatures }` in the config and of `{ defaultFeatures, rootFeatures }` on a
   field, `rootFeatures` being the config's. Every list is typed `readonly`, so a function builds a new
@@ -363,12 +380,12 @@ body: {
 Pure functions in `src/shared/rich-text/`, which import no Lexical, so the server checks a document as
 plain JSON and the Admin runs the same check:
 
-- **`parseRichText(value)`** turns a stored text, a document object or `null` into a document or
+- **`parseDocument(value)`** turns a stored text, a document object or `null` into a document or
   `null`; a text that is not a document, because the column held plain text, becomes one paragraph per
   line.
-- **`validateRichText(document, settings)`** answers `{ path, message }` errors against the field's
+- **`validateDocument(document, settings)`** answers `{ path, message }` errors against the field's
   resolved features, `settings.features`, and the rules above.
-- **`isRichTextEmpty(document)`** is true for a document without text: what an empty editor saves.
+- **`isDocumentEmpty(document)`** is true for a document without text: what an empty editor saves.
 - **`formatPlainText(document)`** gives the text without formatting, one line per block, for a rollback
   script and for a later search or excerpt.
 
@@ -376,7 +393,7 @@ plain JSON and the Admin runs the same check:
 the compensation of `updateCmsDocumentContentStep` writes back exactly what it read. It turns into a
 document at the edges only:
 
-- **Write:** the body holds a document; `buildDocumentSchema` checks it (`validateRichText`, empty as
+- **Write:** the body holds a document; `buildDocumentSchema` checks it (`validateDocument`, empty as
   `null`), and `prepareDocumentWrite` writes `JSON.stringify(document)`, or `null` for an empty one,
   through `normalizeRichText` (`src/lib/document/`), which the versions share.
 - **Validation of an edit:** `validateCmsDocumentStep` checks a body over the stored values of the
@@ -494,7 +511,7 @@ document at the edges only:
 #### New features (3c and 3d)
 
 Each joins as one definition in `RICH_TEXT_FEATURE_DEFINITIONS`, with its factory, its toolbar control,
-its theme classes. The five formats join `DEFAULT_RICH_TEXT_FEATURES`, and the horizontal rule and the
+its theme classes. The five formats join `DEFAULT_FEATURES`, and the horizontal rule and the
 checklist stay outside it (Settled, 2026-12-01). The keys and factories are Payload's, and a format
 feature's definition names Lexical's format in `textFormat`, which the format guard reads instead of
 the key.
@@ -513,7 +530,7 @@ the key.
   document always loads: its root extension holds `HorizontalRuleExtension` and `CheckListExtension`
   whatever the field allows. The format guard refuses `INSERT_HORIZONTAL_RULE_COMMAND` and
   `INSERT_CHECK_LIST_COMMAND` in a field without the feature, as it refuses a list.
-- **The check:** `validateRichText` refuses a text node holding both bit 32 and bit 64, and `checked` on
+- **The check:** `validateDocument` refuses a text node holding both bit 32 and bit 64, and `checked` on
   a list item outside a checklist. The rules of where a node sits gain `horizontalrule` at the root.
 - **Rendering:** 3c and 3d come after `sub-storefront-rendering` 1c, so the render core and the React
   adapter exist. Each of them carries a step of its own adding its marks or nodes to the render tree,
@@ -576,7 +593,7 @@ reads as paragraphs and is stored as a document at the next save.
   from a string to an object, a breaking change for that field's storefront code.
   `docs/store-api.md` states the value is an object. The plugin's renderers, `RichText` and
   `formatHtml`, escape every text and attribute (`docs/rendering-rich-text.md`).
-- **Types:** the resolved feature lists are `readonly`: `DEFAULT_RICH_TEXT_FEATURES`,
+- **Types:** the resolved feature lists are `readonly`: `DEFAULT_FEATURES`,
   `RichTextSettings.features`, and the `defaultFeatures` and `rootFeatures` a `features` function gets.
   A `features` function builds a new list.
 - **Phase 3:** the new factories are exported where the built-in ones are, and `RichTextFeatureKey`
@@ -592,11 +609,11 @@ reads as paragraphs and is stored as a document at the next save.
 
 | Scenario | Expected behavior | Verification |
 |---|---|---|
-| A value that is not a document, has an unknown node, or a link to another scheme or `//host` | 400 at the field's path | unit test of `validateRichText`; HTTP test |
-| A heading in a field without `heading`, a level outside `enabledHeadingSizes`, a format bit no feature of the field adds, inline CSS | 400 at the field's path, naming the formatting | unit test of `validateRichText` |
-| An aligned paragraph, an indented paragraph, a paragraph's `textStyle` | 400 at the field's path; a nested list item's indent passes | unit test of `validateRichText` |
+| A value that is not a document, has an unknown node, or a link to another scheme or `//host` | 400 at the field's path | unit test of `validateDocument`; HTTP test |
+| A heading in a field without `heading`, a level outside `enabledHeadingSizes`, a format bit no feature of the field adds, inline CSS | 400 at the field's path, naming the formatting | unit test of `validateDocument` |
+| An aligned paragraph, an indented paragraph, a paragraph's `textStyle` | 400 at the field's path; a nested list item's indent passes | unit test of `validateDocument` |
 | A required field holds an empty editor's document | 400 at the field's path; `null` stored for an optional one | unit test of the schema |
-| `richtext` set on a column already holding plain text | read as one paragraph per line; the next save stores a document | unit test of `parseRichText` |
+| `richtext` set on a column already holding plain text | read as one paragraph per line; the next save stores a document | unit test of `parseDocument` |
 | A save fails after the rich text was written | the compensation writes back the stored text | workflow integration test |
 | A save that changes nothing, `previous` a stored row | the field is not in `changed_fields` | step test of the snapshot |
 | A stored document uses a feature the field no longer has | it loads; its save is refused until the formatting is removed | Admin walkthrough |
@@ -609,8 +626,8 @@ reads as paragraphs and is stored as a document at the next save.
 | Tab from the editable area, Shift+Tab from the first toolbar button, in full screen | the focus moves to the other end of the editor, never under the layer | unit test of `findLoopedFocus`; Admin walkthrough |
 | Escape with the link popover open in full screen | the popover closes; full screen stays | Admin walkthrough |
 | `### ` in a field whose headings are `h2` only, `> ` in a field without `blockquote` | the text stays as typed | unit test of the shortcut extension |
-| A text node with both subscript and superscript, `checked` on a bulleted list's item, a `horizontalrule` inside a list | 400 at the field's path | unit test of `validateRichText` |
-| A stored checklist or horizontal rule in a field without the feature | it loads; the save is refused until it is removed | unit test of `validateRichText`; Admin walkthrough |
+| A text node with both subscript and superscript, `checked` on a bulleted list's item, a `horizontalrule` inside a list | 400 at the field's path | unit test of `validateDocument` |
+| A stored checklist or horizontal rule in a field without the feature | it loads; the save is refused until it is removed | unit test of `validateDocument`; Admin walkthrough |
 
 ## Risks, Rollout, and Rollback
 
@@ -638,7 +655,7 @@ plain text.
   1g). A host using the built plugin installs them with it; under `yarn dev` the host takes them
   from the plugin's `node_modules` and installs nothing (1a).
 - `sub-input-safety` (main spec D36) before sub-phase 1b: the link policy, its URL check and the control
-  character check, which `validateRichText` calls.
+  character check, which `validateDocument` calls.
 - The store read returns the document from `sub-collections-and-documents` 1h on; until then only the
   Admin API carries it.
 - Phase 3, production dependencies, each approved by the user (AGENTS.md, "Ask First") before its
@@ -680,6 +697,7 @@ plain text.
 | **3e Images** (deferred) | Images from the media library | An image inserted and rendered |
 | **3f Commerce links** (deferred) | Links to products and categories | A product link inserted and rendered |
 | **3g A host's own features** (deferred) | Through the Admin extension registry; a host's blocks come with `BlocksFeature` of [sub-rich-text-blocks](./2026-11-29-sub-rich-text-blocks.md) | A host's feature in the toolbar |
+| **4a The rich text entry** | `@mostrajs/cms/shared/rich-text` with the shorter names, `constants.ts`, the check split in `validate/` (Settled, 2026-12-02) | A storefront renders and checks rich text through the new entry |
 
 Later sub-phases get their steps when they are next. 3a is done. 3c comes next, as it needs no package.
 3b waits for the approval of `@lexical/markdown`, and 3d for `@lexical/extension` in `dependencies`.
@@ -1073,6 +1091,42 @@ defaults. The toolbar offers each, a save checks each, and the plugin's renderer
 **Exit gate of 3c:** the gate (`yarn lint`, `yarn typecheck`, `yarn typecheck:admin`,
 `yarn format:check`, and `yarn test:unit`) passes, and the host's walkthrough passes.
 
+### Sub-phase 4a - The rich text entry
+
+1. **P4a.1 - The renames**
+   - **Outcome:** each file whose export changes its name, or which moves into `validate/`, is renamed
+     with `git mv`, with only the import paths that keep the build working, in a commit of its own
+     (AGENTS.md). `unreadable-node-message.ts` becomes `constants.ts`.
+   - **Areas:** `src/shared/rich-text/`, `editor/utils/get-block-type-options.ts`, their tests.
+   - **Verification:** `git status --short` shows `R`, not `RM`. `yarn typecheck`,
+     `yarn typecheck:admin` and `yarn test:unit` pass.
+2. **P4a.2 - The names, the constants and the check's files**
+   - **Outcome:** the exports take the names of Settled (2026-12-02) everywhere they are used.
+     `constants.ts` holds the shared constants, and `FORMAT_NAMES` and the renderer's bits read
+     Lexical's bits from it. `validate/` holds the walk in `validate-document.ts`, and a text node's
+     rules, an element's attributes, which features own a node, `pushError` and the check's types in
+     files of their own. The Admin's and the renderer's names outside the verb table change too:
+     `listBlockTypeOptions`, `$describeBlockType`, `formatBlockTypeLabel`, `isUnorderedListRefused`,
+     `isOrderedListRefused`, `buildRenderElement`, `normalizeSnapshotValue`.
+   - **Areas:** `src/shared/rich-text/`, `src/lib/`, `src/workflows/cms/`, the rich text field in
+     `src/admin/`.
+   - **Verification:** the gate passes, with the existing tests unchanged but for their names.
+3. **P4a.3 - The entry**
+   - **Outcome:** `src/shared/rich-text/index.ts` exports the rich text API, `package.json` maps
+     `./shared/rich-text` to it, and `src/shared/index.ts` keeps the sanitizers and the slug only. The
+     lint boundary covers the new entry. The docs import from it, and a `minor` changeset lists each
+     old name with its new one.
+   - **Areas:** `src/shared/`, `package.json`, `eslint.config.ts`, `docs/rendering-rich-text.md`,
+     `docs/fields.md`, `docs/store-api.md`, `.changeset/`.
+   - **Verification:** the gate passes. After `yalc publish`, a storefront import from the new entry type-check
+     in the host.
+4. **P4a.4 - The tests the review found missing**
+   - **Outcome:** unit tests of `normalizeRichText`, `parseRichTextValues`, `isDocument`,
+     `prepareRichTextFeatures`, `$setBlockType` and `$restoreLinkSelection`.
+   - **Verification:** `yarn test:unit`.
+
+**Exit gate of 4a:** the gate passes, and the host's storefront renders rich text through the new entry.
+
 ## Short Tracker
 
 - `done` - **1a, the probe** (2026-11-17). Lexical 0.53.0 exactly in `dependencies`, a `patch`
@@ -1148,6 +1202,11 @@ defaults. The toolbar offers each, a save checks each, and the plugin's renderer
   class, as the dashboard holds no `font-semibold` or `italic`: `strong` and `em` draw them. The
   changeset stays a `patch`, and the README's `Upgrading` section is removed, as the changelog
   carries what changes (user, 2026-12-02).
+- `in_progress` - **4a, the rich text entry** (user, 2026-12-02). P4a.1 to P4a.4 are built: the
+  renames in a commit of their own, the new names, `constants.ts`, the check in `validate/`, the entry
+  `./shared/rich-text` with a `minor` changeset, and the six tests the review found missing. The gate
+  passes, with 1295 unit tests. Next: the exit gate, the host's storefront rendering rich text through
+  the new entry after `yalc publish`.
 - `done` - review of the rich text domain (2026-12-02), its findings fixed (user, 2026-12-02).
   - Lexical draws bold with italic as `strong` alone, so italic takes the class `cms-rich-text-italic`.
   - The dashboard holds no `list-disc`, `list-decimal` or `last:mb-0`, so the lists and the last

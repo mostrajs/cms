@@ -1,3 +1,4 @@
+import { FORMAT_BITS } from "../constants"
 import type { RichTextFeatureDefinition, RichTextFeatureOf } from "../types"
 
 /**
@@ -15,6 +16,6 @@ export const SUPERSCRIPT_FEATURE_DEFINITION: RichTextFeatureDefinition<"superscr
   {
     key: "superscript",
     nodeTypes: [],
-    formatBit: 64,
+    formatBit: FORMAT_BITS.superscript,
     textFormat: "superscript",
   }

@@ -1,3 +1,4 @@
+import { FORMAT_BITS } from "../constants"
 import type { RichTextFeatureDefinition, RichTextFeatureOf } from "../types"
 
 /**
@@ -15,6 +16,6 @@ export const UNDERLINE_FEATURE_DEFINITION: RichTextFeatureDefinition<"underline"
   {
     key: "underline",
     nodeTypes: [],
-    formatBit: 8,
+    formatBit: FORMAT_BITS.underline,
     textFormat: "underline",
   }

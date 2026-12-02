@@ -5,7 +5,7 @@ import { Button, Hint, Input, Label, Popover, Switch, Text } from "@medusajs/ui"
 import { $getSelection, type BaseSelection } from "lexical"
 import { useId, useRef, useState } from "react"
 import { useManagerFormFieldsTranslation } from "../../../../hooks/use-manager-form-fields-translation"
-import { findRichTextFeature } from "../../../../../../../shared/rich-text/find-feature"
+import { findFeature } from "../../../../../../../shared/rich-text/find-feature"
 import { validateUrl } from "../../../../../../../shared/sanitize/validate-url"
 import { useLinkShortcut } from "../hooks/use-link-shortcut"
 import type { ToolbarControlProps } from "../types"
@@ -28,7 +28,7 @@ export const LinkPopover = ({
 }: ToolbarControlProps) => {
   const [editor] = useLexicalComposerContext()
   const { link, isCollapsed } = selection
-  const linkFeature = findRichTextFeature(settings.features, "link")
+  const linkFeature = findFeature(settings.features, "link")
   const takesLinks = linkFeature !== undefined
   const { t } = useManagerFormFieldsTranslation()
   const id = useId()

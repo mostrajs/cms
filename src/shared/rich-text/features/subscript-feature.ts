@@ -1,3 +1,4 @@
+import { FORMAT_BITS } from "../constants"
 import type { RichTextFeatureDefinition, RichTextFeatureOf } from "../types"
 
 /**
@@ -15,6 +16,6 @@ export const SUBSCRIPT_FEATURE_DEFINITION: RichTextFeatureDefinition<"subscript"
   {
     key: "subscript",
     nodeTypes: [],
-    formatBit: 32,
+    formatBit: FORMAT_BITS.subscript,
     textFormat: "subscript",
   }

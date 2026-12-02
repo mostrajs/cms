@@ -4,7 +4,7 @@ import type {
   RichTextNode,
   RichTextSettings,
 } from "../../types"
-import { NOT_A_DOCUMENT_MESSAGE, validateRichText } from "../validate-document"
+import { NOT_A_DOCUMENT_MESSAGE, validateDocument } from "../validate-document"
 
 /** Every built-in feature, resolved as the registry resolves the defaults. */
 const FEATURES: ResolvedRichTextFeature[] = [
@@ -123,7 +123,7 @@ const buildNestedList = (items: number): RichTextNode => {
   return node
 }
 
-describe("validateRichText", () => {
+describe("validateDocument", () => {
   it("takes a document using every built-in feature, a nested list item's indent included", () => {
     const document = buildDocument(
       buildElement("heading", [buildText("Title")], { tag: "h2" }),
@@ -170,7 +170,7 @@ describe("validateRichText", () => {
       )
     )
 
-    expect(validateRichText(document, settings)).toEqual([])
+    expect(validateDocument(document, settings)).toEqual([])
   })
 
   it.each([
@@ -180,7 +180,7 @@ describe("validateRichText", () => {
     [{ root: { type: "root" } }],
     [[]],
   ])("refuses %j as no document", (value) => {
-    expect(validateRichText(value, settings)).toEqual([
+    expect(validateDocument(value, settings)).toEqual([
       { path: [], message: NOT_A_DOCUMENT_MESSAGE },
     ])
   })
@@ -188,7 +188,7 @@ describe("validateRichText", () => {
   it("refuses a node of a type no feature adds, at its path", () => {
     const document = buildDocument(buildElement("table", []))
 
-    expect(validateRichText(document, settings)).toEqual([
+    expect(validateDocument(document, settings)).toEqual([
       {
         path: ["root", "children", 0],
         message: 'Remove the "table" element: this field does not allow it',
@@ -218,7 +218,7 @@ describe("validateRichText", () => {
     (key, block, named) => {
       const document = buildDocument(block)
 
-      expect(validateRichText(document, settingsWithout(key))).toEqual([
+      expect(validateDocument(document, settingsWithout(key))).toEqual([
         {
           path: ["root", "children", 0],
           message: `Remove the ${named}: this field does not allow them`,
@@ -231,7 +231,7 @@ describe("validateRichText", () => {
     const document = buildParagraphDocument([
       buildElement("link", [buildText("a")], { url: "https://example.com" }),
     ])
-    expect(validateRichText(document, settingsWithout("link"))).toEqual([
+    expect(validateDocument(document, settingsWithout("link"))).toEqual([
       {
         path: FIRST_TEXT,
         message: "Remove the links: this field does not allow them",
@@ -248,7 +248,7 @@ describe("validateRichText", () => {
       )
     )
 
-    expect(validateRichText(document, settingsWithout("orderedList"))).toEqual(
+    expect(validateDocument(document, settingsWithout("orderedList"))).toEqual(
       []
     )
   })
@@ -259,7 +259,7 @@ describe("validateRichText", () => {
       features: [{ key: "heading", props: { enabledHeadingSizes: [] } }],
     }
 
-    expect(validateRichText(document, noLevel)).toEqual([
+    expect(validateDocument(document, noLevel)).toEqual([
       {
         path: ["root", "children", 0],
         message: "Remove the headings: this field does not allow them",
@@ -270,7 +270,7 @@ describe("validateRichText", () => {
   it("refuses a heading level outside the heading feature's sizes, naming those it takes", () => {
     const document = buildDocument(buildElement("heading", [], { tag: "h1" }))
 
-    expect(validateRichText(document, settings)).toEqual([
+    expect(validateDocument(document, settings)).toEqual([
       {
         path: ["root", "children", 0],
         message: "Use a heading level of h2, h3 or h4",
@@ -283,7 +283,7 @@ describe("validateRichText", () => {
       buildElement("list", [], { listType: "check" })
     )
 
-    expect(validateRichText(document, settings)[0].message).toBe(
+    expect(validateDocument(document, settings)[0].message).toBe(
       "Use a bulleted or a numbered list"
     )
   })
@@ -299,7 +299,7 @@ describe("validateRichText", () => {
   ])("refuses a text format %i the features do not add", (format, message) => {
     const document = buildParagraphDocument([buildText("a", { format })])
 
-    expect(validateRichText(document, settings)).toEqual([
+    expect(validateDocument(document, settings)).toEqual([
       { path: FIRST_TEXT, message },
     ])
   })
@@ -318,7 +318,7 @@ describe("validateRichText", () => {
         features: [...FEATURES, { key, props: {} }],
       }
 
-      expect(validateRichText(document, withFeature)).toEqual([])
+      expect(validateDocument(document, withFeature)).toEqual([])
     }
   )
 
@@ -334,7 +334,7 @@ describe("validateRichText", () => {
       ],
     }
 
-    expect(validateRichText(document, withBoth)).toEqual([
+    expect(validateDocument(document, withBoth)).toEqual([
       { path: FIRST_TEXT, message: "Use subscript or superscript, not both" },
     ])
   })
@@ -344,7 +344,7 @@ describe("validateRichText", () => {
       buildText("a", { format: 32 | 64 }),
     ])
 
-    expect(validateRichText(document, settings)).toEqual([
+    expect(validateDocument(document, settings)).toEqual([
       {
         path: FIRST_TEXT,
         message:
@@ -355,7 +355,7 @@ describe("validateRichText", () => {
 
   it("refuses bold in a field without the bold feature", () => {
     const document = buildParagraphDocument([buildText("a", { format: 1 })])
-    expect(validateRichText(document, settingsWithout("bold"))[0].message).toBe(
+    expect(validateDocument(document, settingsWithout("bold"))[0].message).toBe(
       "Remove the bold formatting: this field does not allow it"
     )
   })
@@ -366,7 +366,7 @@ describe("validateRichText", () => {
       { textStyle: "font-size: 30px" }
     )
 
-    expect(validateRichText(document, settings)).toEqual([
+    expect(validateDocument(document, settings)).toEqual([
       {
         path: ["root", "children", 0],
         message: "Remove the inline styles from the text",
@@ -378,7 +378,7 @@ describe("validateRichText", () => {
   it("refuses a paragraph's text format the features do not add", () => {
     const document = buildParagraphDocument([], { textFormat: 8 })
 
-    expect(validateRichText(document, settings)[0].message).toBe(
+    expect(validateDocument(document, settings)[0].message).toBe(
       "Remove the underline formatting: this field does not allow it"
     )
   })
@@ -389,7 +389,7 @@ describe("validateRichText", () => {
       buildElement("paragraph", [], { indent: 1 })
     )
 
-    expect(validateRichText(document, settings)).toEqual([
+    expect(validateDocument(document, settings)).toEqual([
       { path: ["root", "children", 0], message: "Remove the text alignment" },
       { path: ["root", "children", 1], message: "Remove the indent" },
     ])
@@ -404,7 +404,7 @@ describe("validateRichText", () => {
       buildElement("link", [buildText("a")], { url }),
     ])
 
-    expect(validateRichText(document, settings)).toEqual([
+    expect(validateDocument(document, settings)).toEqual([
       {
         path: FIRST_TEXT,
         message:
@@ -426,7 +426,7 @@ describe("validateRichText", () => {
       ],
     }
 
-    expect(validateRichText(document, absoluteOnly)[0].message).toBe(
+    expect(validateDocument(document, absoluteOnly)[0].message).toBe(
       "Use a link starting with https://"
     )
   })
@@ -439,7 +439,7 @@ describe("validateRichText", () => {
       }),
     ])
 
-    expect(validateRichText(document, settings)[0].message).toBe(
+    expect(validateDocument(document, settings)[0].message).toBe(
       "Open the link in this tab or in a new one"
     )
   })
@@ -447,7 +447,7 @@ describe("validateRichText", () => {
   it("refuses a text holding a control character", () => {
     const document = buildParagraphDocument([buildText("a\u0000b")])
 
-    expect(validateRichText(document, settings)).toEqual([
+    expect(validateDocument(document, settings)).toEqual([
       {
         path: FIRST_TEXT,
         message: "Remove the control characters from this text",
@@ -465,7 +465,7 @@ describe("validateRichText", () => {
       ])
     )
 
-    expect(validateRichText(document, settings)).toEqual([
+    expect(validateDocument(document, settings)).toEqual([
       {
         path: ["root", "children", 0],
         message: 'Move the "text" element out of the "root" element',
@@ -483,7 +483,7 @@ describe("validateRichText", () => {
       "word" as unknown as RichTextNode,
     ])
 
-    expect(validateRichText(document, settings)).toEqual([
+    expect(validateDocument(document, settings)).toEqual([
       {
         path: FIRST_TEXT,
         message: "This rich text holds an element that cannot be read",
@@ -502,7 +502,7 @@ describe("validateRichText", () => {
       })
     )
 
-    expect(validateRichText(document, settingsWithout("orderedList"))).toEqual([
+    expect(validateDocument(document, settingsWithout("orderedList"))).toEqual([
       {
         path: ["root", "children", 0],
         message: "Remove the numbered lists: this field does not allow them",
@@ -515,10 +515,10 @@ describe("validateRichText", () => {
     const deepest = ["root", ...Array(65).fill(["children", 0]).flat()]
 
     expect(
-      validateRichText(buildDocument(buildNestedList(31)), settings)
+      validateDocument(buildDocument(buildNestedList(31)), settings)
     ).toEqual([])
     expect(
-      validateRichText(buildDocument(buildNestedList(32)), settings)
+      validateDocument(buildDocument(buildNestedList(32)), settings)
     ).toEqual([
       {
         path: deepest,
@@ -528,7 +528,7 @@ describe("validateRichText", () => {
   })
 
   it("refuses a document nested thousands of levels deep without overflowing the stack", () => {
-    const errors = validateRichText(
+    const errors = validateDocument(
       buildDocument(buildNestedList(5000)),
       settings
     )
@@ -542,7 +542,7 @@ describe("validateRichText", () => {
   ])("refuses a format holding %s", (_name, format) => {
     const document = buildParagraphDocument([buildText("a", { format })])
 
-    expect(validateRichText(document, settings)).toEqual([
+    expect(validateDocument(document, settings)).toEqual([
       {
         path: FIRST_TEXT,
         message: "This rich text holds an element that cannot be read",
@@ -569,7 +569,7 @@ describe("validateRichText", () => {
       }),
     ])
 
-    expect(validateRichText(document, settings)).toEqual([
+    expect(validateDocument(document, settings)).toEqual([
       { path: FIRST_TEXT, message },
     ])
   })

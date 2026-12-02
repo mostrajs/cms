@@ -1,4 +1,4 @@
-import { findRichTextFeature } from "../../../../../../../shared/rich-text/find-feature"
+import { findFeature } from "../../../../../../../shared/rich-text/find-feature"
 import type { RichTextSettings } from "../../../../../../../shared/rich-text/types"
 import { TEXT_FORMATS } from "../toolbar/text-formats"
 import type { SelectionState, TextFormat } from "../types"
@@ -17,6 +17,6 @@ export const listTextFormats = (
 ): TextFormat[] =>
   TEXT_FORMATS.filter(
     ({ key }) =>
-      findRichTextFeature(settings.features, key) !== undefined ||
+      findFeature(settings.features, key) !== undefined ||
       selection.formats[key]
   )

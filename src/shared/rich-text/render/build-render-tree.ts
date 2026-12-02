@@ -1,12 +1,12 @@
 import { LOG_PREFIX } from "../../message/log-prefix"
 import { isSafeLinkUrl } from "../../sanitize/is-safe-link-url"
 import { validateUrl } from "../../sanitize/validate-url"
-import { RICH_TEXT_HEADINGS } from "../features/heading-feature"
+import { HEADINGS } from "../features/heading-feature"
 import { NUMBER_LIST_TYPE } from "../features/ordered-list-feature"
-import { RICH_TEXT_FEATURE_DEFINITIONS } from "../features/feature-definitions"
+import { FEATURE_DEFINITIONS } from "../features/feature-definitions"
 import { BULLET_LIST_TYPE } from "../features/unordered-list-feature"
-import { parseRichText } from "../parse-document"
-import { RICH_TEXT_MAX_DEPTH } from "../validate/validate-document"
+import { parseDocument } from "../parse-document"
+import { MAX_DEPTH } from "../constants"
 import type { RichTextNode } from "../types"
 import type {
   RenderElementNode,
@@ -26,37 +26,37 @@ const DEPTH_REASON = Symbol("depth")
 const MARKS: { key: RenderKey; bit: number; tag: string }[] = [
   {
     key: "bold",
-    bit: RICH_TEXT_FEATURE_DEFINITIONS.bold.formatBit ?? 0,
+    bit: FEATURE_DEFINITIONS.bold.formatBit ?? 0,
     tag: "strong",
   },
   {
     key: "italic",
-    bit: RICH_TEXT_FEATURE_DEFINITIONS.italic.formatBit ?? 0,
+    bit: FEATURE_DEFINITIONS.italic.formatBit ?? 0,
     tag: "em",
   },
   {
     key: "underline",
-    bit: RICH_TEXT_FEATURE_DEFINITIONS.underline.formatBit ?? 0,
+    bit: FEATURE_DEFINITIONS.underline.formatBit ?? 0,
     tag: "u",
   },
   {
     key: "strikethrough",
-    bit: RICH_TEXT_FEATURE_DEFINITIONS.strikethrough.formatBit ?? 0,
+    bit: FEATURE_DEFINITIONS.strikethrough.formatBit ?? 0,
     tag: "s",
   },
   {
     key: "subscript",
-    bit: RICH_TEXT_FEATURE_DEFINITIONS.subscript.formatBit ?? 0,
+    bit: FEATURE_DEFINITIONS.subscript.formatBit ?? 0,
     tag: "sub",
   },
   {
     key: "superscript",
-    bit: RICH_TEXT_FEATURE_DEFINITIONS.superscript.formatBit ?? 0,
+    bit: FEATURE_DEFINITIONS.superscript.formatBit ?? 0,
     tag: "sup",
   },
   {
     key: "inlineCode",
-    bit: RICH_TEXT_FEATURE_DEFINITIONS.inlineCode.formatBit ?? 0,
+    bit: FEATURE_DEFINITIONS.inlineCode.formatBit ?? 0,
     tag: "code",
   },
 ]
@@ -104,7 +104,7 @@ const isRenderableNode = (value: unknown): value is RichTextNode =>
  */
 const formatUnknownNodeWarning = (reason: string | symbol): string =>
   reason === DEPTH_REASON
-    ? `${LOG_PREFIX} A rich text document nests deeper than ${RICH_TEXT_MAX_DEPTH} levels. The nodes below that level are not rendered.`
+    ? `${LOG_PREFIX} A rich text document nests deeper than ${MAX_DEPTH} levels. The nodes below that level are not rendered.`
     : `${LOG_PREFIX} A rich text node "${String(reason)}" is not one this renderer knows, or breaks the format's shape. Its children render without it. The storefront may hold an older @mostrajs/cms than the backend.`
 
 /**
@@ -283,8 +283,7 @@ const buildHeadingNodes = (
   context: BuildContext,
   depth: number
 ): RenderNode[] =>
-  typeof node.tag === "string" &&
-  (RICH_TEXT_HEADINGS as string[]).includes(node.tag)
+  typeof node.tag === "string" && (HEADINGS as string[]).includes(node.tag)
     ? [
         buildElement(
           "heading",
@@ -338,7 +337,7 @@ const buildListNodes = (
 
 /**
  * Builds the render nodes of one stored value, by its type. A value that is no node renders nothing,
- * and a node past `RICH_TEXT_MAX_DEPTH` is dropped and reported.
+ * and a node past `MAX_DEPTH` is dropped and reported.
  *
  * @param value - The stored value.
  * @param context - The render.
@@ -354,7 +353,7 @@ const buildNodes = (
     return []
   }
 
-  if (depth > RICH_TEXT_MAX_DEPTH) {
+  if (depth > MAX_DEPTH) {
     reportUnknownNode(value, DEPTH_REASON, context)
     return []
   }
@@ -412,15 +411,15 @@ const buildChildNodes = (
  * adapter to escape.
  *
  * @param value - The value as stored: the Store API's object, or the column's text, which
- * `parseRichText` reads.
+ * `parseDocument` reads.
  * @param options - The host's link policy and its report of unknown nodes.
  * @returns The nodes under the document's root, empty for an empty or unreadable value.
  */
-export const buildRichTextRenderTree = (
+export const buildRenderTree = (
   value: unknown,
   options: RichTextRenderOptions = {}
 ): RenderNode[] => {
-  const document = parseRichText(value)
+  const document = parseDocument(value)
 
   if (!document) {
     return []

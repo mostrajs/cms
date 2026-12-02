@@ -1,3 +1,4 @@
+import { FORMAT_BITS } from "../constants"
 import type { RichTextFeatureDefinition, RichTextFeatureOf } from "../types"
 
 /**
@@ -15,6 +16,6 @@ export const INLINE_CODE_FEATURE_DEFINITION: RichTextFeatureDefinition<"inlineCo
   {
     key: "inlineCode",
     nodeTypes: [],
-    formatBit: 16,
+    formatBit: FORMAT_BITS.code,
     textFormat: "code",
   }

@@ -1,4 +1,4 @@
-import { isRichTextDocument } from "./is-document"
+import { isDocument } from "./is-document"
 import type { RichTextDocument, RichTextNode } from "./types"
 
 /**
@@ -57,7 +57,7 @@ const parseDocumentJson = (text: string): RichTextDocument | undefined => {
   try {
     const parsed: unknown = JSON.parse(text)
 
-    return isRichTextDocument(parsed) ? parsed : undefined
+    return isDocument(parsed) ? parsed : undefined
   } catch {
     return undefined
   }
@@ -71,8 +71,8 @@ const parseDocumentJson = (text: string): RichTextDocument | undefined => {
  * @param value - The column's text, a document, or nothing.
  * @returns The document, or `null` for an empty text, `null`, or a value of another kind.
  */
-export const parseRichText = (value: unknown): RichTextDocument | null => {
-  if (isRichTextDocument(value)) {
+export const parseDocument = (value: unknown): RichTextDocument | null => {
+  if (isDocument(value)) {
     return value
   }
 

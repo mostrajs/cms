@@ -3,7 +3,7 @@ import { ChevronDownMini } from "@medusajs/icons"
 import { Button, DropdownMenu } from "@medusajs/ui"
 import { useManagerFormFieldsTranslation } from "../../../../hooks/use-manager-form-fields-translation"
 import type { RichTextBlockType, ToolbarControlProps } from "../types"
-import { getBlockTypeOptions } from "../utils/list-block-type-options"
+import { listBlockTypeOptions } from "../utils/list-block-type-options"
 import { $setBlockType } from "../utils/set-block-type"
 
 /**
@@ -22,7 +22,7 @@ export const BlockTypeMenu = ({
   const [editor] = useLexicalComposerContext()
   const { t } = useManagerFormFieldsTranslation()
   const current = selection.block
-  const { options } = getBlockTypeOptions(settings.features, current)
+  const { options } = listBlockTypeOptions(settings.features, current)
   const shown = current === null || current === "list" ? "paragraph" : current
 
   /**
@@ -31,7 +31,7 @@ export const BlockTypeMenu = ({
    * @param type - The block type.
    * @returns Its label.
    */
-  const labelOf = (type: RichTextBlockType): string =>
+  const formatBlockTypeLabel = (type: RichTextBlockType): string =>
     type === "paragraph" || type === "quote"
       ? t(`richText.${type}`)
       : t("richText.heading", { level: type.slice(1) })
@@ -57,7 +57,7 @@ export const BlockTypeMenu = ({
           aria-label={t("richText.blockType")}
           className="gap-x-1"
         >
-          {labelOf(shown)}
+          {formatBlockTypeLabel(shown)}
           <ChevronDownMini />
         </Button>
       </DropdownMenu.Trigger>
@@ -69,7 +69,7 @@ export const BlockTypeMenu = ({
       >
         {options.map((type) => (
           <DropdownMenu.Item key={type} onClick={() => setBlockType(type)}>
-            {labelOf(type)}
+            {formatBlockTypeLabel(type)}
           </DropdownMenu.Item>
         ))}
       </DropdownMenu.Content>

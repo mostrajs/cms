@@ -13,8 +13,8 @@ import {
   safeCast,
   type TextFormatType,
 } from "lexical"
-import { RICH_TEXT_FEATURE_DEFINITIONS } from "../../../../../../../shared/rich-text/features/feature-definitions"
-import { findRichTextFeature } from "../../../../../../../shared/rich-text/find-feature"
+import { FEATURE_DEFINITIONS } from "../../../../../../../shared/rich-text/features/feature-definitions"
+import { findFeature } from "../../../../../../../shared/rich-text/find-feature"
 import type { ResolvedRichTextFeature } from "../../../../../../../shared/rich-text/types"
 
 /** What the guard lets through: the field's features. */
@@ -49,12 +49,12 @@ const registerFeatureGuard = (
 ): (() => void) => {
   // Lexical's names of the field's formats, which are not always the features' keys.
   const formats: TextFormatType[] = features.flatMap(({ key }) => {
-    const { textFormat } = RICH_TEXT_FEATURE_DEFINITIONS[key]
+    const { textFormat } = FEATURE_DEFINITIONS[key]
 
     return textFormat ? [textFormat] : []
   })
-  const refuseUnordered = () => !findRichTextFeature(features, "unorderedList")
-  const refuseOrdered = () => !findRichTextFeature(features, "orderedList")
+  const isUnorderedListRefused = () => !findFeature(features, "unorderedList")
+  const isOrderedListRefused = () => !findFeature(features, "orderedList")
   const unregisters = [
     editor.registerCommand(
       FORMAT_TEXT_COMMAND,
@@ -69,12 +69,12 @@ const registerFeatureGuard = (
     ),
     editor.registerCommand(
       INSERT_UNORDERED_LIST_COMMAND,
-      refuseUnordered,
+      isUnorderedListRefused,
       COMMAND_PRIORITY_CRITICAL
     ),
     editor.registerCommand(
       INSERT_ORDERED_LIST_COMMAND,
-      refuseOrdered,
+      isOrderedListRefused,
       COMMAND_PRIORITY_CRITICAL
     ),
   ]

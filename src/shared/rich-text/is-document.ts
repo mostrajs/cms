@@ -7,9 +7,7 @@ import type { RichTextDocument } from "./types"
  * @param value - The value.
  * @returns Whether it is a document.
  */
-export const isRichTextDocument = (
-  value: unknown
-): value is RichTextDocument => {
+export const isDocument = (value: unknown): value is RichTextDocument => {
   if (typeof value !== "object" || value === null || Array.isArray(value)) {
     return false
   }

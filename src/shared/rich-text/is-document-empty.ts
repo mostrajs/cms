@@ -36,5 +36,5 @@ const hasText = (root: RichTextNode): boolean => {
  * @param document - The document, or nothing.
  * @returns Whether it is empty.
  */
-export const isRichTextEmpty = (document: RichTextDocument | null): boolean =>
+export const isDocumentEmpty = (document: RichTextDocument | null): boolean =>
   !document || !hasText(document.root)

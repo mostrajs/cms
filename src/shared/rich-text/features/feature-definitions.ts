@@ -16,7 +16,7 @@ import { UNORDERED_LIST_FEATURE_DEFINITION } from "./unordered-list-feature"
  * Every built-in feature's definition, by its key: what the check of a document and the editor read
  * for it. A new feature joins as one more entry.
  */
-export const RICH_TEXT_FEATURE_DEFINITIONS: {
+export const FEATURE_DEFINITIONS: {
   [TKey in RichTextFeatureKey]: RichTextFeatureDefinition<TKey>
 } = {
   bold: BOLD_FEATURE_DEFINITION,

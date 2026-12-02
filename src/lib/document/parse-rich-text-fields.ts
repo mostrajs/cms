@@ -1,4 +1,4 @@
-import { parseRichText } from "../../shared/rich-text/parse-document"
+import { parseDocument } from "../../shared/rich-text/parse-document"
 import type { RegistryField } from "../field/types"
 
 /**
@@ -16,6 +16,6 @@ export const parseRichTextFields = (
   ...Object.fromEntries(
     fields
       .filter(({ name }) => name in holder)
-      .map(({ name }) => [name, parseRichText(holder[name])])
+      .map(({ name }) => [name, parseDocument(holder[name])])
   ),
 })

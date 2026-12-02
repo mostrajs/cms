@@ -1,4 +1,4 @@
-import { parseRichText } from "../parse-document"
+import { parseDocument } from "../parse-document"
 
 const document = {
   root: {
@@ -14,24 +14,24 @@ const document = {
  * @returns Per paragraph, the texts of its nodes.
  */
 const readParagraphs = (value: unknown) =>
-  parseRichText(value)?.root.children.map((paragraph) =>
+  parseDocument(value)?.root.children.map((paragraph) =>
     (paragraph.children ?? []).map((node) => node.text)
   )
 
-describe("parseRichText", () => {
+describe("parseDocument", () => {
   it.each([[null], [undefined], [""], [5], [{ text: "Hi" }]])(
     "reads %j as no document",
     (value) => {
-      expect(parseRichText(value)).toBeNull()
+      expect(parseDocument(value)).toBeNull()
     }
   )
 
   it("returns a document object as it is", () => {
-    expect(parseRichText(document)).toBe(document)
+    expect(parseDocument(document)).toBe(document)
   })
 
   it("parses a document's JSON, as the column stores it", () => {
-    expect(parseRichText(JSON.stringify(document))).toEqual(document)
+    expect(parseDocument(JSON.stringify(document))).toEqual(document)
   })
 
   it("reads plain text as one paragraph per line, an empty line as an empty paragraph", () => {
@@ -50,7 +50,7 @@ describe("parseRichText", () => {
   )
 
   it("gives the paragraphs of plain text the keys Lexical serializes", () => {
-    expect(parseRichText("Hi")).toEqual({
+    expect(parseDocument("Hi")).toEqual({
       root: {
         type: "root",
         version: 1,

@@ -4,7 +4,7 @@ import { ListExtension } from "@lexical/list"
 import { RichTextExtension } from "@lexical/rich-text"
 import { configExtension, defineExtension } from "lexical"
 import { validateUrl } from "../../../../../../../shared/sanitize/validate-url"
-import { findRichTextFeature } from "../../../../../../../shared/rich-text/find-feature"
+import { findFeature } from "../../../../../../../shared/rich-text/find-feature"
 import type { RichTextSettings } from "../../../../../../../shared/rich-text/types"
 import { EDITOR_THEME } from "../theme"
 import { throwEditorError } from "../utils/throw-editor-error"
@@ -45,7 +45,7 @@ export const buildFieldEditorExtension = ({
   disabled,
   settings,
 }: FieldEditorInput) => {
-  const linkFeature = findRichTextFeature(settings.features, "link")
+  const linkFeature = findFeature(settings.features, "link")
 
   return defineExtension({
     name: "@mostrajs/cms/field-editor",

@@ -1,5 +1,5 @@
 import type { RichTextNode } from "../../types"
-import { buildRichTextRenderTree } from "../build-render-tree"
+import { buildRenderTree } from "../build-render-tree"
 import type { RenderElementNode, RenderNode } from "../types"
 
 /**
@@ -59,7 +59,7 @@ const buildDocument = (...blocks: RichTextNode[]) => ({
  * @returns The tree.
  */
 const buildTree = (...blocks: RichTextNode[]): RenderNode[] =>
-  buildRichTextRenderTree(buildDocument(...blocks), { onUnknownNode: false })
+  buildRenderTree(buildDocument(...blocks), { onUnknownNode: false })
 
 /**
  * Writes a tree as compact markup, so a test reads what an adapter would render.
@@ -83,28 +83,26 @@ const formatTree = (nodes: RenderNode[]): string =>
     })
     .join("")
 
-describe("buildRichTextRenderTree", () => {
+describe("buildRenderTree", () => {
   describe("the value", () => {
     it.each([[null], [undefined], [{}], [42], [""]])(
       "gives an empty tree for %j",
       (value) => {
-        expect(buildRichTextRenderTree(value)).toEqual([])
+        expect(buildRenderTree(value)).toEqual([])
       }
     )
 
     it("reads a document object and the column's JSON text alike", () => {
       const document = buildDocument(buildNode("paragraph", [buildText("Hi")]))
 
-      expect(formatTree(buildRichTextRenderTree(document))).toBe("<p>Hi</p>")
-      expect(
-        formatTree(buildRichTextRenderTree(JSON.stringify(document)))
-      ).toBe("<p>Hi</p>")
+      expect(formatTree(buildRenderTree(document))).toBe("<p>Hi</p>")
+      expect(formatTree(buildRenderTree(JSON.stringify(document)))).toBe(
+        "<p>Hi</p>"
+      )
     })
 
-    it("reads text that is no document's JSON as plain paragraphs, as parseRichText does", () => {
-      expect(formatTree(buildRichTextRenderTree('{"root":'))).toBe(
-        '<p>{"root":</p>'
-      )
+    it("reads text that is no document's JSON as plain paragraphs, as parseDocument does", () => {
+      expect(formatTree(buildRenderTree('{"root":'))).toBe('<p>{"root":</p>')
     })
   })
 
@@ -315,7 +313,7 @@ describe("buildRichTextRenderTree", () => {
     })
 
     it("narrows the links to the host's link policy", () => {
-      const tree = buildRichTextRenderTree(
+      const tree = buildRenderTree(
         buildDocument(
           buildLinkParagraph({ url: "https://example.com" }),
           buildLinkParagraph({ url: "/about" })
@@ -385,7 +383,7 @@ describe("buildRichTextRenderTree", () => {
     it("reports each unknown type once per render to the host's callback", () => {
       const onUnknownNode = jest.fn()
 
-      buildRichTextRenderTree(
+      buildRenderTree(
         buildDocument(
           buildNode("mention", [buildText("a")]),
           buildNode("mention", [buildText("b")]),
@@ -407,8 +405,8 @@ describe("buildRichTextRenderTree", () => {
       const document = buildDocument(buildNode("mention"))
 
       try {
-        buildRichTextRenderTree(document)
-        buildRichTextRenderTree(document, { onUnknownNode: false })
+        buildRenderTree(document)
+        buildRenderTree(document, { onUnknownNode: false })
 
         expect(warn).toHaveBeenCalledTimes(1)
         expect(warn.mock.calls[0][0]).toMatch(/^\[cms\] .*"mention"/)
@@ -425,7 +423,7 @@ describe("buildRichTextRenderTree", () => {
         deepest = buildNode("quote", [deepest])
       }
 
-      const tree = buildRichTextRenderTree(buildDocument(deepest), {
+      const tree = buildRenderTree(buildDocument(deepest), {
         onUnknownNode,
       })
 
@@ -458,7 +456,7 @@ describe("buildRichTextRenderTree", () => {
         deepest = buildNode("quote", [deepest])
       }
 
-      buildRichTextRenderTree(buildDocument(buildNode("depth"), deepest), {
+      buildRenderTree(buildDocument(buildNode("depth"), deepest), {
         onUnknownNode,
       })
 

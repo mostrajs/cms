@@ -1,7 +1,7 @@
-import { findRichTextFeature } from "../../../../../../../shared/rich-text/find-feature"
+import { findFeature } from "../../../../../../../shared/rich-text/find-feature"
 import type { ToolbarControl } from "../types"
 import { BlockTypeMenu } from "./block-type-menu"
-import { getBlockTypeOptions } from "../utils/list-block-type-options"
+import { listBlockTypeOptions } from "../utils/list-block-type-options"
 import { listTextFormats } from "../utils/list-text-formats"
 import { FormatButtons } from "./format-buttons"
 import { FullScreenButton } from "./full-screen-button"
@@ -24,7 +24,7 @@ export const TOOLBAR_CONTROLS: ToolbarControl[] = [
   {
     name: "block-type",
     isShown: ({ features }, selection) =>
-      getBlockTypeOptions(features, selection.block).visible,
+      listBlockTypeOptions(features, selection.block).visible,
     Component: BlockTypeMenu,
   },
   {
@@ -36,16 +36,15 @@ export const TOOLBAR_CONTROLS: ToolbarControl[] = [
   {
     name: "list",
     isShown: ({ features }, selection) =>
-      findRichTextFeature(features, "unorderedList") !== undefined ||
-      findRichTextFeature(features, "orderedList") !== undefined ||
+      findFeature(features, "unorderedList") !== undefined ||
+      findFeature(features, "orderedList") !== undefined ||
       selection.listType !== null,
     Component: ListButtons,
   },
   {
     name: "link",
     isShown: ({ features }, selection) =>
-      findRichTextFeature(features, "link") !== undefined ||
-      selection.link !== null,
+      findFeature(features, "link") !== undefined || selection.link !== null,
     Component: LinkPopover,
   },
   {

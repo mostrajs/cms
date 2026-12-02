@@ -1,4 +1,4 @@
-import { findRichTextFeature } from "../find-feature"
+import { findFeature } from "../find-feature"
 import type { ResolvedRichTextFeature } from "../types"
 
 const features: ResolvedRichTextFeature[] = [
@@ -6,15 +6,15 @@ const features: ResolvedRichTextFeature[] = [
   { key: "heading", props: { enabledHeadingSizes: ["h2"] } },
 ]
 
-describe("findRichTextFeature", () => {
+describe("findFeature", () => {
   it("returns the field's feature of a key, with its options", () => {
-    expect(findRichTextFeature(features, "heading")).toEqual({
+    expect(findFeature(features, "heading")).toEqual({
       key: "heading",
       props: { enabledHeadingSizes: ["h2"] },
     })
   })
 
   it("returns nothing for a feature the field lacks", () => {
-    expect(findRichTextFeature(features, "link")).toBeUndefined()
+    expect(findFeature(features, "link")).toBeUndefined()
   })
 })

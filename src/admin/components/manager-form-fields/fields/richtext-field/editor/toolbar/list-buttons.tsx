@@ -6,7 +6,7 @@ import {
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext"
 import { ListBullet } from "@medusajs/icons"
 import { useManagerFormFieldsTranslation } from "../../../../hooks/use-manager-form-fields-translation"
-import { findRichTextFeature } from "../../../../../../../shared/rich-text/find-feature"
+import { findFeature } from "../../../../../../../shared/rich-text/find-feature"
 import type { ToolbarControlProps } from "../types"
 import { ToolbarButton } from "./toolbar-button"
 
@@ -27,10 +27,10 @@ export const ListButtons = ({
   const { listType } = selection
   const { t } = useManagerFormFieldsTranslation()
   const showsBullet =
-    findRichTextFeature(settings.features, "unorderedList") !== undefined ||
+    findFeature(settings.features, "unorderedList") !== undefined ||
     listType === "bullet"
   const showsNumber =
-    findRichTextFeature(settings.features, "orderedList") !== undefined ||
+    findFeature(settings.features, "orderedList") !== undefined ||
     listType === "number"
 
   return (

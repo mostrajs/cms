@@ -4,7 +4,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react"
-import { buildRichTextRenderTree } from "../../render/build-render-tree"
+import { buildRenderTree } from "../../render/build-render-tree"
 import type { RenderNode } from "../../render/types"
 import type { ReactRichTextComponents, RichTextProps } from "./types"
 
@@ -16,7 +16,7 @@ import type { ReactRichTextComponents, RichTextProps } from "./types"
  * @param components - The host's components, if any.
  * @returns The node in React.
  */
-const mapRenderNode = (
+const buildRenderElement = (
   renderNode: RenderNode,
   components: ReactRichTextComponents | undefined
 ): ReactNode => {
@@ -26,7 +26,7 @@ const mapRenderNode = (
 
   // Children go in as arguments, so React takes them as static and asks for no keys.
   const children = renderNode.children.map((child) =>
-    mapRenderNode(child, components)
+    buildRenderElement(child, components)
   )
 
   if (renderNode.kind === "unknown") {
@@ -59,7 +59,7 @@ export const RichText = ({
   createElement(
     Fragment,
     null,
-    ...buildRichTextRenderTree(value, { linkPolicy, onUnknownNode }).map(
-      (renderNode) => mapRenderNode(renderNode, components)
+    ...buildRenderTree(value, { linkPolicy, onUnknownNode }).map((renderNode) =>
+      buildRenderElement(renderNode, components)
     )
   )

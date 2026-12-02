@@ -4,9 +4,9 @@ import { OnChangePlugin } from "@lexical/react/LexicalOnChangePlugin"
 import { clx, Text } from "@medusajs/ui"
 import type { EditorState } from "lexical"
 import { useRef, useState } from "react"
-import { isRichTextDocument } from "../../../../../shared/rich-text/is-document"
-import { isRichTextEmpty } from "../../../../../shared/rich-text/is-document-empty"
-import { DEFAULT_RICH_TEXT_FEATURES } from "../../../../../shared/rich-text/features/default-features"
+import { isDocument } from "../../../../../shared/rich-text/is-document"
+import { isDocumentEmpty } from "../../../../../shared/rich-text/is-document-empty"
+import { DEFAULT_FEATURES } from "../../../../../shared/rich-text/features/default-features"
 import type { RichTextDocument } from "../../../../../shared/rich-text/types"
 import type { ManagerFormInputProps } from "../types"
 import { EDITOR_MIN_HEIGHT } from "./editor-min-height"
@@ -40,7 +40,7 @@ const RichTextEditor = ({
   field,
   ...control
 }: ManagerFormInputProps) => {
-  const settings = config.richText ?? { features: DEFAULT_RICH_TEXT_FEATURES }
+  const settings = config.richText ?? { features: DEFAULT_FEATURES }
   const wrapper = useRef<HTMLDivElement>(null)
   const fullScreen = useFullScreenState(wrapper)
   const { isFullScreen } = fullScreen
@@ -48,7 +48,7 @@ const RichTextEditor = ({
   const [extension] = useState(() =>
     buildFieldEditorExtension({
       name: field.name,
-      initialState: isRichTextDocument(field.value)
+      initialState: isDocument(field.value)
         ? JSON.stringify(field.value)
         : undefined,
       disabled: config.disabled,
@@ -64,7 +64,7 @@ const RichTextEditor = ({
   const onChange = (editorState: EditorState) => {
     const document = editorState.toJSON() as RichTextDocument
 
-    field.onChange(isRichTextEmpty(document) ? null : document)
+    field.onChange(isDocumentEmpty(document) ? null : document)
   }
 
   return (

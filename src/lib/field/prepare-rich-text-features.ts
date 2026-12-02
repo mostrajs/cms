@@ -1,5 +1,5 @@
-import { RICH_TEXT_FEATURE_DEFINITIONS } from "../../shared/rich-text/features/feature-definitions"
-import { RICH_TEXT_HEADINGS } from "../../shared/rich-text/features/heading-feature"
+import { FEATURE_DEFINITIONS } from "../../shared/rich-text/features/feature-definitions"
+import { HEADINGS } from "../../shared/rich-text/features/heading-feature"
 import type {
   ResolvedRichTextFeature,
   RichTextFeature,
@@ -16,9 +16,7 @@ import type { ConfigValue } from "../config/types"
 import { prepareLinkPolicy } from "./prepare-link-policy"
 
 /** Every built-in feature's key. */
-const FEATURE_KEYS = Object.keys(
-  RICH_TEXT_FEATURE_DEFINITIONS
-) as RichTextFeatureKey[]
+const FEATURE_KEYS = Object.keys(FEATURE_DEFINITIONS) as RichTextFeatureKey[]
 
 /**
  * Checks that a value is a plain object, as a feature and its props are.
@@ -43,7 +41,7 @@ const validateHeadingSizes = (
 ): RichTextHeading[] => {
   if (
     !Array.isArray(sizes) ||
-    !sizes.every((size) => RICH_TEXT_HEADINGS.includes(size))
+    !sizes.every((size) => HEADINGS.includes(size))
   ) {
     throw buildConfigError(
       `${path}: "enabledHeadingSizes" must be a list of h1 to h6`
@@ -66,12 +64,12 @@ const prepareHeadingSizes = (
   path: string
 ): RichTextHeading[] => {
   if (sizes === undefined) {
-    return [...RICH_TEXT_HEADINGS]
+    return [...HEADINGS]
   }
 
   const given = validateHeadingSizes(sizes, path)
 
-  return RICH_TEXT_HEADINGS.filter((size) => given.includes(size))
+  return HEADINGS.filter((size) => given.includes(size))
 }
 
 /**

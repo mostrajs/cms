@@ -1,5 +1,5 @@
 import type { TextFormatType } from "lexical"
-import { RICH_TEXT_FEATURE_DEFINITIONS } from "../../../../../../../shared/rich-text/features/feature-definitions"
+import { FEATURE_DEFINITIONS } from "../../../../../../../shared/rich-text/features/feature-definitions"
 import type { TextFormatKey } from "../types"
 
 /**
@@ -11,7 +11,7 @@ import type { TextFormatKey } from "../types"
  * @throws When the feature's definition names no format, which every format feature does.
  */
 export const getTextFormat = (key: TextFormatKey): TextFormatType => {
-  const { textFormat } = RICH_TEXT_FEATURE_DEFINITIONS[key]
+  const { textFormat } = FEATURE_DEFINITIONS[key]
 
   if (!textFormat) {
     throw new Error(`The rich text feature "${key}" names no text format`)

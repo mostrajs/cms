@@ -1,5 +1,5 @@
 import { escapeHtml } from "../../sanitize/escape-html"
-import { buildRichTextRenderTree } from "./build-render-tree"
+import { buildRenderTree } from "./build-render-tree"
 import type {
   HtmlComponentProps,
   HtmlComponents,
@@ -77,4 +77,4 @@ export const formatHtml = (
   value: unknown,
   options: RichTextHtmlOptions = {}
 ): string =>
-  formatNodesHtml(buildRichTextRenderTree(value, options), options.components)
+  formatNodesHtml(buildRenderTree(value, options), options.components)
