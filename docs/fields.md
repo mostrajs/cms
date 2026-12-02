@@ -482,6 +482,42 @@ The editor turns Markdown you type into what the field's features allow:
 
 Markdown you paste, from a text editor, a `.md` file or a page that shows Markdown, turns the same way. A shortcut of a feature the field lacks stays as you typed or pasted it. A link has no shortcut: add it with the link button, which checks its URL.
 
+### Markdown view
+
+The Markdown view lets an editor edit a rich text field as Markdown, in a plain text area. It is off by default. Turn it on with `MarkdownViewAction()` in `admin.actions`, for every rich text field in the config's `richText`, or for one field:
+
+```ts
+// src/cms/config.ts
+import { MarkdownViewAction, defineConfig } from "@mostrajs/cms"
+
+export const cmsConfig = defineConfig({
+  // ...module, collections
+  richText: {
+    admin: { actions: [MarkdownViewAction()] },
+  },
+})
+```
+
+```ts
+// in a collection's or a block's fields
+body: {
+  type: "richtext",
+  label: "Body",
+  // the config's actions, with the Markdown view
+  admin: {
+    actions: ({ rootActions }) => [...rootActions, MarkdownViewAction()],
+  },
+},
+```
+
+`admin.actions` is a list or a function, as `features` is. A list replaces the config's actions. A function runs once, when Medusa starts, and gets `defaultActions`, which holds none, and on a field `rootActions`, the config's. A field without an action shows no **Actions** menu.
+
+In the Admin, the editor opens the toolbar's **Actions** menu and picks **Edit as Markdown**. The field's text shows as Markdown, and each change turns back into rich text at once with the field's features, so saving stores the same document in either view. The other toolbar buttons are disabled in the view, full screen still works, and **Edit as rich text** leads back.
+
+- **Underline, subscript and superscript** have no Markdown. When the view opens, their text stays and the format goes. Undo, back in rich text, brings the formats back.
+- **Formatting the field does not allow** stays as its Markdown text, such as `## Title` in a field without headings.
+- **A link** written as `[text](url)` is checked against the field's link policy when the document is saved.
+
 ### Moving paragraphs
 
 Point at a paragraph, a heading, a list or a quote, and a handle shows on its left. Drag the handle to move it above or below another. A list moves whole.
