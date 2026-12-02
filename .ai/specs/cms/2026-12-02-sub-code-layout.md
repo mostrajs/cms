@@ -170,8 +170,8 @@ the other subjects out. The largest part keeps its history.
   same names from the new paths, less the removals of Settled. `RichTextError` is exported by name,
   so that `Path` beside it stays private.
 - **`./admin-extensions`.** It exports each file of `types/` but `document-source.ts`.
-- **Phase 3.** It renames the public names of Settled. A `minor` changeset lists each old name with
-  its new one. `docs/` and `README.md` use the new names, following `codee-medusa-plugin-docs`, and
+- **Phase 3.** It renames the public names of Settled. One short `minor` changeset, `exports.md`, states the rule, the
+  three names that take another noun and the removed exports (user, 2026-12-02). `docs/` and `README.md` use the new names, following `codee-medusa-plugin-docs`, and
   mostra-docs takes them at the next release through `sync:docs`.
 
 ## Edge Cases and Failure Scenarios
@@ -189,7 +189,7 @@ the other subjects out. The largest part keeps its history.
 | Risk / failure scenario | Severity | Affected area | Mitigation | Residual risk |
 |---|---|---|---|---|
 | A host deep-imports a moved path through `"./*"` | low | hosts | The two known hosts use only the mapped entries | An unknown project's deep import breaks |
-| Phase 3 renames break the hosts' imports | medium | hosts | The changeset lists each old and new name, and the hosts change their imports when they take the release | None once the hosts are updated |
+| Phase 3 renames break the hosts' imports | medium | hosts | The changeset states the rule and its three exceptions, and the hosts change their imports when they take the release | None once the hosts are updated |
 | A rename commit carries content changes | low | history | `git status --short` shows `R` before each renames' commit | None |
 
 **Rollout:** each sub-phase merges on its own. The hosts take Phase 1 with no change. They take Phase 3
@@ -223,7 +223,7 @@ with their imports renamed.
 | **1c The rest of `lib/`** | The split, the contracts and constants of Settled, the root's paths | The host starts and serves its pages |
 | **1d `admin/` and `admin-extensions/`** | The split without `values/`, `./admin-extensions` without `CmsDocumentSource`, the lesson's and specs' paths, a changeset of the removals, `docs/` checked for the removed names | The host's Admin edits and saves a document |
 | **2 Component folders** | `document-fields/` and `values/` give each component a folder, with `values/types.ts` split. `singleton-page/` and `layouts/` get their component file and `index.ts`. The split reaches `src/workflows` and `src/modules` | The host's Admin edits and saves a document |
-| **3 Without `Cms`** | Public names without the prefix, new nouns for the clashing names, `docs/` and `README.md` with the new names, a `minor` changeset | A host builds against the new names, and mostra-docs syncs the docs from the plugin's checkout |
+| **3 Without `Cms`** | Public names without the prefix, new nouns for the clashing names, `docs/` and `README.md` with the new names, a short `minor` changeset | A host builds against the new names, and mostra-docs syncs the docs from the plugin's checkout |
 
 ## Implementation Plan
 
@@ -386,7 +386,7 @@ with their imports renamed.
      - **Outside `src/`:** the lesson on the editor's styles and the lines of active specs that
        describe the current contract point at the new paths: `sub-rich-text-blocks` (50, 53) and
        `sub-collections-and-documents` (469). The lines of steps already built keep theirs.
-     - **The changeset:** a `patch` lists the exports Phase 1 removes.
+     - **The changeset:** `exports.md` names the exports Phase 1 removes.
    - **Areas:** `src/admin/`, `src/admin-extensions/`, `.ai/lessons/`, `.ai/specs/cms/`, `.changeset/`.
    - **Verification:** the gate passes. `./admin-extensions` exports the same names, less
      `CmsDocumentSource`. `docs/` and `README.md` name none of the removed exports.
@@ -474,7 +474,7 @@ alone. What keeps `Cms`:
 2. **P3.2 - The names**
    - **Outcome:** the toolkit's `OptionsHook` and `MediaStore` take their new names first. Then each
      name of the table changes in `src/`, `integration-tests/`, `docs/`, `README.md` and `.ai/lessons/`.
-     A `minor` changeset lists each public name with its new one.
+     The changeset `exports.md` states the rule and the names it does not cover.
    - **Verification:** the gate passes. No name outside the kept groups carries `Cms`. The public entries
      export the same names, each renamed by the table. `CMS_DOCS_DIR=<plugin> yarn sync:docs` passes
      in mostra-docs.
@@ -503,7 +503,7 @@ alone. What keeps `Cms`:
 - `in_progress` - **1d, `admin/` and `admin-extensions/`** (user, 2026-12-02). P1d.1 and P1d.2 are
   built. The 16 renames are in a commit of their own. Only `document-fields/values/types.ts` is left,
   for Phase 2. `./admin-extensions` loses only `CmsDocumentSource`. The lesson and three lines of active
-  specs point at the new paths, a `patch` changeset lists the removed exports, and `docs/` names none of
+  specs point at the new paths, the changeset names the removed exports, and `docs/` names none of
   them. The gate passes, with 1295 unit tests. Next: the exit gates of 1a to 1d in the host after
   `yalc publish`.
 - `in_progress` - **Phase 2** (user, 2026-12-02). P2.1 to P2.3 are built. The component moves are in a
@@ -519,7 +519,7 @@ alone. What keeps `Cms`:
   `.ai/lessons/`, after the toolkit's `OptionsHook` and `MediaStore` became `FieldOptionsHook` and
   `MediaFieldStore`. No name outside the kept groups carries `Cms`, but the integration tests' own
   `listCmsEvents` and `listCmsEventNames`, which read the global `cms.*` events. The public entries
-  export the names the table gives, a `minor` changeset lists them, and `sync:docs` builds the 15
+  export the names the table gives, the `minor` changeset `exports.md` states the rule, and `sync:docs` builds the 15
   pages from the plugin's checkout. The gate passes, with 1295 unit tests. `AGENTS.md` names
   `useAdminTranslation`.
 - `in_progress` - the hosts' imports (2026-12-02). The declarations reached `audo-medusa-b2b` and
