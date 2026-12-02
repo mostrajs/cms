@@ -480,7 +480,7 @@ The editor turns Markdown you type into what the field's features allow:
 | `~~text~~`                               | struck-through text     | `strikethrough`                     |
 | `` `text` ``                             | inline code             | `inlineCode`                        |
 
-A shortcut of a feature the field lacks stays as you typed it. A link has no shortcut: add it with the link button, which checks its URL.
+Markdown you paste, from a text editor, a `.md` file or a page that shows Markdown, turns the same way. A shortcut of a feature the field lacks stays as you typed or pasted it. A link has no shortcut: add it with the link button, which checks its URL.
 
 ### Where a field's features come from
 
