@@ -1,5 +1,5 @@
 // The layout helpers' own files, not the toolkit's index, which pulls its components in.
-import type { LayoutItemConfig } from "../../../components/manager-form-fields/layout/types"
+import type { LayoutItemConfig } from "../../../components/manager-form-fields/layout/types/layout-config"
 import {
   type FormFieldSection,
   sectionFormFields,

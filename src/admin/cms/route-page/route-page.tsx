@@ -1,7 +1,7 @@
 import { Spinner } from "@medusajs/icons"
 import { LayoutComposer } from "@medusajs/dashboard/components"
 import { useMemo } from "react"
-import type { CmsRouteWidgetData } from "../../../admin-extensions/types"
+import type { CmsRouteWidgetData } from "../../../admin-extensions/types/field-component"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
 import type { RegistryRoute } from "../../../lib/registry/types/route"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"

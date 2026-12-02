@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react"
 import { ExtensionErrorBoundary } from "../../extension-error-boundary"
 import { useManagerFormFieldsTranslation } from "../../hooks/use-manager-form-fields-translation"
-import type { ManagerFormInputProps } from "../types"
+import type { ManagerFormInputProps } from "../types/input-props"
 import { EditorPlaceholder } from "./editor-placeholder"
 
 // The only way into Lexical: the editor and Lexical load as their own chunk when a field first shows.

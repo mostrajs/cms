@@ -3,7 +3,7 @@ import type {
   CmsFieldComponent,
   CmsFieldComponentLoader,
   CmsOptionsHook,
-} from "../types"
+} from "../types/field-component"
 
 /** A copy of the registry module of its own, as a second bundle would load it. */
 type RegistryModule = typeof import("../registry")

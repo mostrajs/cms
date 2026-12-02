@@ -1,7 +1,7 @@
 import { useMediaFields } from "../media-fields-provider"
 import { MediaListField } from "../media-list-field"
 import { MediaPickerField } from "../media-picker-field"
-import type { MediaRecord, MediaStore } from "../types"
+import type { MediaRecord, MediaStore } from "../types/media-source"
 import { isPendingMediaValue } from "../utils/pending-media-value"
 
 type MediaInputProps = {

@@ -1,4 +1,4 @@
-import type { FieldBinding } from "../../fields/types"
+import type { FieldBinding } from "../../fields/types/input-props"
 import {
   buildComponentProps,
   type ComponentFieldBinding,

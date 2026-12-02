@@ -1,7 +1,7 @@
 import type { ComponentType, CSSProperties } from "react"
-import type { RichTextHeading } from "../../../../../../../shared/rich-text/types/feature"
-import type { RichTextTextFormatByKey } from "../../../../../../../shared/rich-text/types/text-format"
-import type { RichTextSettings } from "../../../../../../../shared/rich-text/types/settings"
+import type { RichTextHeading } from "../../../../../../../../shared/rich-text/types/feature"
+import type { RichTextTextFormatByKey } from "../../../../../../../../shared/rich-text/types/text-format"
+import type { RichTextSettings } from "../../../../../../../../shared/rich-text/types/settings"
 
 /** The key of a feature that adds a text format, which the toolbar toggles. */
 export type TextFormatKey = keyof RichTextTextFormatByKey

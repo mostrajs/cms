@@ -12,7 +12,10 @@ import { DocumentFormLayout } from "../common/document-fields"
 import { DocumentFormProvider } from "../common/document-form-provider"
 import { sectionDocumentFields } from "../common/utils/section-document-fields"
 import { setServerErrors } from "../common/utils/set-server-errors"
-import type { DocumentFormFrame, DocumentFormValues } from "../common/types"
+import type {
+  DocumentFormFrame,
+  DocumentFormValues,
+} from "../common/types/document-form"
 import { useDocumentFormMedia } from "../common/hooks/use-document-form-media"
 import { useDocumentFormChecks } from "../common/hooks/use-document-form-checks"
 import {

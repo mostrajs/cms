@@ -3,7 +3,7 @@ import { Form, LayoutComposer } from "@medusajs/dashboard/components"
 import { Container, toast } from "@medusajs/ui"
 import { type ReactNode, useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
-import type { CmsDocumentWidgetData } from "../../../admin-extensions/types"
+import type { CmsDocumentWidgetData } from "../../../admin-extensions/types/field-component"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
 import { isStaleVersionMessage } from "../../../lib/document/stale-version"
@@ -30,7 +30,7 @@ import {
   sectionDocumentFields,
 } from "../common/utils/section-document-fields"
 import { setServerErrors } from "../common/utils/set-server-errors"
-import type { DocumentFormValues } from "../common/types"
+import type { DocumentFormValues } from "../common/types/document-form"
 import { useDocumentFormMedia } from "../common/hooks/use-document-form-media"
 import { useDocumentFormChecks } from "../common/hooks/use-document-form-checks"
 import {

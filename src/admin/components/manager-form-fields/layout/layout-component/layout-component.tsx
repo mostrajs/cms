@@ -5,7 +5,10 @@ import { useManagerFormFieldsTranslation } from "../../hooks/use-manager-form-fi
 import { ExtensionErrorBoundary } from "../../extension-error-boundary"
 import { formatStoredValue } from "../../utils/format-stored-value"
 import { getLazyComponent } from "../../utils/get-lazy-component"
-import type { CustomFieldComponent, CustomFieldLoader } from "../../types"
+import type {
+  CustomFieldComponent,
+  CustomFieldLoader,
+} from "../../types/field-config"
 import {
   buildComponentProps,
   type ComponentFieldBinding,
@@ -13,7 +16,7 @@ import {
 import { BoundEntries } from "./bound-entries"
 import { LayoutGroup } from "../layout-group"
 import { LayoutItems } from "../layout-items"
-import type { LayoutComponentEntry } from "../types"
+import type { LayoutComponentEntry } from "../types/layout-config"
 
 type LayoutComponentProps<TValues extends FieldValues> = {
   form: UseFormReturn<TValues>

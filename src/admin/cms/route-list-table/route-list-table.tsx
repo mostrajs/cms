@@ -3,7 +3,7 @@ import { Container } from "@medusajs/ui"
 import { useCmsCollections } from "../../hooks/use-cms-collections"
 import { buildCmsPath } from "../common/utils/build-cms-path"
 import { useRouteColumns } from "./columns"
-import type { RouteRow } from "./types"
+import type { RouteRow } from "./types/route-row"
 
 type RouteListTableProps = {
   /** The slug of the route whose children the table lists; the top-level routes when left out. */

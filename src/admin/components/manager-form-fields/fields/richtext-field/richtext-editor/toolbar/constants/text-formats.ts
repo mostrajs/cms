@@ -1,4 +1,4 @@
-import type { TextFormat } from "./types"
+import type { TextFormat } from "../types/toolbar-control"
 
 /**
  * The text formats, in the toolbar's order. Bold and italic draw their letters with an inline style, as

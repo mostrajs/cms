@@ -1,5 +1,5 @@
 import type { ControllerRenderProps } from "react-hook-form"
-import type { ManagerFormFieldConfig } from "../types"
+import type { ManagerFormFieldConfig } from "../../types/field-config"
 
 /** What an input needs of the form's field: its value, its handlers and its ref. */
 export type FieldBinding = Pick<

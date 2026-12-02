@@ -1,7 +1,7 @@
 import { Select } from "@medusajs/ui"
 import { useManagerFormFieldsTranslation } from "../../hooks/use-manager-form-fields-translation"
-import type { SelectGroupOption, SelectOption } from "../../types"
-import type { ManagerFormInputProps } from "../types"
+import type { SelectGroupOption, SelectOption } from "../../types/field-config"
+import type { ManagerFormInputProps } from "../types/input-props"
 
 /**
  * Tells whether a select's options come in groups.

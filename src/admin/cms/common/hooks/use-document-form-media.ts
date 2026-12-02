@@ -9,7 +9,7 @@ import {
 } from "../../../components/media"
 import { useMediaProvider } from "../../../hooks/api/collections/collections"
 import { useMediaList, useUploadMedia } from "../../../hooks/api/media/media"
-import type { DocumentFormValues } from "../types"
+import type { DocumentFormValues } from "../types/document-form"
 
 /**
  * Sets up a document form's media: the records its pickers show, where its files come from, and the

@@ -1,6 +1,6 @@
 import type { TextFormatType } from "lexical"
 import { FEATURE_DEFINITIONS } from "../../../../../../../../shared/rich-text/features/feature-definitions"
-import type { TextFormatKey } from "../types"
+import type { TextFormatKey } from "../types/toolbar-control"
 
 /**
  * Gets Lexical's name of the format a format feature adds, which is not always its key: `inlineCode`

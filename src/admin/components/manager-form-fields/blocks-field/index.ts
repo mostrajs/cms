@@ -3,4 +3,4 @@ export type {
   BlocksFieldItem,
   BlocksFieldRenderBlock,
   BlocksFieldType,
-} from "./types"
+} from "./types/blocks-field-items"

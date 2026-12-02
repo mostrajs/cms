@@ -1,7 +1,7 @@
 import { ActionMenu } from "@medusajs/dashboard/components"
 import { Text } from "@medusajs/ui"
 import type { ComponentProps } from "react"
-import type { MediaRecord } from "../types"
+import type { MediaRecord } from "../types/media-source"
 import { MediaThumbnail } from "../media-thumbnail"
 import { mediaName } from "../utils/media-name"
 

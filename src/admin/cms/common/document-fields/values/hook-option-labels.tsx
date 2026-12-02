@@ -1,4 +1,4 @@
-import type { CmsOptionsHook } from "../../../../../admin-extensions/types"
+import type { CmsOptionsHook } from "../../../../../admin-extensions/types/field-component"
 import { labelOptionValues } from "../../utils/label-option-values"
 
 type HookOptionLabelsProps = {

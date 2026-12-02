@@ -1,6 +1,6 @@
 import { useContext } from "react"
 import { getCmsBlockPlaceContext } from "./registry"
-import type { CmsBlockPlace } from "./types"
+import type { CmsBlockPlace } from "./types/field-component"
 
 /**
  * Reads the place of the block the component sits in, from the document down: one area and index per

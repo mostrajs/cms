@@ -1,6 +1,6 @@
 import { createContext, type ReactNode, useContext, useMemo } from "react"
 import type { MediaRecordStore } from "../hooks/use-media-record-store"
-import type { MediaSource } from "../types"
+import type { MediaSource } from "../types/media-source"
 
 /** What the media fields of one form share. */
 type MediaFieldsContextValue = {

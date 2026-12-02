@@ -1,7 +1,7 @@
 import { type MutableRefObject, useEffect, useState } from "react"
 import { type UseFormReturn, useWatch } from "react-hook-form"
 import { useCmsTranslation } from "../../../hooks/use-cms-translation"
-import type { DocumentFormValues } from "../types"
+import type { DocumentFormValues } from "../types/document-form"
 import type { ClientCollection } from "../../../../lib/collection/types/collection"
 import type { Field } from "../../../../lib/field/types/field"
 import { useTakenValue } from "../../../hooks/api/taken-values/taken-values"

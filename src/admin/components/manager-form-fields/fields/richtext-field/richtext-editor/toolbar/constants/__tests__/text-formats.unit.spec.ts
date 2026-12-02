@@ -1,5 +1,5 @@
-import { FEATURE_DEFINITIONS } from "../../../../../../../../shared/rich-text/features/feature-definitions"
-import { TEXT_FORMATS } from "../constants"
+import { FEATURE_DEFINITIONS } from "../../../../../../../../../shared/rich-text/features/feature-definitions"
+import { TEXT_FORMATS } from "../text-formats"
 
 describe("TEXT_FORMATS", () => {
   it("holds one button for every feature that adds a text format, and no other", () => {

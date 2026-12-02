@@ -6,7 +6,7 @@ import type { CmsDocument } from "../../../workflows/cms/steps/list-cms-document
 import { useCmsTranslation } from "../../hooks/use-cms-translation"
 import { DocumentFieldValue } from "../common/document-fields"
 import { EMPTY_FIELD_VALUE } from "../common/utils/format-field-value"
-import type { DocumentRowAction } from "./types"
+import type { DocumentRowAction } from "./types/document-row-action"
 import { listPageValues } from "./utils/list-page-values"
 import type {
   CmsTableColumn,

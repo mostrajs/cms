@@ -1,6 +1,6 @@
 import { Thumbnail } from "@medusajs/dashboard/components"
 import { DocumentText } from "@medusajs/icons"
-import type { MediaRecord } from "../types"
+import type { MediaRecord } from "../types/media-source"
 import { isImageMedia } from "../utils/is-image-media"
 import { mediaName } from "../utils/media-name"
 

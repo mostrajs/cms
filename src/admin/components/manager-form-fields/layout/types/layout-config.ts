@@ -1,4 +1,4 @@
-import type { ManagerFormFieldConfig } from "../types"
+import type { ManagerFormFieldConfig } from "../../types/field-config"
 
 /** Items side by side in a form. */
 export type LayoutRowConfig = {

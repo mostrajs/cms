@@ -3,7 +3,7 @@ import { useMemo } from "react"
 import type { FieldValues, UseFormReturn } from "react-hook-form"
 import { useLayoutErrorCount } from "../hooks/use-layout-error-count"
 import { LayoutErrorBadge } from "../layout-error-badge"
-import type { LayoutTabConfig } from "../types"
+import type { LayoutTabConfig } from "../types/layout-config"
 import { collectLayoutNames } from "../utils/collect-layout-names"
 
 type LayoutTabTriggerProps<TValues extends FieldValues> = {

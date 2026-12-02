@@ -1,5 +1,5 @@
 import { Switch } from "@medusajs/ui"
-import type { ManagerFormInputProps } from "../types"
+import type { ManagerFormInputProps } from "../types/input-props"
 
 /**
  * The control of a `switch` field, bound to the form's value.

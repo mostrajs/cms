@@ -1,10 +1,13 @@
 import { toComboboxOptions } from "../fields/combobox-field/utils/to-combobox-options"
-import type { FieldBinding, FormControlAttributes } from "../fields/types"
+import type {
+  FieldBinding,
+  FormControlAttributes,
+} from "../fields/types/input-props"
 import type {
   ComponentFieldConfig,
   CustomFieldProps,
   ManagerFormFieldConfig,
-} from "../types"
+} from "../types/field-config"
 
 /** A field a component edits, bound to the form: its key, its config, its binding, its error and its input's attributes. */
 export type ComponentFieldBinding = {

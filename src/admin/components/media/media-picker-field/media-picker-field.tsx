@@ -1,7 +1,7 @@
 import { ArrowUpTray, Photo, Trash } from "@medusajs/icons"
 import { useRef, useState } from "react"
 import { useManagerFormFieldsTranslation } from "../../manager-form-fields/hooks/use-manager-form-fields-translation"
-import type { MediaRecord } from "../types"
+import type { MediaRecord } from "../types/media-source"
 import { MediaAddControls } from "../media-add-controls"
 import { MediaFileInput } from "../media-file-input"
 import { MediaLibraryModal } from "../media-library-modal"

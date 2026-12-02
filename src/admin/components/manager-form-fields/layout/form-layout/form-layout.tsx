@@ -9,7 +9,7 @@ import type {
   KeyedItem,
   LayoutComponentConfig,
   LayoutItemConfig,
-} from "../types"
+} from "../types/layout-config"
 
 type FormLayoutProps<
   TItem extends { name: string },

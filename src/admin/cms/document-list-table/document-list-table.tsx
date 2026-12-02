@@ -7,7 +7,7 @@ import { useCmsTranslation } from "../../hooks/use-cms-translation"
 import type { HeaderAction } from "../common/utils/build-header-actions"
 import { useDocumentColumns } from "./columns"
 import { useDocumentFilters } from "./filters"
-import type { DocumentRowAction } from "./types"
+import type { DocumentRowAction } from "./types/document-row-action"
 import { useDocumentTableQuery } from "./use-document-table-query"
 import type { CmsTableConfig } from "../../../lib/config/types/table"
 

@@ -1,4 +1,4 @@
-import type { LayoutItemConfig } from "../types"
+import type { LayoutItemConfig } from "../types/layout-config"
 import { listComponentItems } from "./list-component-items"
 
 /**

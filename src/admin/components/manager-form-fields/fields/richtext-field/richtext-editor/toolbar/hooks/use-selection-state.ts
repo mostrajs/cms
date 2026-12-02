@@ -10,9 +10,13 @@ import {
   type LexicalNode,
 } from "lexical"
 import { useEffect, useState } from "react"
-import type { CurrentBlockType, SelectionState, TextFormatKey } from "../types"
+import type {
+  CurrentBlockType,
+  SelectionState,
+  TextFormatKey,
+} from "../types/toolbar-control"
 import { getTextFormat } from "../utils/get-text-format"
-import { TEXT_FORMATS } from "../constants"
+import { TEXT_FORMATS } from "../constants/text-formats"
 
 /**
  * Builds each format feature's state, in the toolbar's order.

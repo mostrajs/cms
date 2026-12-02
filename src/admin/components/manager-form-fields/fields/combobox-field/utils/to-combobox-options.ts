@@ -1,4 +1,7 @@
-import type { SelectGroupOption, SelectOption } from "../../../types"
+import type {
+  SelectGroupOption,
+  SelectOption,
+} from "../../../types/field-config"
 import type { ComboboxOption } from "./limit-options"
 
 /**

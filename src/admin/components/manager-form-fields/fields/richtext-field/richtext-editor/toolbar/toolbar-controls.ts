@@ -1,5 +1,5 @@
 import { findFeature } from "../../../../../../../shared/rich-text/utils/find-feature"
-import type { ToolbarControl } from "./types"
+import type { ToolbarControl } from "./types/toolbar-control"
 import { BlockTypeMenu } from "./block-type-menu"
 import { listBlockTypeOptions } from "./utils/list-block-type-options"
 import { listTextFormats } from "./utils/list-text-formats"

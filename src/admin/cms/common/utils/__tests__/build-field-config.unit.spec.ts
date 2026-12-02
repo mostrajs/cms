@@ -2,7 +2,7 @@ import {
   ADMIN_EXTENSIONS_STORE_KEY,
   defineCmsOptionsHook,
 } from "../../../../../admin-extensions/registry"
-import type { CmsOptionsHook } from "../../../../../admin-extensions/types"
+import type { CmsOptionsHook } from "../../../../../admin-extensions/types/field-component"
 import type { Field } from "../../../../../lib/field/types/field"
 import type { ResolvedRichTextFeature } from "../../../../../shared/rich-text/types/feature"
 import { buildFieldConfig } from "../build-field-config"

@@ -1,7 +1,7 @@
 import { useContext, useRef, useSyncExternalStore } from "react"
 import { isSameValue } from "./is-same-value"
 import { getCmsDocumentContext } from "./registry"
-import type { CmsDocumentValue } from "./types"
+import type { CmsDocumentValue } from "./types/field-component"
 
 /**
  * Reads what `select` picks from the document of the CMS form the component sits in, and renders the

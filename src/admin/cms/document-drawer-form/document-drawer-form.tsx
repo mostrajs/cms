@@ -17,7 +17,10 @@ import { DocumentFormProvider } from "../common/document-form-provider"
 import { DocumentValidation } from "../common/document-validation"
 import { useDocumentFormChecks } from "../common/hooks/use-document-form-checks"
 import { useDocumentFormMedia } from "../common/hooks/use-document-form-media"
-import type { DocumentFormFrame, DocumentFormValues } from "../common/types"
+import type {
+  DocumentFormFrame,
+  DocumentFormValues,
+} from "../common/types/document-form"
 import { setServerErrors } from "../common/utils/set-server-errors"
 import { collectFormMedia } from "../document-edit-form/collect-form-media"
 import {

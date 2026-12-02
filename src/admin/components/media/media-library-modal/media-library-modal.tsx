@@ -2,7 +2,7 @@ import { StackedFocusModal } from "@medusajs/dashboard/components"
 import { Button, FocusModal, Heading, Text } from "@medusajs/ui"
 import { useState } from "react"
 import { useManagerFormFieldsTranslation } from "../../manager-form-fields/hooks/use-manager-form-fields-translation"
-import type { MediaRecord } from "../types"
+import type { MediaRecord } from "../types/media-source"
 import { MediaSelectTable } from "../media-select-table"
 import { StackedModalShell } from "../../stacked-modal-shell"
 

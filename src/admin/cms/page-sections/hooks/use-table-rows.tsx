@@ -5,7 +5,7 @@ import type { ClientCollection } from "../../../../lib/collection/types/collecti
 import type { CmsDocument } from "../../../../workflows/cms/steps/list-cms-documents"
 import { useCmsTranslation } from "../../../hooks/use-cms-translation"
 import { buildCmsPath } from "../../common/utils/build-cms-path"
-import type { DocumentRowAction } from "../../document-list-table/types"
+import type { DocumentRowAction } from "../../document-list-table/types/document-row-action"
 import { buildTableRowPath } from "../utils/build-table-row-path"
 import { useDeleteTableDocument } from "./use-delete-table-document"
 

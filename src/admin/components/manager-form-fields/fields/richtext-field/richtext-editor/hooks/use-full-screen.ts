@@ -1,4 +1,4 @@
-import type { FullScreenState } from "../types"
+import type { FullScreenState } from "../types/full-screen"
 import { createContext, useContext } from "react"
 
 /**

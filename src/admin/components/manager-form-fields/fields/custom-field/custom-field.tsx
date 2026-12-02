@@ -4,7 +4,7 @@ import { get, useFormState } from "react-hook-form"
 import { useManagerFormFieldsTranslation } from "../../hooks/use-manager-form-fields-translation"
 import { ExtensionErrorBoundary } from "../../extension-error-boundary"
 import { buildComponentProps } from "../../utils/build-component-props"
-import type { ManagerFormInputProps } from "../types"
+import type { ManagerFormInputProps } from "../types/input-props"
 import { formatStoredValue } from "../../utils/format-stored-value"
 import { getLazyComponent } from "../../utils/get-lazy-component"
 

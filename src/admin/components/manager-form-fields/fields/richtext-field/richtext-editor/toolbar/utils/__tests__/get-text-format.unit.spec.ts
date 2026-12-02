@@ -1,6 +1,6 @@
 import { getTextFormat } from "../get-text-format"
-import { TEXT_FORMATS } from "../../constants"
-import type { TextFormatKey } from "../../types"
+import { TEXT_FORMATS } from "../../constants/text-formats"
+import type { TextFormatKey } from "../../types/toolbar-control"
 
 describe("getTextFormat", () => {
   it("gives every format of the toolbar Lexical's name of it", () => {

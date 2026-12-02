@@ -5,7 +5,7 @@ import type {
   CmsDocumentSource,
   CmsFieldComponentLoader,
   CmsOptionsHook,
-} from "./types"
+} from "./types/field-component"
 
 /**
  * Where the store sits on `globalThis`. The plugin's Admin and a host's Admin load this module as two

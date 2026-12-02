@@ -1,5 +1,5 @@
 import { MediaThumbnail } from "../../../../components/media/media-thumbnail"
-import type { MediaRecord } from "../../../../components/media/types"
+import type { MediaRecord } from "../../../../components/media/types/media-source"
 import { EMPTY_FIELD_VALUE } from "../../utils/format-field-value"
 import type { DocumentValueProps } from "./types"
 

@@ -13,7 +13,7 @@ import type {
   BlocksFieldRenderBlock,
   BlocksFieldType,
   BlocksFormValues,
-} from "./types"
+} from "./types/blocks-field-items"
 
 export type BlocksFieldProps<TValues extends FieldValues> = {
   form: UseFormReturn<TValues>

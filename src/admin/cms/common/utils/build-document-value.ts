@@ -1,7 +1,7 @@
 import type {
   CmsBlockValue,
   CmsDocumentValue,
-} from "../../../../admin-extensions/types"
+} from "../../../../admin-extensions/types/field-component"
 import type { ClientBlock } from "../../../../lib/block/types/block"
 import type { ClientCollection } from "../../../../lib/collection/types/collection"
 import { mapDocumentBlocks } from "../../../../lib/document/map-document-blocks"

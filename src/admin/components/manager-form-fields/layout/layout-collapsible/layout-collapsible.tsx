@@ -5,7 +5,7 @@ import { useLayoutErrorCount } from "../hooks/use-layout-error-count"
 import { LayoutErrorBadge } from "../layout-error-badge"
 import { LayoutHeading } from "../layout-heading"
 import { LayoutItems } from "../layout-items"
-import type { LayoutCollapsibleConfig } from "../types"
+import type { LayoutCollapsibleConfig } from "../types/layout-config"
 import { collectLayoutNames } from "../utils/collect-layout-names"
 
 type LayoutCollapsibleProps<TValues extends FieldValues> = {
