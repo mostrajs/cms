@@ -24,8 +24,8 @@
       "sourceType": "github"
     },
     "codee-medusa-admin-dashboard": {
-      "commit": "11cfb732ff9082834010e35844edb64d26bbac1b",
-      "computedHash": "53d65473f2cd3ec40eaf45638500d85fdb1a8fc9731358002f70117dedcd08f8",
+      "commit": "04c67c94657dff6a1a76acb7bf073ffacf9eb620",
+      "computedHash": "98f6429e6dd4d34a88fe9fe8fac4662e17ff8f344382b191a1a5e250aa9b1f04",
       "skillPath": "frameworks/medusa/codee-medusa-admin-dashboard/SKILL.md",
       "source": "codee-sh/codee-skills",
       "sourceType": "github"
@@ -39,8 +39,8 @@
       "sourceType": "github"
     },
     "codee-medusa-backend-conventions": {
-      "commit": "11cfb732ff9082834010e35844edb64d26bbac1b",
-      "computedHash": "3398cf47c6e02861ae611830a518ea1439e7dad408a682fc5baeabc202512d94",
+      "commit": "04c67c94657dff6a1a76acb7bf073ffacf9eb620",
+      "computedHash": "5d3ea0bc2966b1d15af29982ca7d446b038f1aba020557c13eea1cb995720d28",
       "skillPath": "frameworks/medusa/codee-medusa-backend-conventions/SKILL.md",
       "source": "codee-sh/codee-skills",
       "sourceType": "github"
@@ -156,8 +156,8 @@
       "sourceType": "github"
     },
     "codee-ts-code-conventions": {
-      "commit": "11cfb732ff9082834010e35844edb64d26bbac1b",
-      "computedHash": "bff5f8742fc871a5867077b1c19534c5f739b4eac79b66b1bc78ba6ce8d99823",
+      "commit": "04c67c94657dff6a1a76acb7bf073ffacf9eb620",
+      "computedHash": "50303fbd10c4196bb33de0022063bda7569bf2d054b60b7315ebd4bc02891ea5",
       "skillPath": "general/codee-ts-code-conventions/SKILL.md",
       "source": "codee-sh/codee-skills",
       "sourceType": "github"
