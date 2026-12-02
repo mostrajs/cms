@@ -217,7 +217,7 @@ waiting to be asked. `SKILL.md` specifies which references to load for a given s
 | Review a Medusa specification | `.ai/specs/**`, when a spec is reviewed | `codee-spec-review-medusa` |
 | Working notes, including exploration for one spec module | `.ai/notes/**` | `codee-spec-notes` |
 | Non-obvious finding worth recording, or looking one up | `.ai/lessons/**`, `.ai/lessons.md` | `codee-lessons` |
-| Code review of any scope: the uncommitted changes, files, a folder, a branch, or a pull request | the scope the user names | `codee-code-review` |
+| Code review of any scope: a change, a spec, a domain, files, or a folder | the scope the user names | `codee-code-review` |
 | Pull request description | `.ai/pr-description.md` | `codee-generate-pr-description` |
 | New agent skill | | `codee-skill-creator` |
 | Configure or re-configure the agent pipeline | `.ai/agentic.config.json` | `codee-setup-agent-pipeline` |

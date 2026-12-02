@@ -1,263 +1,263 @@
 {
-  "version": 2,
   "skills": {
     "codee-code-review": {
-      "source": "codee-sh/codee-skills",
-      "commit": "b55e6868d56d3943b8937ce5d9a28faed13e193f",
-      "sourceType": "github",
+      "commit": "ed49010a7316ea2696ec5011a18606386a8fd2e7",
+      "computedHash": "d3d1093fbe956ad897bc10ca3a4dd5eefc9b898c8169c570f56b676219e48dee",
       "skillPath": "general/codee-code-review/SKILL.md",
-      "computedHash": "d0ebe6f65dcda25a73a3086cba253727d37ffca65ee118d38485cfdd2ce7e2ad"
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-generate-pr-description": {
-      "source": "codee-sh/codee-skills",
       "commit": "c5de89ed450d9901652f21b923b0c940c904ce61",
-      "sourceType": "github",
-      "skillPath": "general/codee-generate-pr-description/SKILL.md",
       "computedHash": "4002d39308aed807a5fa367c81262bf9928349e841ec6f3b85c33272780adfcf",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "general/codee-generate-pr-description/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-lessons": {
-      "source": "codee-sh/codee-skills",
       "commit": "c5de89ed450d9901652f21b923b0c940c904ce61",
-      "sourceType": "github",
-      "skillPath": "general/codee-lessons/SKILL.md",
       "computedHash": "68e6a32cc310f08f5815b1273c200c482fe57295ae25237689d2976edb09ab2b",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "general/codee-lessons/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-medusa-admin-dashboard": {
-      "source": "codee-sh/codee-skills",
       "commit": "9ca8be224c43aebc78338ace3ea40349898090bf",
-      "sourceType": "github",
+      "computedHash": "ebc37e1cc9a1b67bdb66724f77a19a7c8c16305fa4a00ea21a0bc839779f9f79",
       "skillPath": "frameworks/medusa/codee-medusa-admin-dashboard/SKILL.md",
-      "computedHash": "ebc37e1cc9a1b67bdb66724f77a19a7c8c16305fa4a00ea21a0bc839779f9f79"
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-medusa-backend": {
-      "source": "codee-sh/codee-skills",
-      "sourceType": "github",
-      "skillPath": "frameworks/medusa/codee-medusa-backend/SKILL.md",
+      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08",
       "computedHash": "def74f7a176cadde8b75679f5892ae9162e283dcb1595dd860f719223474f3ad",
       "installMode": "copy",
-      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08"
+      "skillPath": "frameworks/medusa/codee-medusa-backend/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-medusa-backend-conventions": {
-      "source": "codee-sh/codee-skills",
       "commit": "dd45213e26bcfc389fd057cd7df592f8d2412d89",
-      "sourceType": "github",
+      "computedHash": "2c96826ba78091a49455453904f5231c8d6ef5ede2238cfb998e9972fc87ac08",
       "skillPath": "frameworks/medusa/codee-medusa-backend-conventions/SKILL.md",
-      "computedHash": "2c96826ba78091a49455453904f5231c8d6ef5ede2238cfb998e9972fc87ac08"
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-medusa-plugin-delivery": {
-      "source": "codee-sh/codee-skills",
-      "commit": "b55e6868d56d3943b8937ce5d9a28faed13e193f",
-      "sourceType": "github",
+      "commit": "3306bd4c315c08146fe5aee3accbfceb43114da5",
+      "computedHash": "ddd3fc1d4aaf116e23207daf0bfa91d0d510e02d5de11d5e87fbf2e4f2a088b3",
       "skillPath": "frameworks/medusa/codee-medusa-plugin-delivery/SKILL.md",
-      "computedHash": "cc708ecf965a3873ec2996c613383881d27a2bc6c10f90aef0b15242c640d6a4"
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-medusa-plugin-docs": {
-      "source": "codee-sh/codee-skills",
-      "commit": "c5de89ed450d9901652f21b923b0c940c904ce61",
-      "sourceType": "github",
+      "commit": "3306bd4c315c08146fe5aee3accbfceb43114da5",
+      "computedHash": "5a786071ac8eb2eee93d8c82171d55416b2d53007f61e8c723cffd7f86ab41ed",
+      "installMode": "copy",
       "skillPath": "frameworks/medusa/codee-medusa-plugin-docs/SKILL.md",
-      "computedHash": "ea9b662912180a4c4bfcdb620a789c6d4bdeedf8032835fb21f41d83f8ab8ca1",
-      "installMode": "copy"
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-medusa-scripts": {
-      "source": "codee-sh/codee-skills",
-      "sourceType": "github",
-      "skillPath": "frameworks/medusa/codee-medusa-scripts/SKILL.md",
+      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08",
       "computedHash": "8e6ca9e7fea2ddb562fab604e6d1d8a4b1d5888a98e378fa4f4a7b277e4bd7f7",
       "installMode": "copy",
-      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08"
+      "skillPath": "frameworks/medusa/codee-medusa-scripts/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-medusa-storefront-sdk": {
-      "source": "codee-sh/codee-skills",
-      "sourceType": "github",
-      "skillPath": "frameworks/medusa/codee-medusa-storefront-sdk/SKILL.md",
+      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08",
       "computedHash": "0e1eb92a49102afee8eff5ee242c03becf3a97c54837f99ad979cae386fc7ebf",
       "installMode": "copy",
-      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08"
+      "skillPath": "frameworks/medusa/codee-medusa-storefront-sdk/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-medusa-storefront-ux": {
-      "source": "codee-sh/codee-skills",
-      "sourceType": "github",
-      "skillPath": "frameworks/medusa/codee-medusa-storefront-ux/SKILL.md",
+      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08",
       "computedHash": "94a3827a2f8ced75f7b975af95fd6e023985c36de3f60a63482873a11e51c609",
       "installMode": "copy",
-      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08"
+      "skillPath": "frameworks/medusa/codee-medusa-storefront-ux/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-medusa-testing": {
-      "source": "codee-sh/codee-skills",
       "commit": "9ca8be224c43aebc78338ace3ea40349898090bf",
-      "sourceType": "github",
+      "computedHash": "4e5eae49762d0118d7b14d2a3c2fda00992aba44e954fd9d9642d26e2387f81e",
       "skillPath": "frameworks/medusa/codee-medusa-testing/SKILL.md",
-      "computedHash": "4e5eae49762d0118d7b14d2a3c2fda00992aba44e954fd9d9642d26e2387f81e"
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-project-organization": {
-      "source": "codee-sh/codee-skills",
-      "sourceType": "github",
-      "skillPath": "general/codee-project-organization/SKILL.md",
+      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08",
       "computedHash": "7585225d590457d6fce916b9e9ba48d41179086b073af52fe3836d92fea8435c",
       "installMode": "copy",
-      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08"
+      "skillPath": "general/codee-project-organization/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-root-cause": {
-      "source": "codee-sh/codee-skills",
-      "sourceType": "github",
-      "skillPath": "general/codee-root-cause/SKILL.md",
+      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08",
       "computedHash": "66b847f4252f224b4aa6d04f34a83f784ca0ee81be07f4d295c56c86b1ff01d2",
       "installMode": "copy",
-      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08"
+      "skillPath": "general/codee-root-cause/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-setup-agent-pipeline": {
-      "source": "codee-sh/codee-skills",
-      "sourceType": "github",
-      "skillPath": "general/codee-setup-agent-pipeline/SKILL.md",
+      "commit": "b55e6868d56d3943b8937ce5d9a28faed13e193f",
       "computedHash": "1cbc308e62f5eb76afe0becbed0fe26b46b14cc887d7df20fc4c1d8f13eeb9d1",
       "installMode": "copy",
-      "commit": "b55e6868d56d3943b8937ce5d9a28faed13e193f"
+      "skillPath": "general/codee-setup-agent-pipeline/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-skill-creator": {
-      "source": "codee-sh/codee-skills",
-      "sourceType": "github",
-      "skillPath": "general/codee-skill-creator/SKILL.md",
+      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08",
       "computedHash": "f082aa6b610fc8fd44eba1f4ff64e2697dddfbf711e7d3305cb67285443e9c48",
       "installMode": "copy",
-      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08"
+      "skillPath": "general/codee-skill-creator/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-spec-notes": {
-      "source": "codee-sh/codee-skills",
       "commit": "c5de89ed450d9901652f21b923b0c940c904ce61",
-      "sourceType": "github",
-      "skillPath": "general/codee-spec-notes/SKILL.md",
       "computedHash": "fad931531202f4cdcd8af5b6816e985a41d244bf427fdb1e86535a5c61390552",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "general/codee-spec-notes/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-spec-review-medusa": {
-      "source": "codee-sh/codee-skills",
-      "sourceType": "github",
-      "skillPath": "frameworks/medusa/codee-spec-review-medusa/SKILL.md",
+      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08",
       "computedHash": "bd0d7c457712ba641731f7ae41bac0967abebf2090ad03ec635bf5a36dfb5a8a",
       "installMode": "copy",
-      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08"
+      "skillPath": "frameworks/medusa/codee-spec-review-medusa/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-spec-writing": {
-      "source": "codee-sh/codee-skills",
       "commit": "c5de89ed450d9901652f21b923b0c940c904ce61",
-      "sourceType": "github",
-      "skillPath": "general/codee-spec-writing/SKILL.md",
       "computedHash": "58b5697c0119401e6aa89722b5179b2da3cc29aea84eeb91551d071c57485855",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "general/codee-spec-writing/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-technical-writing": {
-      "source": "codee-sh/codee-skills",
       "commit": "c5de89ed450d9901652f21b923b0c940c904ce61",
-      "sourceType": "github",
-      "skillPath": "general/codee-technical-writing/SKILL.md",
       "computedHash": "4da9ba5f326994160dcfe1e670dc22e2331cfd68a788c6d4a9e5e6a0c7ab719b",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "general/codee-technical-writing/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-ts-code-conventions": {
-      "source": "codee-sh/codee-skills",
       "commit": "9081aede091c84e18948eb9b52549edfd5961413",
-      "sourceType": "github",
+      "computedHash": "62b85f01820a9ffe3933d0c1a1ae3aace05be5da5d4dbe8e285172053eccc0bd",
       "skillPath": "general/codee-ts-code-conventions/SKILL.md",
-      "computedHash": "62b85f01820a9ffe3933d0c1a1ae3aace05be5da5d4dbe8e285172053eccc0bd"
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-ui-copy": {
-      "source": "codee-sh/codee-skills",
-      "sourceType": "github",
-      "skillPath": "general/codee-ui-copy/SKILL.md",
+      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08",
       "computedHash": "986488e643cdabeed9741fdd1cf27a02123727df48e28f3dc6cf09b9754df739",
       "installMode": "copy",
-      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08"
+      "skillPath": "general/codee-ui-copy/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-writing-questions": {
-      "source": "codee-sh/codee-skills",
-      "sourceType": "github",
-      "skillPath": "general/codee-writing-questions/SKILL.md",
+      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08",
       "computedHash": "75be97d6aaefe33a3d853dc93c8064c010cbf170ed1c07db80f7d7d6d2917aaa",
       "installMode": "copy",
-      "commit": "dcaaeeea07696e02a3055299e9cb0ca1066f3a08"
+      "skillPath": "general/codee-writing-questions/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "codee-writing-style": {
-      "source": "codee-sh/codee-skills",
       "commit": "b55e6868d56d3943b8937ce5d9a28faed13e193f",
-      "sourceType": "github",
-      "skillPath": "general/codee-writing-style/SKILL.md",
       "computedHash": "a80daa1f40e5b9d543598aaa3156e4aab0acc4033bd17cfa0e8c6ee2e78cbd85",
-      "installMode": "copy"
+      "installMode": "copy",
+      "skillPath": "general/codee-writing-style/SKILL.md",
+      "source": "codee-sh/codee-skills",
+      "sourceType": "github"
     },
     "mcloud-auth": {
-      "source": "medusajs/medusa-agent-skills",
-      "sourceType": "github",
-      "skillPath": "plugins/medusa-cloud/skills/mcloud-auth/SKILL.md",
+      "commit": "ba2af48b8854506adbf08670ed9b0fb2f98798c6",
       "computedHash": "3bd090e752d2753db332d8062544b709cdfcfed5fa4080113f08a61c037848ea",
       "installMode": "copy",
-      "commit": "ba2af48b8854506adbf08670ed9b0fb2f98798c6"
+      "skillPath": "plugins/medusa-cloud/skills/mcloud-auth/SKILL.md",
+      "source": "medusajs/medusa-agent-skills",
+      "sourceType": "github"
     },
     "mcloud-deployments": {
-      "source": "medusajs/medusa-agent-skills",
-      "sourceType": "github",
-      "skillPath": "plugins/medusa-cloud/skills/mcloud-deployments/SKILL.md",
+      "commit": "ba2af48b8854506adbf08670ed9b0fb2f98798c6",
       "computedHash": "3f7c0c8d48c6add31780a8d29c230a0aea931694e37ea959fc8a66cfbe072ab3",
       "installMode": "copy",
-      "commit": "ba2af48b8854506adbf08670ed9b0fb2f98798c6"
+      "skillPath": "plugins/medusa-cloud/skills/mcloud-deployments/SKILL.md",
+      "source": "medusajs/medusa-agent-skills",
+      "sourceType": "github"
     },
     "mcloud-environments": {
-      "source": "medusajs/medusa-agent-skills",
-      "sourceType": "github",
-      "skillPath": "plugins/medusa-cloud/skills/mcloud-environments/SKILL.md",
+      "commit": "ba2af48b8854506adbf08670ed9b0fb2f98798c6",
       "computedHash": "788df3974b1a29eb09d09eb4351a782914f034a564063123be4505dd7bc0076b",
       "installMode": "copy",
-      "commit": "ba2af48b8854506adbf08670ed9b0fb2f98798c6"
+      "skillPath": "plugins/medusa-cloud/skills/mcloud-environments/SKILL.md",
+      "source": "medusajs/medusa-agent-skills",
+      "sourceType": "github"
     },
     "mcloud-local": {
-      "source": "medusajs/medusa-agent-skills",
-      "sourceType": "github",
-      "skillPath": "plugins/medusa-cloud/skills/mcloud-local/SKILL.md",
+      "commit": "ba2af48b8854506adbf08670ed9b0fb2f98798c6",
       "computedHash": "7bcad3c3c1f956a2ee985c8f8b4d0fc73be81a856bb89ab9a4aedb36970b3a72",
       "installMode": "copy",
-      "commit": "ba2af48b8854506adbf08670ed9b0fb2f98798c6"
+      "skillPath": "plugins/medusa-cloud/skills/mcloud-local/SKILL.md",
+      "source": "medusajs/medusa-agent-skills",
+      "sourceType": "github"
     },
     "mcloud-logs": {
-      "source": "medusajs/medusa-agent-skills",
-      "sourceType": "github",
-      "skillPath": "plugins/medusa-cloud/skills/mcloud-logs/SKILL.md",
+      "commit": "ba2af48b8854506adbf08670ed9b0fb2f98798c6",
       "computedHash": "e843ea6eea0e8170a15d97bd644001e6227d986ac3d5f8ba685a8c84981bcd97",
       "installMode": "copy",
-      "commit": "ba2af48b8854506adbf08670ed9b0fb2f98798c6"
+      "skillPath": "plugins/medusa-cloud/skills/mcloud-logs/SKILL.md",
+      "source": "medusajs/medusa-agent-skills",
+      "sourceType": "github"
     },
     "mcloud-organizations": {
-      "source": "medusajs/medusa-agent-skills",
-      "sourceType": "github",
-      "skillPath": "plugins/medusa-cloud/skills/mcloud-organizations/SKILL.md",
+      "commit": "ba2af48b8854506adbf08670ed9b0fb2f98798c6",
       "computedHash": "cbb83fb121e1859486a0b6b91e92f58bf11184bf7e3d91d697afcfad6e5ff013",
       "installMode": "copy",
-      "commit": "ba2af48b8854506adbf08670ed9b0fb2f98798c6"
+      "skillPath": "plugins/medusa-cloud/skills/mcloud-organizations/SKILL.md",
+      "source": "medusajs/medusa-agent-skills",
+      "sourceType": "github"
     },
     "mcloud-projects": {
-      "source": "medusajs/medusa-agent-skills",
-      "sourceType": "github",
-      "skillPath": "plugins/medusa-cloud/skills/mcloud-projects/SKILL.md",
+      "commit": "ba2af48b8854506adbf08670ed9b0fb2f98798c6",
       "computedHash": "9fda1d6b4bc9a42735dd85123341ba894afb4c2ddba3e81476bf666cbabc48f1",
       "installMode": "copy",
-      "commit": "ba2af48b8854506adbf08670ed9b0fb2f98798c6"
+      "skillPath": "plugins/medusa-cloud/skills/mcloud-projects/SKILL.md",
+      "source": "medusajs/medusa-agent-skills",
+      "sourceType": "github"
     },
     "mcloud-variables": {
-      "source": "medusajs/medusa-agent-skills",
-      "sourceType": "github",
-      "skillPath": "plugins/medusa-cloud/skills/mcloud-variables/SKILL.md",
+      "commit": "ba2af48b8854506adbf08670ed9b0fb2f98798c6",
       "computedHash": "762074cb18cb538d7d7d62aef047f2e9a3ac75f07e8ca8ee1308e1103ad5f9c6",
       "installMode": "copy",
-      "commit": "ba2af48b8854506adbf08670ed9b0fb2f98798c6"
+      "skillPath": "plugins/medusa-cloud/skills/mcloud-variables/SKILL.md",
+      "source": "medusajs/medusa-agent-skills",
+      "sourceType": "github"
     },
     "using-medusa-cloud": {
-      "source": "medusajs/medusa-agent-skills",
-      "sourceType": "github",
-      "skillPath": "plugins/medusa-cloud/skills/using-medusa-cloud/SKILL.md",
+      "commit": "ba2af48b8854506adbf08670ed9b0fb2f98798c6",
       "computedHash": "9ebaeac2d8b38a6f9e00761b42ddd36ae841435cdc10d4cf20efd71a368605ac",
       "installMode": "copy",
-      "commit": "ba2af48b8854506adbf08670ed9b0fb2f98798c6"
+      "skillPath": "plugins/medusa-cloud/skills/using-medusa-cloud/SKILL.md",
+      "source": "medusajs/medusa-agent-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
