@@ -12,9 +12,7 @@ import { prepareLinkPolicy } from "./prepare-link-policy"
 import { prepareRichTextFeatures } from "./prepare-rich-text-features"
 import { DEFAULT_FEATURES } from "../../shared/rich-text/features/constants"
 import type { FieldDefaults, RegistryField } from "./types"
-
-/** The MIME types a media field's picker takes when its config names none: JPG, PNG and WebP. */
-const DEFAULT_MEDIA_MIME_TYPES = ["image/jpeg", "image/png", "image/webp"]
+import { DEFAULT_MEDIA_MIME_TYPES } from "./constants"
 
 /**
  * Prepares the labels of a select's or a combobox's listed options; a hook's options are the host's to

@@ -1,5 +1,6 @@
 import { validateUrl } from "./validate-url"
-import { DEFAULT_LINK_POLICY, type LinkPolicy } from "./validate-link-policy"
+import { DEFAULT_LINK_POLICY } from "./constants"
+import { type LinkPolicy } from "./types"
 
 /**
  * Makes a stored link safe to write into an `href`: the link as it is when the policy allows it, `#`

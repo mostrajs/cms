@@ -6,10 +6,8 @@ import {
   when,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
-import {
-  DocumentEvents,
-  type DocumentUpdatedEventData,
-} from "../../../lib/document/constants"
+import { DocumentEvents } from "../../../lib/document/constants"
+import { type DocumentUpdatedEventData } from "../../../lib/document/types"
 import { clearCmsCacheStep } from "../steps/clear-cms-cache"
 import { createCmsDocumentContentStep } from "../steps/create-cms-document-content"
 import { deleteCmsDocumentContentStep } from "../steps/delete-cms-document-content"

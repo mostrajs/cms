@@ -15,7 +15,7 @@ import {
   type LexicalEditor,
   type TextFormatType,
 } from "lexical"
-import { DEFAULT_LINK_POLICY } from "../../../../../../../../shared/sanitize/validate-link-policy"
+import { DEFAULT_LINK_POLICY } from "../../../../../../../../shared/sanitize/constants"
 import type {
   ResolvedRichTextFeature,
   RichTextFeatureKey,

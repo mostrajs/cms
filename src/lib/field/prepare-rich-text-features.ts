@@ -6,10 +6,8 @@ import type {
   RichTextFeatureKey,
   RichTextHeading,
 } from "../../shared/rich-text/types"
-import {
-  DEFAULT_LINK_POLICY,
-  type LinkPolicy,
-} from "../../shared/sanitize/validate-link-policy"
+import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/constants"
+import { type LinkPolicy } from "../../shared/sanitize/types"
 import { buildConfigError } from "../config/build-config-error"
 import { prepareConfigValue } from "../config/prepare-config-value"
 import type { ConfigValue } from "../config/types"

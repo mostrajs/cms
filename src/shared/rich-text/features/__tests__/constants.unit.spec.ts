@@ -1,5 +1,5 @@
-import { DEFAULT_LINK_POLICY } from "../../../sanitize/validate-link-policy"
 import { DEFAULT_FEATURES } from "../constants"
+import { DEFAULT_LINK_POLICY } from "../../../sanitize/constants"
 
 describe("DEFAULT_FEATURES", () => {
   it("lists every built-in feature once, in the toolbar's order", () => {

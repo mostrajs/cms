@@ -2,11 +2,7 @@ import { buildConfigError } from "../config/build-config-error"
 import type { MediaConfig, MediaProviderClass } from "../config/types"
 import { MEDIA_STORES } from "../media-provider/constants"
 import type { RegistryMedia } from "./types"
-
-const PATH = "media.provider"
-
-/** The members every provider instance has. */
-const PROVIDER_METHODS = ["retrieve", "upload", "delete"]
+import { PATH, PROVIDER_METHODS } from "./constants"
 
 /**
  * Checks the config's media provider: a media provider class - one with `retrieve`, `upload`, `delete`

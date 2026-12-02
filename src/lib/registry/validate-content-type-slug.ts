@@ -1,6 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-
-const SNAKE_CASE = /^[a-z][a-z0-9_]*$/
+import { SNAKE_CASE } from "./constants"
 
 /**
  * Checks a block's or a collection's slug: snake_case, and not taken by another of its kind.

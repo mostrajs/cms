@@ -10,12 +10,7 @@ import type { CollectionStoreConfig } from "../config/types"
 import type { RegistryField } from "../field/types"
 import { listPublicFields } from "../field/list-public-fields"
 import type { StoreQuery, StoreQueryInput } from "./types"
-
-/** Documents per page of a store list, when neither the request nor the config sets one. */
-const STORE_PAGE_SIZE = 20
-
-/** The most documents a store list answers in one page. */
-const STORE_PAGE_SIZE_MAX = 100
+import { STORE_PAGE_SIZE, STORE_PAGE_SIZE_MAX } from "./constants"
 
 /**
  * Lists the paths a client may select under some areas, as Medusa's `AllowedFieldFilter` matches them:

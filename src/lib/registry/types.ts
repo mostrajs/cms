@@ -1,8 +1,13 @@
+import type { RegistryCollection } from "../collection/types"
+import type {
+  ClientText,
+  CmsRoute,
+  CmsRouteEntryConfig,
+  CmsTableConfig,
+} from "../config/types"
+import type { RegistryMedia } from "../media/types"
 import type { RegistryAreaModel } from "../area/types"
 import type { RegistryBlock } from "../block/types"
-import type { RegistryCollection } from "../collection/types"
-import type { ClientText, CmsTableConfig } from "../config/types"
-import type { RegistryMedia } from "../media/types"
 
 /** A collection on a route's page, resolved. */
 export type RegistryRouteEntry<TText = ClientText> = {
@@ -48,4 +53,12 @@ export type Registry = {
   media?: RegistryMedia
   /** The i18next namespace whose keys the config's Admin texts are; none when they are plain text. */
   translationNs?: string
+}
+
+/** A route of the tree, with the slug of the route whose page its own sits under. */
+export type PlacedRoute = {
+  route: CmsRoute
+  parent?: string
+  /** The collections the route's page shows, each as an object, in order. */
+  entries: CmsRouteEntryConfig[]
 }

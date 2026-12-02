@@ -1,5 +1,5 @@
-import { DEFAULT_LINK_POLICY } from "../../sanitize/validate-link-policy"
 import type { ResolvedRichTextFeature } from "../types"
+import { DEFAULT_LINK_POLICY } from "../../sanitize/constants"
 
 /**
  * The built-in features, a field's `defaultFeatures`, resolved: every feature, headings `h2` to `h4`,

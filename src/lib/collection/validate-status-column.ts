@@ -1,7 +1,6 @@
 import { buildConfigError } from "../config/build-config-error"
 import type { ModelDescription } from "../model/types"
-
-const STATUSES = ["draft", "published"]
+import { STATUSES } from "./constants"
 
 /**
  * Checks the choices of a document's `status` column: an enum of draft and published.

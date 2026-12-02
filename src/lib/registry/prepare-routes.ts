@@ -10,7 +10,8 @@ import type { ClientText, CmsRoute, Config } from "../config/types"
 import type { EntryTableContext } from "./prepare-entry-table"
 import { prepareRouteEntries } from "./prepare-route-entries"
 import type { RegistryRoute } from "./types"
-import { type PlacedRoute, validateRouteNodes } from "./validate-route-nodes"
+import { validateRouteNodes } from "./validate-route-nodes"
+import { type PlacedRoute } from "./types"
 import { validateRouteReach } from "./validate-route-reach"
 
 /**

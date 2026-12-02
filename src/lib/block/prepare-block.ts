@@ -12,14 +12,7 @@ import type { RegistryBlock } from "./types"
 import { prepareBlockSections } from "./prepare-block-sections"
 import { validateBlockFields } from "./validate-block-fields"
 import { validateBlockRelation } from "./validate-block-relation"
-
-/** The column the plugin writes on every block: its position in its area. */
-const BLOCK_COLUMN_TYPES: Record<string, string> = {
-  rank: "number",
-}
-
-/** The columns the plugin writes on every block, kept out of the fields. */
-const BLOCK_COLUMNS = Object.keys(BLOCK_COLUMN_TYPES)
+import { BLOCK_COLUMNS, BLOCK_COLUMN_TYPES } from "./constants"
 
 /**
  * Checks that a block does not declare its areas under `repeaters`, their earlier key, which a JS

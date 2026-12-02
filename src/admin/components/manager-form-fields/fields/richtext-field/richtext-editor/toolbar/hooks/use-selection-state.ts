@@ -10,11 +10,7 @@ import {
   type LexicalNode,
 } from "lexical"
 import { useEffect, useState } from "react"
-import type {
-  CurrentBlockType,
-  SelectionState,
-  TextFormatKey,
-} from "../../types"
+import type { CurrentBlockType, SelectionState, TextFormatKey } from "../types"
 import { getTextFormat } from "../utils/get-text-format"
 import { TEXT_FORMATS } from "../constants"
 

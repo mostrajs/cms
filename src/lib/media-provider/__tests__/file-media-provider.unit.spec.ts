@@ -1,8 +1,6 @@
 import { MedusaError, Modules } from "@medusajs/framework/utils"
-import {
-  DEFAULT_MAX_FILE_SIZE,
-  FileMediaProvider,
-} from "../file-media-provider"
+import { FileMediaProvider } from "../file-media-provider"
+import { DEFAULT_MAX_FILE_SIZE } from "../constants"
 import type { FileMediaProviderOptions } from "../types"
 
 /**

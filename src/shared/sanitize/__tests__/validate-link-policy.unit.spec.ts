@@ -1,7 +1,5 @@
-import {
-  validateLinkPolicy,
-  DEFAULT_LINK_POLICY,
-} from "../validate-link-policy"
+import { validateLinkPolicy } from "../validate-link-policy"
+import { DEFAULT_LINK_POLICY } from "../constants"
 
 describe("validateLinkPolicy", () => {
   it("finds nothing wrong with the default policy or a narrowed one", () => {

@@ -1,6 +1,6 @@
+import type { CmsMedia, CmsMediaStore } from "../media-provider/types"
 import type { RegistryArea } from "../area/types"
 import type { ModelSchemas, RegistryField } from "../field/types"
-import type { CmsMedia, CmsMediaStore } from "../media-provider/types"
 
 /** One problem of a document, at its dot path (`sections.2.title`); an empty path is a general error. */
 export type DocumentError = { path: string; message: string }
@@ -167,4 +167,39 @@ export type MediaRecords = Record<CmsMediaStore, CmsMedia[]>
 export type MediaRead = {
   placement: ReadPlacement
   records: MediaRecords
+}
+
+/** A block's row as the read returns it. */
+export type StoredBlockRow = {
+  id: string
+  rank: number
+  [column: string]: unknown
+}
+
+/**
+ * What a write that updated a document did: `publish` and `unpublish` change what the store serves,
+ * `save`, `restore` and `discard` do not.
+ */
+export type DocumentUpdateAction =
+  "save" | "publish" | "unpublish" | "restore" | "discard"
+
+/** The data of `cms.document.created`: the new document and its status. */
+export type DocumentCreatedEventData = {
+  collection: string
+  id: string
+  status: "draft" | "published"
+}
+
+/** The data of `cms.document.updated`: what the write did, and the document's status after it. */
+export type DocumentUpdatedEventData = {
+  collection: string
+  id: string
+  action: DocumentUpdateAction
+  status: "draft" | "published"
+}
+
+/** The data of `cms.document.deleted`. */
+export type DocumentDeletedEventData = {
+  collection: string
+  id: string
 }

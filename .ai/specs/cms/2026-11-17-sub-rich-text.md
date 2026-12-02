@@ -446,18 +446,21 @@ document at the edges only:
   `richtext-editor/`, which `RichTextField` loads lazily through its `index.ts`. Only that folder imports
   Lexical, so Lexical stays in its chunk. Under `richtext-editor/`:
   - `richtext-editor.tsx`, the editor, and `editable-plugin.tsx`, which follows a later `disabled`
-  - `types.ts`, the editor's types, the full-screen state's among them
+  - `types.ts`, the full-screen state's type
   - `constants.ts`: `EDITOR_THEME`, the classes of what the editor renders, `EDITOR_STYLES`, the rules
     of the plugin's own classes where the dashboard holds none (italic, underline with strikethrough,
     the lists' markers and the last paragraph's margin,
     [lesson](../../lessons/the-admin-styles-no-class-only-the-plugin-uses.md)), and
     `HISTORY_MAX_DEPTH`
   - `extensions/`, the root extension and the guard
-  - `hooks/`, the selection state, the Cmd+K shortcut, and the full-screen state, Escape and focus loop
-  - `utils/`, the block type options and change, the text formats, the link selection's restore, the
-    full-screen helpers and the editor's `onError`
-  - `toolbar/`, the toolbar's folder: `toolbar.tsx`, its controls as components, `toolbar-controls.ts`,
-    the list of controls, and `constants.ts`, its text formats (AGENTS.md, one component per `.tsx`)
+  - `hooks/`, the full-screen state, Escape and focus loop, and `utils/`, their helpers and the editor's
+    `onError`
+  - `toolbar/`, the toolbar's folder: `toolbar.tsx` with its `index.ts`, its controls as components,
+    `toolbar-controls.ts`, the list of controls, `constants.ts`, its text formats, `types.ts`, the
+    selection state's and the controls' types, `hooks/`, the selection state, and `utils/`, the text
+    formats and the block type options. The block type menu and the link popover have folders of their
+    own with their parts: the block type change, and the Cmd+K shortcut and the link selection's restore
+    (AGENTS.md, one component per `.tsx`)
 - **CMS:** `build-field-config.ts` maps a `richtext` field's resolved features into that config.
 - A document saved before a field lost a feature still loads; its save is refused at the field's path,
   naming the formatting, until the editor removes it.

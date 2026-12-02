@@ -1,10 +1,9 @@
-import type { Config, DmlModel } from "../config/types"
 import { buildConfigError } from "../config/build-config-error"
 import { describeModel } from "../model/describe-model"
 import type { ModelRelation, RelationType } from "../model/types"
 import { validateDmlModel } from "../model/validate-dml-model"
-
-const PATH = "area"
+import { PATH } from "./constants"
+import type { Config, DmlModel } from "../config/types"
 
 /**
  * Finds the relation a model reaches the area model by.

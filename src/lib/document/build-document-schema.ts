@@ -3,9 +3,9 @@ import type { RegistryArea } from "../area/types"
 import type { ClientBlock } from "../block/types"
 import type { ClientCollection } from "../collection/types"
 import { isOptionsHookSource } from "../field/is-options-hook-source"
-import { SLUG_FORMAT } from "../../shared/slug/normalize-slug"
+import { SLUG_FORMAT } from "../../shared/slug/constants"
 import { buildTextSchema } from "../../shared/sanitize/build-text-schema"
-import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/validate-link-policy"
+import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/constants"
 import { validateUrl } from "../../shared/sanitize/validate-url"
 import { isDocument } from "../../shared/rich-text/utils/is-document"
 import { isDocumentEmpty } from "../../shared/rich-text/utils/is-document-empty"
@@ -13,6 +13,7 @@ import { validateDocument } from "../../shared/rich-text/validate/validate-docum
 import { DEFAULT_FEATURES } from "../../shared/rich-text/features/constants"
 import type { AnyField, FieldSchemas, ModelSchemas } from "../field/types"
 import type { DocumentSchemaOptions } from "./types"
+import { REQUIRED_MESSAGE } from "./constants"
 
 type Zod = typeof zod
 
@@ -57,9 +58,6 @@ type AreaContext = {
   /** Each block type's schema per level, so a type listed by several areas is built once. */
   built: Map<string, ObjectSchema>
 }
-
-/** The message of an empty value a field needs, unless its schema gives its own. */
-const REQUIRED_MESSAGE = "Required"
 
 /**
  * Builds the schema of a field holding several values: a list of its items, no longer than its `max`.

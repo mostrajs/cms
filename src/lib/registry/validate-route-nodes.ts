@@ -2,14 +2,7 @@ import { buildConfigError } from "../config/build-config-error"
 import type { CmsRoute, CmsRouteEntryConfig } from "../config/types"
 import type { PreparedCollection } from "../collection/types"
 import { validateContentTypeSlug } from "./validate-content-type-slug"
-
-/** A route of the tree, with the slug of the route whose page its own sits under. */
-export type PlacedRoute = {
-  route: CmsRoute
-  parent?: string
-  /** The collections the route's page shows, each as an object, in order. */
-  entries: CmsRouteEntryConfig[]
-}
+import { PlacedRoute } from "./types"
 
 /** What walking the tree reads and adds to. */
 type RouteWalk = {

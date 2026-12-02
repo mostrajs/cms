@@ -1,6 +1,6 @@
 import { Fragment } from "react"
 import type { RichTextSettings } from "../../../../../../../shared/rich-text/types"
-import type { ToolbarControl } from "../types"
+import type { ToolbarControl } from "./types"
 import { useSelectionState } from "./hooks/use-selection-state"
 
 type ToolbarProps = {

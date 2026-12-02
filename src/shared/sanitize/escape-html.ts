@@ -1,11 +1,4 @@
-/** The characters HTML reads as markup, in text and in a quoted attribute value, and their entities. */
-const HTML_ENTITIES: Record<string, string> = {
-  "&": "&amp;",
-  "<": "&lt;",
-  ">": "&gt;",
-  '"': "&quot;",
-  "'": "&#39;",
-}
+import { HTML_ENTITIES } from "./constants"
 
 /**
  * Escapes a text for HTML, so it shows as written in an element or in a quoted attribute value: `<b>`

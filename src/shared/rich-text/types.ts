@@ -1,4 +1,4 @@
-import type { LinkPolicy } from "../sanitize/validate-link-policy"
+import type { LinkPolicy } from "../sanitize/types"
 
 /** A heading level a rich text field may offer. */
 export type RichTextHeading = "h1" | "h2" | "h3" | "h4" | "h5" | "h6"

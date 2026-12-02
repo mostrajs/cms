@@ -9,20 +9,14 @@ import type { PreparedCollection } from "../collection/types"
 import { prepareMedia } from "../media/prepare-media"
 import { prepareLinkPolicy } from "../field/prepare-link-policy"
 import { prepareRichTextFeatures } from "../field/prepare-rich-text-features"
-import {
-  CMS_I18N_NS,
-  MANAGER_FORM_FIELDS_I18N_NS,
-} from "../../shared/i18n/constants"
-import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/validate-link-policy"
+import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/constants"
 import { DEFAULT_FEATURES } from "../../shared/rich-text/features/constants"
 import { validateMediaProviderFields } from "./validate-media-provider-fields"
 import type { Registry } from "./types"
 import { prepareRoutes } from "./prepare-routes"
 import { validateContentTypeSlug } from "./validate-content-type-slug"
 import { validateIdPrefixes } from "./validate-id-prefixes"
-
-/** How many levels of areas a document can nest when the config does not say. */
-const DEFAULT_MAX_DEPTH = 4
+import { DEFAULT_MAX_DEPTH, RESERVED_TRANSLATION_NS } from "./constants"
 
 /**
  * Checks how deep a document's areas can nest: a positive whole number.
@@ -50,16 +44,6 @@ const prepareMaxDepth = (maxDepth: number | undefined): number => {
 
   return depth
 }
-
-/**
- * The namespaces of Medusa's Admin texts and of the plugin's own, where the dashboard's deep merge would
- * put a project's keys over theirs.
- */
-const RESERVED_TRANSLATION_NS = [
-  "translation",
-  CMS_I18N_NS,
-  MANAGER_FORM_FIELDS_I18N_NS,
-]
 
 /**
  * Checks the namespace of the config's Admin texts.

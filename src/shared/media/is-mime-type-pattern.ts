@@ -1,6 +1,4 @@
-/** A MIME type or a `type/*`, of the characters RFC 6838 allows in a name. */
-const MIME_TYPE_PATTERN =
-  /^[a-z0-9][a-z0-9!#$&^_.+-]*\/(?:\*|[a-z0-9][a-z0-9!#$&^_.+-]*)$/i
+import { MIME_TYPE_PATTERN } from "./constants"
 
 /**
  * Tells whether a value is a MIME type a config may list: `image/png`, or `image/*` for every subtype.

@@ -1,11 +1,6 @@
-import type { Registry } from "../registry/types"
 import type { StoreAreaSelection, StoreSelection } from "./types"
-
-/** The columns a block needs to sit in its tree, whatever the store answers of it. */
-const BLOCK_PLACE_COLUMNS = ["id", "rank", "area_id"]
-
-/** The columns of an area row the tree is built from. */
-const AREA_ROW_FIELDS = ["areas.id", "areas.name", "areas.parent_id"]
+import { AREA_ROW_FIELDS, BLOCK_PLACE_COLUMNS } from "./constants"
+import type { Registry } from "../registry/types"
 
 /**
  * Gathers, per block type, the fields selected of it in any area.

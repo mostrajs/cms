@@ -1,6 +1,7 @@
-const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f]/
-const CONTROL_CHARACTERS_BUT_LINE_BREAKS =
-  /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/
+import {
+  CONTROL_CHARACTERS,
+  CONTROL_CHARACTERS_BUT_LINE_BREAKS,
+} from "./constants"
 
 /**
  * Tells whether a text holds a control character: `U+0000` to `U+001F` or `U+007F`. PostgreSQL refuses

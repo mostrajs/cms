@@ -1,6 +1,6 @@
 import { buildConfigError } from "../config/build-config-error"
 import type { PreparedCollection } from "../collection/types"
-import type { PlacedRoute } from "./validate-route-nodes"
+import type { PlacedRoute } from "./types"
 
 /**
  * Checks that every collection stands on a route, as the Admin reaches a collection on its route's page

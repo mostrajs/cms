@@ -6,18 +6,8 @@ import {
   prepareEntryTable,
 } from "./prepare-entry-table"
 import type { RegistryRouteEntry } from "./types"
-import type { PlacedRoute } from "./validate-route-nodes"
-
-/** The keys of a list's entry that a singleton's entry leaves out: its column, heading and table. */
-const LIST_KEYS = [
-  "position",
-  "label",
-  "description",
-  "columns",
-  "defaultSort",
-  "pageSize",
-  "filters",
-]
+import type { PlacedRoute } from "./types"
+import { LIST_KEYS } from "./constants"
 
 /**
  * Resolves a singleton's entry: its key alone, as its sections keep their own columns and headings and

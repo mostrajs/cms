@@ -20,20 +20,11 @@ import { describeModel } from "../model/describe-model"
 import type { BlockConfig, CollectionConfig } from "../config/types"
 import type { ModelDescription } from "../model/types"
 import type { PreparedCollection, StoreQueryInput } from "./types"
-
-/** The columns the plugin writes on every document, with the DML type each must have. */
-const DOCUMENT_COLUMN_TYPES: Record<string, string> = {
-  status: "enum",
-  published_at: "dateTime",
-  created_by: "text",
-  updated_by: "text",
-}
-
-/** The columns the plugin writes on every document, kept out of the fields. */
-const DOCUMENT_COLUMNS = Object.keys(DOCUMENT_COLUMN_TYPES)
-
-/** Column types a table cell cannot show as one value. */
-const NON_SCALAR_TYPES = ["json", "array"]
+import {
+  DOCUMENT_COLUMNS,
+  DOCUMENT_COLUMN_TYPES,
+  NON_SCALAR_TYPES,
+} from "./constants"
 
 /**
  * Describes a collection from its model and checks the config against it, its texts prepared.

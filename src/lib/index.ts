@@ -1,4 +1,10 @@
-export * from "./document/constants"
+export { DocumentEvents } from "./document/constants"
+export type {
+  DocumentCreatedEventData,
+  DocumentDeletedEventData,
+  DocumentUpdateAction,
+  DocumentUpdatedEventData,
+} from "./document/types"
 export * from "./config/define-config"
 export { translationKey } from "./config/translation-key"
 export { normalizeSlug } from "../shared/slug/normalize-slug"

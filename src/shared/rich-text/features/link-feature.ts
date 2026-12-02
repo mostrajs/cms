@@ -1,4 +1,3 @@
-import { CONTROL_CHARACTERS_MESSAGE } from "../../sanitize/build-text-schema"
 import { hasControlCharacters } from "../../sanitize/has-control-characters"
 import { validateUrl } from "../../sanitize/validate-url"
 import { UNREADABLE_NODE_MESSAGE } from "../constants"
@@ -7,6 +6,7 @@ import type {
   RichTextFeatureOf,
   RichTextFeatureProps,
 } from "../types"
+import { CONTROL_CHARACTERS_MESSAGE } from "../../sanitize/constants"
 
 /**
  * Links, Lexical's `link` and `autolink` nodes, whose URLs pass the field's link policy.

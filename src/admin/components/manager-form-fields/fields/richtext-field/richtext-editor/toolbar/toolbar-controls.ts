@@ -1,12 +1,12 @@
 import { findFeature } from "../../../../../../../shared/rich-text/utils/find-feature"
-import type { ToolbarControl } from "../types"
-import { BlockTypeMenu } from "./block-type-menu/block-type-menu"
+import type { ToolbarControl } from "./types"
+import { BlockTypeMenu } from "./block-type-menu"
 import { listBlockTypeOptions } from "./utils/list-block-type-options"
 import { listTextFormats } from "./utils/list-text-formats"
 import { FormatButtons } from "./format-buttons"
 import { FullScreenButton } from "./full-screen-button"
 import { HistoryButtons } from "./history-buttons"
-import { LinkPopover } from "./link-popover/link-popover"
+import { LinkPopover } from "./link-popover"
 import { ListButtons } from "./list-buttons"
 
 /**

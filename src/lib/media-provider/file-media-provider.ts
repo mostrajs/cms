@@ -8,9 +8,7 @@ import type {
   CmsMediaStore,
   FileMediaProviderOptions,
 } from "./types"
-
-/** The largest upload when the options give no `maxFileSize`: 10 MB. */
-export const DEFAULT_MAX_FILE_SIZE = 10 * 1024 * 1024
+import { DEFAULT_MAX_FILE_SIZE } from "./constants"
 
 /**
  * The plugin's media provider over Medusa's File Module, with no table of its own: a media field holds

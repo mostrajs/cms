@@ -1,22 +1,5 @@
-/** Which links a field takes: the schemes before `:`, and whether a link may be relative to the site. */
-export type LinkPolicy = {
-  /** The schemes, lowercase and without `:`, such as `https` or `mailto`. */
-  protocols: string[]
-  /** Whether a link may start with `/`, `#` or `?`. */
-  relative: boolean
-}
-
-/** The policy of a field and a config that set none. */
-export const DEFAULT_LINK_POLICY: LinkPolicy = {
-  protocols: ["http", "https", "mailto", "tel"],
-  relative: true,
-}
-
-/** A scheme's name as RFC 3986 writes it. */
-const SCHEME_NAME = /^[a-z][a-z0-9+.-]*$/
-
-/** Schemes that run code or embed content where a link is followed, so no link may use them. */
-export const UNSAFE_SCHEMES = ["javascript", "data", "vbscript"]
+import { SCHEME_NAME, UNSAFE_SCHEMES } from "./constants"
+import { LinkPolicy } from "./types"
 
 /**
  * Finds why a link policy cannot be used: a protocol that is not a lowercase scheme name, one that runs

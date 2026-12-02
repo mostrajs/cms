@@ -1,5 +1,5 @@
-import type { LinkPolicy } from "../../sanitize/validate-link-policy"
 import type { RichTextNode } from "../types"
+import type { LinkPolicy } from "../../sanitize/types"
 
 /** The key a host's component is found by: a node type of the format, or a text mark. */
 export type RenderKey =

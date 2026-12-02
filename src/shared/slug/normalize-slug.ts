@@ -1,19 +1,9 @@
-/** Letters that Unicode does not decompose into a base letter and a mark. */
-const LETTER_REPLACEMENTS: Record<string, string> = {
-  ł: "l",
-  ß: "ss",
-  æ: "ae",
-  ø: "o",
-  đ: "d",
-}
+import { LETTER_REPLACEMENTS } from "./constants"
 
 const REPLACED_LETTERS = new RegExp(
   `[${Object.keys(LETTER_REPLACEMENTS).join("")}]`,
   "g"
 )
-
-/** The format every slug must have: lowercase ASCII letters and digits, in groups joined by single hyphens. */
-export const SLUG_FORMAT = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 /**
  * Builds a slug from a text: lowercase ASCII letters, digits and single hyphens.

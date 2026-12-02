@@ -6,9 +6,7 @@ import type {
   CollectionAction,
   CollectionConfig,
 } from "../config/types"
-
-/** The types of action the Admin knows how to show. */
-const ACTION_TYPES = ["create", "collection", "route", "link"]
+import { ACTION_TYPES } from "./constants"
 
 /** What an action may name: the collections on a route, and the routes. */
 export type ActionTargets = {
