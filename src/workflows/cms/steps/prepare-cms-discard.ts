@@ -1,11 +1,11 @@
 import { MedusaError } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import type { CmsDocument } from "./list-cms-documents"
-import type { CmsVersionRecord } from "./list-cms-versions"
+import type { DocumentRow } from "../types/document"
+import type { CmsVersionRecord } from "../types/version-record"
 
 export type PrepareCmsDiscardInput = {
   /** The document as stored. */
-  stored: CmsDocument
+  stored: DocumentRow
   /** Its latest version, if it has one. */
   latest?: CmsVersionRecord
   /** Its newest published version, if it has one. */

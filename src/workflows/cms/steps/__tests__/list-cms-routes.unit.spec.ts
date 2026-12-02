@@ -1,5 +1,5 @@
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { RegistryRoute } from "../../../../lib/registry/types"
+import type { RegistryRoute } from "../../../../lib/registry/types/route"
 import { CMS_MODULE } from "../../../../modules/cms"
 import { listCmsRoutesStep } from "../list-cms-routes"
 

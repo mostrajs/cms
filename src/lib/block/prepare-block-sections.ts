@@ -1,9 +1,10 @@
 import { buildConfigError } from "../config/build-config-error"
 import { describeText } from "../config/describe-text"
-import type { ClientText, LayoutBlockSectionConfig } from "../config/types"
 import { validateFieldSections } from "../layout/validate-field-sections"
 import { prepareLayoutTexts } from "../layout/prepare-layout-texts"
-import type { RegistryField } from "../field/types"
+import type { RegistryField } from "../field/types/field"
+import type { ClientText } from "../config/types/text"
+import type { LayoutBlockSectionConfig } from "../config/types/layout"
 
 /**
  * Checks that no section of a block card takes a `position` or `areas`, which a JS config can give: a

@@ -6,10 +6,10 @@ import { LayoutRow } from "../layout-row"
 import { LayoutTabs } from "../layout-tabs"
 import { listComponentItems } from "../utils/list-component-items"
 import type {
-  KeyedItem,
   LayoutComponentConfig,
   LayoutItemConfig,
-} from "../types"
+} from "../types/layout-config"
+import type { KeyedItem } from "../types/keyed-item"
 
 type FormLayoutProps<
   TItem extends { name: string },

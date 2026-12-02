@@ -1,5 +1,8 @@
 import { lazy, type LazyExoticComponent } from "react"
-import type { CustomFieldComponent, CustomFieldLoader } from "../types"
+import type {
+  CustomFieldComponent,
+  CustomFieldLoader,
+} from "../types/custom-field"
 
 /**
  * The lazy component made for each loader. One per loader, as a component made anew on each render

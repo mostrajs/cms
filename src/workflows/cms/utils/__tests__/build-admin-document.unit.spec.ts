@@ -1,5 +1,3 @@
-import type { CmsDocument } from "../../steps/list-cms-documents"
-import type { CmsVersionRecord } from "../../steps/list-cms-versions"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
 import { buildReadPlacement } from "../../../../lib/document/build-read-placement"
 import { prepareRegistry } from "../../../../lib/registry/prepare-registry"
@@ -9,6 +7,8 @@ import {
   listAdminReadDocuments,
   completeAdminDocumentRead,
 } from "../build-admin-document"
+import type { DocumentRow } from "../../types/document"
+import type { CmsVersionRecord } from "../../types/version-record"
 
 /**
  * Builds a recipe's row.
@@ -16,7 +16,7 @@ import {
  * @param status - Its status.
  * @returns The row.
  */
-const rowOf = (status: CmsDocument["status"]): CmsDocument => ({
+const rowOf = (status: DocumentRow["status"]): DocumentRow => ({
   id: "trec_1",
   status,
   updated_at: "2026-11-09T10:00:00.000Z",
@@ -68,7 +68,7 @@ describe("buildAdminDocumentRead", () => {
   })
 
   it("leaves out the area rows", () => {
-    const row: CmsDocument = {
+    const row: DocumentRow = {
       ...rowOf("draft"),
       areas: [{ id: "tsec_1", name: "sections", parent_id: null }],
     }

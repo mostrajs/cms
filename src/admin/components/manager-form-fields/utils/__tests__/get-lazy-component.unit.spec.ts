@@ -1,5 +1,5 @@
-import type { CustomFieldLoader } from "../../types"
 import { getLazyComponent } from "../get-lazy-component"
+import type { CustomFieldLoader } from "../../types/custom-field"
 
 /**
  * Builds a loader that resolves to a component.

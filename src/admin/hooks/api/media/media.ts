@@ -4,21 +4,21 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query"
-import type {
-  CmsMedia,
-  CmsMediaList,
-  CmsMediaListQuery,
-} from "../../../../lib/media-provider/types"
+import type { Media } from "../../../../lib/media-provider/types/media"
 import { sdk } from "../../../lib/client"
 import { queryKeysFactory } from "../../../lib/query-key-factory"
+import type {
+  MediaList,
+  MediaListQuery,
+} from "../../../../lib/media-provider/types/media-list"
 
-export type AdminMediaListResponse = CmsMediaList & {
+export type AdminMediaListResponse = MediaList & {
   limit: number
   offset: number
 }
 
 export type AdminMediaUploadResponse = {
-  media: CmsMedia
+  media: Media
 }
 
 export const mediaQueryKeys = queryKeysFactory("cms_media")
@@ -30,7 +30,7 @@ export const mediaQueryKeys = queryKeysFactory("cms_media")
  * @param query - The search, MIME types and page.
  * @returns The query of `GET /admin/cms/media`.
  */
-export const useMediaList = (query: CmsMediaListQuery) =>
+export const useMediaList = (query: MediaListQuery) =>
   useQuery({
     queryKey: mediaQueryKeys.list(query),
     queryFn: () =>

@@ -1,4 +1,4 @@
-import type { ShapeBlock } from "./types"
+import type { ShapeBlock } from "./types/document-shape"
 
 /**
  * Finds a block's type in a document's shape.

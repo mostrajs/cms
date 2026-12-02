@@ -1,15 +1,16 @@
 import { Combobox } from "@medusajs/dashboard/components"
 import { Text } from "@medusajs/ui"
 import { useManagerFormFieldsTranslation } from "../../hooks/use-manager-form-fields-translation"
-import type { ManagerFormFieldConfig, OptionsHook } from "../../types"
+import type { ManagerFormFieldConfig } from "../../types/field-config"
 import { ExtensionErrorBoundary } from "../../extension-error-boundary"
-import type { FieldBinding, ManagerFormInputProps } from "../types"
+import type { FieldBinding, ManagerFormInputProps } from "../types/input-props"
 import { limitOptions } from "./utils/limit-options"
 import { toComboboxOptions } from "./utils/to-combobox-options"
 import { withStoredOptions } from "./utils/with-stored-options"
+import type { FieldOptionsHook } from "../../types/options-hook"
 
 type HookComboboxProps = ManagerFormInputProps & {
-  useOptions: OptionsHook
+  useOptions: FieldOptionsHook
 }
 
 type UnavailableComboboxProps = ManagerFormInputProps & {

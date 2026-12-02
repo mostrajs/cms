@@ -3,10 +3,39 @@ import {
   Fragment,
   type ReactElement,
   type ReactNode,
+  type ComponentType,
 } from "react"
-import { buildRichTextRenderTree } from "../../render/build-rich-text-render-tree"
-import type { RenderNode } from "../../render/types"
-import type { ReactRichTextComponents, RichTextProps } from "./types"
+import {
+  buildRenderTree,
+  type RichTextRenderOptions,
+} from "../../render/build-render-tree"
+import type { RenderNode, RenderKey } from "../../render/types/render-tree"
+import type { RichTextNode } from "../../types/document"
+
+/** What a host's React component gets for one element of the render tree. */
+export type ReactRichTextComponentProps = {
+  /** The element the plugin renders by default. */
+  tag: string
+  /** The element's attributes, already checked, such as a link's `href`. React escapes them. */
+  attributes: Record<string, string>
+  /** The element's content. */
+  children?: ReactNode
+  /** The stored node. */
+  node: RichTextNode
+}
+
+/** A host's React components, by the key of the elements each replaces. */
+export type ReactRichTextComponents = Partial<
+  Record<RenderKey, ComponentType<ReactRichTextComponentProps>>
+>
+
+/** The props of `RichText`. */
+export type RichTextProps = RichTextRenderOptions & {
+  /** The value as stored: the Store API's object, or the column's text. */
+  value: unknown
+  /** The host's components; an element without one renders as the plugin's default. */
+  components?: ReactRichTextComponents
+}
 
 /**
  * Turns a node of the render tree into React: a text as a string, which React escapes, an unknown
@@ -16,7 +45,7 @@ import type { ReactRichTextComponents, RichTextProps } from "./types"
  * @param components - The host's components, if any.
  * @returns The node in React.
  */
-const mapRenderNode = (
+const buildRenderElement = (
   renderNode: RenderNode,
   components: ReactRichTextComponents | undefined
 ): ReactNode => {
@@ -26,7 +55,7 @@ const mapRenderNode = (
 
   // Children go in as arguments, so React takes them as static and asks for no keys.
   const children = renderNode.children.map((child) =>
-    mapRenderNode(child, components)
+    buildRenderElement(child, components)
   )
 
   if (renderNode.kind === "unknown") {
@@ -59,7 +88,7 @@ export const RichText = ({
   createElement(
     Fragment,
     null,
-    ...buildRichTextRenderTree(value, { linkPolicy, onUnknownNode }).map(
-      (renderNode) => mapRenderNode(renderNode, components)
+    ...buildRenderTree(value, { linkPolicy, onUnknownNode }).map((renderNode) =>
+      buildRenderElement(renderNode, components)
     )
   )

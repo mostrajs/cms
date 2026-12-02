@@ -1,11 +1,7 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { CmsTableConfig, CollectionConfig } from "../config/types"
-
-/** The field types an editor filters a table by. */
-const FILTER_FIELD_TYPES = ["select", "boolean"]
-
-/** The parameters a table keeps in the URL, beside its filters under their fields' names. */
-const TABLE_PARAMS = ["q", "order", "status", "offset"]
+import type { TableConfig } from "../config/types/table"
+import type { CollectionConfig } from "../config/types/collection"
+import { FILTER_FIELD_TYPES, TABLE_PARAMS } from "./constants/table-filters"
 
 /**
  * Checks the fields a table lets an editor filter by: a list of `select` and `boolean` fields of the
@@ -18,7 +14,7 @@ const TABLE_PARAMS = ["q", "order", "status", "offset"]
  * @throws At the first filter that is no such field, or repeats.
  */
 export const validateTableFilters = (
-  table: CmsTableConfig,
+  table: TableConfig,
   config: CollectionConfig,
   path: string,
   where: string

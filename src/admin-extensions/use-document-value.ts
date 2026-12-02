@@ -1,7 +1,7 @@
 import { useContext, useRef, useSyncExternalStore } from "react"
 import { isSameValue } from "./is-same-value"
-import { getCmsDocumentContext } from "./registry"
-import type { CmsDocumentValue } from "./types"
+import { getDocumentContext } from "./registry"
+import type { DocumentValue } from "./types/document-value"
 
 /**
  * Reads what `select` picks from the document of the CMS form the component sits in, and renders the
@@ -16,9 +16,9 @@ import type { CmsDocumentValue } from "./types"
  * const title = useDocumentValue((document) => document.fields.title)
  */
 export const useDocumentValue = <T>(
-  select: (document: CmsDocumentValue) => T
+  select: (document: DocumentValue) => T
 ): T => {
-  const source = useContext(getCmsDocumentContext())
+  const source = useContext(getDocumentContext())
   const last = useRef<{ value: T }>()
 
   if (!source) {

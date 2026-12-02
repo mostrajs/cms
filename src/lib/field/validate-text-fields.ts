@@ -1,8 +1,6 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { ContentTypeConfig } from "../config/types"
-
-/** The field types that hold free text and take a recommended length and a placeholder source. */
-const TEXT_TYPES = ["text", "textarea"]
+import { TEXT_TYPES } from "./constants/field-types"
+import type { ContentTypeConfig } from "../config/types/content-type"
 
 /**
  * Checks the hints of every text field: `recommendedLength` a positive whole number, and

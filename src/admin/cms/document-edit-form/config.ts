@@ -1,15 +1,13 @@
 import { z } from "zod"
-import type { ClientBlock } from "../../../lib/block/types"
-import type { ClientCollection } from "../../../lib/collection/types"
+import type { ClientBlock } from "../../../lib/block/types/block"
+import type { ClientCollection } from "../../../lib/collection/types/collection"
 import { buildDocumentSchema } from "../../../lib/document/build-document-schema"
 import { mapDocumentBlocks } from "../../../lib/document/map-document-blocks"
 import { buildFieldDefaults } from "../common/utils/build-field-defaults"
-import type { DocumentFormValues } from "../common/types"
-import type {
-  BlockPlace,
-  DocumentSchemaMode,
-} from "../../../lib/document/types"
-import type { Field } from "../../../lib/field/types"
+import type { DocumentFormValues } from "../common/types/document-form"
+import type { BlockPlace } from "../../../lib/document/types/document-shape"
+import type { Field } from "../../../lib/field/types/field"
+import type { DocumentSchemaMode } from "../../../lib/document/types/document-schema"
 
 /**
  * Turns a stored block into the values its card starts from: its id, its type, its fields' values and

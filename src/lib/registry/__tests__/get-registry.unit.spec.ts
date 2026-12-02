@@ -1,5 +1,5 @@
-import type { Config } from "../../config/types"
 import { buildTestConfig } from "../../__tests__/fixtures"
+import type { Config } from "../../config/types/config"
 
 /**
  * Builds a container holding the CMS module and a logger.

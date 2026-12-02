@@ -1,12 +1,12 @@
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { DocumentWrite } from "../../../../lib/document/types"
 import { CMS_MODULE } from "../../../../modules/cms"
-import type { CmsDocument } from "../list-cms-documents"
-import type { CmsVersionRecord } from "../list-cms-versions"
 import {
   type PrepareCmsPublishInput,
   prepareCmsPublishStep,
 } from "../prepare-cms-publish"
+import type { DocumentWrite } from "../../../../lib/document/types/document-write"
+import type { DocumentRow } from "../../types/document"
+import type { CmsVersionRecord } from "../../types/version-record"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")
@@ -39,7 +39,7 @@ const buildRichText = (text: string) => ({
  * @returns The step's output.
  */
 const runStep = async (
-  status: CmsDocument["status"],
+  status: DocumentRow["status"],
   latest?: Partial<CmsVersionRecord>,
   areas: Record<string, unknown> = {}
 ): Promise<DocumentWrite> => {
@@ -55,7 +55,7 @@ const runStep = async (
     stepInput: PrepareCmsPublishInput,
     context: { container: typeof container }
   ) => Promise<{ output: DocumentWrite }>
-  const stored: CmsDocument = {
+  const stored: DocumentRow = {
     id: "trec_1",
     status,
     updated_at: "2026-11-09T10:00:00.000Z",

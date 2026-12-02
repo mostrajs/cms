@@ -1,21 +1,15 @@
 import { pluralize } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { listReachableBlocks } from "../../../lib/block/list-reachable-blocks"
-import type { ClientBlock, RegistryBlock } from "../../../lib/block/types"
-import type { ClientText } from "../../../lib/config/types"
+import type { ClientBlock, RegistryBlock } from "../../../lib/block/types/block"
 import type {
   ClientCollection,
   RegistryCollection,
-} from "../../../lib/collection/types"
+} from "../../../lib/collection/types/collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
-import type { Registry } from "../../../lib/registry/types"
-
-/**
- * A collection as the list answers it, with its number of documents. Its texts are `ClientText` as the
- * server answers them, and strings once the Admin translated them.
- */
-export type CmsCollectionWithCount<TText = ClientText> =
-  ClientCollection<TText> & { count: number }
+import type { ClientText } from "../../../lib/config/types/text"
+import type { Registry } from "../../../lib/registry/types/registry"
+import type { CollectionWithCount } from "../types/collection"
 
 type ListAndCount = (
   filters: Record<string, unknown>,
@@ -121,6 +115,6 @@ export const listCmsCollectionsStep = createStep(
       }))
     )
 
-    return new StepResponse<CmsCollectionWithCount[]>(collections)
+    return new StepResponse<CollectionWithCount[]>(collections)
   }
 )

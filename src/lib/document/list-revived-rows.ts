@@ -1,5 +1,5 @@
 import { formatEntityName } from "../model/format-entity-name"
-import type { RowIds } from "./types"
+import type { RowIds } from "./types/document-write"
 
 /**
  * Finds the rows a restore brought back that were not live before the delete. A generated `restore`

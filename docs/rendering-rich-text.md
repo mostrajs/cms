@@ -10,7 +10,7 @@ Your storefront installs the same package as your backend:
 npm install @mostrajs/cms
 ```
 
-Every peer dependency of the plugin is optional, so the storefront gets no Medusa package and no Admin library. It does get Lexical, the Admin's rich text editor, in its `node_modules`. Your storefront imports only `@mostrajs/cms/shared/rich-text/renderers/react` or `@mostrajs/cms/shared`, so Lexical never reaches its bundle.
+Every peer dependency of the plugin is optional, so the storefront gets no Medusa package and no Admin library. It does get Lexical, the Admin's rich text editor, in its `node_modules`. Your storefront imports only `@mostrajs/cms/shared/rich-text/renderers/react`, `@mostrajs/cms/shared/rich-text` or `@mostrajs/cms/shared`, so Lexical never reaches its bundle.
 
 Both entry points need TypeScript 5.0 or later, with `moduleResolution` set to `bundler`, `node16`, or `nodenext`.
 
@@ -39,7 +39,7 @@ It takes these props:
 
 ### Your own React components
 
-`components` replaces an element by its key. The keys are `paragraph`, `heading`, `quote`, `list`, `listitem`, `link`, `linebreak`, `bold`, and `italic`. A component gets these props:
+`components` replaces an element by its key. The keys are `paragraph`, `heading`, `quote`, `list`, `listitem`, `link`, `linebreak`, `bold`, `italic`, `underline`, `strikethrough`, `subscript`, `superscript`, and `inlineCode`. A component gets these props:
 
 - **`tag`** - The element the plugin renders by default, such as `h2` or `ol`.
 - **`attributes`** - The element's attributes, already checked. A link's hold `href`, `title` when the link has one, and `target` and `rel` when the editor chose a new tab.
@@ -74,10 +74,10 @@ export default function Page({ page }) {
 
 ## Rendering a document as HTML
 
-`formatHtml` from `@mostrajs/cms/shared` turns the value of a rich text field into HTML, for a storefront that is not built with React. Pass it the value as the Store API returns it, or the column's JSON text:
+`formatHtml` from `@mostrajs/cms/shared/rich-text` turns the value of a rich text field into HTML, for a storefront that is not built with React. Pass it the value as the Store API returns it, or the column's JSON text:
 
 ```ts
-import { formatHtml } from "@mostrajs/cms/shared"
+import { formatHtml } from "@mostrajs/cms/shared/rich-text"
 
 const html = formatHtml(page.body)
 ```
@@ -105,7 +105,8 @@ The HTML is safe to write as it is. Every text and every attribute is escaped, s
 `components` replaces the HTML of an element by its key, with the keys of [Your own React components](#your-own-react-components). Each component is a function that returns the element's HTML:
 
 ```ts
-import { escapeHtml, formatHtml } from "@mostrajs/cms/shared"
+import { escapeHtml } from "@mostrajs/cms/shared"
+import { formatHtml } from "@mostrajs/cms/shared/rich-text"
 
 const html = formatHtml(page.body, {
   components: {
@@ -154,7 +155,7 @@ In practice, a node the renderer does not know comes from a backend on a newer v
 
 The renderer warns once for each node type, each time you render a document. Update `@mostrajs/cms` in your storefront to render the new node. To handle the warning yourself, pass `onUnknownNode`. To turn it off, pass `onUnknownNode: false`.
 
-A node that breaks the format's shape, such as a heading whose level HTML does not have, is handled the same way. A text format the renderer does not know, such as underline, renders as plain text, without a warning.
+A node that breaks the format's shape, such as a heading whose level HTML does not have, is handled the same way. A text format the renderer does not know, such as highlight, renders as plain text, without a warning.
 
 A document nested more than 64 levels deep is handled differently. The renderer drops the nodes below that level, text included, and warns once:
 
@@ -217,11 +218,11 @@ The example shows the keys a renderer reads. Each node also carries keys that th
 | `listitem` | `children` | `<li>` |
 | `link`, `autolink` | `url`, `target`, `title`, and `children` | `<a>`, when the URL is safe |
 | `linebreak` | none | `<br>` |
-| `text` | `text` and `format` (bit `1` for bold, bit `2` for italic) | the text, in `<strong>` and `<em>` |
+| `text` | `text` and `format`, whose bits are the text formats: `1` bold, `2` italic, `4` strikethrough, `8` underline, `16` inline code, `32` subscript, `64` superscript | the text, in `<strong>`, `<em>`, `<u>`, `<s>`, `<sub>` or `<sup>`, and `<code>`, nested in that order from the outside |
 
 The format grows only by addition. Each new node type or text format comes with a new feature of the rich text editor. No node type or key is renamed or removed. A new version of the plugin renders every node it adds, so a renderer is never behind the editor of the same version.
 
-The types `RichTextDocument` and `RichTextNode`, from `@mostrajs/cms/shared`, describe a document:
+The types `RichTextDocument` and `RichTextNode`, from `@mostrajs/cms/shared/rich-text`, describe a document:
 
 ```ts
 type RichTextNode = {
@@ -237,22 +238,22 @@ type RichTextDocument = {
 
 ## Helpers
 
-`@mostrajs/cms/shared` holds the helpers below. They run on the server and in a browser.
+`@mostrajs/cms/shared/rich-text` holds the helpers below. They run on the server and in a browser.
 
-### `buildRichTextRenderTree(value, options)`
+### `buildRenderTree(value, options)`
 
 Returns the nodes that `formatHtml` writes, as a `RenderNode[]`. Use it to write a renderer of your own, for a framework the plugin has no renderer for. It takes the value and the options `linkPolicy` and `onUnknownNode`, as `formatHtml` does:
 
 ```ts
-import { buildRichTextRenderTree } from "@mostrajs/cms/shared"
+import { buildRenderTree } from "@mostrajs/cms/shared/rich-text"
 
-const nodes = buildRichTextRenderTree(page.body)
+const nodes = buildRenderTree(page.body)
 ```
 
 In the tree, the plugin has decided every tag and attribute and checked every link. It keeps every node the renderer does not know, with its children:
 
 ```ts
-// RenderNode, from @mostrajs/cms/shared
+// RenderNode, from @mostrajs/cms/shared/rich-text
 type RenderNode =
   | { kind: "text"; text: string }
   | {
@@ -270,14 +271,14 @@ type RenderNode =
 - **`kind: "element"`** - An element. `key` is the key of [`components`](#your-own-react-components), `tag` the default element, and `attributes` the raw attributes to escape.
 - **`kind: "unknown"`** - A node the renderer does not know. Write its children.
 
-### `parseRichText(value)`
+### `parseDocument(value)`
 
 Returns the document that a field holds:
 
 ```ts
-import { parseRichText } from "@mostrajs/cms/shared"
+import { parseDocument } from "@mostrajs/cms/shared/rich-text"
 
-const summary = parseRichText(page.summary)
+const summary = parseDocument(page.summary)
 ```
 
 - **A document** is returned as it is.
@@ -290,10 +291,10 @@ const summary = parseRichText(page.summary)
 | Function | Returns | Description |
 |---|---|---|
 | `formatPlainText(document)` | a text | The text without formatting, one line per block and per list item (for a meta description, for example), or an empty text for `null`. |
-| `isRichTextEmpty(document)` | a boolean | Whether a document holds no text. |
-| `validateRichText(document, { features })` | `RichTextError[]`, each `{ path, message }` | The errors a save would return, each with the path to its node. |
-| `findRichTextFeature(features, key)` | a feature, or `undefined` | The feature with that key, including its options. |
-| `DEFAULT_RICH_TEXT_FEATURES` | a list of features | The built-in features. |
-| `RICH_TEXT_HEADINGS` | a list of levels | The heading levels. |
+| `isDocumentEmpty(document)` | a boolean | Whether a document holds no text. |
+| `validateDocument(document, { features })` | `RichTextError[]`, each `{ path, message }` | The errors a save would return, each with the path to its node. |
+| `findFeature(features, key)` | a feature, or `undefined` | The feature with that key, including its options. |
+| `DEFAULT_FEATURES` | a list of features | The built-in features. |
+| `HEADINGS` | a list of levels | The heading levels. |
 
 The helpers that make any value safe to write into HTML, `escapeHtml`, `isSafeLinkUrl`, and `sanitizeUrl`, are in [Fields](./fields.md#links-in-the-storefront).

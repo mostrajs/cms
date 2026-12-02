@@ -1,6 +1,6 @@
 import { escapeHtml } from "../../../sanitize/escape-html"
-import type { RichTextNode } from "../../types"
 import { formatHtml } from "../format-html"
+import type { RichTextNode } from "../../types/document"
 
 /**
  * Builds a text node.
@@ -54,6 +54,13 @@ describe("formatHtml", () => {
         }),
       ]),
       buildNode("quote", [buildText("Good coffee", { format: 2 })]),
+      buildNode("paragraph", [
+        buildText("u", { format: 8 }),
+        buildText("s", { format: 4 }),
+        buildText("c", { format: 16 }),
+        buildText("2", { format: 32 }),
+        buildText("3", { format: 64 }),
+      ]),
       buildNode(
         "list",
         [
@@ -69,6 +76,7 @@ describe("formatHtml", () => {
         "<p>Open <strong>every day</strong> and <strong><em>late</em></strong><br>" +
         '<a href="/contact" target="_blank" rel="noopener noreferrer">Contact</a></p>' +
         "<blockquote><em>Good coffee</em></blockquote>" +
+        "<p><u>u</u><s>s</s><code>c</code><sub>2</sub><sup>3</sup></p>" +
         '<ol start="3"><li>Monday</li><li>Friday</li></ol>'
     )
   })
@@ -124,6 +132,20 @@ describe("formatHtml", () => {
     ).toBe(
       '<p><a class="link" href="/a?x=1&amp;y=2"><strong>A &amp; B</strong></a></p>'
     )
+  })
+
+  it("replaces a mark's element with a host's component by its key", () => {
+    const document = buildDocument(
+      buildNode("paragraph", [buildText("x = 1", { format: 16 })])
+    )
+
+    expect(
+      formatHtml(document, {
+        components: {
+          inlineCode: ({ children }) => `<kbd>${children}</kbd>`,
+        },
+      })
+    ).toBe("<p><kbd>x = 1</kbd></p>")
   })
 
   it("gives a host's component the stored node", () => {

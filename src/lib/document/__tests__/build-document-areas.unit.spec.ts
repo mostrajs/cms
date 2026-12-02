@@ -1,7 +1,7 @@
 import { buildTestConfig } from "../../__tests__/fixtures"
 import { prepareRegistry } from "../../registry/prepare-registry"
-import type { Registry } from "../../registry/types"
 import { buildDocumentAreas } from "../build-document-areas"
+import type { Registry } from "../../registry/types/registry"
 
 const registry = prepareRegistry(buildTestConfig())
 

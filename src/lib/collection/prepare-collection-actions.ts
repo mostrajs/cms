@@ -1,14 +1,12 @@
 import { buildConfigError } from "../config/build-config-error"
-import { prepareCmsText } from "../config/prepare-cms-text"
+import { prepareConfigText } from "../config/prepare-config-text"
 import { prepareConfigValue } from "../config/prepare-config-value"
+import type { ClientText } from "../config/types/text"
 import type {
-  ClientText,
   CollectionAction,
   CollectionConfig,
-} from "../config/types"
-
-/** The types of action the Admin knows how to show. */
-const ACTION_TYPES = ["create", "collection", "route", "link"]
+} from "../config/types/collection"
+import { ACTION_TYPES } from "./constants/table"
 
 /** What an action may name: the collections on a route, and the routes. */
 export type ActionTargets = {
@@ -72,7 +70,7 @@ const validateAction = (
     throw buildConfigError(`${where}: "route" "${String(route)}" is no route`)
   }
 
-  // A label is a text or a function of the config, which prepareCmsText checks once this passes.
+  // A label is a text or a function of the config, which prepareConfigText checks once this passes.
   const hasLabel =
     typeof label === "function" ||
     (typeof label === "string" && Boolean(label.trim()))
@@ -178,7 +176,7 @@ export const prepareCollectionActions = (
     action.type === "link"
       ? {
           ...action,
-          label: prepareCmsText(
+          label: prepareConfigText(
             action.label,
             translationNs,
             `${path}: admin "actions" [${index}] label`

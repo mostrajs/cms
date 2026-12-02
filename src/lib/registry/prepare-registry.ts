@@ -3,26 +3,21 @@ import { prepareAreaModel } from "../area/prepare-area-model"
 import { prepareBlock } from "../block/prepare-block"
 import { prepareCollection } from "../collection/prepare-collection"
 import { buildConfigError } from "../config/build-config-error"
-import type { Config } from "../config/types"
-import type { RegistryBlock } from "../block/types"
-import type { PreparedCollection } from "../collection/types"
+import type { RegistryBlock } from "../block/types/block"
+import type { PreparedCollection } from "../collection/types/collection"
 import { prepareMedia } from "../media/prepare-media"
 import { prepareLinkPolicy } from "../field/prepare-link-policy"
 import { prepareRichTextFeatures } from "../field/prepare-rich-text-features"
-import {
-  CMS_I18N_NS,
-  MANAGER_FORM_FIELDS_I18N_NS,
-} from "../../shared/admin-i18n-ns"
-import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/link-policy"
-import { DEFAULT_RICH_TEXT_FEATURES } from "../../shared/rich-text/features/default-rich-text-features"
+import { DEFAULT_FEATURES } from "../../shared/rich-text/features/constants/default-features"
 import { validateMediaProviderFields } from "./validate-media-provider-fields"
-import type { Registry } from "./types"
 import { prepareRoutes } from "./prepare-routes"
 import { validateContentTypeSlug } from "./validate-content-type-slug"
 import { validateIdPrefixes } from "./validate-id-prefixes"
-
-/** How many levels of areas a document can nest when the config does not say. */
-const DEFAULT_MAX_DEPTH = 4
+import { RESERVED_TRANSLATION_NS } from "./constants/translation-namespaces"
+import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/constants/link-policy"
+import type { Config } from "../config/types/config"
+import { DEFAULT_MAX_DEPTH } from "./constants/max-depth"
+import type { Registry } from "./types/registry"
 
 /**
  * Checks how deep a document's areas can nest: a positive whole number.
@@ -50,16 +45,6 @@ const prepareMaxDepth = (maxDepth: number | undefined): number => {
 
   return depth
 }
-
-/**
- * The namespaces of Medusa's Admin texts and of the plugin's own, where the dashboard's deep merge would
- * put a project's keys over theirs.
- */
-const RESERVED_TRANSLATION_NS = [
-  "translation",
-  CMS_I18N_NS,
-  MANAGER_FORM_FIELDS_I18N_NS,
-]
 
 /**
  * Checks the namespace of the config's Admin texts.
@@ -106,8 +91,8 @@ export const prepareRegistry = (config: Config): Registry => {
     ),
     richTextFeatures: prepareRichTextFeatures(
       config.richText?.features,
-      { defaultFeatures: DEFAULT_RICH_TEXT_FEATURES },
-      DEFAULT_RICH_TEXT_FEATURES,
+      { defaultFeatures: DEFAULT_FEATURES },
+      DEFAULT_FEATURES,
       "config: richText"
     ),
   }

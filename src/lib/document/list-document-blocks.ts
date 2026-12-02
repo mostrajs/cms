@@ -1,7 +1,11 @@
-import type { RegistryArea } from "../area/types"
+import type { RegistryArea } from "../area/types/area"
 import { findShapeBlock } from "./find-shape-block"
 import { isBlockValue } from "./is-block-value"
-import type { DocumentShape, PlacedBlock, ShapeBlock } from "./types"
+import type {
+  DocumentShape,
+  PlacedBlock,
+  ShapeBlock,
+} from "./types/document-shape"
 
 /**
  * Lists the blocks the given areas of a document or a block hold, each followed by the blocks of its

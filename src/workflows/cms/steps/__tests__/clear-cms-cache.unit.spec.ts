@@ -1,8 +1,8 @@
 import { Modules } from "@medusajs/framework/utils"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { DocumentWrite } from "../../../../lib/document/types"
 import { CMS_MODULE } from "../../../../modules/cms"
 import { type ClearCmsCacheInput, clearCmsCacheStep } from "../clear-cms-cache"
+import type { DocumentWrite } from "../../../../lib/document/types/document-write"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")

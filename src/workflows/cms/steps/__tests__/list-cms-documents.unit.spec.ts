@@ -2,11 +2,11 @@ import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
-  type CmsDocument,
   type ListCmsDocumentsInput,
   type ListCmsDocumentsOutput,
   listCmsDocumentsStep,
 } from "../list-cms-documents"
+import type { DocumentRow } from "../../types/document"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")
@@ -30,7 +30,7 @@ type GraphInput = {
  * @param overrides - Columns to set on the document.
  * @returns The document.
  */
-const buildDocument = (overrides: Partial<CmsDocument> = {}): CmsDocument => ({
+const buildDocument = (overrides: Partial<DocumentRow> = {}): DocumentRow => ({
   id: "trec_1",
   status: "draft",
   updated_at: "2026-11-09T10:00:00.000Z",
@@ -46,7 +46,7 @@ const buildDocument = (overrides: Partial<CmsDocument> = {}): CmsDocument => ({
  * @returns Query.
  */
 const createQuery = (
-  documents: CmsDocument[] = [buildDocument()],
+  documents: DocumentRow[] = [buildDocument()],
   count = documents.length
 ) => ({
   graph: jest.fn(

@@ -2,24 +2,17 @@ import { prepareAreas } from "../area/prepare-areas"
 import { buildConfigError } from "../config/build-config-error"
 import { prepareLabels } from "../config/prepare-labels"
 import { prepareFields } from "../field/prepare-fields"
-import type { FieldDefaults } from "../field/types"
 import { validateColumnTypes } from "../model/validate-column-types"
 import { validateDmlModel } from "../model/validate-dml-model"
 import { describeModel } from "../model/describe-model"
-import type { BlockConfig } from "../config/types"
-import type { ModelDescription } from "../model/types"
-import type { RegistryBlock } from "./types"
+import type { ModelDescription } from "../model/types/model-description"
+import type { RegistryBlock } from "./types/block"
 import { prepareBlockSections } from "./prepare-block-sections"
 import { validateBlockFields } from "./validate-block-fields"
 import { validateBlockRelation } from "./validate-block-relation"
-
-/** The column the plugin writes on every block: its position in its area. */
-const BLOCK_COLUMN_TYPES: Record<string, string> = {
-  rank: "number",
-}
-
-/** The columns the plugin writes on every block, kept out of the fields. */
-const BLOCK_COLUMNS = Object.keys(BLOCK_COLUMN_TYPES)
+import { BLOCK_COLUMNS, BLOCK_COLUMN_TYPES } from "./constants/block-columns"
+import type { BlockConfig } from "../config/types/block"
+import type { FieldDefaults } from "../field/types/field-defaults"
 
 /**
  * Checks that a block does not declare its areas under `repeaters`, their earlier key, which a JS

@@ -1,11 +1,11 @@
 import { Modules } from "@medusajs/framework/utils"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { MediaRead } from "../../../../lib/document/types"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
   type ListCmsDocumentMediaInput,
   listCmsDocumentMediaStep,
 } from "../list-cms-document-media"
+import type { MediaRead } from "../../../../lib/document/types/media-read"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")

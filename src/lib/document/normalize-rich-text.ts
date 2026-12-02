@@ -1,6 +1,6 @@
-import { isRichTextEmpty } from "../../shared/rich-text/is-rich-text-empty"
-import { parseRichText } from "../../shared/rich-text/parse-rich-text"
-import type { RichTextDocument } from "../../shared/rich-text/types"
+import { isDocumentEmpty } from "../../shared/rich-text/utils/is-document-empty"
+import { parseDocument } from "../../shared/rich-text/utils/parse-document"
+import type { RichTextDocument } from "../../shared/rich-text/types/document"
 
 /**
  * Turns a `richtext` value - a document, the column's JSON or plain text - into the document a write
@@ -10,7 +10,7 @@ import type { RichTextDocument } from "../../shared/rich-text/types"
  * @returns The document, or `null`.
  */
 export const normalizeRichText = (value: unknown): RichTextDocument | null => {
-  const document = parseRichText(value)
+  const document = parseDocument(value)
 
-  return document && !isRichTextEmpty(document) ? document : null
+  return document && !isDocumentEmpty(document) ? document : null
 }

@@ -19,11 +19,21 @@ so the first host looked right. A new host on `0.1.1` from npm, on 2026-11-27, s
 tab of a form at once: `LayoutTabs` hid a closed tab with `data-[state=inactive]:hidden`, which no CSS
 held. Five more classes were missing the same way: `-scale-x-100` on the redo icon, `border-l-2` on a
 quote, `underline` on a link, `min-h-[96px]` on the rich text editor, and `first:border-t-0` between a
-block's sections.
+block's sections. The link is unconfirmed: `@medusajs/dashboard` 2.22.7 holds `.underline`, as below.
+
+The Admin's CSS has a second source. `admin-bundler` imports `@medusajs/dashboard/css`, the
+dashboard's own compiled `dist/app.css`, before Tailwind's layers. Every class compiled into it exists
+in every Admin, whatever Tailwind scans. In 2.22.7 it holds `underline`, `line-through`, and
+`font-mono`, but not `font-semibold`, `italic`, or `font-serif`, which no file of the dashboard or
+`@medusajs/ui` uses either.
 
 **Rule:** the plugin's Admin uses only classes the dashboard or `@medusajs/ui` already use. When none
 fits, take a state the component holds (`open !== index && "hidden"`), compute the case in code instead
-of a variant (`index > 0 && "border-t pt-4"`), or set an inline `style`. To check, look a class up in
-`node_modules/@medusajs/dashboard/dist` and `node_modules/@medusajs/ui/dist`: a class found in neither
-does not exist in a project's Admin. Check the Admin on a project that installs the package, not only
+of a variant (`index > 0 && "border-t pt-4"`), or set an inline `style`. A library may set classes and
+take no inline style, as Lexical's theme does. Then render a `style` element with a rule for a class of
+the plugin's own. The rich text editor does this for italic, underline with strikethrough, the lists'
+markers and the last paragraph's margin (`EDITOR_STYLES` in `richtext-editor/constants/editor-theme.ts`), as the dashboard holds no
+`italic`, `list-disc`, `list-decimal` or `last:mb-0`. To check, look a class up in `node_modules/@medusajs/dashboard/dist`,
+`app.css` included, and in `node_modules/@medusajs/ui/dist`. A class found in neither does not exist
+in a project's Admin. Check the Admin on a project that installs the package, not only
 through yalc.

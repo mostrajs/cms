@@ -1,6 +1,6 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
 import { MedusaError } from "@medusajs/framework/utils"
-import type { AbstractCmsMediaProvider } from "../media-provider/abstract-media-provider"
+import type { AbstractMediaProvider } from "../media-provider/abstract-media-provider"
 import { getRegistry } from "./get-registry"
 
 /**
@@ -15,7 +15,7 @@ import { getRegistry } from "./get-registry"
  */
 export const getMediaProvider = (
   container: MedusaContainer
-): AbstractCmsMediaProvider => {
+): AbstractMediaProvider => {
   const { media } = getRegistry(container)
 
   if (!media) {

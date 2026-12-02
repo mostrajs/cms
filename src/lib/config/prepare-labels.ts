@@ -1,6 +1,7 @@
 import { buildConfigError } from "./build-config-error"
-import { prepareCmsText } from "./prepare-cms-text"
-import type { ClientText, Labels } from "./types"
+import { prepareConfigText } from "./prepare-config-text"
+import type { ClientText } from "./types/text"
+import type { Labels } from "./types/content-type"
 
 /**
  * Checks that the config gives a labels object, which a JS config can leave out and the types do not.
@@ -32,12 +33,12 @@ export const prepareLabels = (
   validateLabels(labels, path)
 
   return {
-    singular: prepareCmsText(
+    singular: prepareConfigText(
       labels.singular,
       translationNs,
       `${path}: labels.singular`
     ),
-    plural: prepareCmsText(
+    plural: prepareConfigText(
       labels.plural,
       translationNs,
       `${path}: labels.plural`

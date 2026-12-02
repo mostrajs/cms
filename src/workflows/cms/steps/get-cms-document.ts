@@ -4,18 +4,18 @@ import {
 } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { buildCollectionCacheTag } from "../../../lib/cache/build-collection-cache-tag"
-import type { RegistryCollection } from "../../../lib/collection/types"
+import type { RegistryCollection } from "../../../lib/collection/types/collection"
 import { buildDocumentAreas } from "../../../lib/document/build-document-areas"
 import { buildDocumentShape } from "../../../lib/document/build-document-shape"
 import { buildStoreReadFields } from "../../../lib/document/build-store-read-fields"
 import { buildStoreSelection } from "../../../lib/document/build-store-selection"
 import { formatEntityName } from "../../../lib/model/format-entity-name"
 import { listDocumentBlocks } from "../../../lib/document/list-document-blocks"
-import type { DocumentAreaRow } from "../../../lib/document/types"
-import { LOG_PREFIX } from "../../../shared/message/log-prefix"
+import { LOG_PREFIX } from "../../../shared/message/constants/log-prefix"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
-import type { CmsDocument, CmsDocumentStatus } from "./list-cms-documents"
+import type { DocumentAreaRow } from "../../../lib/document/types/document-areas"
+import type { DocumentRow, DocumentStatus } from "../types/document"
 
 type Logger = { warn: (message: string) => void }
 
@@ -28,7 +28,7 @@ export type GetCmsDocumentInput = {
    */
   with_areas?: boolean
   /** Only a document in this status is found, as the store reads published ones only. */
-  status?: CmsDocumentStatus
+  status?: DocumentStatus
   /**
    * Read through the Caching Module; `false` by default. Only the store's reads set it: the Admin and a
    * write read the database.
@@ -151,10 +151,10 @@ export const getCmsDocumentStep = createStep(
     }
 
     if (!withAreas) {
-      return new StepResponse<CmsDocument>(document)
+      return new StepResponse<DocumentRow>(document)
     }
 
-    const read: CmsDocument = {
+    const read: DocumentRow = {
       ...document,
       areas: (document.areas as DocumentAreaRow[]).map(
         ({ id, name, parent_id }) => ({ id, name, parent_id })
@@ -178,6 +178,6 @@ export const getCmsDocumentStep = createStep(
         )
     }
 
-    return new StepResponse<CmsDocument>(read)
+    return new StepResponse<DocumentRow>(read)
   }
 )

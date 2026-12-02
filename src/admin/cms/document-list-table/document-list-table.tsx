@@ -1,18 +1,18 @@
 import { DataTable } from "@medusajs/dashboard/components"
 import { Container } from "@medusajs/ui"
-import type { ClientCollection } from "../../../lib/collection/types"
-import type { CmsTableConfig } from "../../../lib/config/types"
-import type { CmsDocument } from "../../../workflows/cms/steps/list-cms-documents"
+import type { ClientCollection } from "../../../lib/collection/types/collection"
 import { useDocuments } from "../../hooks/api/documents/documents"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
+import { useAdminTranslation } from "../../hooks/use-admin-translation"
 import type { HeaderAction } from "../common/utils/build-header-actions"
 import { useDocumentColumns } from "./columns"
 import { useDocumentFilters } from "./filters"
-import type { DocumentRowAction } from "./types"
+import type { DocumentRowAction } from "./types/document-row-action"
 import { useDocumentTableQuery } from "./use-document-table-query"
+import type { TableConfig } from "../../../lib/config/types/table"
+import type { DocumentRow } from "../../../workflows/cms/types/document"
 
 /** The page before the first read, kept as one list so the columns are not rebuilt for it. */
-const NO_DOCUMENTS: CmsDocument[] = []
+const NO_DOCUMENTS: DocumentRow[] = []
 
 /** A table that names no filters, kept as one list so the filters are not rebuilt for it. */
 const NO_FILTERS: string[] = []
@@ -31,7 +31,7 @@ type DocumentListTableProps = {
   heading?: string
   description?: string
   /** The table's columns, order and size, in place of the collection's `admin.table`. */
-  table?: CmsTableConfig<string>
+  table?: TableConfig<string>
   /** The heading's level: `h1` for a page's own table, `h2` for one among cards. */
   headingLevel?: "h1" | "h2"
   /** Whether an editor filters the table by status. */
@@ -41,7 +41,7 @@ type DocumentListTableProps = {
   /** The path a row opens: its document's page, or a drawer over the page. */
   rowPath: (id: string) => string
   /** The actions of a row's menu; no menu when left out. Memoised by the page. */
-  rowActions?: (document: CmsDocument) => DocumentRowAction[]
+  rowActions?: (document: DocumentRow) => DocumentRowAction[]
 }
 
 /**
@@ -66,7 +66,7 @@ export const DocumentListTable = ({
   rowPath,
   rowActions,
 }: DocumentListTableProps) => {
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
   const size = table?.pageSize ?? pageSize
   const filters = useDocumentFilters({
     status: statusFilter,

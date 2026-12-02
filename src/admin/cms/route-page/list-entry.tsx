@@ -1,11 +1,11 @@
-import { CMS_DOCUMENTS_PAGE_SIZE } from "../../../api/admin/cms/collections/[collection]/documents/query-config"
-import type { ClientCollection } from "../../../lib/collection/types"
+import { DOCUMENTS_PAGE_SIZE } from "../../../api/admin/cms/collections/[collection]/documents/query-config"
+import type { ClientCollection } from "../../../lib/collection/types/collection"
 import type {
   RegistryRoute,
   RegistryRouteEntry,
-} from "../../../lib/registry/types"
-import { useCmsCollections } from "../../hooks/use-cms-collections"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
+} from "../../../lib/registry/types/route"
+import { useCollectionList } from "../../hooks/use-collection-list"
+import { useAdminTranslation } from "../../hooks/use-admin-translation"
 import { buildHeaderActions } from "../common/utils/build-header-actions"
 import { DocumentListTable } from "../document-list-table"
 import { useTableRows } from "../page-sections/hooks/use-table-rows"
@@ -38,8 +38,8 @@ export const ListEntry = ({
   collection,
   alone,
 }: ListEntryProps) => {
-  const { t } = useCmsTranslation()
-  const { data } = useCmsCollections()
+  const { t } = useAdminTranslation()
+  const { data } = useCollectionList()
   const { rowPath, rowActions } = useTableRows(
     collection,
     route.slug,
@@ -56,7 +56,7 @@ export const ListEntry = ({
     <DocumentListTable
       collection={collection}
       prefix={alone ? undefined : entry.key}
-      pageSize={alone ? CMS_DOCUMENTS_PAGE_SIZE : SHARED_LIST_PAGE_SIZE}
+      pageSize={alone ? DOCUMENTS_PAGE_SIZE : SHARED_LIST_PAGE_SIZE}
       heading={alone ? route.label : entry.label}
       description={alone ? route.description : entry.description}
       table={entry.table}

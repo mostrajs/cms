@@ -1,11 +1,6 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { RegistryField } from "../field/types"
-
-/**
- * The field kinds whose input carries behaviour the CMS owns, so no component draws it; a `richtext`
- * value is a document, not the plain value a component edits.
- */
-const OWN_INPUT_KINDS = ["slug", "media", "richtext"]
+import type { RegistryField } from "../field/types/field"
+import { OWN_INPUT_KINDS } from "./constants/own-input-kinds"
 
 /**
  * Checks that a component node may own a field: not a slug, a media or a `richtext` field, whose inputs

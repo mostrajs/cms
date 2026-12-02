@@ -1,7 +1,7 @@
 import { type MutableRefObject, useEffect } from "react"
 import { type UseFormReturn, useWatch } from "react-hook-form"
-import type { DocumentFormValues } from "../types"
-import type { Field } from "../../../../lib/field/types"
+import type { DocumentFormValues } from "../types/document-form"
+import type { Field } from "../../../../lib/field/types/field"
 import { normalizeSlug } from "../../../../shared/slug/normalize-slug"
 
 /** How long the editor pauses typing the source before the slug follows, in milliseconds. */

@@ -1,13 +1,13 @@
 import { defineRouteConfig } from "@medusajs/admin-sdk"
 import { RouteListTable } from "../../cms/route-list-table"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
+import { useAdminTranslation } from "../../hooks/use-admin-translation"
 import { ContentBreadcrumb } from "../../cms/content-breadcrumb"
 
 /**
  * The Content page: the list of the Admin's top-level routes.
  */
 const ContentPage = () => {
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
 
   return <RouteListTable heading={t("label")} />
 }

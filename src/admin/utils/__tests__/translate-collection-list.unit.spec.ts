@@ -1,11 +1,12 @@
-import type { ClientBlock } from "../../../lib/block/types"
-import type { ClientText, TranslatedText } from "../../../lib/config/types"
-import type { Field, RegistryLayoutSection } from "../../../lib/field/types"
-import type { CmsCollectionWithCount } from "../../../workflows/cms/steps/list-cms-collections"
+import type { ClientBlock } from "../../../lib/block/types/block"
+import type { Field } from "../../../lib/field/types/field"
 import {
   translateCollectionList,
   type TranslateText,
 } from "../translate-collection-list"
+import type { ClientText, TranslatedText } from "../../../lib/config/types/text"
+import type { RegistryLayoutSection } from "../../../lib/layout/types/layout-section"
+import type { CollectionWithCount } from "../../../workflows/cms/types/collection"
 
 /**
  * Stands in for i18next's `t`, showing the namespace, the key and the options it was given.
@@ -73,7 +74,7 @@ const blockOf = (): ClientBlock<ClientText> => ({
  *
  * @returns The collection.
  */
-const collectionOf = (): CmsCollectionWithCount<ClientText> => ({
+const collectionOf = (): CollectionWithCount<ClientText> => ({
   slug: "recipe",
   idPrefix: "trec",
   labels: { singular: tr("recipe.singular"), plural: "Recipes" },

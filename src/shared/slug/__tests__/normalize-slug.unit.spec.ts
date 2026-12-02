@@ -1,4 +1,5 @@
-import { SLUG_FORMAT, normalizeSlug } from "../normalize-slug"
+import { normalizeSlug } from "../normalize-slug"
+import { SLUG_FORMAT } from "../constants/slug-format"
 
 describe("normalizeSlug", () => {
   it.each([

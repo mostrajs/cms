@@ -1,12 +1,12 @@
 // The layout helpers' own files, not the toolkit's index, which pulls its components in.
-import type { LayoutItemConfig } from "../../../components/manager-form-fields/layout/types"
+import type { LayoutItemConfig } from "../../../components/manager-form-fields/layout/types/layout-config"
 import {
   type FormFieldSection,
   sectionFormFields,
 } from "../../../components/manager-form-fields/layout/utils/section-form-fields"
-import type { RegistryArea } from "../../../../lib/area/types"
-import type { ClientCollection } from "../../../../lib/collection/types"
-import type { Field } from "../../../../lib/field/types"
+import type { RegistryArea } from "../../../../lib/area/types/area"
+import type { ClientCollection } from "../../../../lib/collection/types/collection"
+import type { Field } from "../../../../lib/field/types/field"
 
 /** One section of the collection's form, with the fields and the areas the form shows in it. */
 export type DocumentFieldSection = Omit<

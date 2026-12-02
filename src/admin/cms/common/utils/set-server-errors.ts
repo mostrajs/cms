@@ -1,6 +1,6 @@
 import type { UseFormReturn } from "react-hook-form"
 import { parseDocumentErrors } from "../../../../lib/document/document-errors"
-import type { DocumentFormValues } from "../types"
+import type { DocumentFormValues } from "../types/document-form"
 
 /**
  * Shows the errors of a save the server refused on the form's fields.

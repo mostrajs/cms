@@ -6,15 +6,15 @@ import {
   useQueryClient,
 } from "@tanstack/react-query"
 import type { ListCmsDocumentsInput } from "../../../../workflows/cms/steps/list-cms-documents"
-import type { CmsVersionRecord } from "../../../../workflows/cms/steps/list-cms-versions"
-import type {
-  AdminDocumentRead,
-  AdminListedDocument,
-} from "../../../../workflows/cms/utils/build-admin-document"
 import { sdk } from "../../../lib/client"
 import { queryKeysFactory } from "../../../lib/query-key-factory"
 import { collectionsQueryKeys } from "../collections/collections"
-import type { DocumentError } from "../../../../lib/document/types"
+import type { DocumentError } from "../../../../lib/document/types/document-errors"
+import type { CmsVersionRecord } from "../../../../workflows/cms/types/version-record"
+import type {
+  AdminDocumentRead,
+  AdminListedDocument,
+} from "../../../../workflows/cms/types/admin-document"
 
 export type AdminDocumentsQuery = Omit<ListCmsDocumentsInput, "collection"> & {
   /** The documents of these ids alone. */

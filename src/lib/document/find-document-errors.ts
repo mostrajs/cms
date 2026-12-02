@@ -1,9 +1,12 @@
 import { z } from "@medusajs/framework/zod"
-import { buildDocumentSchema } from "./build-document-schema"
+import {
+  buildDocumentSchema,
+  type DocumentSchemaOptions,
+} from "./build-document-schema"
 import { buildDocumentErrors } from "./build-document-errors"
-import type { RegistryCollection } from "../collection/types"
-import type { Registry } from "../registry/types"
-import type { DocumentSchemaOptions, DocumentError } from "./types"
+import type { RegistryCollection } from "../collection/types/collection"
+import type { DocumentError } from "./types/document-errors"
+import type { Registry } from "../registry/types/registry"
 
 /**
  * Finds what a document's values break in its collection's schema, `shape` unless `publish` is asked

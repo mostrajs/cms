@@ -1,7 +1,7 @@
-import type { LayoutItemConfig } from "../../../components/manager-form-fields/layout/types"
+import type { LayoutItemConfig } from "../../../components/manager-form-fields/layout/types/layout-config"
 import { collectLayoutNames } from "../../../components/manager-form-fields/layout/utils/collect-layout-names"
-import type { ClientCollection } from "../../../../lib/collection/types"
-import type { Field } from "../../../../lib/field/types"
+import type { ClientCollection } from "../../../../lib/collection/types/collection"
+import type { Field } from "../../../../lib/field/types/field"
 import {
   type DocumentFieldSection,
   sectionDocumentFields,

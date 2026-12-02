@@ -15,8 +15,9 @@ rules are in [CODE_REVIEW.md](CODE_REVIEW.md).
 ## Always
 
 - **MUST check `git status`** before editing, and preserve existing user changes.
-- **MUST match the task against every applicable row in the Skill Router.** A single task often maps to
-  multiple rows; load them all and report any unavailable skill.
+- **MUST match the task against every applicable row in the Skill Router,** by the task and by every
+  file it changes or reviews, through the router's `Files` column. A single task often maps to multiple
+  rows. Load them all, and report any unavailable skill and any file no row matches.
 - **MUST check `.ai/specs/`** before implementing any non-trivial feature. Follow `codee-spec-writing` for
   spec creation, updates, lifecycle changes, and review workflows.
 - **MUST inspect the existing implementation** and related tests before deciding where to make changes.
@@ -68,6 +69,11 @@ rules are in [CODE_REVIEW.md](CODE_REVIEW.md).
   tests, and prune the lessons per `codee-lessons`, "Pruning".
 - **MUST keep shared rules in the repository.** A working rule belongs in this file or a `.ai/lessons/`
   record, never in an agent's private memory.
+- **MUST report a proposed skill change** at the end of the task whenever a skill stood in the way of the
+  work: the user overrode one of its rules, the work filled a gap it leaves, or the code or an installed
+  package proved one of its statements wrong. Name the skill, the file, the change and why. A change that
+  holds for every project goes to the skill, in codee-skills. A change for this repository only goes to
+  this file or a lesson.
 - **MUST call `clear({ key })` before `set`** on any Caching Module key meant to be replaced, and make test
   cache mocks reject writes over a live key. Why:
   [clear-a-cache-key-before-rewriting-it](.ai/lessons/clear-a-cache-key-before-rewriting-it.md).
@@ -83,13 +89,13 @@ rules are in [CODE_REVIEW.md](CODE_REVIEW.md).
   goes to the server first, and to the client by the same code, never by a copy.
 - **MUST put a helper that code outside the plugin also uses in `src/shared/`,** the shared role of
   `codee-medusa-backend-conventions`, `references/file-layout.md`: sanitising, slugs, media types and rich
-  text, which the server, the Admin, the form toolkit and a storefront (through the `./shared` entry) all
+  text, which the server, the Admin, the form toolkit and a storefront (through the `./shared` and `./shared/rich-text` entries) all
   import. `eslint.config.ts` holds its boundary. Everything else stays in `src/lib/` (main spec D36).
 - **MUST log through one prefix constant**, `LOG_PREFIX`, never a bracketed literal repeated across
   files.
 - **MUST add an Admin text in English and Polish at once.** A key goes to `en.json` and `pl.json` of its
   namespace in the same change - `src/admin/i18n/json/` for the Content screens, read through
-  `useCmsTranslation`, and `src/admin/components/manager-form-fields/i18n/json/` for the form toolkit and
+  `useAdminTranslation`, and `src/admin/components/manager-form-fields/i18n/json/` for the form toolkit and
   media, read through `useManagerFormFieldsTranslation`; a count gets every Polish plural form. The
   translations' unit test fails on a key one language lacks.
 - **MUST use in the Admin only Tailwind classes the dashboard or `@medusajs/ui` already use.** A project's
@@ -106,22 +112,23 @@ rules are in [CODE_REVIEW.md](CODE_REVIEW.md).
 
 ## Plugin Contract
 
-- **The public contract** is the config types (`src/lib/config/types.ts`), what the package root,
-  `./workflows`, `./shared` and `./shared/rich-text/renderers/react` export, the rich text format the store routes serve (its node
+- **The public contract** is the config types (`src/lib/config/types/`, a file per subject, all exported
+  from the package root but `config-value.ts`), what the package root,
+  `./workflows`, `./shared`, `./shared/rich-text` and `./shared/rich-text/renderers/react` export, the rich text format the store routes serve (its node
   types and their keys), the shapes of the Admin and store routes, the inputs and outputs of the exported
   workflows, and the events. From 1.0 an additive change is a minor version and anything else is
   breaking: a major version, stated in its changeset and its commit message. Below 1.0 a breaking change
   is a minor, which its changeset and commit message call breaking; anything else is a patch.
-- **Until the first release to npm the contract changes freely.** No project depends on a published
-  version yet, so a change to the contract keeps no compatibility bridge and is not marked breaking: no
-  major version and no breaking note in a spec, a changeset or a commit message. The rule above applies
-  from the first published version on.
+- **Until a project depends on a published version, the contract changes freely.** A change to the
+  contract keeps no compatibility bridge and is not marked breaking: no major version and no breaking
+  note in a spec, a changeset or a commit message. The rule above applies from the first project that
+  depends on a published version on (user, 2026-12-02).
 - **Medusa packages** are `devDependencies` at the installed version and `peerDependencies` from that
   version within 2.x, `^<version>`, so a project on a later 2.x release installs without peer warnings.
   Declare nothing Medusa or the dashboard already brings with yarn, such as `@tanstack/react-query`,
   `react-router-dom` or `@medusajs/js-sdk`.
 - **Every peer is optional** in `peerDependenciesMeta`, a new one included. A host's backend holds each
-  through Medusa and the dashboard, and a storefront installs the plugin for `./shared` and `./shared/rich-text/renderers/react`
+  through Medusa and the dashboard, and a storefront installs the plugin for `./shared`, `./shared/rich-text` and `./shared/rich-text/renderers/react`
   and needs none of them: a required peer would bring Medusa's backend into it. `react` takes every major
   a host may run, the Admin's 18 and a storefront's 19. `dependencies` hold only what no host brings,
   Lexical today. Why:
@@ -200,25 +207,26 @@ waiting to be asked. `SKILL.md` specifies which references to load for a given s
 
 ### Skill Router
 
-| Task | Skills |
-|------|--------|
-| Medusa backend | `codee-medusa-backend` |
-| Medusa Admin UI, including forms | `codee-medusa-admin-dashboard` |
-| Bug report, before proposing or writing a fix | `codee-root-cause` |
-| TypeScript implementation or review, naming a function or a file, placing a helper | `codee-ts-code-conventions` |
-| Any Medusa backend file - where it goes, what it is named, its JSDoc, what a step accepts and returns - and the plain functions beside it | `codee-medusa-backend-conventions` |
-| Test for a Medusa step, workflow, module, API route, or util | `codee-medusa-testing` |
-| Plugin tooling, release, npm publication, CI, integration test app, yalc, changeset text | `codee-medusa-plugin-delivery` |
-| Plugin README, `docs/` pages, package name, description and keywords, GitHub description and topics | `codee-medusa-plugin-docs`, `codee-technical-writing`, `codee-writing-style` |
-| Any other English prose: a spec, a note, a lesson, a PR description | `codee-writing-style` |
-| User-facing UI text | `codee-ui-copy` |
-| Write or restructure specifications | `codee-spec-writing` |
-| Review a Medusa specification | `codee-spec-review-medusa` |
-| Working notes, including exploration for one spec module | `codee-spec-notes` |
-| Non-obvious finding worth recording, or looking one up | `codee-lessons` |
-| Pull request description | `codee-generate-pr-description` |
-| New agent skill | `codee-skill-creator` |
-| Configure or re-configure the agent pipeline | `codee-setup-agent-pipeline` |
+| Task | Files | Skills |
+|------|-------|--------|
+| Medusa backend | `src/api/**`, `src/workflows/**`, `src/modules/**`, `integration-tests/modules/**` | `codee-medusa-backend` |
+| Medusa Admin UI, including forms, and where a file goes in `src/admin` | `src/admin/**`, `src/admin-extensions/**` | `codee-medusa-admin-dashboard` |
+| Bug report, before proposing or writing a fix | | `codee-root-cause` |
+| TypeScript implementation or review, naming a function or a file, placing a helper | `**/*.ts`, `**/*.tsx` | `codee-ts-code-conventions` |
+| Any Medusa backend file - where it goes, what it is named, its JSDoc, what a step accepts and returns - and the plain functions beside it | `src/api/**`, `src/workflows/**`, `src/modules/**`, `src/lib/**`, `src/shared/**`, `src/types/**` | `codee-medusa-backend-conventions` |
+| Test for a Medusa step, workflow, module, API route, or util | `**/__tests__/**`, `integration-tests/**`, and a new export that owes a test | `codee-medusa-testing` |
+| Plugin tooling, release, npm publication, CI, integration test app, yalc, changeset text | `.changeset/**`, `.github/**`, `scripts/**`, `tools/**`, `package.json`, `medusa-config.ts`, `docker-compose.test.yml`, `SDLC.md`, `CONTRIBUTING.md` | `codee-medusa-plugin-delivery` |
+| Plugin README, `docs/` pages, package name, description and keywords, GitHub description and topics | `README.md`, `docs/**`, `package.json` | `codee-medusa-plugin-docs`, `codee-technical-writing`, `codee-writing-style` |
+| Any other prose, in English or Polish: a spec, a note, a lesson, a PR description, a brand file | `.ai/**/*.md`, `.changeset/*.md`, `AGENTS.md`, `CODE_REVIEW.md`, `SDLC.md`, `CONTRIBUTING.md` | `codee-writing-style` |
+| User-facing UI text | `src/admin/**/i18n/**`, and a message the Admin shows from `src/admin/**`, `src/shared/**`, `src/lib/**` or `src/api/**` | `codee-ui-copy` |
+| Write or restructure specifications | `.ai/specs/**` | `codee-spec-writing` |
+| Review a Medusa specification | `.ai/specs/**`, when a spec is reviewed | `codee-spec-review-medusa` |
+| Working notes, including exploration for one spec module | `.ai/notes/**` | `codee-spec-notes` |
+| Non-obvious finding worth recording, or looking one up | `.ai/lessons/**`, `.ai/lessons.md` | `codee-lessons` |
+| Code review of any scope: a change, the code a spec built, a domain, files, or a folder | the scope the user names | `codee-code-review` |
+| Pull request description | `.ai/pr-description.md` | `codee-generate-pr-description` |
+| New agent skill | | `codee-skill-creator` |
+| Configure or re-configure the agent pipeline | `.ai/agentic.config.json` | `codee-setup-agent-pipeline` |
 
 ---
 
@@ -254,6 +262,7 @@ src/
 ├── lib/           - config types, registry and pure helpers; exported as the package root
 ├── modules/cms/   - holds the project's config; no tables
 ├── shared/        - pure helpers the plugin and a storefront both use; the ./shared entry
+│   ├── rich-text/   - the rich text format: its features, check and render tree; the ./shared/rich-text entry
 │   └── rich-text/renderers/react/ - the React adapter of the rich text renderer, on the rest of shared/; the ./shared/rich-text/renderers/react entry
 └── workflows/cms/ - workflows and steps
 ```

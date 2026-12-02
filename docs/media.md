@@ -152,10 +152,10 @@ When you read a document, each record takes the place of its stored value, in th
 - **Several files** come back as a list of records in the stored order. The list leaves out the values the provider found no record for.
 - **An empty field** stays `null`.
 
-A record is a `CmsMedia`:
+A record is a `Media`:
 
 ```ts
-type CmsMedia = {
+type Media = {
   id: string
   url: string
   filename?: string
@@ -219,7 +219,7 @@ The picker uses two Admin routes. Like every route under `/admin`, both need an 
 Uploads a file through the provider. The body is `multipart/form-data` with one `file`. The route returns the record that the provider's `upload` method returned:
 
 ```ts
-{ media: CmsMedia }
+{ media: Media }
 ```
 
 ### `GET /admin/cms/media`
@@ -237,7 +237,7 @@ The route returns a page of records:
 
 ```ts
 {
-  media: CmsMedia[]
+  media: Media[]
   count: number
   limit: number
   offset: number
@@ -261,7 +261,7 @@ Write a provider when your files live where the File Module does not reach, or w
 - another plugin's media,
 - an external service.
 
-Extend `AbstractCmsMediaProvider` and name your class in the config.
+Extend `AbstractMediaProvider` and name your class in the config.
 
 ### The members of a provider
 
@@ -274,16 +274,16 @@ Extend `AbstractCmsMediaProvider` and name your class in the config.
 | `get maxFileSize()` | The largest upload, in bytes. Required. The upload route and the Admin's drop zone use it. |
 | `get mimeTypes()` | The MIME types an upload may have, exact or `type/*`. The default, `undefined`, accepts any type. |
 | `retrieve(values, by)` | Reads the records whose `id` or `url` is among `values`. `by` says which of the two, from the field's `stores`. Return the records in any order, and leave out the values you found no record for. |
-| `upload(file)` | Stores a `CmsMediaUpload` and returns the record of the stored file. The plugin has already checked `mimeTypes` and `maxFileSize`. |
+| `upload(file)` | Stores a `MediaUpload` and returns the record of the stored file. The plugin has already checked `mimeTypes` and `maxFileSize`. |
 | `delete(media)` | Removes what `upload` stored. The plugin calls it only to undo an upload when the upload's workflow fails. |
-| `list(query)` | Optional. Searches the records for a `CmsMediaListQuery` and returns a `CmsMediaList`. Without it, the provider cannot be searched, and the Admin offers upload only. |
+| `list(query)` | Optional. Searches the records for a `MediaListQuery` and returns a `MediaList`. Without it, the provider cannot be searched, and the Admin offers upload only. |
 
 ### What a provider takes and returns
 
 `upload` takes the file, with its `content` as a `Buffer`:
 
 ```ts
-type CmsMediaUpload = {
+type MediaUpload = {
   filename: string
   mimeType: string
   content: Buffer
@@ -293,20 +293,20 @@ type CmsMediaUpload = {
 `list` takes a search and returns a page of records. An entry of `mime_type` may be `type/*`.
 
 ```ts
-type CmsMediaListQuery = {
+type MediaListQuery = {
   q?: string
   mime_type?: string[]
   limit: number
   offset: number
 }
 
-type CmsMediaList = {
-  media: CmsMedia[]
+type MediaList = {
+  media: Media[]
   count: number
 }
 ```
 
-A record you return is a `CmsMedia`, as [What a read returns](#what-a-read-returns) shows. It always has `id` and `url`. Add `filename`, `mime_type`, `size`, `thumbnail_url`, and keys of your own when you have them.
+A record you return is a `Media`, as [What a read returns](#what-a-read-returns) shows. It always has `id` and `url`. Add `filename`, `mime_type`, `size`, `thumbnail_url`, and keys of your own when you have them.
 
 > [!WARNING]
 > Return only what a storefront may see, as the Store API returns the whole record.

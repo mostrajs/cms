@@ -1,41 +1,14 @@
 import { buildReadDocument } from "../../../lib/document/build-read-document"
 import { mapDocumentBlocks } from "../../../lib/document/map-document-blocks"
-import type { MediaRead, ReadPlacement } from "../../../lib/document/types"
-import type { CmsDocument } from "../steps/list-cms-documents"
-import type { CmsVersionRecord } from "../steps/list-cms-versions"
-
-/** A document's row as the Admin reads it, with whether a draft waits to be published. */
-export type AdminDocument = CmsDocument & {
-  /** A published document whose latest version is a draft not yet published. */
-  has_unpublished_changes: boolean
-}
-
-/** A document as the Admin's table lists it: its row, its flag, and its newest published version. */
-export type AdminListedDocument = AdminDocument & {
-  /**
-   * The number of the published version the store serves; `null` for a draft, an unpublished document
-   * included, and for one published before versions.
-   */
-  published_version: number | null
-}
-
-/** The version the Admin edits, which a save or publish sends back as `base_version`. */
-export type AdminLatestVersion = Pick<
-  CmsVersionRecord,
-  | "id"
-  | "version"
-  | "status"
-  | "change_type"
-  | "created_by"
-  | "created_at"
-  | "snapshot"
->
-
-/** What the Admin reads of one document: its row and its latest version, kept apart. */
-export type AdminDocumentRead = {
-  document: AdminDocument
-  latest_version: AdminLatestVersion | null
-}
+import type { ReadPlacement } from "../../../lib/document/types/read-placement"
+import type { MediaRead } from "../../../lib/document/types/media-read"
+import type { DocumentRow } from "../types/document"
+import type { CmsVersionRecord } from "../types/version-record"
+import type {
+  AdminDocument,
+  AdminListedDocument,
+  AdminDocumentRead,
+} from "../types/admin-document"
 
 /**
  * Tells whether a document's latest version is a draft its published row does not show yet.
@@ -45,7 +18,7 @@ export type AdminDocumentRead = {
  * @returns Whether the document is published with changes.
  */
 export const hasUnpublishedChanges = (
-  row: CmsDocument,
+  row: DocumentRow,
   latest?: Pick<CmsVersionRecord, "status"> | null
 ): boolean => row.status === "published" && latest?.status === "draft"
 
@@ -62,7 +35,7 @@ export const hasUnpublishedChanges = (
  * @returns The document as the table lists it.
  */
 export const buildAdminListedDocument = (
-  document: CmsDocument,
+  document: DocumentRow,
   latestVersions: CmsVersionRecord[],
   publishedVersions: CmsVersionRecord[]
 ): AdminListedDocument => {
@@ -90,7 +63,7 @@ export const buildAdminListedDocument = (
 const omitAreaRows = ({
   areas: _areas,
   ...document
-}: CmsDocument): CmsDocument => document
+}: DocumentRow): DocumentRow => document
 
 /**
  * Leaves out of each block of a document, at any depth, what only a save needs: its `rank` and
@@ -120,7 +93,7 @@ const omitBlockPlaces = (
  * without versions.
  */
 export const buildAdminDocumentRead = (
-  row: CmsDocument,
+  row: DocumentRow,
   latest?: CmsVersionRecord | null
 ): AdminDocumentRead => ({
   document: {

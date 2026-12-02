@@ -4,10 +4,6 @@ import {
   transform,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
-import {
-  DocumentEvents,
-  type DocumentUpdatedEventData,
-} from "../../../lib/document-events"
 import { validateCmsDraftsStep } from "../steps/validate-cms-drafts"
 import { getCmsDocumentStep } from "../steps/get-cms-document"
 import { listCmsVersionsStep } from "../steps/list-cms-versions"
@@ -20,6 +16,8 @@ import {
   listAdminReadDocuments,
   completeAdminDocumentRead,
 } from "../utils/build-admin-document"
+import { DocumentEvents } from "../../../lib/document/constants/document-events"
+import type { DocumentUpdatedEventData } from "../../../lib/document/types/document-events"
 
 export type DiscardCmsDocumentDraftInput = {
   /** The collection's slug. */

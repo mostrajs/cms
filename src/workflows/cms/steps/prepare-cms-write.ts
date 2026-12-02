@@ -1,15 +1,15 @@
 import { generateEntityId } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { prepareDocumentWrite } from "../../../lib/document/prepare-document-write"
-import type { DocumentWrite } from "../../../lib/document/types"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
-import type { PreparedCmsDocument } from "./prepare-cms-document-input"
+import type { DocumentWrite } from "../../../lib/document/types/document-write"
+import type { PreparedDocument } from "../types/prepared-document"
 
 export type PrepareCmsWriteInput = {
   /** The collection's slug. */
   collection: string
-  document: PreparedCmsDocument
+  document: PreparedDocument
   /** The document as stored, when an existing one is edited; without it, the document is new. */
   stored?: Record<string, unknown>
 }

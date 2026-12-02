@@ -1,24 +1,20 @@
-import { RICH_TEXT_FEATURE_DEFINITIONS } from "../../shared/rich-text/features/rich-text-feature-definitions"
-import { RICH_TEXT_HEADINGS } from "../../shared/rich-text/features/heading-feature"
+import { FEATURE_DEFINITIONS } from "../../shared/rich-text/features/feature-definitions"
+import { HEADINGS } from "../../shared/rich-text/features/heading-feature"
 import type {
   ResolvedRichTextFeature,
   RichTextFeature,
   RichTextFeatureKey,
   RichTextHeading,
-} from "../../shared/rich-text/types"
-import {
-  DEFAULT_LINK_POLICY,
-  type LinkPolicy,
-} from "../../shared/sanitize/link-policy"
+} from "../../shared/rich-text/types/feature"
+import { type LinkPolicy } from "../../shared/sanitize/types/link-policy"
 import { buildConfigError } from "../config/build-config-error"
 import { prepareConfigValue } from "../config/prepare-config-value"
-import type { ConfigValue } from "../config/types"
 import { prepareLinkPolicy } from "./prepare-link-policy"
+import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/constants/link-policy"
+import type { ConfigValue } from "../config/types/config-value"
 
 /** Every built-in feature's key. */
-const FEATURE_KEYS = Object.keys(
-  RICH_TEXT_FEATURE_DEFINITIONS
-) as RichTextFeatureKey[]
+const FEATURE_KEYS = Object.keys(FEATURE_DEFINITIONS) as RichTextFeatureKey[]
 
 /**
  * Checks that a value is a plain object, as a feature and its props are.
@@ -43,7 +39,7 @@ const validateHeadingSizes = (
 ): RichTextHeading[] => {
   if (
     !Array.isArray(sizes) ||
-    !sizes.every((size) => RICH_TEXT_HEADINGS.includes(size))
+    !sizes.every((size) => HEADINGS.includes(size))
   ) {
     throw buildConfigError(
       `${path}: "enabledHeadingSizes" must be a list of h1 to h6`
@@ -66,12 +62,12 @@ const prepareHeadingSizes = (
   path: string
 ): RichTextHeading[] => {
   if (sizes === undefined) {
-    return [...RICH_TEXT_HEADINGS]
+    return [...HEADINGS]
   }
 
   const given = validateHeadingSizes(sizes, path)
 
-  return RICH_TEXT_HEADINGS.filter((size) => given.includes(size))
+  return HEADINGS.filter((size) => given.includes(size))
 }
 
 /**
@@ -183,7 +179,7 @@ const validateFeatureList = (features: unknown, path: string): unknown[] => {
 const prepareRichTextFeatureList = (
   features: unknown,
   path: string
-): ResolvedRichTextFeature[] => {
+): readonly ResolvedRichTextFeature[] => {
   const resolved = validateFeatureList(features, path).map((feature) =>
     prepareRichTextFeature(feature, path)
   )
@@ -207,13 +203,13 @@ const prepareRichTextFeatureList = (
  * @throws When a function throws or returns anything but a list, or a feature cannot be used.
  */
 export const prepareRichTextFeatures = <
-  TParams extends Record<string, ResolvedRichTextFeature[]>,
+  TParams extends Record<string, readonly ResolvedRichTextFeature[]>,
 >(
   features: ConfigValue<RichTextFeature[], TParams> | undefined,
   params: TParams,
-  fallback: ResolvedRichTextFeature[],
+  fallback: readonly ResolvedRichTextFeature[],
   path: string
-): ResolvedRichTextFeature[] => {
+): readonly ResolvedRichTextFeature[] => {
   if (features === undefined) {
     return fallback
   }

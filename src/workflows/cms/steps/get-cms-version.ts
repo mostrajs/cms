@@ -2,7 +2,7 @@ import { MedusaError } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { CMS_MODULE } from "../../../modules/cms"
 import type CmsModuleService from "../../../modules/cms/service"
-import type { CmsVersionRecord } from "./list-cms-versions"
+import type { CmsVersionRecord } from "../types/version-record"
 
 export type GetCmsVersionInput = {
   /** The collection's slug. */

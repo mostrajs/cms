@@ -1,22 +1,17 @@
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import type { StoreQuery } from "../../../lib/collection/types"
 import { buildReadDocument } from "../../../lib/document/build-read-document"
 import { buildStoreDocument } from "../../../lib/document/build-store-document"
 import { buildStoreSelection } from "../../../lib/document/build-store-selection"
 import { listDocumentBlocks } from "../../../lib/document/list-document-blocks"
-import { LOG_PREFIX } from "../../../shared/message/log-prefix"
-import type { MediaRead } from "../../../lib/document/types"
+import { LOG_PREFIX } from "../../../shared/message/constants/log-prefix"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
+import type { StoreQuery } from "../../../lib/collection/types/store-query"
+import type { MediaRead } from "../../../lib/document/types/media-read"
+import type { StoreDocument } from "../types/store-document"
 
 type Logger = { warn: (message: string) => void }
-
-/** A published document as the store answers it. */
-export type CmsStoreDocument = {
-  id: string
-  [column: string]: unknown
-}
 
 export type PrepareCmsStoreDocumentsInput = {
   /** The collection's slug, for the log. */
@@ -64,13 +59,13 @@ export const prepareCmsStoreDocumentsStep = createStep(
       }
     }
 
-    return new StepResponse<CmsStoreDocument[]>(
+    return new StepResponse<StoreDocument[]>(
       input.documents.map(
         (document) =>
           buildStoreDocument(
             buildReadDocument(document, input.media),
             selection
-          ) as CmsStoreDocument
+          ) as StoreDocument
       )
     )
   }

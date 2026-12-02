@@ -28,7 +28,7 @@ the host's own is the only way, and it needs the blocks.
 
 ## Current State and Evidence
 
-- `src/admin/cms/document-list-table/document-list-table.tsx`, `singleton-page/singleton-section-card.tsx`,
+- `src/admin/cms/document-list-table/document-list-table.tsx`, `route-page/singleton-section-card.tsx`,
   `document-create-form/document-create-form.tsx`, `document-drawer-form/document-drawer-form.tsx` - the
   blocks the plugin's pages draw. The form cores read no route: each takes the `Frame` wrapping its
   `<form>` and `onSaved` from a shell (`document-create-route-form.tsx`, `document-drawer-route-form.tsx`).

@@ -1,13 +1,8 @@
 import { formatWordList } from "../message/format-word-list"
 import { findUrlScheme } from "./find-url-scheme"
 import { hasControlCharacters } from "./has-control-characters"
-import type { LinkPolicy } from "./link-policy"
-
-/** The schemes whose links name a host after `//`. */
-const HOST_SCHEMES = ["http", "https"]
-
-/** A host after `//`, up to the path, the query or the fragment. */
-const HOST = /^\/\/[^/?#]+/
+import type { LinkPolicy } from "./types/link-policy"
+import { HOST, HOST_SCHEMES } from "./constants/url"
 
 /**
  * Writes the forms of link a policy allows, for the message of a refused one.

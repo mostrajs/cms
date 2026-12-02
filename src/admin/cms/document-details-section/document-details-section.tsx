@@ -1,13 +1,13 @@
 import { SectionRow } from "@medusajs/dashboard/components"
 import { useDate, useUser } from "@medusajs/dashboard/hooks"
 import { Container, Heading } from "@medusajs/ui"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
-import type { CmsDocument } from "../../../workflows/cms/steps/list-cms-documents"
-import type { AdminLatestVersion } from "../../../workflows/cms/utils/build-admin-document"
+import { useAdminTranslation } from "../../hooks/use-admin-translation"
+import type { DocumentRow } from "../../../workflows/cms/types/document"
+import type { AdminLatestVersion } from "../../../workflows/cms/types/admin-document"
 
 type DocumentDetailsSectionProps = {
   /** The document's row. */
-  document: CmsDocument
+  document: DocumentRow
   /** Its latest version, whose save is the last change; `null` for a document without versions. */
   latestVersion: AdminLatestVersion | null
 }
@@ -26,7 +26,7 @@ type AuthorshipValueProps = {
  * @param props - The date and the user's id.
  */
 const AuthorshipValue = ({ date, userId }: AuthorshipValueProps) => {
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
   const { getFullDate } = useDate()
   const { user } = useUser(userId)
   const fullDate = getFullDate({ date, includeTime: true })
@@ -51,7 +51,7 @@ export const DocumentDetailsSection = ({
 }: DocumentDetailsSectionProps) => {
   const { getFullDate } = useDate()
 
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
 
   return (
     <Container className="divide-y p-0">

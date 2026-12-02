@@ -1,28 +1,64 @@
 # Code review
 
-Review rules for this repository. They apply whether the reviewer is a human or a skill, and they sit on
-top of, never instead of, the conventions skills named in the Skill Router in [AGENTS.md](AGENTS.md).
+Review rules for this repository. They apply whether the reviewer is a human or a skill.
+
+Review a file as if you were writing it. Every skill the Skill Router in [AGENTS.md](AGENTS.md) routes the
+file to is loaded and followed in full, and the skill decides which of its references apply.
 
 The stack under review: a Medusa v2 plugin in TypeScript, built with `medusa plugin:build`, with Admin
 extensions in React, tested with Jest.
 
+## What a review covers
+
+The user names the scope, and the uncommitted changes are the default:
+
+- **A change**, such as the uncommitted changes, a branch, a commit range or a pull request. The changed
+  files get the full review. The code around them is checked only for what the change does to it: every
+  file that uses what the change altered, and the tests, docs pages and spec that describe the changed
+  behavior.
+- **The code a spec built**, for a spec, a sub-spec or one of its phases. It is reviewed as a change,
+  made of the code the steps wrote, which the steps and their commits name.
+- **A domain**, such as rich text. The code that implements it, wherever it lives, gets the full review,
+  with its tests, docs pages, active spec and lessons. Its spec names the code, and a search finds the
+  rest. A file that only uses the domain is checked for how it uses it.
+- **Files or a folder.** Only those files.
+
+A review of the spec itself follows `codee-spec-writing` and the stack's spec review skill, not this file.
+
+## Reviewing against a spec
+
+Specs live under `.ai/specs/`. The spec of the code is the one whose steps name its files, or the one its
+commits or branch name. When the code has a spec, the review checks the code twice and reports each
+check apart. The user may ask for one of them only.
+
+- **Against the spec.** For each step and acceptance criterion: whether the code does it, deviates from
+  it or leaves it out, and what the code does that the spec does not ask for. A deviation the spec
+  records as a decision is not a finding. A statement the spec makes about a package or the codebase is
+  checked like code: a false one is a finding, and so is the code built on it.
+- **Against the skills**, as if there were no spec. When the code follows the spec and a skill says
+  otherwise, the finding is against the spec, and the user decides which one changes.
+
+Code without a spec gets the second check only.
+
 ## Review priorities
 
-Read the diff in this order. A finding high on the list outranks a finding lower down when review time is
+Read the code in this order. A finding high on the list outranks a finding lower down when review time is
 short.
 
-1. **Correctness against the spec.** For anything non-trivial there is a spec under `.ai/specs/`. Check the
-   change against it, not against a guess at the intent.
-2. **Data and contract safety.** The config types, API shapes, workflow inputs and outputs, and exported
+1. **Data and contract safety.** The config types, API shapes, workflow inputs and outputs, and exported
    functions are the plugin's public contract. A breaking change must be deliberate and stated.
-3. **Genericity.** Nothing names a collection, block or model of a project.
-4. **Test coverage at the right altitude.** Per `codee-medusa-testing`: every new step, workflow, API route
+2. **Genericity.** Nothing names a collection, block or model of a project.
+3. **Test coverage at the right altitude.** Per `codee-medusa-testing`: every new step, workflow, API route
    and exported util owes the test named in its altitude table, or an explicit reason why not.
-5. **Convention compliance.** TypeScript and Medusa conventions, Admin form structure, UI copy.
-6. **Clarity.** Naming that states what a value represents; JSDoc where the conventions require it.
+4. **Convention compliance.** TypeScript and Medusa conventions, Admin form structure, UI copy.
+5. **Clarity.** Naming that states what a value represents; JSDoc where the conventions require it.
 
 ## Repo-specific checks
 
+- **File layout by role.** Every file in scope passes the Layout check of `codee-ts-code-conventions`,
+  `references/code-layout.md`, one file at a time, with the questions `codee-medusa-admin-dashboard`
+  and `codee-medusa-backend-conventions` add for their folders. A domain review runs it on every file
+  of the domain, and a reviewer it delegates to loads `code-layout.md`. Each "no" is a finding.
 - **Cache write without `clear({ key })` - blocker.** Also a blocker: a test cache mock that overwrites a
   live key. Background: [clear-a-cache-key-before-rewriting-it](.ai/lessons/clear-a-cache-key-before-rewriting-it.md).
 - **A migration file in the diff - blocker.** The one exception is the test module's
@@ -34,33 +70,32 @@ short.
   Background: [a-cascading-restore-brings-back-rows-deleted-earlier](.ai/lessons/a-cascading-restore-brings-back-rows-deleted-earlier.md).
 - **A public store field outside an allowed list - blocker.** A store read returns only what the registry
   and `allowedFields` permit.
-- **Workflows and steps.** Per `codee-medusa-backend-conventions`. A step with compensation owes a test of
-  both directions.
 - **Metadata updates.** Medusa merges `metadata`, so removing a key means sending `""`, and an inverse write
   must do the same.
-- **JSDoc discipline** per `codee-ts-code-conventions`.
-- **English only** in code, comments, identifiers, and documentation.
-- **Scope.** No refactors outside the task.
+- **A claim about an outside package** in a comment, JSDoc, docs page, lesson or changeset is checked in
+  `node_modules`. A false claim is a finding, and so is the code that relies on it.
 - **Secrets.** No tokens, `.env` content, or credentials in code, tests, fixtures, comments, or commit
   messages.
 
 ## The validation gate in review
 
-A change is not reviewable as complete until the gate in [SDLC.md](SDLC.md) has been run and its result
-reported. A reviewer must not accept a claim that integration tests passed unless the report says they were
-run manually. Naming a check that was not run, with the reason, is a complete answer. Silence is not.
+A review of a change or of the code a spec built is not complete until the gate in [SDLC.md](SDLC.md) has been run and its
+result reported. A review of a domain, files or a folder does not run it. A reviewer must not accept a claim that integration tests passed unless the report says they were
+run manually.
 
 ## Severity
 
-| Severity | Meaning | Effect |
-|---|---|---|
-| **Blocker** | Data loss, a silent-failure trap from the list above, a contract break, a security defect, or a contradiction of an active spec | Request changes. |
-| **Major** | A real defect in the happy path, a missing test the altitude table requires, or a convention breach that will propagate | Request changes, unless the author states why it is deferred. |
-| **Minor** | Naming, comment density, small clarity wins | Note it; does not hold the commit. |
+| Severity    | Meaning                                                                                                                         | Effect                                                        |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| **Blocker** | Data loss, a silent-failure trap from the list above, a contract break, a security defect, or a contradiction of an active spec | Request changes.                                              |
+| **Major**   | A real defect in the happy path, a missing test the altitude table requires, or a convention breach that will propagate         | Request changes, unless the author states why it is deferred. |
+| **Minor**   | Naming, comment density, small clarity wins                                                                                     | Note it. It does not hold the commit.                         |
 
-When signals conflict, pick the higher severity and say why.
+When signals conflict, pick the higher severity and say why. A defect in code the change did not touch
+is reported apart, as pre-existing.
 
 ## Reporting a review
 
-State what you actually checked and what you ran. A finding without a concrete failure path is a question,
-not a finding.
+State what you actually checked and what you ran: the skills and references you loaded, the files no
+Skill Router row matches, and each check that did not run, with the reason. A finding without a concrete
+failure path is a question, not a finding.

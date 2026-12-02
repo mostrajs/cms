@@ -1,8 +1,8 @@
 import { clx } from "@medusajs/ui"
 import { useContext, useMemo } from "react"
-import { getCmsBlockPlaceContext } from "../../../../admin-extensions/registry"
-import type { RegistryArea } from "../../../../lib/area/types"
-import type { ClientBlock } from "../../../../lib/block/types"
+import { getBlockPlaceContext } from "../../../../admin-extensions/registry"
+import type { RegistryArea } from "../../../../lib/area/types/area"
+import type { ClientBlock } from "../../../../lib/block/types/block"
 import {
   FormLayout,
   LayoutHeading,
@@ -42,7 +42,7 @@ export const BlockContent = ({
   index,
 }: BlockContentProps) => {
   const { form, collection } = useDocumentForm()
-  const BlockPlaceContext = getCmsBlockPlaceContext()
+  const BlockPlaceContext = getBlockPlaceContext()
   const parentPlace = useContext(BlockPlaceContext)
   const place = useMemo(
     () => [...(parentPlace ?? []), { area: area.name, index }],

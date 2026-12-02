@@ -1,11 +1,11 @@
 import {
   ADMIN_EXTENSIONS_STORE_KEY,
-  defineCmsOptionsHook,
+  defineOptionsHook,
 } from "../../../../../admin-extensions/registry"
-import type { CmsOptionsHook } from "../../../../../admin-extensions/types"
-import type { Field } from "../../../../../lib/field/types"
-import type { ResolvedRichTextFeature } from "../../../../../shared/rich-text/types"
+import type { Field } from "../../../../../lib/field/types/field"
+import type { ResolvedRichTextFeature } from "../../../../../shared/rich-text/types/feature"
 import { buildFieldConfig } from "../build-field-config"
+import type { OptionsHook } from "../../../../../admin-extensions/types/options-hook"
 
 afterEach(() => {
   delete (globalThis as unknown as Record<symbol, unknown>)[
@@ -85,12 +85,12 @@ describe("buildFieldConfig", () => {
   })
 
   it("gives a combobox whose options a hook gives the hook registered under its name", () => {
-    const useProducts: CmsOptionsHook = () => ({
+    const useProducts: OptionsHook = () => ({
       options: [{ value: "prod_1", label: "Shirt" }],
       isPending: false,
       isError: false,
     })
-    defineCmsOptionsHook("products", useProducts)
+    defineOptionsHook("products", useProducts)
 
     expect(
       buildFieldConfig(

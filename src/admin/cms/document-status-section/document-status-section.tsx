@@ -7,9 +7,9 @@ import {
   toast,
   usePrompt,
 } from "@medusajs/ui"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
-import type { AdminDocument } from "../../../workflows/cms/utils/build-admin-document"
+import { useAdminTranslation } from "../../hooks/use-admin-translation"
 import { useDocumentStatus } from "../../hooks/api/documents/documents"
+import type { AdminDocument } from "../../../workflows/cms/types/admin-document"
 
 type DocumentStatusSectionProps = {
   /** The collection's slug. */
@@ -45,7 +45,7 @@ export const DocumentStatusSection = ({
   hasUnsavedChanges,
   onPublishRefused,
 }: DocumentStatusSectionProps) => {
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
   const prompt = usePrompt()
   const publish = useDocumentStatus(collection, document.id, "publish")
   const unpublish = useDocumentStatus(collection, document.id, "unpublish")

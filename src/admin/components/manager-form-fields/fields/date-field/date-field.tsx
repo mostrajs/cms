@@ -1,5 +1,5 @@
 import { DatePicker } from "@medusajs/ui"
-import type { ManagerFormInputProps } from "../types"
+import type { ManagerFormInputProps } from "../types/input-props"
 
 /**
  * The input of a `date` field, bound to the form's value.

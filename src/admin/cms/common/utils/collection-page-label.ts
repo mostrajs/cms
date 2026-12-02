@@ -1,4 +1,4 @@
-import type { ClientCollection } from "../../../../lib/collection/types"
+import type { ClientCollection } from "../../../../lib/collection/types/collection"
 
 /**
  * Names a collection's page: a singleton by its singular label, as it holds one document, another

@@ -1,5 +1,4 @@
-import type { DocumentAreaRow } from "./types"
-
+import type { DocumentAreaRow } from "./types/document-areas"
 /**
  * Finds an area row of a document by its name and what holds it: a document's own area, or a
  * area of one of its blocks.

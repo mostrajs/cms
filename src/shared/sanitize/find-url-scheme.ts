@@ -1,5 +1,4 @@
-/** A link's scheme: its start up to the first `:` that comes before any `/`, `?` or `#`. */
-const SCHEME = /^([a-z][a-z0-9+.-]*):/i
+import { SCHEME } from "./constants/url"
 
 /**
  * Finds a link's scheme, as it starts the link: nothing is trimmed or decoded, so a link that starts

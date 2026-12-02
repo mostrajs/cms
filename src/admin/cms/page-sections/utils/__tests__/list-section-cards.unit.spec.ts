@@ -1,8 +1,8 @@
 import { buildTestConfig } from "../../../../../lib/__tests__/fixtures"
-import type { ClientCollection } from "../../../../../lib/collection/types"
-import type { LayoutSectionConfig } from "../../../../../lib/config/types"
+import type { ClientCollection } from "../../../../../lib/collection/types/collection"
 import { prepareRegistry } from "../../../../../lib/registry/prepare-registry"
 import { listSectionCards } from "../list-section-cards"
+import type { LayoutSectionConfig } from "../../../../../lib/config/types/layout"
 
 /**
  * Prepares the test singleton with the given sections, as the Admin receives it.

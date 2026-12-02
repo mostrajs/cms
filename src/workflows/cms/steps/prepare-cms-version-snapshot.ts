@@ -3,16 +3,17 @@ import {
   deepEqualObj,
 } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import type { RegistryArea } from "../../../lib/area/types"
-import type { SubmittedBlock } from "../../../lib/document/types"
+import type { RegistryArea } from "../../../lib/area/types/area"
 import { buildDocumentShape } from "../../../lib/document/build-document-shape"
 import { mapDocumentBlocks } from "../../../lib/document/map-document-blocks"
 import { normalizeRichText } from "../../../lib/document/normalize-rich-text"
-import type { RegistryField } from "../../../lib/field/types"
+import type { RegistryField } from "../../../lib/field/types/field"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
-import type { Registry } from "../../../lib/registry/types"
-import { LOG_PREFIX } from "../../../shared/message/log-prefix"
+import { LOG_PREFIX } from "../../../shared/message/constants/log-prefix"
+import type { SubmittedBlock } from "../../../lib/document/types/document-write"
+import type { Registry } from "../../../lib/registry/types/registry"
+import type { CmsVersionSnapshot } from "../types/version-snapshot"
 
 export type PrepareCmsVersionSnapshotInput = {
   /** The collection's slug. */
@@ -29,13 +30,6 @@ export type PrepareCmsVersionSnapshotInput = {
   previous?: Record<string, unknown> | null
   /** A restored snapshot, whose keys the config no longer holds are logged as left out. */
   restored?: boolean
-}
-
-export type CmsVersionSnapshot = {
-  /** The document's editable fields and its areas, as JSON stores them. */
-  snapshot: Record<string, unknown>
-  /** The fields and areas whose value differs from `previous`. */
-  changed_fields: string[]
 }
 
 type Logger = { warn: (message: string) => void }
@@ -58,7 +52,10 @@ const normalizeStoredValue = (value: unknown): unknown =>
  * @param value - The value.
  * @returns The value as JSON stores it.
  */
-const toSnapshotValue = (field: RegistryField, value: unknown): unknown =>
+const normalizeSnapshotValue = (
+  field: RegistryField,
+  value: unknown
+): unknown =>
   normalizeStoredValue(
     field.kind === "richtext" ? normalizeRichText(value) : value
   )
@@ -91,7 +88,10 @@ const buildBlockSnapshot = (
     ...Object.fromEntries(
       type.fields
         .filter(({ name }) => name in block)
-        .map((field) => [field.name, toSnapshotValue(field, block[field.name])])
+        .map((field) => [
+          field.name,
+          normalizeSnapshotValue(field, block[field.name]),
+        ])
     ),
     ...Object.fromEntries(
       type.areas
@@ -142,7 +142,7 @@ export const prepareCmsVersionSnapshotStep = createStep(
         .filter(({ name }) => name in input.document)
         .map((field) => [
           field.name,
-          toSnapshotValue(field, input.document[field.name]),
+          normalizeSnapshotValue(field, input.document[field.name]),
         ]),
       ...areaNames
         .filter((name) => name in input.document)
@@ -185,7 +185,7 @@ export const prepareCmsVersionSnapshotStep = createStep(
                   (field) =>
                     !deepEqualObj(
                       snapshot[field.name] ?? null,
-                      toSnapshotValue(field, previous[field.name])
+                      normalizeSnapshotValue(field, previous[field.name])
                     )
                 )
                 .map(({ name }) => name),

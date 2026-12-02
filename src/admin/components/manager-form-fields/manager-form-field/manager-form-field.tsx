@@ -25,7 +25,10 @@ import {
   UrlField,
 } from "../fields"
 import { LengthCounter } from "./length-counter"
-import type { ManagerFormFieldConfig, ManagerFormFieldType } from "../types"
+import type {
+  ManagerFormFieldConfig,
+  ManagerFormFieldType,
+} from "../types/field-config"
 
 export type ManagerFormFieldProps<TValues extends FieldValues> = {
   form: UseFormReturn<TValues>

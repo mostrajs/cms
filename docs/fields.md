@@ -125,10 +125,10 @@ The hook fetches the options in the browser, from any source: Medusa's API, your
 
    ```ts
    // src/admin/cms/cms-extensions.ts
-   import { defineCmsOptionsHook } from "@mostrajs/cms/admin-extensions"
+   import { defineOptionsHook } from "@mostrajs/cms/admin-extensions"
    import { useProductOptions } from "./use-product-options"
 
-   defineCmsOptionsHook("products", useProductOptions)
+   defineOptionsHook("products", useProductOptions)
    ```
 
 2. Import that file from `src/admin/cell-renderers.tsx`. Medusa runs this file when the Admin starts, before anything renders, so the hook is registered by the time a form opens. Medusa sets the file name, so use exactly this name, with the `.tsx` extension:
@@ -142,11 +142,11 @@ The hook fetches the options in the browser, from any source: Medusa's API, your
 
    ```ts
    // src/admin/cms/use-product-options.ts
-   import type { CmsOptionsHookInput } from "@mostrajs/cms/admin-extensions"
+   import type { OptionsHookInput } from "@mostrajs/cms/admin-extensions"
    import { useComboboxData } from "@medusajs/dashboard/hooks"
    import { sdk } from "../lib/client"
 
-   export const useProductOptions = ({ value }: CmsOptionsHookInput) =>
+   export const useProductOptions = ({ value }: OptionsHookInput) =>
      useComboboxData({
        queryKey: ["cms-options", "products"],
        queryFn: (params) => sdk.admin.product.list({ ...params, fields: "id,title" }),
@@ -158,10 +158,10 @@ The hook fetches the options in the browser, from any source: Medusa's API, your
 
 ### The hook's contract
 
-If your hook does not use `useComboboxData`, it returns this shape. `@mostrajs/cms/admin-extensions` exports the type as `CmsOptionsHook`:
+If your hook does not use `useComboboxData`, it returns this shape. `@mostrajs/cms/admin-extensions` exports the type as `OptionsHook`:
 
 ```ts
-type CmsOptionsHook = (input: {
+type OptionsHook = (input: {
   // a text for a field of one value, a list with `multiple`, `null` when empty
   value: string | string[] | null
 }) => {
@@ -186,11 +186,11 @@ Pass `defaultValueKey: "handle"` to `useComboboxData` so that it finds the store
 ```ts
 // src/admin/cms/use-product-handle-options.ts
 import type { HttpTypes } from "@medusajs/framework/types"
-import type { CmsOptionsHookInput } from "@mostrajs/cms/admin-extensions"
+import type { OptionsHookInput } from "@mostrajs/cms/admin-extensions"
 import { useComboboxData } from "@medusajs/dashboard/hooks"
 import { sdk } from "../lib/client"
 
-export const useProductHandleOptions = ({ value }: CmsOptionsHookInput) =>
+export const useProductHandleOptions = ({ value }: OptionsHookInput) =>
   useComboboxData<
     HttpTypes.AdminProductListResponse,
     { handle?: string; q?: string; offset?: number; limit?: number }
@@ -205,7 +205,7 @@ export const useProductHandleOptions = ({ value }: CmsOptionsHookInput) =>
 
 // src/admin/cms/cms-extensions.ts
 // ...
-defineCmsOptionsHook("product-handles", useProductHandleOptions)
+defineOptionsHook("product-handles", useProductHandleOptions)
 ```
 
 If you need several such hooks, a small factory of your own keeps them short. It takes the fields to fetch and a function that turns a record into an option.
@@ -413,8 +413,14 @@ summary: { type: "richtext", label: "Summary" },
 - **What you read.** The Admin and the Store API give you the document as an object.
 - **Where Lexical runs.** Lexical runs in the Admin only. The server checks a document against the features of its field without Lexical.
 - **No stored HTML.** The plugin stores no HTML. Your storefront renders the document with the plugin's renderers or your own, as [Rendering rich text](./rendering-rich-text.md) shows.
-
 A rich text field works in a collection and in a block. A table cannot show it as a column.
+
+### Turning an existing field into rich text
+
+You can change a field's `type` from `"text"` or `"textarea"` to `"richtext"` with no change to the model. The stored text still loads, as one paragraph per line.
+
+> [!WARNING]
+> The change breaks the storefront code that reads the field. The Store API returns the field as an object, where it returned a string. Update that code in the same release, for example with [the plugin's renderers](./rendering-rich-text.md).
 
 ### Features
 
@@ -424,6 +430,11 @@ The features of a field set what the rich text editor offers and what the server
 |---|---|---|
 | `BoldFeature()` | `bold` | bold text |
 | `ItalicFeature()` | `italic` | italic text |
+| `UnderlineFeature()` | `underline` | underlined text |
+| `StrikethroughFeature()` | `strikethrough` | struck-through text |
+| `InlineCodeFeature()` | `inlineCode` | code within a line of text |
+| `SubscriptFeature()` | `subscript` | subscript text |
+| `SuperscriptFeature()` | `superscript` | superscript text |
 | `HeadingFeature({ enabledHeadingSizes })` | `heading` | headings of the listed levels, from `h1` to `h6`, or all six when the option is left out |
 | `UnorderedListFeature()` | `unorderedList` | bulleted lists, nested ones included |
 | `OrderedListFeature()` | `orderedList` | numbered lists, nested ones included |
@@ -438,7 +449,7 @@ A field takes the first of these that is set:
 
 1. the field's own `features`
 2. the config's `richText.features`
-3. the built-in features, `DEFAULT_RICH_TEXT_FEATURES` from `@mostrajs/cms/shared` (every feature, headings `h2` to `h4`, and links by the default link policy)
+3. the built-in features, `DEFAULT_FEATURES` from `@mostrajs/cms/shared/rich-text` (every feature above, headings `h2` to `h4`, and links by the default link policy)
 
 | Option | Type | Default | Description |
 |---|---|---|---|
@@ -517,7 +528,7 @@ The server checks every document against the features of its field, without the 
 - a node of a type that no feature of the field allows, such as a heading in a field without `HeadingFeature`
 - an element the plugin does not know, with `Remove the "<type>" element: this field does not allow it`
 - a node inside a parent that cannot hold it, such as a list inside a heading
-- a text format that the features of the field do not add (only bold and italic exist), or an inline style
+- a text format that the features of the field do not add, a text that is both subscript and superscript, or an inline style
 - an alignment, or an indent outside a list item
 - a heading of a level the field does not offer, or a link the policy refuses
 - a control character in the text other than a tab or a line break

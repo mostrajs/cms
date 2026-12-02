@@ -1,4 +1,4 @@
-import type { RegistryArea } from "../area/types"
+import type { RegistryArea } from "../area/types/area"
 
 /**
  * Lists every block type the areas reach: the types they allow and, through each type's areas, the

@@ -1,6 +1,7 @@
 import { pluralize } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { getCollection } from "../../../lib/registry/get-collection"
+import type { TakenValues } from "../types/taken-values"
 
 export type ListCmsTakenValuesInput = {
   /** The collection's slug. */
@@ -10,9 +11,6 @@ export type ListCmsTakenValuesInput = {
   /** The document being edited, whose own values are not taken. */
   id?: string
 }
-
-/** Per unique column, the values live documents already hold among those the document may take. */
-export type CmsTakenValues = Record<string, string[]>
 
 type List = (
   filters: Record<string, unknown>,
@@ -57,7 +55,7 @@ export const listCmsTakenValuesStep = createStep(
     }
 
     if (!conditions.length) {
-      return new StepResponse<CmsTakenValues>({})
+      return new StepResponse<TakenValues>({})
     }
 
     const rows = await container
@@ -69,7 +67,7 @@ export const listCmsTakenValuesStep = createStep(
         { select: collection.unique }
       )
 
-    return new StepResponse<CmsTakenValues>(
+    return new StepResponse<TakenValues>(
       Object.fromEntries(
         collection.unique.map((column) => [
           column,

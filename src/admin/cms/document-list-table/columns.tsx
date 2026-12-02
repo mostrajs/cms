@@ -1,16 +1,16 @@
 import { useDate } from "@medusajs/dashboard/hooks"
 import { createDataTableColumnHelper, StatusBadge } from "@medusajs/ui"
 import { useMemo } from "react"
-import type { ClientCollection } from "../../../lib/collection/types"
-import type { CmsTableColumn, CmsTableConfig } from "../../../lib/config/types"
-import type { CmsDocument } from "../../../workflows/cms/steps/list-cms-documents"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
-import { DocumentFieldValue } from "../common/document-fields"
+import type { ClientCollection } from "../../../lib/collection/types/collection"
+import { useAdminTranslation } from "../../hooks/use-admin-translation"
+import { DocumentFieldValue } from "../common/document-field-value"
 import { EMPTY_FIELD_VALUE } from "../common/utils/format-field-value"
-import type { DocumentRowAction } from "./types"
+import type { DocumentRowAction } from "./types/document-row-action"
 import { listPageValues } from "./utils/list-page-values"
+import type { TableColumn, TableConfig } from "../../../lib/config/types/table"
+import type { DocumentRow } from "../../../workflows/cms/types/document"
 
-const columnHelper = createDataTableColumnHelper<CmsDocument>()
+const columnHelper = createDataTableColumnHelper<DocumentRow>()
 
 /**
  * Columns of a collection's documents table: exactly its table's columns, in order, then a row's
@@ -26,11 +26,11 @@ const columnHelper = createDataTableColumnHelper<CmsDocument>()
  */
 export const useDocumentColumns = (
   collection: ClientCollection,
-  table: CmsTableConfig<string> | undefined,
-  documents: CmsDocument[],
-  rowActions?: (document: CmsDocument) => DocumentRowAction[]
+  table: TableConfig<string> | undefined,
+  documents: DocumentRow[],
+  rowActions?: (document: DocumentRow) => DocumentRowAction[]
 ) => {
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
   const { getFullDate } = useDate()
 
   return useMemo(() => {
@@ -41,7 +41,7 @@ export const useDocumentColumns = (
      * @returns The column.
      */
     const buildFieldColumn = (
-      column: Extract<CmsTableColumn<string>, { field: string }>
+      column: Extract<TableColumn<string>, { field: string }>
     ) => {
       const field = collection.fields.find(
         (candidate) => candidate.name === column.field
@@ -104,7 +104,7 @@ export const useDocumentColumns = (
      * @returns The column.
      */
     const buildSystemColumn = (
-      column: Extract<CmsTableColumn<string>, { system: string }>
+      column: Extract<TableColumn<string>, { system: string }>
     ) => {
       switch (column.system) {
         case "id":

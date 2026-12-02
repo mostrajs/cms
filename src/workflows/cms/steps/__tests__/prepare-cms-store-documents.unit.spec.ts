@@ -1,14 +1,14 @@
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
 import { buildReadPlacement } from "../../../../lib/document/build-read-placement"
-import type { MediaRead } from "../../../../lib/document/types"
 import { prepareRegistry } from "../../../../lib/registry/prepare-registry"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
-  type CmsStoreDocument,
   type PrepareCmsStoreDocumentsInput,
   prepareCmsStoreDocumentsStep,
 } from "../prepare-cms-store-documents"
+import type { MediaRead } from "../../../../lib/document/types/media-read"
+import type { StoreDocument } from "../../types/store-document"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")
@@ -40,7 +40,7 @@ const runStep = async (
   input: Pick<PrepareCmsStoreDocumentsInput, "route" | "fields"> = {
     route: "list",
   }
-): Promise<CmsStoreDocument[]> => {
+): Promise<StoreDocument[]> => {
   const dependencies: Record<string, unknown> = {
     [CMS_MODULE]: { getConfig: () => buildTestConfig() },
     [ContainerRegistrationKeys.LOGGER]: logger,
@@ -56,7 +56,7 @@ const runStep = async (
   const invoke = prepareCmsStoreDocumentsStep as unknown as (
     stepInput: PrepareCmsStoreDocumentsInput,
     context: { container: typeof container }
-  ) => Promise<{ output: CmsStoreDocument[] }>
+  ) => Promise<{ output: StoreDocument[] }>
 
   return (
     await invoke(

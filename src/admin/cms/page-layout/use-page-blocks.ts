@@ -1,6 +1,6 @@
 import { useContext } from "react"
 import { PageBlocksContext } from "./page-blocks-context"
-import type { PageBlocks } from "./types"
+import type { PageBlocks } from "./types/page-blocks"
 
 /**
  * Returns the blocks of the page the CMS's layout draws.

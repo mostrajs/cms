@@ -1,6 +1,4 @@
-/** How a refused save or publish from an outdated form ends, so the Admin can offer a reload. */
-const STALE_VERSION_HINT = "Reload to see it."
-
+import { STALE_VERSION_HINT } from "./constants/stale-version"
 /**
  * Writes the message of a save or publish made from a version that is no longer the latest.
  *

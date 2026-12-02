@@ -1,33 +1,16 @@
 import { buildConfigError } from "../config/build-config-error"
 import { describeText } from "../config/describe-text"
+import type { RegistryField } from "../field/types/field"
+import { validateComponentField } from "./validate-component-field"
+import { validateComponentNode } from "./validate-component-node"
+import { CONTAINER_CHILDREN } from "./constants/container-children"
+import { LayoutContainer } from "./types/layout-container"
+import type { ClientText } from "../config/types/text"
 import type {
-  ClientText,
   LayoutItemConfig,
   LayoutSectionConfig,
   LayoutTabConfig,
-} from "../config/types"
-import type { RegistryField } from "../field/types"
-import { validateComponentField } from "./validate-component-field"
-import { validateComponentNode } from "./validate-component-node"
-
-/** What lays fields out: a section, a tab of its tabs, or a node in one. */
-type LayoutContainer =
-  "section" | "tab" | Exclude<LayoutItemConfig<ClientText>, string>["type"]
-
-/**
- * The node types each container takes. Nesting goes one way, tabs to collapsible to group to row; tabs
- * hold tabs rather than items, and a row and a component take field names only. A component stands
- * where a field does, a row and another component aside.
- */
-const CONTAINER_CHILDREN: Record<LayoutContainer, LayoutContainer[]> = {
-  section: ["group", "row", "collapsible", "tabs", "component"],
-  tab: ["group", "row", "collapsible", "component"],
-  collapsible: ["group", "row", "component"],
-  group: ["row", "component"],
-  row: [],
-  component: [],
-  tabs: [],
-}
+} from "../config/types/layout"
 
 /**
  * Walks a section's tree, checking that each node sits in a container that takes it and is not empty,

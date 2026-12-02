@@ -1,20 +1,19 @@
-import { prepareCmsText } from "../config/prepare-cms-text"
+import { prepareConfigText } from "../config/prepare-config-text"
 import type {
-  ClientText,
   FieldConfig,
   FieldOption,
   OptionsHookSource,
-} from "../config/types"
-import type { ModelColumn } from "../model/types"
-import { FIELD_TYPES } from "./field-types"
+} from "../config/types/field"
+import type { ModelColumn } from "../model/types/model-description"
+import { FIELD_TYPES } from "./constants/field-types"
 import { isOptionsHookSource } from "./is-options-hook-source"
 import { prepareLinkPolicy } from "./prepare-link-policy"
 import { prepareRichTextFeatures } from "./prepare-rich-text-features"
-import { DEFAULT_RICH_TEXT_FEATURES } from "../../shared/rich-text/features/default-rich-text-features"
-import type { FieldDefaults, RegistryField } from "./types"
-
-/** The MIME types a media field's picker takes when its config names none: JPG, PNG and WebP. */
-const DEFAULT_MEDIA_MIME_TYPES = ["image/jpeg", "image/png", "image/webp"]
+import { DEFAULT_FEATURES } from "../../shared/rich-text/features/constants/default-features"
+import type { RegistryField } from "./types/field"
+import type { ClientText } from "../config/types/text"
+import { DEFAULT_MEDIA_MIME_TYPES } from "./constants/media-field"
+import type { FieldDefaults } from "./types/field-defaults"
 
 /**
  * Prepares the labels of a select's or a combobox's listed options; a hook's options are the host's to
@@ -34,7 +33,7 @@ const prepareFieldOptions = (
     ? options
     : options.map((option) => ({
         ...option,
-        label: prepareCmsText(
+        label: prepareConfigText(
           option.label,
           translationNs,
           `${where} option "${option.value}" label`
@@ -62,7 +61,7 @@ export const prepareField = (
 ): RegistryField => ({
   name: column.name,
   kind: FIELD_TYPES[override.type].kind,
-  label: prepareCmsText(
+  label: prepareConfigText(
     override.label,
     translationNs,
     `${path}: field "${column.name}" label`
@@ -71,7 +70,7 @@ export const prepareField = (
   description:
     override.admin?.description === undefined
       ? undefined
-      : prepareCmsText(
+      : prepareConfigText(
           override.admin.description,
           translationNs,
           `${path}: field "${column.name}" description`
@@ -123,7 +122,7 @@ export const prepareField = (
     features: prepareRichTextFeatures(
       override.features,
       {
-        defaultFeatures: DEFAULT_RICH_TEXT_FEATURES,
+        defaultFeatures: DEFAULT_FEATURES,
         rootFeatures: defaults.richTextFeatures,
       },
       defaults.richTextFeatures,

@@ -1,12 +1,12 @@
 import type { RelationshipMetadata } from "@medusajs/framework/types"
 import { getForeignKey } from "@medusajs/framework/utils"
-import type { DmlModel } from "../config/types"
 import type {
   ModelColumn,
   ModelDescription,
   ModelRelation,
   RelationType,
-} from "./types"
+} from "./types/model-description"
+import type { DmlModel } from "../config/types/content-type"
 
 type ParsedProperty = {
   fieldName: string

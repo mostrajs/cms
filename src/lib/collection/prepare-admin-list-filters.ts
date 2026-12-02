@@ -1,9 +1,7 @@
 import { productValidators } from "@medusajs/framework/utils"
 import { z } from "@medusajs/framework/zod"
-import type { RegistryField } from "../field/types"
-
-/** The field kinds the Admin list filters by. */
-const ADMIN_FILTER_KINDS = ["select", "relationship", "boolean"]
+import type { RegistryField } from "../field/types/field"
+import { ADMIN_FILTER_KINDS } from "./constants/table-filters"
 
 /** A text filter's value: one value, or a list of them, which matches any. */
 const textFilter = z

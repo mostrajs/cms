@@ -1,14 +1,14 @@
 import { z } from "@medusajs/framework/zod"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { Config } from "../../../../lib/config/types"
 import { buildReadPlacement } from "../../../../lib/document/build-read-placement"
 import { prepareRegistry } from "../../../../lib/registry/prepare-registry"
 import { CMS_MODULE } from "../../../../modules/cms"
-import type { CmsTakenValues } from "../list-cms-taken-values"
 import {
   type ValidateCmsDocumentInput,
   validateCmsDocumentStep,
 } from "../validate-cms-document"
+import type { Config } from "../../../../lib/config/types/config"
+import type { TakenValues } from "../../types/taken-values"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")
@@ -48,7 +48,7 @@ const buildRichText = (text: string) => ({
  */
 const runStep = async (
   document: Record<string, unknown>,
-  taken: CmsTakenValues = {},
+  taken: TakenValues = {},
   config?: Config,
   report?: boolean,
   stored?: Record<string, unknown>,

@@ -1,7 +1,7 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { ModelColumn } from "../model/types"
+import type { ModelColumn } from "../model/types/model-description"
 import { isRequiredByModel } from "./is-required-by-model"
-import type { RegistryField } from "./types"
+import type { RegistryField } from "./types/field"
 
 /**
  * Checks that a field whose column the model requires is required on every save, as no write could

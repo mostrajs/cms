@@ -1,8 +1,8 @@
-import type { AnyField } from "../../../../lib/field/types"
+import type { AnyField } from "../../../../lib/field/types/field"
 import type {
-  CmsMedia,
-  CmsMediaStore,
-} from "../../../../lib/media-provider/types"
+  Media,
+  MediaStore,
+} from "../../../../lib/media-provider/types/media"
 
 /**
  * Turns what a read holds for one file - its record, or a stored value - into the value its field
@@ -12,13 +12,13 @@ import type {
  * @param store - What the field stores.
  * @returns The stored value, or an empty text for an empty field.
  */
-const toMediaValue = (value: unknown, store: CmsMediaStore): string => {
+const toMediaValue = (value: unknown, store: MediaStore): string => {
   if (typeof value === "string") {
     return value
   }
 
   return value && typeof value === "object"
-    ? ((value as CmsMedia)[store] ?? "")
+    ? ((value as Media)[store] ?? "")
     : ""
 }
 

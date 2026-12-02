@@ -1,9 +1,9 @@
 import type { FieldValues, UseFormReturn } from "react-hook-form"
 import {
-  getCmsFieldComponent,
-  getCmsFieldComponentLoader,
+  getFieldComponent,
+  getFieldComponentLoader,
 } from "../../../../admin-extensions/registry"
-import type { Field } from "../../../../lib/field/types"
+import type { Field } from "../../../../lib/field/types/field"
 import {
   type KeyedItem,
   type LayoutComponentConfig,
@@ -36,8 +36,8 @@ export const ComponentNode = <TValues extends FieldValues>({
   fields,
 }: ComponentNodeProps<TValues>) => {
   const component = {
-    component: getCmsFieldComponent(node.component),
-    loadComponent: getCmsFieldComponentLoader(node.component)?.load,
+    component: getFieldComponent(node.component),
+    loadComponent: getFieldComponentLoader(node.component)?.load,
     componentSource: node.component,
   }
 

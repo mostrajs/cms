@@ -1,5 +1,5 @@
-import { parseRichText } from "../../shared/rich-text/parse-rich-text"
-import type { RegistryField } from "../field/types"
+import { parseDocument } from "../../shared/rich-text/utils/parse-document"
+import type { RegistryField } from "../field/types/field"
 
 /**
  * Parses the `richtext` values a document or a block holds, leaving out a field it does not hold.
@@ -16,6 +16,6 @@ export const parseRichTextFields = (
   ...Object.fromEntries(
     fields
       .filter(({ name }) => name in holder)
-      .map(({ name }) => [name, parseRichText(holder[name])])
+      .map(({ name }) => [name, parseDocument(holder[name])])
   ),
 })

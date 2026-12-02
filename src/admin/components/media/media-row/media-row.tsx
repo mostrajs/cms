@@ -1,9 +1,9 @@
 import { ActionMenu } from "@medusajs/dashboard/components"
 import { Text } from "@medusajs/ui"
 import type { ComponentProps } from "react"
-import type { MediaRecord } from "../types"
 import { MediaThumbnail } from "../media-thumbnail"
 import { mediaName } from "../utils/media-name"
+import type { MediaRecord } from "../types/media-record"
 
 type MediaRowProps = {
   media: MediaRecord

@@ -11,9 +11,9 @@ import { useMemo, useState } from "react"
 import { useManagerFormFieldsTranslation } from "../../manager-form-fields/hooks/use-manager-form-fields-translation"
 import { useMediaSource } from "../media-fields-provider"
 import { MediaThumbnail } from "../media-thumbnail"
-import type { MediaRecord } from "../types"
 import { mediaName } from "../utils/media-name"
 import { mimeTypeLabel } from "../utils/mime-type-label"
+import type { MediaRecord } from "../types/media-record"
 
 const columnHelper = createDataTableColumnHelper<MediaRecord>()
 

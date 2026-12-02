@@ -1,11 +1,11 @@
 import { MedusaError } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import type {
-  CmsMediaList,
-  CmsMediaListQuery,
-} from "../../../lib/media-provider/types"
 import { getMediaProvider } from "../../../lib/registry/get-media-provider"
 import { getRegistry } from "../../../lib/registry/get-registry"
+import type {
+  MediaList,
+  MediaListQuery,
+} from "../../../lib/media-provider/types/media-list"
 
 /**
  * Searches the media provider's records.
@@ -14,7 +14,7 @@ import { getRegistry } from "../../../lib/registry/get-registry"
  */
 export const listCmsMediaStep = createStep(
   "list-cms-media",
-  async (input: CmsMediaListQuery, { container }) => {
+  async (input: MediaListQuery, { container }) => {
     const provider = getMediaProvider(container)
 
     if (!provider.list) {
@@ -24,6 +24,6 @@ export const listCmsMediaStep = createStep(
       )
     }
 
-    return new StepResponse<CmsMediaList>(await provider.list(input))
+    return new StepResponse<MediaList>(await provider.list(input))
   }
 )

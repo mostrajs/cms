@@ -8,16 +8,16 @@ import {
   toast,
   usePrompt,
 } from "@medusajs/ui"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
-import type { ClientCollection } from "../../../lib/collection/types"
+import { useAdminTranslation } from "../../hooks/use-admin-translation"
+import type { ClientCollection } from "../../../lib/collection/types/collection"
 import { isStaleVersionMessage } from "../../../lib/document/stale-version"
 import {
   useDocumentVersion,
   useDocumentVersionAction,
 } from "../../hooks/api/documents/documents"
-import type { SubmittedBlock } from "../../../lib/document/types"
-import type { Field } from "../../../lib/field/types"
+import type { Field } from "../../../lib/field/types/field"
 import { findSummaryField } from "../common/utils/find-summary-field"
+import type { SubmittedBlock } from "../../../lib/document/types/document-write"
 
 type DocumentVersionViewProps = {
   collection: ClientCollection
@@ -55,7 +55,7 @@ export const DocumentVersionView = ({
   onBack,
   onStale,
 }: DocumentVersionViewProps) => {
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
   const prompt = usePrompt()
   const { getFullDate } = useDate()
   const { data } = useDocumentVersion(collection.slug, documentId, versionId)

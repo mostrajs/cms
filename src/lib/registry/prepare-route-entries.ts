@@ -1,23 +1,13 @@
 import { buildConfigError } from "../config/build-config-error"
-import { prepareCmsText } from "../config/prepare-cms-text"
-import type { CmsRouteEntryConfig } from "../config/types"
+import { prepareConfigText } from "../config/prepare-config-text"
 import {
   type EntryTableContext,
   prepareEntryTable,
 } from "./prepare-entry-table"
-import type { RegistryRouteEntry } from "./types"
-import type { PlacedRoute } from "./validate-route-nodes"
-
-/** The keys of a list's entry that a singleton's entry leaves out: its column, heading and table. */
-const LIST_KEYS = [
-  "position",
-  "label",
-  "description",
-  "columns",
-  "defaultSort",
-  "pageSize",
-  "filters",
-]
+import type { RegistryRouteEntry } from "./types/route"
+import type { PlacedRoute } from "./types/route"
+import type { RouteEntryConfig } from "../config/types/route"
+import { LIST_KEYS } from "./constants/route-entry-keys"
 
 /**
  * Resolves a singleton's entry: its key alone, as its sections keep their own columns and headings and
@@ -30,7 +20,7 @@ const LIST_KEYS = [
  * @throws When it gives a list's key.
  */
 const prepareSingletonEntry = (
-  entry: CmsRouteEntryConfig,
+  entry: RouteEntryConfig,
   key: string,
   where: string
 ): RegistryRouteEntry => {
@@ -59,7 +49,7 @@ const prepareSingletonEntry = (
  * @throws When its column is neither `main` nor `side`, a text does not fit, or its table does not fit.
  */
 const prepareListEntry = (
-  entry: CmsRouteEntryConfig,
+  entry: RouteEntryConfig,
   key: string,
   where: string,
   context: EntryTableContext
@@ -75,14 +65,14 @@ const prepareListEntry = (
     key,
     position,
     ...(entry.label !== undefined && {
-      label: prepareCmsText(
+      label: prepareConfigText(
         entry.label,
         context.translationNs,
         `${where} label`
       ),
     }),
     ...(entry.description !== undefined && {
-      description: prepareCmsText(
+      description: prepareConfigText(
         entry.description,
         context.translationNs,
         `${where} description`

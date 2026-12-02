@@ -1,5 +1,5 @@
 import { ChipInput } from "../../inputs/chip-input"
-import type { ManagerFormInputProps } from "../types"
+import type { ManagerFormInputProps } from "../types/input-props"
 
 /**
  * The input of a `chip-input` field, a list of texts, bound to the form's value.

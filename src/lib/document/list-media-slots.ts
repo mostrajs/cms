@@ -1,7 +1,7 @@
 import { listDocumentBlocks } from "./list-document-blocks"
-import type { RegistryField } from "../field/types"
-import type { ReadPlacement } from "./types"
+import type { RegistryField } from "../field/types/field"
 import { listHeldValues } from "./list-held-values"
+import type { ReadPlacement } from "./types/read-placement"
 
 /** A media field of a document or of one of its blocks, with the values it holds. */
 export type MediaSlot = {

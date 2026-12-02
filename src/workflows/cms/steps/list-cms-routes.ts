@@ -1,6 +1,6 @@
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { getRegistry } from "../../../lib/registry/get-registry"
-import type { RegistryRoute } from "../../../lib/registry/types"
+import type { RegistryRoute } from "../../../lib/registry/types/route"
 
 /**
  * Reads the Admin's pages from the registry: every route of `admin.routes`, in the tree's order, with

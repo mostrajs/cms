@@ -2,8 +2,8 @@ import {
   createWorkflow,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
-import type { CmsMediaListQuery } from "../../../lib/media-provider/types"
 import { listCmsMediaStep } from "../steps/list-cms-media"
+import type { MediaListQuery } from "../../../lib/media-provider/types/media-list"
 
 /**
  * Searches the media provider's records for the Admin's library.
@@ -15,7 +15,7 @@ import { listCmsMediaStep } from "../steps/list-cms-media"
  */
 export const listCmsMediaWorkflow = createWorkflow(
   "list-cms-media",
-  (input: CmsMediaListQuery) => {
+  (input: MediaListQuery) => {
     const page = listCmsMediaStep(input)
 
     return new WorkflowResponse(page)

@@ -140,10 +140,11 @@ Continue with the guides under [Documentation](#documentation).
 
 ## Exports
 
-- **`@mostrajs/cms`** - `defineConfig`, `translationKey`, `validateConfig`, the config types, the media providers (`FileMediaProvider`, `AbstractCmsMediaProvider`), the rich text features, and the document events
+- **`@mostrajs/cms`** - `defineConfig`, `translationKey`, `validateConfig`, the config types, the media providers (`FileMediaProvider`, `AbstractMediaProvider`), the rich text features, and the document events
 - **`@mostrajs/cms/workflows`** - the plugin's workflows and steps, for your own routes and subscribers
-- **`@mostrajs/cms/admin-extensions`** - `defineCmsFieldComponent`, `defineCmsOptionsHook`, `useDocumentValue`, and `useBlockPlace`, with their types, for your Admin
-- **`@mostrajs/cms/shared`** - code that runs on the server and in a browser, such as `formatHtml`, `sanitizeUrl`, `normalizeSlug`, and the rich text helpers
+- **`@mostrajs/cms/admin-extensions`** - `defineFieldComponent`, `defineOptionsHook`, `useDocumentValue`, and `useBlockPlace`, with their types, for your Admin
+- **`@mostrajs/cms/shared`** - code that runs on the server and in a browser, such as `sanitizeUrl`, `escapeHtml`, and `normalizeSlug`
+- **`@mostrajs/cms/shared/rich-text`** - the rich text helpers, such as `formatHtml`, `parseDocument`, and `validateDocument`, which run on the server and in a browser
 - **`@mostrajs/cms/shared/rich-text/renderers/react`** - `RichText`, which renders a rich text field in React, and its types
 
 ## License

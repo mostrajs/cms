@@ -1,15 +1,14 @@
 import { prepareAreas } from "../area/prepare-areas"
-import { prepareCmsText } from "../config/prepare-cms-text"
+import { prepareConfigText } from "../config/prepare-config-text"
 import { prepareLabels } from "../config/prepare-labels"
 import { validateAreaLink } from "../area/validate-area-link"
 import { prepareFieldSections } from "../layout/prepare-field-sections"
 import { prepareFields } from "../field/prepare-fields"
-import type { FieldDefaults } from "../field/types"
 import { validateStatusColumn } from "./validate-status-column"
 import { listStoreColumns } from "./list-store-columns"
 import { prepareCollectionTable } from "./prepare-collection-table"
 import { prepareAdminListFilters } from "./prepare-admin-list-filters"
-import { prepareStoreQuery } from "./prepare-store-query"
+import { prepareStoreQuery, type StoreQueryInput } from "./prepare-store-query"
 import { validateRelationshipTargets } from "./validate-relationship-targets"
 import { validateSingleton } from "./validate-singleton"
 import { validateEditMode } from "./validate-edit-mode"
@@ -17,23 +16,16 @@ import { validateTableColumns } from "./validate-table-columns"
 import { validateColumnTypes } from "../model/validate-column-types"
 import { validateDmlModel } from "../model/validate-dml-model"
 import { describeModel } from "../model/describe-model"
-import type { BlockConfig, CollectionConfig } from "../config/types"
-import type { ModelDescription } from "../model/types"
-import type { PreparedCollection, StoreQueryInput } from "./types"
-
-/** The columns the plugin writes on every document, with the DML type each must have. */
-const DOCUMENT_COLUMN_TYPES: Record<string, string> = {
-  status: "enum",
-  published_at: "dateTime",
-  created_by: "text",
-  updated_by: "text",
-}
-
-/** The columns the plugin writes on every document, kept out of the fields. */
-const DOCUMENT_COLUMNS = Object.keys(DOCUMENT_COLUMN_TYPES)
-
-/** Column types a table cell cannot show as one value. */
-const NON_SCALAR_TYPES = ["json", "array"]
+import type { ModelDescription } from "../model/types/model-description"
+import type { PreparedCollection } from "./types/collection"
+import {
+  DOCUMENT_COLUMNS,
+  DOCUMENT_COLUMN_TYPES,
+} from "./constants/document-columns"
+import type { CollectionConfig } from "../config/types/collection"
+import type { BlockConfig } from "../config/types/block"
+import { NON_SCALAR_TYPES } from "./constants/table"
+import type { FieldDefaults } from "../field/types/field-defaults"
 
 /**
  * Describes a collection from its model and checks the config against it, its texts prepared.
@@ -140,7 +132,7 @@ export const prepareCollection = (
       description:
         admin.description === undefined
           ? undefined
-          : prepareCmsText(
+          : prepareConfigText(
               admin.description,
               translationNs,
               `${path}: admin description`

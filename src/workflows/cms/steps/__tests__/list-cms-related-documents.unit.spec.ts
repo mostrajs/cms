@@ -2,10 +2,10 @@ import { TEST_CONTENT_MODULE } from "../../../../../integration-tests/modules/te
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
-  type CmsRelatedDocuments,
   type ListCmsRelatedDocumentsInput,
   listCmsRelatedDocumentsStep,
 } from "../list-cms-related-documents"
+import type { RelatedDocuments } from "../../types/related-documents"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")
@@ -39,7 +39,7 @@ const createTestModuleService = (ids: string[] = []) => ({
 const runStep = async (
   input: ListCmsRelatedDocumentsInput,
   service = createTestModuleService()
-): Promise<CmsRelatedDocuments> => {
+): Promise<RelatedDocuments> => {
   const dependencies: Record<string, unknown> = {
     [CMS_MODULE]: { getConfig: () => buildTestConfig() },
     [TEST_CONTENT_MODULE]: service,
@@ -55,7 +55,7 @@ const runStep = async (
   const invoke = listCmsRelatedDocumentsStep as unknown as (
     stepInput: ListCmsRelatedDocumentsInput,
     context: { container: typeof container }
-  ) => Promise<{ output: CmsRelatedDocuments }>
+  ) => Promise<{ output: RelatedDocuments }>
 
   return (await invoke(input, { container })).output
 }

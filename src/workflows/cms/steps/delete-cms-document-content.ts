@@ -2,9 +2,12 @@ import { pluralize } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { listLiveRows } from "../../../lib/document/list-live-rows"
 import { listRevivedRows } from "../../../lib/document/list-revived-rows"
-import type { DocumentWrite, RowIds } from "../../../lib/document/types"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
+import type {
+  DocumentWrite,
+  RowIds,
+} from "../../../lib/document/types/document-write"
 
 export type DeleteCmsDocumentContentInput = {
   /** The collection's slug. */

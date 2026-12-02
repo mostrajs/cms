@@ -159,7 +159,7 @@ An area, typed as `AreaConfig`, takes these keys:
 
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `label` | `CmsText` | required | The heading of the area in the Admin, as a text or a translation. |
+| `label` | `ConfigText` | required | The heading of the area in the Admin, as a text or a translation. |
 | `blocks` | `string[]` | required | The slugs of the block types the area takes, each one from the config's `blocks`. |
 | `minRows` | `number` | - | The fewest blocks the area must hold when the document is published, or publishing fails with `Add at least <n> blocks` (`block` when `<n>` is 1). |
 | `maxRows` | `number` | - | The most blocks the area may hold when the document is published, or publishing fails with `Keep at most <n> blocks` (`block` when `<n>` is 1). |

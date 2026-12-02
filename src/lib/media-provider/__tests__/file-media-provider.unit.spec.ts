@@ -1,9 +1,9 @@
 import { MedusaError, Modules } from "@medusajs/framework/utils"
 import {
-  DEFAULT_MAX_FILE_SIZE,
   FileMediaProvider,
+  type FileMediaProviderOptions,
 } from "../file-media-provider"
-import type { FileMediaProviderOptions } from "../types"
+import { DEFAULT_MAX_FILE_SIZE } from "../constants/file-size"
 
 /**
  * Builds a File Module stub whose files are the keys given, each served under `/static/`, as a local

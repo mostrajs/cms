@@ -1,5 +1,5 @@
 import { createContext } from "react"
-import type { PageBlocks } from "./types"
+import type { PageBlocks } from "./types/page-blocks"
 
 /**
  * Hands a page's blocks to the CMS's layout. `LayoutComposer` renders the layout inside the page, so

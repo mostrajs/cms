@@ -3,13 +3,13 @@ import { Heading } from "@medusajs/ui"
 import { useMemo } from "react"
 import { useParams } from "react-router-dom"
 import { DocumentDrawerRouteForm } from "../../../../../../../cms/document-drawer-form"
-import { buildCmsPath } from "../../../../../../../cms/common/utils/build-cms-path"
+import { buildPath } from "../../../../../../../cms/common/utils/build-path"
 import { findPageTable } from "../../../../../../../cms/common/utils/find-page-table"
 import { listSectionCards } from "../../../../../../../cms/page-sections/utils/list-section-cards"
 import { useDocument } from "../../../../../../../hooks/api/documents/documents"
-import { useCmsCollection } from "../../../../../../../hooks/use-cms-collection"
-import { useCmsRoute } from "../../../../../../../hooks/use-cms-route"
-import { useCmsTranslation } from "../../../../../../../hooks/use-cms-translation"
+import { useCollection } from "../../../../../../../hooks/use-collection"
+import { useRoute } from "../../../../../../../hooks/use-route"
+import { useAdminTranslation } from "../../../../../../../hooks/use-admin-translation"
 
 /**
  * The drawer over a route's page that edits a row of one of the page's tables, named by its key, of a
@@ -21,11 +21,11 @@ import { useCmsTranslation } from "../../../../../../../hooks/use-cms-translatio
  */
 const TableDocumentEditPage = () => {
   const { slug, table: key, id } = useParams()
-  const { t } = useCmsTranslation()
-  const route = useCmsRoute(slug!)
+  const { t } = useAdminTranslation()
+  const route = useRoute(slug!)
   const tableSlug =
     route.data && findPageTable(route.data.route, route.data.collections, key!)
-  const table = useCmsCollection(tableSlug ?? "")
+  const table = useCollection(tableSlug ?? "")
   const document = useDocument(tableSlug ?? "", id!, {
     enabled: Boolean(tableSlug),
   })
@@ -56,7 +56,7 @@ const TableDocumentEditPage = () => {
   }
 
   return (
-    <RouteDrawer prev={buildCmsPath(slug)}>
+    <RouteDrawer prev={buildPath(slug)}>
       <RouteDrawer.Header>
         <RouteDrawer.Title asChild>
           <Heading>
@@ -70,7 +70,7 @@ const TableDocumentEditPage = () => {
           collection={table.data}
           sections={sections}
           document={document.data.document}
-          successPath={buildCmsPath(slug)}
+          successPath={buildPath(slug)}
         />
       )}
     </RouteDrawer>

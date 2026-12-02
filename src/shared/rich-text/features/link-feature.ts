@@ -1,10 +1,9 @@
+import { hasControlCharacters } from "../../sanitize/has-control-characters"
 import { validateUrl } from "../../sanitize/validate-url"
-import { UNREADABLE_NODE_MESSAGE } from "../unreadable-node-message"
-import type {
-  RichTextFeatureDefinition,
-  RichTextFeatureOf,
-  RichTextFeatureProps,
-} from "../types"
+import type { RichTextFeatureOf, RichTextFeatureProps } from "../types/feature"
+import { CONTROL_CHARACTERS_MESSAGE } from "../../sanitize/constants/control-characters"
+import { UNREADABLE_NODE_MESSAGE } from "../constants/unreadable-node"
+import type { RichTextFeatureDefinition } from "../types/feature-definition"
 
 /**
  * Links, Lexical's `link` and `autolink` nodes, whose URLs pass the field's link policy.
@@ -34,6 +33,15 @@ export const LINK_FEATURE_DEFINITION: RichTextFeatureDefinition<"link"> = {
 
     if (![undefined, null, "_blank"].includes(node.target as never)) {
       messages.push("Open the link in this tab or in a new one")
+    }
+
+    // A renderer writes the title as an attribute, so it is held to a text field's rules.
+    if (node.title !== undefined && node.title !== null) {
+      if (typeof node.title !== "string") {
+        messages.push(UNREADABLE_NODE_MESSAGE)
+      } else if (hasControlCharacters(node.title, { multiline: false })) {
+        messages.push(CONTROL_CHARACTERS_MESSAGE)
+      }
     }
 
     return messages

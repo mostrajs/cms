@@ -1,6 +1,6 @@
-import type { ClientCollection } from "../../../../lib/collection/types"
-import type { RegistryRoute } from "../../../../lib/registry/types"
-import { buildCmsPath } from "./build-cms-path"
+import type { ClientCollection } from "../../../../lib/collection/types/collection"
+import type { RegistryRoute } from "../../../../lib/registry/types/route"
+import { buildPath } from "./build-path"
 import { collectionPageLabel } from "./collection-page-label"
 
 /** A button in the header of a `DataTable`: its label and where it goes. */
@@ -45,7 +45,7 @@ export const buildHeaderActions = (
     if (action.type === "route") {
       const route = routes.find(({ slug }) => slug === action.route)
 
-      return route ? [{ label: route.label, to: buildCmsPath(route.slug) }] : []
+      return route ? [{ label: route.label, to: buildPath(route.slug) }] : []
     }
 
     const target = collections.find(({ slug }) => slug === action.collection)
@@ -54,7 +54,7 @@ export const buildHeaderActions = (
       ? [
           {
             label: collectionPageLabel(target),
-            to: buildCmsPath(target.admin.route),
+            to: buildPath(target.admin.route),
           },
         ]
       : []

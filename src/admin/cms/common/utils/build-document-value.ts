@@ -1,11 +1,11 @@
-import type {
-  CmsBlockValue,
-  CmsDocumentValue,
-} from "../../../../admin-extensions/types"
-import type { ClientBlock } from "../../../../lib/block/types"
-import type { ClientCollection } from "../../../../lib/collection/types"
+import type { ClientBlock } from "../../../../lib/block/types/block"
+import type { ClientCollection } from "../../../../lib/collection/types/collection"
 import { mapDocumentBlocks } from "../../../../lib/document/map-document-blocks"
-import type { BlockPlace } from "../../../../lib/document/types"
+import type { BlockPlace } from "../../../../lib/document/types/document-shape"
+import type {
+  BlockValue,
+  DocumentValue,
+} from "../../../../admin-extensions/types/document-value"
 
 /**
  * Picks the values of the fields a config lists, of those the form holds.
@@ -58,7 +58,7 @@ const toBlockValue = (
 export const buildDocumentValue = (
   collection: ClientCollection,
   document: Record<string, unknown>
-): CmsDocumentValue => {
+): DocumentValue => {
   const blocks = mapDocumentBlocks(collection, document, toBlockValue)
 
   return {
@@ -66,7 +66,7 @@ export const buildDocumentValue = (
     areas: Object.fromEntries(
       collection.areas.map(({ name }) => [
         name,
-        (Array.isArray(blocks[name]) ? blocks[name] : []) as CmsBlockValue[],
+        (Array.isArray(blocks[name]) ? blocks[name] : []) as BlockValue[],
       ])
     ),
   }

@@ -1,20 +1,27 @@
 import { generateEntityId, MedusaError } from "@medusajs/framework/utils"
-import type { RegistryField } from "../field/types"
-import type { RegistryArea } from "../area/types"
-import type { RegistryBlock } from "../block/types"
-import type { RegistryCollection } from "../collection/types"
-import type { Registry } from "../registry/types"
+import type { RegistryField } from "../field/types/field"
+import type { RegistryArea } from "../area/types/area"
+import type { RegistryBlock } from "../block/types/block"
+import type { RegistryCollection } from "../collection/types/collection"
 import { buildDocumentShape } from "./build-document-shape"
 import { findAreaRow } from "./find-area-row"
 import { normalizeRichText } from "./normalize-rich-text"
 import { listDocumentBlocks } from "./list-document-blocks"
-import type {
-  DocumentAreaRow,
-  DocumentSubmission,
-  DocumentWrite,
-  PlacedBlock,
-  SubmittedBlock,
-} from "./types"
+import type { PlacedBlock } from "./types/document-shape"
+import type { DocumentAreaRow } from "./types/document-areas"
+import type { DocumentWrite, SubmittedBlock } from "./types/document-write"
+import type { Registry } from "../registry/types/registry"
+
+/** What a save submits: the document's own values, its authorship and the areas the body holds. */
+export type DocumentSubmission = {
+  values: Record<string, unknown>
+  /** Set for a new document only; an edit keeps the stored author. */
+  created_by?: string
+  /** Left out by a write that keeps the stored editor, as a publish does. */
+  updated_by?: string
+  /** Each area the body holds, under its name; an area left out is kept as stored. */
+  areas?: Record<string, SubmittedBlock[]>
+}
 
 type RowCalls = DocumentWrite["create"]
 

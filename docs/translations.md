@@ -54,9 +54,9 @@ Each of these texts takes either form:
 
 ```ts
 // exported from @mostrajs/cms
-type CmsText = string | ((params: { t: CmsTranslate }) => string | TranslatedText)
+type ConfigText = string | ((params: { t: Translate }) => string | TranslatedText)
 
-type CmsTranslate = (
+type Translate = (
   key: string,
   options?: TranslationOptions & { ns?: string }
 ) => TranslatedText
@@ -97,7 +97,7 @@ export default {
 - A key names a leaf. If you also have `page.singular`, the key `page` reads an object, and i18next reports that instead of a text.
 - A key holds no `:`. i18next reads `page:title` as the key `title` in a namespace named `page`. A `.` nests keys, as in `page.singular`.
 - When a translated text stops Medusa from starting, the error quotes the key of that text.
-- The [options from a hook](./fields.md#options-from-a-hook) (`defineCmsOptionsHook`) are for the hook to translate.
+- The [options from a hook](./fields.md#options-from-a-hook) (`defineOptionsHook`) are for the hook to translate.
 
 When a key is missing in the language of the Admin, the Admin falls back, in order, to:
 

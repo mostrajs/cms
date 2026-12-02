@@ -4,10 +4,9 @@ import medusa from "@medusajs/eslint-plugin"
 const TOOLKIT_FILES = "src/admin/components/**/*.{ts,tsx}"
 const RICH_TEXT_FIELD =
   "src/admin/components/manager-form-fields/fields/richtext-field"
-// The editor and the folder of the parts it is built from, which only the editor imports.
+// The editor's folder, with the parts it is built from, which only the editor imports.
 const RICH_TEXT_EDITOR = [
-  `${RICH_TEXT_FIELD}/richtext-editor.tsx`,
-  `${RICH_TEXT_FIELD}/editor/**/*.{ts,tsx}`,
+  `${RICH_TEXT_FIELD}/richtext-editor/**/*.{ts,tsx}`,
 ]
 
 // The form toolkit is the base other plugins take, so it knows nothing of the CMS (main spec D31).
@@ -33,14 +32,15 @@ const LEXICAL_BOUNDARY = [
     message: "Import RichTextField, which loads the editor lazily.",
   },
   {
-    regex: "/richtext-field/editor/",
+    regex: "/richtext-field/richtext-editor/",
     message: EDITOR_PARTS_MESSAGE,
   },
 ]
 
-// Inside the rich text field, the editor's parts are `./editor/`; only richtext-editor.tsx imports them.
+// Inside the rich text field, the editor and its parts are `./richtext-editor/`, which RichTextField
+// loads lazily.
 const LOCAL_EDITOR_BOUNDARY = {
-  regex: "^\\./editor/",
+  regex: "^\\./richtext-editor/",
   message: EDITOR_PARTS_MESSAGE,
 }
 
@@ -50,8 +50,9 @@ const SHARED_FILES = "src/shared/**/*.ts"
 // src/shared/: src/shared/rich-text/renderers/<framework>/.
 const RENDERER_FILES = "src/shared/rich-text/renderers/**/*.{ts,tsx}"
 
-// The plugin's folders that code a storefront imports never reaches: all but src/shared/.
-const SERVER_FOLDERS = "lib|api|workflows|admin|admin-extensions|modules|types"
+// The plugin's folders that code a storefront imports never reaches: all but src/shared/. src/types/
+// holds only ambient declarations, and a domain's own types/ folder shares its name, so it is not listed.
+const SERVER_FOLDERS = "lib|api|workflows|admin|admin-extensions|modules"
 
 // src/shared/ holds the helpers the plugin and the code outside it - a storefront - both use, so it
 // imports nothing of Medusa or of the plugin's other folders (main spec D36), and no framework.

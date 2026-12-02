@@ -1,12 +1,9 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { MediaConfig, MediaProviderClass } from "../config/types"
-import { MEDIA_STORES } from "../media-provider/media-stores"
-import type { RegistryMedia } from "./types"
-
-const PATH = "media.provider"
-
-/** The members every provider instance has. */
-const PROVIDER_METHODS = ["retrieve", "upload", "delete"]
+import { MEDIA_STORES } from "../media-provider/constants/media-stores"
+import type { RegistryMedia } from "./types/media"
+import { PROVIDER_METHODS } from "./constants/provider-methods"
+import type { MediaConfig, MediaProviderClass } from "../config/types/media"
+import { PATH } from "./constants/config-path"
 
 /**
  * Checks the config's media provider: a media provider class - one with `retrieve`, `upload`, `delete`
@@ -22,7 +19,7 @@ const validateMediaProvider = (
   options: Record<string, unknown>
 ): MediaProviderClass => {
   // Checked by shape, not `instanceof`: a second copy of the plugin, or a test's isolated modules,
-  // brings its own AbstractCmsMediaProvider.
+  // brings its own AbstractMediaProvider.
   if (
     typeof resolve !== "function" ||
     PROVIDER_METHODS.some(
@@ -34,7 +31,7 @@ const validateMediaProvider = (
     typeof resolve.validateOptions !== "function"
   ) {
     throw buildConfigError(
-      `${PATH}: resolve must be a class extending AbstractCmsMediaProvider`
+      `${PATH}: resolve must be a class extending AbstractMediaProvider`
     )
   }
 

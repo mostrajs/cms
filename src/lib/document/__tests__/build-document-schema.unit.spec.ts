@@ -1,18 +1,18 @@
 import { z } from "zod"
-import { buildDocumentSchema } from "../build-document-schema"
-import { CONTROL_CHARACTERS_MESSAGE } from "../../../shared/sanitize/build-text-schema"
+import {
+  buildDocumentSchema,
+  type DocumentSchemaOptions,
+} from "../build-document-schema"
 import { BoldFeature } from "../../../shared/rich-text/features/bold-feature"
 import { LinkFeature } from "../../../shared/rich-text/features/link-feature"
 import { prepareRegistry } from "../../registry/prepare-registry"
 import { buildDocumentErrors } from "../build-document-errors"
 import { buildTestConfig } from "../../__tests__/fixtures"
-import type { Config } from "../../config/types"
-import type { FieldSchemas } from "../../field/types"
-import type {
-  DocumentSchemaMode,
-  DocumentSchemaOptions,
-  DocumentError,
-} from "../types"
+import { CONTROL_CHARACTERS_MESSAGE } from "../../../shared/sanitize/constants/control-characters"
+import type { Config } from "../../config/types/config"
+import type { DocumentError } from "../types/document-errors"
+import type { DocumentSchemaMode } from "../types/document-schema"
+import type { FieldSchemas } from "../../field/types/field-schemas"
 
 /** A callout's body: a rich text document of one paragraph. */
 const HOT = {

@@ -2,17 +2,19 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Button, FocusModal, Heading, Text, toast } from "@medusajs/ui"
 import { useMemo } from "react"
 import { useForm } from "react-hook-form"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
-import type { ClientCollection } from "../../../lib/collection/types"
-import type { AdminDocument } from "../../../workflows/cms/utils/build-admin-document"
+import { useAdminTranslation } from "../../hooks/use-admin-translation"
+import type { ClientCollection } from "../../../lib/collection/types/collection"
 import { MediaFieldsProvider } from "../../components/media"
 import { useCreateDocument } from "../../hooks/api/documents/documents"
 import { DocumentValidation } from "../common/document-validation"
-import { DocumentFormLayout } from "../common/document-fields"
+import { DocumentFormLayout } from "../common/document-form-layout"
 import { DocumentFormProvider } from "../common/document-form-provider"
 import { sectionDocumentFields } from "../common/utils/section-document-fields"
 import { setServerErrors } from "../common/utils/set-server-errors"
-import type { DocumentFormFrame, DocumentFormValues } from "../common/types"
+import type {
+  DocumentFormFrame,
+  DocumentFormValues,
+} from "../common/types/document-form"
 import { useDocumentFormMedia } from "../common/hooks/use-document-form-media"
 import { useDocumentFormChecks } from "../common/hooks/use-document-form-checks"
 import {
@@ -20,6 +22,7 @@ import {
   buildCreateSchema,
   getCreateFields,
 } from "./config"
+import type { AdminDocument } from "../../../workflows/cms/types/admin-document"
 
 type DocumentCreateFormProps = {
   collection: ClientCollection
@@ -48,7 +51,7 @@ export const DocumentCreateForm = ({
   onSaved,
   Frame,
 }: DocumentCreateFormProps) => {
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
   const { mutateAsync, isPending } = useCreateDocument(collection.slug)
   const fields = useMemo(() => getCreateFields(collection), [collection])
   const { main, side } = useMemo(

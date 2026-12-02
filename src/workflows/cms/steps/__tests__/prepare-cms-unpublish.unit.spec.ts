@@ -1,11 +1,11 @@
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { DocumentWrite } from "../../../../lib/document/types"
 import { CMS_MODULE } from "../../../../modules/cms"
-import type { CmsDocument } from "../list-cms-documents"
 import {
   type PrepareCmsUnpublishInput,
   prepareCmsUnpublishStep,
 } from "../prepare-cms-unpublish"
+import type { DocumentWrite } from "../../../../lib/document/types/document-write"
+import type { DocumentRow } from "../../types/document"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")
@@ -23,7 +23,7 @@ jest.mock("@medusajs/framework/workflows-sdk", () => {
  * @returns The step's output.
  */
 const runStep = async (
-  status: CmsDocument["status"]
+  status: DocumentRow["status"]
 ): Promise<DocumentWrite> => {
   const container = {
     resolve: jest.fn((registrationName: string) => {
@@ -37,7 +37,7 @@ const runStep = async (
     stepInput: PrepareCmsUnpublishInput,
     context: { container: typeof container }
   ) => Promise<{ output: DocumentWrite }>
-  const stored: CmsDocument = {
+  const stored: DocumentRow = {
     id: "trec_1",
     status,
     updated_at: "2026-11-09T10:00:00.000Z",

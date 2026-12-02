@@ -1,7 +1,7 @@
-import type { ClientCollection } from "../../../lib/collection/types"
+import type { ClientCollection } from "../../../lib/collection/types/collection"
 import { listDocumentBlocks } from "../../../lib/document/list-document-blocks"
-import type { Field } from "../../../lib/field/types"
-import type { CmsMedia } from "../../../lib/media-provider/types"
+import type { Field } from "../../../lib/field/types/field"
+import type { Media } from "../../../lib/media-provider/types/media"
 
 /**
  * Tells whether a value is a media record, as a read puts it in place of a field's value.
@@ -9,11 +9,11 @@ import type { CmsMedia } from "../../../lib/media-provider/types"
  * @param value - The value.
  * @returns Whether it is an object with an `id` and a `url`.
  */
-const isMediaRecord = (value: unknown): value is CmsMedia =>
+const isMediaRecord = (value: unknown): value is Media =>
   typeof value === "object" &&
   value !== null &&
-  typeof (value as CmsMedia).id === "string" &&
-  typeof (value as CmsMedia).url === "string"
+  typeof (value as Media).id === "string" &&
+  typeof (value as Media).url === "string"
 
 /**
  * Lists the records a read holds in place of the values of a document's media fields and its blocks',
@@ -26,7 +26,7 @@ const isMediaRecord = (value: unknown): value is CmsMedia =>
 export const collectFormMedia = (
   collection: ClientCollection,
   content: Record<string, unknown>
-): CmsMedia[] => {
+): Media[] => {
   /**
    * Lists the records an object holds in its media fields.
    *

@@ -1,6 +1,9 @@
 import { collectLayoutNames } from "./collect-layout-names"
 import { pruneLayoutToShown } from "./prune-layout-to-shown"
-import type { LayoutItemConfig, LayoutSectionConfig } from "../types"
+import type {
+  LayoutItemConfig,
+  LayoutSectionConfig,
+} from "../types/layout-config"
 
 /** A section with what the form shows in it. */
 export type FormFieldSection<

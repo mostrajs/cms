@@ -1,10 +1,8 @@
-import type { ContentTypeConfig } from "../config/types"
-import type { ModelDescription } from "../model/types"
 import { normalizeSlug } from "../../shared/slug/normalize-slug"
 import { findFieldColumn } from "./find-field-column"
 import { findRequired } from "./find-required"
 import { prepareField } from "./prepare-field"
-import type { RegistryField, FieldDefaults, PreparedFields } from "./types"
+import type { RegistryField } from "./types/field"
 import { validateFieldColumn } from "./validate-field-column"
 import { validateFieldSchema } from "./validate-field-schema"
 import { validateMetadataColumn } from "./validate-metadata-column"
@@ -14,13 +12,16 @@ import { validateRelationshipField } from "./validate-relationship-field"
 import { validateRequiredField } from "./validate-required-field"
 import { validateSlugFields } from "./validate-slug-fields"
 import { validateTextFields } from "./validate-text-fields"
+import type { ModelDescription } from "../model/types/model-description"
+import type { ContentTypeConfig } from "../config/types/content-type"
+import { TIMESTAMP_COLUMNS } from "./constants/timestamp-columns"
+import type { FieldDefaults } from "./types/field-defaults"
+import type { PreparedFields } from "./types/prepared-fields"
 
 type FieldsConfig = Pick<
   ContentTypeConfig,
   "fields" | "serverValidation" | "serverPublishValidation"
 >
-
-const SYSTEM_COLUMNS = ["created_at", "updated_at", "deleted_at"]
 
 /**
  * Builds the fields of a model from its config's `fields`, in their order, with their schemas and slug
@@ -50,7 +51,7 @@ export const prepareFields = (
   translationNs: string | undefined
 ): PreparedFields => {
   const entries = Object.entries(config.fields ?? {})
-  const managedColumns = [...SYSTEM_COLUMNS, ...cmsColumns, "metadata"]
+  const managedColumns = [...TIMESTAMP_COLUMNS, ...cmsColumns, "metadata"]
 
   validateMetadataColumn(model, path)
   validateSlugFields(model, config, path)

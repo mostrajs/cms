@@ -1,4 +1,6 @@
-import type { RichTextFeatureDefinition, RichTextFeatureOf } from "../types"
+import { FORMAT_BITS } from "../constants/format-bits"
+import type { RichTextFeatureOf } from "../types/feature"
+import type { RichTextFeatureDefinition } from "../types/feature-definition"
 
 /**
  * Italic text, Lexical's format bit 2.
@@ -14,5 +16,6 @@ export const ItalicFeature = (): RichTextFeatureOf<"italic"> => ({
 export const ITALIC_FEATURE_DEFINITION: RichTextFeatureDefinition<"italic"> = {
   key: "italic",
   nodeTypes: [],
-  formatBit: 2,
+  formatBit: FORMAT_BITS.italic,
+  textFormat: "italic",
 }

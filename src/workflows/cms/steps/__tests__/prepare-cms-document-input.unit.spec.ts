@@ -1,12 +1,12 @@
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { Config } from "../../../../lib/config/types"
 import { CMS_MODULE } from "../../../../modules/cms"
-import type { CmsTakenValues } from "../list-cms-taken-values"
 import {
   type PrepareCmsDocumentInputInput,
-  type PreparedCmsDocument,
   prepareCmsDocumentInputStep,
 } from "../prepare-cms-document-input"
+import type { Config } from "../../../../lib/config/types/config"
+import type { TakenValues } from "../../types/taken-values"
+import type { PreparedDocument } from "../../types/prepared-document"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")
@@ -29,10 +29,10 @@ jest.mock("@medusajs/framework/workflows-sdk", () => {
  */
 const runStep = async (
   document: Record<string, unknown>,
-  taken: CmsTakenValues = {},
+  taken: TakenValues = {},
   config?: Config,
   stored?: Record<string, unknown>
-): Promise<PreparedCmsDocument> => {
+): Promise<PreparedDocument> => {
   const container = {
     resolve: jest.fn((registrationName: string) => {
       if (registrationName === CMS_MODULE) {
@@ -53,7 +53,7 @@ const runStep = async (
   const invoke = step as unknown as (
     stepInput: PrepareCmsDocumentInputInput,
     context: { container: typeof container }
-  ) => Promise<{ output: PreparedCmsDocument }>
+  ) => Promise<{ output: PreparedDocument }>
 
   return (
     await invoke(

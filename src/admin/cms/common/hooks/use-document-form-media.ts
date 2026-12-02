@@ -1,6 +1,6 @@
 import { useMemo } from "react"
 import type { UseFormReturn } from "react-hook-form"
-import { CMS_MEDIA_PAGE_SIZE } from "../../../../api/admin/cms/media/query-config"
+import { MEDIA_PAGE_SIZE } from "../../../../api/admin/cms/media/query-config"
 import {
   type MediaRecord,
   type MediaSource,
@@ -9,7 +9,7 @@ import {
 } from "../../../components/media"
 import { useMediaProvider } from "../../../hooks/api/collections/collections"
 import { useMediaList, useUploadMedia } from "../../../hooks/api/media/media"
-import type { DocumentFormValues } from "../types"
+import type { DocumentFormValues } from "../types/document-form"
 
 /**
  * Sets up a document form's media: the records its pickers show, where its files come from, and the
@@ -36,7 +36,7 @@ export const useDocumentFormMedia = (
         ? {
             maxFileSize: mediaProvider.maxFileSize,
             searchable: mediaProvider.searchable,
-            pageSize: CMS_MEDIA_PAGE_SIZE,
+            pageSize: MEDIA_PAGE_SIZE,
             useList: useMediaList,
           }
         : undefined,

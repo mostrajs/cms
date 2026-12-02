@@ -3,21 +3,23 @@ import { Button, Drawer, Heading, Text, toast } from "@medusajs/ui"
 import { useQueryClient } from "@tanstack/react-query"
 import { useMemo } from "react"
 import { useForm } from "react-hook-form"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
-import type { ClientCollection } from "../../../lib/collection/types"
-import type { AdminDocument } from "../../../workflows/cms/utils/build-admin-document"
+import { useAdminTranslation } from "../../hooks/use-admin-translation"
+import type { ClientCollection } from "../../../lib/collection/types/collection"
 import { MediaFieldsProvider } from "../../components/media"
 import {
   documentsQueryKeys,
   useCreateDocument,
   useUpdateDocument,
 } from "../../hooks/api/documents/documents"
-import { DocumentFormLayout } from "../common/document-fields"
+import { DocumentFormLayout } from "../common/document-form-layout"
 import { DocumentFormProvider } from "../common/document-form-provider"
 import { DocumentValidation } from "../common/document-validation"
 import { useDocumentFormChecks } from "../common/hooks/use-document-form-checks"
 import { useDocumentFormMedia } from "../common/hooks/use-document-form-media"
-import type { DocumentFormFrame, DocumentFormValues } from "../common/types"
+import type {
+  DocumentFormFrame,
+  DocumentFormValues,
+} from "../common/types/document-form"
 import { setServerErrors } from "../common/utils/set-server-errors"
 import { collectFormMedia } from "../document-edit-form/collect-form-media"
 import {
@@ -26,6 +28,7 @@ import {
   buildUpdatePayload,
 } from "../document-edit-form/config"
 import type { SectionCard } from "../page-sections/utils/list-section-cards"
+import type { AdminDocument } from "../../../workflows/cms/types/admin-document"
 
 type DocumentDrawerFormProps = {
   collection: ClientCollection
@@ -58,7 +61,7 @@ export const DocumentDrawerForm = ({
   onSaved,
   Frame,
 }: DocumentDrawerFormProps) => {
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
   const queryClient = useQueryClient()
   const create = useCreateDocument(collection.slug)
   const update = useUpdateDocument(collection.slug, document?.id ?? "")

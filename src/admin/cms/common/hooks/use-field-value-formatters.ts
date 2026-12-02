@@ -1,6 +1,6 @@
 import { useDate } from "@medusajs/dashboard/hooks"
 import { useMemo } from "react"
-import { useCmsTranslation } from "../../../hooks/use-cms-translation"
+import { useAdminTranslation } from "../../../hooks/use-admin-translation"
 import type { FieldValueFormatters } from "../utils/format-field-value"
 
 /**
@@ -10,7 +10,7 @@ import type { FieldValueFormatters } from "../utils/format-field-value"
  * @returns The formatters, rebuilt when the language changes.
  */
 export const useFieldValueFormatters = (): FieldValueFormatters => {
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
   const { getFullDate } = useDate()
 
   return useMemo(

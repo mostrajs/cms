@@ -2,7 +2,7 @@ import { Spinner } from "@medusajs/icons"
 import { Outlet, type UIMatch, useParams } from "react-router-dom"
 import { RouteBreadcrumb } from "../../../cms/route-breadcrumb"
 import { RoutePage as RouteContent } from "../../../cms/route-page"
-import { useCmsRoute } from "../../../hooks/use-cms-route"
+import { useRoute } from "../../../hooks/use-route"
 
 /**
  * A route's page, at `/cms/<slug>`: the collections it shows, each as its kind draws, and the modal or
@@ -13,7 +13,7 @@ import { useCmsRoute } from "../../../hooks/use-cms-route"
  */
 const RoutePage = () => {
   const { slug } = useParams()
-  const { data, isPending, isError, error } = useCmsRoute(slug!)
+  const { data, isPending, isError, error } = useRoute(slug!)
 
   if (isError) {
     throw error

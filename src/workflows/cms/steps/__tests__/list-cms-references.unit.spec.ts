@@ -2,10 +2,10 @@ import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
-  type CmsReference,
   type ListCmsReferencesInput,
   listCmsReferencesStep,
 } from "../list-cms-references"
+import type { Reference } from "../../types/reference"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")
@@ -44,7 +44,7 @@ const createQuery = (rows: Record<string, string[]> = {}) => ({
 const runStep = async (
   input: ListCmsReferencesInput,
   query = createQuery()
-): Promise<CmsReference[]> => {
+): Promise<Reference[]> => {
   const dependencies: Record<string, unknown> = {
     [CMS_MODULE]: { getConfig: () => buildTestConfig() },
     [ContainerRegistrationKeys.QUERY]: query,
@@ -60,7 +60,7 @@ const runStep = async (
   const invoke = listCmsReferencesStep as unknown as (
     stepInput: ListCmsReferencesInput,
     context: { container: typeof container }
-  ) => Promise<{ output: CmsReference[] }>
+  ) => Promise<{ output: Reference[] }>
 
   return (await invoke(input, { container })).output
 }

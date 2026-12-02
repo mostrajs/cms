@@ -1,23 +1,7 @@
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { CMS_MODULE } from "../../../modules/cms"
-import type { CmsVersionChangeType } from "../../../modules/cms/models"
 import type CmsModuleService from "../../../modules/cms/service"
-
-/** A version as the workflows read it; `snapshot` only when asked for. */
-export type CmsVersionRecord = {
-  id: string
-  collection: string
-  document_id: string
-  version: number
-  status: "draft" | "published"
-  change_type: CmsVersionChangeType
-  restored_from: number | null
-  latest: boolean
-  changed_fields: string[]
-  created_by: string | null
-  created_at: string | Date
-  snapshot?: Record<string, unknown>
-}
+import type { CmsVersionRecord } from "../types/version-record"
 
 export type ListCmsVersionsInput = {
   /** The collection's slug. */

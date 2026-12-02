@@ -1,15 +1,8 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { CmsRoute, CmsRouteEntryConfig } from "../config/types"
-import type { PreparedCollection } from "../collection/types"
+import type { PreparedCollection } from "../collection/types/collection"
 import { validateContentTypeSlug } from "./validate-content-type-slug"
-
-/** A route of the tree, with the slug of the route whose page its own sits under. */
-export type PlacedRoute = {
-  route: CmsRoute
-  parent?: string
-  /** The collections the route's page shows, each as an object, in order. */
-  entries: CmsRouteEntryConfig[]
-}
+import { PlacedRoute } from "./types/route"
+import type { Route, RouteEntryConfig } from "../config/types/route"
 
 /** What walking the tree reads and adds to. */
 type RouteWalk = {
@@ -29,10 +22,7 @@ type RouteWalk = {
  * @returns The entries, in order.
  * @throws When the route gives no list, or an empty one.
  */
-const listRouteEntries = (
-  route: CmsRoute,
-  where: string
-): CmsRouteEntryConfig[] => {
+const listRouteEntries = (route: Route, where: string): RouteEntryConfig[] => {
   const { collections } = route as { collections?: unknown }
 
   // A JS config can give anything here, which the types do not allow.
@@ -45,7 +35,7 @@ const listRouteEntries = (
   return collections.map((entry: unknown) =>
     typeof entry === "string"
       ? { collection: entry }
-      : ((entry ?? {}) as CmsRouteEntryConfig)
+      : ((entry ?? {}) as RouteEntryConfig)
   )
 }
 
@@ -60,11 +50,11 @@ const listRouteEntries = (
  * @throws At the first part of the route that does not fit.
  */
 const validateRoute = (
-  route: CmsRoute,
+  route: Route,
   where: string,
   { collections, placed, bySlug }: RouteWalk
-): CmsRouteEntryConfig[] => {
-  const slug = (route as Partial<CmsRoute> | null)?.slug
+): RouteEntryConfig[] => {
+  const slug = (route as Partial<Route> | null)?.slug
 
   // A JS config can give anything here, which the types do not allow.
   if (typeof slug !== "string") {
@@ -123,7 +113,7 @@ const pushRouteLevel = (
     throw buildConfigError(`${where} must be a list of routes`)
   }
 
-  for (const route of routes as CmsRoute[]) {
+  for (const route of routes as Route[]) {
     const entry = {
       route,
       parent,

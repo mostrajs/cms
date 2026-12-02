@@ -1,9 +1,7 @@
-import type {
-  ClientText,
-  CmsTableConfig,
-  CollectionConfig,
-} from "../config/types"
 import { prepareTableLabels } from "./prepare-table-labels"
+import type { ClientText } from "../config/types/text"
+import type { TableConfig } from "../config/types/table"
+import type { CollectionConfig } from "../config/types/collection"
 
 /**
  * Builds the table of a collection that names none: its `useAsTitle` field, or the `id` without one,
@@ -14,7 +12,7 @@ import { prepareTableLabels } from "./prepare-table-labels"
  */
 const buildDefaultTable = (
   config: CollectionConfig
-): CmsTableConfig<ClientText> => ({
+): TableConfig<ClientText> => ({
   columns: [
     config.admin?.useAsTitle
       ? { field: config.admin.useAsTitle }
@@ -37,7 +35,7 @@ export const prepareCollectionTable = (
   config: CollectionConfig,
   translationNs: string | undefined,
   path: string
-): CmsTableConfig<ClientText> | undefined => {
+): TableConfig<ClientText> | undefined => {
   if (config.singleton) {
     return undefined
   }

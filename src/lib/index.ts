@@ -1,27 +1,51 @@
-export * from "./document-events"
+export { DocumentEvents } from "./document/constants/document-events"
+export type {
+  DocumentCreatedEventData,
+  DocumentDeletedEventData,
+  DocumentUpdateAction,
+  DocumentUpdatedEventData,
+} from "./document/types/document-events"
 export * from "./config/define-config"
 export { translationKey } from "./config/translation-key"
 export { normalizeSlug } from "../shared/slug/normalize-slug"
-export { AbstractCmsMediaProvider } from "./media-provider/abstract-media-provider"
+export { AbstractMediaProvider } from "./media-provider/abstract-media-provider"
 export { FileMediaProvider } from "./media-provider/file-media-provider"
-export type * from "./media-provider/types"
+export type { FileMediaProviderOptions } from "./media-provider/file-media-provider"
+export type * from "./media-provider/types/media"
+export type * from "./media-provider/types/media-list"
 export { validateConfig } from "./registry/validate-config"
-export type { Field, FieldKind } from "./field/types"
-export type { ClientBlock } from "./block/types"
-export type { ClientCollection } from "./collection/types"
-export type * from "./config/types"
+export type { Field, FieldKind } from "./field/types/field"
+export type { ClientBlock } from "./block/types/block"
+export type { ClientCollection } from "./collection/types/collection"
+export type * from "./config/types/area"
+export type * from "./config/types/block"
+export type * from "./config/types/collection"
+export type * from "./config/types/config"
+export type * from "./config/types/content-type"
+export type * from "./config/types/field"
+export type * from "./config/types/layout"
+export type * from "./config/types/media"
+export type * from "./config/types/rich-text"
+export type * from "./config/types/route"
+export type * from "./config/types/table"
+export type * from "./config/types/text"
 export { BlockquoteFeature } from "../shared/rich-text/features/blockquote-feature"
 export { BoldFeature } from "../shared/rich-text/features/bold-feature"
 export { HeadingFeature } from "../shared/rich-text/features/heading-feature"
+export { InlineCodeFeature } from "../shared/rich-text/features/inline-code-feature"
 export { ItalicFeature } from "../shared/rich-text/features/italic-feature"
 export { LinkFeature } from "../shared/rich-text/features/link-feature"
 export { OrderedListFeature } from "../shared/rich-text/features/ordered-list-feature"
+export { StrikethroughFeature } from "../shared/rich-text/features/strikethrough-feature"
+export { SubscriptFeature } from "../shared/rich-text/features/subscript-feature"
+export { SuperscriptFeature } from "../shared/rich-text/features/superscript-feature"
+export { UnderlineFeature } from "../shared/rich-text/features/underline-feature"
 export { UnorderedListFeature } from "../shared/rich-text/features/unordered-list-feature"
-export { findRichTextFeature } from "../shared/rich-text/find-rich-text-feature"
+export { findFeature } from "../shared/rich-text/utils/find-feature"
 export type {
   ResolvedRichTextFeature,
-  RichTextDocument,
   RichTextFeature,
   RichTextFeatureKey,
   RichTextHeading,
-} from "../shared/rich-text/types"
+} from "../shared/rich-text/types/feature"
+export type { RichTextDocument } from "../shared/rich-text/types/document"

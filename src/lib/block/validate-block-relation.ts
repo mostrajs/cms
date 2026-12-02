@@ -1,5 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { ModelDescription } from "../model/types"
+import type { ModelDescription } from "../model/types/model-description"
 
 /**
  * Checks the area model's `hasMany` to a block type and its cascade; the block's `area` back is checked

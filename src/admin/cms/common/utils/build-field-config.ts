@@ -2,9 +2,9 @@ import type {
   ManagerFormFieldConfig,
   ManagerFormFieldType,
 } from "../../../components/manager-form-fields"
-import { getCmsOptionsHook } from "../../../../admin-extensions/registry"
+import { getOptionsHook } from "../../../../admin-extensions/registry"
 import { isOptionsHookSource } from "../../../../lib/field/is-options-hook-source"
-import type { Field, FieldKind } from "../../../../lib/field/types"
+import type { Field, FieldKind } from "../../../../lib/field/types/field"
 
 /** The `ManagerFormField` type of each kind. */
 const FIELD_TYPES: Record<FieldKind, ManagerFormFieldType> = {
@@ -57,7 +57,7 @@ export const buildFieldConfig = (field: Field): ManagerFormFieldConfig => {
     recommendedLength: field.recommendedLength,
     ...(hookSource && {
       optionsSource: hookSource.hook,
-      optionsHook: getCmsOptionsHook(hookSource.hook),
+      optionsHook: getOptionsHook(hookSource.hook),
     }),
     media:
       field.kind === "media"

@@ -1,4 +1,4 @@
-import { buildCmsPath } from "../../common/utils/build-cms-path"
+import { buildPath } from "../../common/utils/build-path"
 
 /**
  * Builds the path of the drawer that edits a row of a drawer-edited list's table, over the route's page
@@ -13,4 +13,4 @@ export const buildTableRowPath = (
   page: string | undefined,
   table: string,
   id: string
-) => buildCmsPath(page, "tables", table, id, "edit")
+) => buildPath(page, "tables", table, id, "edit")

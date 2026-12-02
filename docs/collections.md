@@ -185,16 +185,16 @@ You add your own cards to a route's page or a document's page with a widget in o
 
 | Zone | Page | Column | `data` |
 |---|---|---|---|
-| `cms.route.details` | a route's page | main | `CmsRouteWidgetData` |
-| `cms.route.details.side` | a route's page | side | `CmsRouteWidgetData` |
-| `cms.document.details` | a document's page | main | `CmsDocumentWidgetData` |
-| `cms.document.details.side` | a document's page | side | `CmsDocumentWidgetData` |
+| `cms.route.details` | a route's page | main | `RouteWidgetData` |
+| `cms.route.details.side` | a route's page | side | `RouteWidgetData` |
+| `cms.document.details` | a document's page | main | `DocumentWidgetData` |
+| `cms.document.details.side` | a document's page | side | `DocumentWidgetData` |
 
 All route pages share these zones, so your widget checks which route it is on. The widget's `data` holds the route and the collections the route shows, including a singleton's `document`:
 
 ```ts
 // @mostrajs/cms/admin-extensions
-type CmsRouteWidgetData = {
+type RouteWidgetData = {
   route: { slug: string; label: string }
   collections: {
     slug: string
@@ -211,9 +211,9 @@ type CmsRouteWidgetData = {
 import { defineWidgetConfig } from "@medusajs/admin-sdk"
 import type { DetailWidgetProps } from "@medusajs/framework/types"
 import { Container } from "@medusajs/ui"
-import type { CmsRouteWidgetData } from "@mostrajs/cms/admin-extensions"
+import type { RouteWidgetData } from "@mostrajs/cms/admin-extensions"
 
-const PageSettingsPreview = ({ data }: DetailWidgetProps<CmsRouteWidgetData>) => {
+const PageSettingsPreview = ({ data }: DetailWidgetProps<RouteWidgetData>) => {
   const settings = data.collections.find(({ slug }) => slug === "page_settings")
 
   if (!settings) {
@@ -232,7 +232,7 @@ A document's page takes widgets the same way. There, `data` holds the collection
 
 ```ts
 // @mostrajs/cms/admin-extensions
-type CmsDocumentWidgetData = {
+type DocumentWidgetData = {
   collection: { slug: string; labels: { singular: string; plural: string } }
   document: { id: string; [column: string]: unknown }
 }

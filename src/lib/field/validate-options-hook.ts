@@ -1,6 +1,6 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { OptionsHookSource } from "../config/types"
-import type { ModelColumn } from "../model/types"
+import type { OptionsHookSource } from "../config/types/field"
+import type { ModelColumn } from "../model/types/model-description"
 
 /**
  * Checks a combobox or a relationship whose options a hook gives: it names the hook, and its column is

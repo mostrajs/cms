@@ -3,7 +3,7 @@ import { type ReactNode, useState } from "react"
 import type { FieldValues, UseFormReturn } from "react-hook-form"
 import { LayoutItems } from "../layout-items"
 import { LayoutTabTrigger } from "./layout-tab-trigger"
-import type { LayoutTabConfig } from "../types"
+import type { LayoutTabConfig } from "../types/layout-config"
 
 type LayoutTabsProps<TValues extends FieldValues> = {
   form: UseFormReturn<TValues>

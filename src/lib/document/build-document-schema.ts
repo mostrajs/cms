@@ -1,18 +1,44 @@
 import type { z as zod } from "@medusajs/framework/zod"
-import type { RegistryArea } from "../area/types"
-import type { ClientBlock } from "../block/types"
-import type { ClientCollection } from "../collection/types"
+import type { RegistryArea } from "../area/types/area"
+import type { ClientBlock } from "../block/types/block"
+import type { ClientCollection } from "../collection/types/collection"
 import { isOptionsHookSource } from "../field/is-options-hook-source"
-import { SLUG_FORMAT } from "../../shared/slug/normalize-slug"
 import { buildTextSchema } from "../../shared/sanitize/build-text-schema"
-import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/link-policy"
 import { validateUrl } from "../../shared/sanitize/validate-url"
-import { isRichTextDocument } from "../../shared/rich-text/is-rich-text-document"
-import { isRichTextEmpty } from "../../shared/rich-text/is-rich-text-empty"
-import { validateRichText } from "../../shared/rich-text/validate-rich-text"
-import { DEFAULT_RICH_TEXT_FEATURES } from "../../shared/rich-text/features/default-rich-text-features"
-import type { AnyField, FieldSchemas, ModelSchemas } from "../field/types"
-import type { DocumentSchemaOptions } from "./types"
+import { isDocument } from "../../shared/rich-text/utils/is-document"
+import { isDocumentEmpty } from "../../shared/rich-text/utils/is-document-empty"
+import { validateDocument } from "../../shared/rich-text/validate/validate-document"
+import { DEFAULT_FEATURES } from "../../shared/rich-text/features/constants/default-features"
+import type { AnyField } from "../field/types/field"
+import { SLUG_FORMAT } from "../../shared/slug/constants/slug-format"
+import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/constants/link-policy"
+import { REQUIRED_MESSAGE } from "./constants/document-schema"
+import type { DocumentSchemaMode } from "./types/document-schema"
+import type { FieldSchemas, ModelSchemas } from "../field/types/field-schemas"
+
+/** How `buildDocumentSchema` checks a document. */
+export type DocumentSchemaOptions = {
+  /** `shape` for every write, `publish` for a published document. */
+  mode: DocumentSchemaMode
+  /**
+   * The body is checked before the server fills each empty field that has a `from` column, so such a
+   * field is not required yet; the server checks it again once filled.
+   */
+  beforeFill?: boolean
+  /**
+   * The body of an edit, which leaves out the fields it does not change, so a required field is checked
+   * only when the body holds its key; the server checks the whole document again.
+   */
+  partial?: boolean
+  /**
+   * The collection's schemas: each field's and its own `serverValidation` and `serverPublishValidation`. Only the
+   * server has them; the Admin leaves them out, checks a field's word, and asks the server to validate
+   * the rest.
+   */
+  schemas?: ModelSchemas
+  /** Per block type, by its slug, its schemas, as `schemas` holds the collection's. */
+  blockSchemas?: Record<string, ModelSchemas>
+}
 
 type Zod = typeof zod
 
@@ -57,9 +83,6 @@ type AreaContext = {
   /** Each block type's schema per level, so a type listed by several areas is built once. */
   built: Map<string, ObjectSchema>
 }
-
-/** The message of an empty value a field needs, unless its schema gives its own. */
-const REQUIRED_MESSAGE = "Required"
 
 /**
  * Builds the schema of a field holding several values: a list of its items, no longer than its `max`.
@@ -163,8 +186,8 @@ const buildValueSchema = (z: Zod, field: AnyField): zod.ZodType => {
       )
     case "richtext":
       return z.unknown().superRefine((document, context) => {
-        const [error] = validateRichText(document, {
-          features: field.features ?? DEFAULT_RICH_TEXT_FEATURES,
+        const [error] = validateDocument(document, {
+          features: field.features ?? DEFAULT_FEATURES,
         })
 
         if (error) {
@@ -187,11 +210,7 @@ const isFilled = (field: AnyField, value: unknown): boolean =>
   value !== null &&
   value !== "" &&
   !(Array.isArray(value) && value.length === 0) &&
-  !(
-    field.kind === "richtext" &&
-    isRichTextDocument(value) &&
-    isRichTextEmpty(value)
-  )
+  !(field.kind === "richtext" && isDocument(value) && isDocumentEmpty(value))
 
 /**
  * Builds the shape of an object's fields, each optional and nullable.

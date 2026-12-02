@@ -1,6 +1,6 @@
-import type { Config } from "../../config/types"
 import { FileMediaProvider } from "../../media-provider/file-media-provider"
 import { buildTestConfig } from "../../__tests__/fixtures"
+import type { Config } from "../../config/types/config"
 
 /**
  * Builds a container holding the CMS module.

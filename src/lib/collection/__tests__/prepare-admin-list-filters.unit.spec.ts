@@ -1,4 +1,4 @@
-import type { Field, FieldKind } from "../../field/types"
+import type { Field, FieldKind } from "../../field/types/field"
 import { prepareAdminListFilters } from "../prepare-admin-list-filters"
 
 /**

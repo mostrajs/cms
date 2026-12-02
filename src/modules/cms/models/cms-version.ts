@@ -1,8 +1,5 @@
 import { model } from "@medusajs/framework/utils"
 
-/** What made a version: a save, a publish, an unpublish or a restore. */
-export type CmsVersionChangeType = "save" | "publish" | "unpublish" | "restore"
-
 /**
  * One saved state of a document of any collection: its whole content as a write body, its number, and
  * whether it is a draft or the state a publish made live.

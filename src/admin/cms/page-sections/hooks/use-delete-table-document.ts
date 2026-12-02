@@ -1,6 +1,6 @@
 import { toast, usePrompt } from "@medusajs/ui"
 import { useDeleteDocument } from "../../../hooks/api/documents/documents"
-import { useCmsTranslation } from "../../../hooks/use-cms-translation"
+import { useAdminTranslation } from "../../../hooks/use-admin-translation"
 
 /**
  * Deletes a row of a drawer-edited collection's table once the editor confirms. Such a collection has
@@ -10,7 +10,7 @@ import { useCmsTranslation } from "../../../hooks/use-cms-translation"
  * @returns A function that asks, then deletes the document with the given id.
  */
 export const useDeleteTableDocument = (collection: string) => {
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
   const prompt = usePrompt()
   const { mutateAsync } = useDeleteDocument(collection)
 

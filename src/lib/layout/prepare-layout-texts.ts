@@ -1,15 +1,14 @@
-import { prepareCmsText } from "../config/prepare-cms-text"
+import { prepareConfigText } from "../config/prepare-config-text"
+import type { ClientText, ConfigText } from "../config/types/text"
 import type {
-  ClientText,
-  CmsText,
   LayoutItemConfig,
   LayoutSectionConfig,
-} from "../config/types"
+} from "../config/types/layout"
 
 /** A node that holds items under a label: a section, a tab, a group, a collapsible. */
 type LayoutBox = {
-  label?: CmsText
-  description?: CmsText
+  label?: ConfigText
+  description?: ConfigText
   fields?: LayoutItemConfig[]
 }
 
@@ -22,11 +21,11 @@ type LayoutBox = {
  * @returns The prepared text, or `undefined` when left out.
  */
 const prepareOptionalText = (
-  text: CmsText | undefined,
+  text: ConfigText | undefined,
   translationNs: string | undefined,
   where: string
 ): ClientText | undefined =>
-  text === undefined ? undefined : prepareCmsText(text, translationNs, where)
+  text === undefined ? undefined : prepareConfigText(text, translationNs, where)
 
 /**
  * Prepares a layout node's texts and those of the nodes it holds; a field's name and a row stay as they
@@ -99,7 +98,11 @@ const prepareBoxTexts = <TBox extends LayoutBox>(
   label:
     optionalLabel && box.label === undefined
       ? undefined
-      : prepareCmsText(box.label as CmsText, translationNs, `${where} label`),
+      : prepareConfigText(
+          box.label as ConfigText,
+          translationNs,
+          `${where} label`
+        ),
   description: prepareOptionalText(
     box.description,
     translationNs,

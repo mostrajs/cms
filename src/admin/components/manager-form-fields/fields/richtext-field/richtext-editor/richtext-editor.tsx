@@ -1,0 +1,121 @@
+import { ContentEditable } from "@lexical/react/LexicalContentEditable"
+import { LexicalExtensionComposer } from "@lexical/react/LexicalExtensionComposer"
+import { OnChangePlugin } from "@lexical/react/LexicalOnChangePlugin"
+import { clx, Text } from "@medusajs/ui"
+import type { EditorState } from "lexical"
+import { useRef, useState } from "react"
+import { isDocument } from "../../../../../../shared/rich-text/utils/is-document"
+import { isDocumentEmpty } from "../../../../../../shared/rich-text/utils/is-document-empty"
+import { DEFAULT_FEATURES } from "../../../../../../shared/rich-text/features/constants/default-features"
+import type { ManagerFormInputProps } from "../../types/input-props"
+import { EDITOR_MIN_HEIGHT } from "../constants/editor-height"
+import { EditablePlugin } from "./editable-plugin"
+import { EDITOR_STYLES } from "./constants/editor-theme"
+import { buildFieldEditorExtension } from "./extensions/build-field-editor-extension"
+import { FullScreenContext } from "./hooks/use-full-screen"
+import { useFullScreenState } from "./hooks/use-full-screen-state"
+import { Toolbar, TOOLBAR_CONTROLS } from "./toolbar"
+import type { RichTextDocument } from "../../../../../../shared/rich-text/types/document"
+
+/**
+ * A Lexical editor bound to a form's value, a serialized document: the toolbar of the field's features,
+ * its text, and undo and redo. It reads the value once, when it mounts, and writes each change back as
+ * the document's JSON; a selection that moves changes nothing. The attributes `Form.Control` hands it go
+ * to the editable area, so the label, the hint and the error point at it.
+ *
+ * The full-screen button lays the same wrapper over the whole Admin, with the field's label above the
+ * toolbar and the text in a column. Only classes change, so the editor keeps its text, selection and
+ * history. While full screen it is a modal dialog named after the field: Escape closes it, and Tab
+ * stays inside it.
+ *
+ * Built from Lexical's extensions under `LexicalExtensionComposer`, which renders no editable area of
+ * its own. The entry of the Admin into Lexical, loaded through `RichTextField`; only it imports the
+ * `editor/` folder.
+ *
+ * @param props - The field, its binding to the form, and what `Form.Control` hands it.
+ */
+const RichTextEditor = ({
+  config,
+  field,
+  ...control
+}: ManagerFormInputProps) => {
+  const settings = config.richText ?? { features: DEFAULT_FEATURES }
+  const wrapper = useRef<HTMLDivElement>(null)
+  const fullScreen = useFullScreenState(wrapper)
+  const { isFullScreen } = fullScreen
+  // Built once per mounted field: a new extension would build a new editor and drop what was typed.
+  const [extension] = useState(() =>
+    buildFieldEditorExtension({
+      name: field.name,
+      initialState: isDocument(field.value)
+        ? JSON.stringify(field.value)
+        : undefined,
+      disabled: config.disabled,
+      settings,
+    })
+  )
+
+  /**
+   * Writes the editor's document to the form, or `null` once it holds no text, as the field stores it.
+   *
+   * @param editorState - The editor's state after a change.
+   */
+  const onChange = (editorState: EditorState) => {
+    const document = editorState.toJSON() as RichTextDocument
+
+    field.onChange(isDocumentEmpty(document) ? null : document)
+  }
+
+  return (
+    <LexicalExtensionComposer extension={extension} contentEditable={null}>
+      <FullScreenContext.Provider value={fullScreen}>
+        {/* One element in both states, so React keeps the editor; its children keep their places too. */}
+        <div
+          ref={wrapper}
+          role={isFullScreen ? "dialog" : undefined}
+          aria-modal={isFullScreen ? true : undefined}
+          aria-label={isFullScreen ? config.label : undefined}
+          className={clx(
+            isFullScreen
+              ? "bg-ui-bg-base fixed inset-0 z-50 flex flex-col"
+              : "bg-ui-bg-field shadow-borders-base focus-within:shadow-borders-interactive-with-active rounded-md"
+          )}
+        >
+          {isFullScreen && (
+            <div className="border-b px-3 py-2">
+              <Text size="small" leading="compact" weight="plus">
+                {config.label}
+              </Text>
+            </div>
+          )}
+          <Toolbar
+            settings={settings}
+            controls={TOOLBAR_CONTROLS}
+            disabled={config.disabled}
+          />
+          <div
+            className={clx(isFullScreen && "min-h-0 flex-1 overflow-y-auto")}
+            // Inline, as the dashboard's styles hold no `overscroll-*` class.
+            style={isFullScreen ? { overscrollBehavior: "contain" } : undefined}
+          >
+            <ContentEditable
+              {...control}
+              onBlur={field.onBlur}
+              className={clx(
+                "txt-small text-ui-fg-base px-3 py-2 outline-none",
+                isFullScreen && "mx-auto w-full max-w-[720px]"
+              )}
+              // Inline, as the dashboard's styles hold no class of this height.
+              style={{ minHeight: EDITOR_MIN_HEIGHT }}
+            />
+          </div>
+          <OnChangePlugin ignoreSelectionChange onChange={onChange} />
+          <EditablePlugin disabled={config.disabled} />
+          <style>{EDITOR_STYLES}</style>
+        </div>
+      </FullScreenContext.Provider>
+    </LexicalExtensionComposer>
+  )
+}
+
+export default RichTextEditor

@@ -3,24 +3,31 @@ import { z } from "@medusajs/framework/zod"
 import { prepareRegistry } from "../prepare-registry"
 import { BoldFeature } from "../../../shared/rich-text/features/bold-feature"
 import { HeadingFeature } from "../../../shared/rich-text/features/heading-feature"
+import { InlineCodeFeature } from "../../../shared/rich-text/features/inline-code-feature"
 import { ItalicFeature } from "../../../shared/rich-text/features/italic-feature"
 import { LinkFeature } from "../../../shared/rich-text/features/link-feature"
+import { StrikethroughFeature } from "../../../shared/rich-text/features/strikethrough-feature"
+import { SubscriptFeature } from "../../../shared/rich-text/features/subscript-feature"
+import { SuperscriptFeature } from "../../../shared/rich-text/features/superscript-feature"
+import { UnderlineFeature } from "../../../shared/rich-text/features/underline-feature"
 import type {
   ResolvedRichTextFeature,
   RichTextFeature,
-} from "../../../shared/rich-text/types"
+} from "../../../shared/rich-text/types/feature"
 import { normalizeSlug } from "../../../shared/slug/normalize-slug"
-import type {
-  CmsText,
-  CollectionAction,
-  CollectionConfig,
-  LayoutBlockSectionConfig,
-  Config,
-  LayoutItemConfig,
-  LayoutSectionConfig,
-} from "../../config/types"
 import { FileMediaProvider } from "../../media-provider/file-media-provider"
 import { buildTestConfig, TestSection } from "../../__tests__/fixtures"
+import type { ConfigText } from "../../config/types/text"
+import type {
+  LayoutBlockSectionConfig,
+  LayoutItemConfig,
+  LayoutSectionConfig,
+} from "../../config/types/layout"
+import type {
+  CollectionAction,
+  CollectionConfig,
+} from "../../config/types/collection"
+import type { Config } from "../../config/types/config"
 
 /**
  * Defines a document model holding every column the plugin writes, for configs a test breaks.
@@ -2777,7 +2784,7 @@ describe("prepareRegistry, on media", () => {
       (config) => {
         config.media = { provider: { resolve: {} as never } }
       },
-      "media.provider: resolve must be a class extending AbstractCmsMediaProvider",
+      "media.provider: resolve must be a class extending AbstractMediaProvider",
     ],
     [
       "a provider without an identifier",
@@ -3023,6 +3030,11 @@ describe("prepareRegistry, on rich text", () => {
   const DEFAULT_FEATURES = [
     { key: "bold", props: {} },
     { key: "italic", props: {} },
+    { key: "underline", props: {} },
+    { key: "strikethrough", props: {} },
+    { key: "inlineCode", props: {} },
+    { key: "subscript", props: {} },
+    { key: "superscript", props: {} },
     { key: "heading", props: { enabledHeadingSizes: ["h2", "h3", "h4"] } },
     { key: "unorderedList", props: {} },
     { key: "orderedList", props: {} },
@@ -3153,6 +3165,11 @@ describe("prepareRegistry, on rich text", () => {
     expect(fieldOf(config)?.features?.map((feature) => feature.key)).toEqual([
       "bold",
       "italic",
+      "underline",
+      "strikethrough",
+      "inlineCode",
+      "subscript",
+      "superscript",
       "unorderedList",
       "orderedList",
       "blockquote",
@@ -3178,6 +3195,26 @@ describe("prepareRegistry, on rich text", () => {
     ])
     expect(fieldOf(some)?.features).toEqual([
       { key: "heading", props: { enabledHeadingSizes: ["h2", "h4"] } },
+    ])
+  })
+
+  it("takes the text format features from their factories", () => {
+    const config = buildRichTextConfig({
+      features: [
+        UnderlineFeature(),
+        StrikethroughFeature(),
+        InlineCodeFeature(),
+        SubscriptFeature(),
+        SuperscriptFeature(),
+      ],
+    })
+
+    expect(fieldOf(config)?.features).toEqual([
+      { key: "underline", props: {} },
+      { key: "strikethrough", props: {} },
+      { key: "inlineCode", props: {} },
+      { key: "subscript", props: {} },
+      { key: "superscript", props: {} },
     ])
   })
 
@@ -3208,7 +3245,7 @@ describe("prepareRegistry, on rich text", () => {
           ],
         }
       },
-      'config: richText: "features" must hold the plugin\'s features, such as BoldFeature(); their keys are bold, italic, heading, unorderedList, orderedList, blockquote, link',
+      'config: richText: "features" must hold the plugin\'s features, such as BoldFeature(); their keys are bold, italic, underline, strikethrough, inlineCode, subscript, superscript, heading, unorderedList, orderedList, blockquote, link',
     ],
     [
       "features that are no list",
@@ -3398,7 +3435,7 @@ describe("prepareRegistry, on rich text", () => {
  * @returns The text's function.
  */
 const textOf =
-  (key: string): CmsText =>
+  (key: string): ConfigText =>
   ({ t }) =>
     t(key)
 

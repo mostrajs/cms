@@ -1,9 +1,6 @@
 import type { z as zod } from "zod"
 import { hasControlCharacters } from "./has-control-characters"
-
-/** The message of a text refused for a control character. */
-export const CONTROL_CHARACTERS_MESSAGE =
-  "Remove the control characters from this text"
+import { CONTROL_CHARACTERS_MESSAGE } from "./constants/control-characters"
 
 /**
  * Builds the schema of a text value: any text without a control character. The text is never changed,

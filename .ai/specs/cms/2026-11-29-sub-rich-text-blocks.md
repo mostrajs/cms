@@ -47,10 +47,10 @@ article needs an area of its own and breaks the text in two.
 - **Where the checks run.** The shape - `blockType` known to the field's feature, `fields` an object - in
   `validateRichText` in `./shared`, so the Admin runs it too. The fields' values with their schemas on the
   server, in `src/lib/document/`: the schemas and the field configs live in
-  `src/lib/document/build-document-schema.ts` and `src/lib/config/types.ts`, which `./shared` may not
+  `src/lib/document/build-document-schema.ts` and `src/lib/config/types/field.ts`, which `./shared` may not
   import (`eslint.config.ts`, `SHARED_BOUNDARY`).
 - **Where `BlocksFeature` lives.** A feature's factory sits in `src/shared/rich-text/features/`, but a
-  block's `fields` are field configs of `src/lib/config/types.ts`; the design places the factory and its
+  block's `fields` are field configs of `src/lib/config/types/field.ts`; the design places the factory and its
   types without breaking the boundary.
 - **Rollback.** An Admin without `BlocksFeature` on a field cannot load a document holding a block, as
   Lexical refuses an unregistered node; removing the feature needs the blocks removed first, and the
@@ -77,4 +77,4 @@ article needs an area of its own and breaks the text in two.
 
 ## Short Tracker
 
-- `pending` - the design of 1a, once sub-storefront-rendering 1c is done.
+- `pending` - the design of 1a. Its prerequisite, sub-storefront-rendering 1c, is released in 0.1.3.

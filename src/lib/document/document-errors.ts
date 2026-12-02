@@ -1,4 +1,6 @@
-import type { DocumentError } from "./types"
+import type { DocumentError } from "./types/document-errors"
+/** One line of an error message: a dot path, a colon, the message. */
+export const ERROR_LINE = /^([A-Za-z_]\w*(?:\.\w+)*): (.+)$/
 
 /**
  * Writes errors as the message of an `INVALID_DATA` error.
@@ -12,9 +14,6 @@ export const formatDocumentErrors = (
   errors
     .map(({ path, message }) => (path ? `${path}: ${message}` : message))
     .join("\n")
-
-/** One line of an error message: a dot path, a colon, the message. */
-const ERROR_LINE = /^([A-Za-z_]\w*(?:\.\w+)*): (.+)$/
 
 /**
  * Reads errors back from the message of an `INVALID_DATA` or `DUPLICATE_ERROR` error, the reverse of

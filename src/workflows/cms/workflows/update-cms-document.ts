@@ -6,10 +6,6 @@ import {
   when,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
-import {
-  DocumentEvents,
-  type DocumentUpdatedEventData,
-} from "../../../lib/document-events"
 import { clearCmsCacheStep } from "../steps/clear-cms-cache"
 import { createCmsDocumentContentStep } from "../steps/create-cms-document-content"
 import { deleteCmsDocumentContentStep } from "../steps/delete-cms-document-content"
@@ -30,6 +26,8 @@ import {
   completeAdminDocumentRead,
 } from "../utils/build-admin-document"
 import { createCmsDocumentVersionWorkflow } from "./create-cms-document-version"
+import { DocumentEvents } from "../../../lib/document/constants/document-events"
+import type { DocumentUpdatedEventData } from "../../../lib/document/types/document-events"
 
 export type UpdateCmsDocumentInput = {
   /** The collection's slug. */

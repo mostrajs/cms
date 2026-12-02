@@ -5,19 +5,17 @@ import { formatDocumentErrors } from "../../../lib/document/document-errors"
 import { findMissingMedia } from "../../../lib/document/find-missing-media"
 import { findMissingRelations } from "../../../lib/document/find-missing-relations"
 import { parseRichTextFields } from "../../../lib/document/parse-rich-text-fields"
-import type { MediaRead } from "../../../lib/document/types"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
-import type { CmsRelatedDocuments } from "./list-cms-related-documents"
-import type { CmsTakenValues } from "./list-cms-taken-values"
 import { buildDocumentShape } from "../../../lib/document/build-document-shape"
 import { listDocumentBlocks } from "../../../lib/document/list-document-blocks"
-import type {
-  DocumentSchemaMode,
-  DocumentError,
-  DocumentShape,
-  SubmittedBlock,
-} from "../../../lib/document/types"
+import type { DocumentShape } from "../../../lib/document/types/document-shape"
+import type { DocumentError } from "../../../lib/document/types/document-errors"
+import type { DocumentSchemaMode } from "../../../lib/document/types/document-schema"
+import type { SubmittedBlock } from "../../../lib/document/types/document-write"
+import type { MediaRead } from "../../../lib/document/types/media-read"
+import type { RelatedDocuments } from "../types/related-documents"
+import type { TakenValues } from "../types/taken-values"
 
 export type ValidateCmsDocumentInput = {
   /** The collection's slug. */
@@ -29,7 +27,7 @@ export type ValidateCmsDocumentInput = {
    * them itself; an area left out is not checked.
    */
   areas?: Record<string, SubmittedBlock[]>
-  taken: CmsTakenValues
+  taken: TakenValues
   /** The document as stored, when an existing one is edited; the values are checked over it. */
   stored?: Record<string, unknown>
   /**
@@ -49,7 +47,7 @@ export type ValidateCmsDocumentInput = {
    * The live documents the submitted relationship fields name, as `list-cms-related-documents` read
    * them; an id that names none is refused. Left out, relationship values are not checked.
    */
-  related?: CmsRelatedDocuments
+  related?: RelatedDocuments
 }
 
 export type ValidateCmsDocumentOutput = {

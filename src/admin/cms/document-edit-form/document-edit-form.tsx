@@ -3,14 +3,9 @@ import { Form, LayoutComposer } from "@medusajs/dashboard/components"
 import { Container, toast } from "@medusajs/ui"
 import { type ReactNode, useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
-import type { CmsDocumentWidgetData } from "../../../admin-extensions/types"
-import { useCmsTranslation } from "../../hooks/use-cms-translation"
-import type { ClientCollection } from "../../../lib/collection/types"
+import { useAdminTranslation } from "../../hooks/use-admin-translation"
+import type { ClientCollection } from "../../../lib/collection/types/collection"
 import { isStaleVersionMessage } from "../../../lib/document/stale-version"
-import type {
-  AdminDocument,
-  AdminLatestVersion,
-} from "../../../workflows/cms/utils/build-admin-document"
 import { MediaFieldsProvider } from "../../components/media"
 import {
   useRefreshDocument,
@@ -21,7 +16,7 @@ import { DocumentStatusSection } from "../document-status-section"
 import { DocumentVersionView } from "../document-version-view"
 import { AreaBlocks } from "../common/area-blocks"
 import { DocumentValidation } from "../common/document-validation"
-import { DocumentFormLayout } from "../common/document-fields"
+import { DocumentFormLayout } from "../common/document-form-layout"
 import { DocumentFormProvider } from "../common/document-form-provider"
 import { PageBlocksContext } from "../page-layout/page-blocks-context"
 import { collectFormMedia } from "./collect-form-media"
@@ -30,7 +25,7 @@ import {
   sectionDocumentFields,
 } from "../common/utils/section-document-fields"
 import { setServerErrors } from "../common/utils/set-server-errors"
-import type { DocumentFormValues } from "../common/types"
+import type { DocumentFormValues } from "../common/types/document-form"
 import { useDocumentFormMedia } from "../common/hooks/use-document-form-media"
 import { useDocumentFormChecks } from "../common/hooks/use-document-form-checks"
 import {
@@ -41,6 +36,11 @@ import {
 import { DocumentEditHeader } from "./document-edit-header"
 import { DocumentSectionCard } from "./document-section-card"
 import { StaleVersionAlert } from "./stale-version-alert"
+import type { DocumentWidgetData } from "../../../admin-extensions/types/widget-data"
+import type {
+  AdminDocument,
+  AdminLatestVersion,
+} from "../../../workflows/cms/types/admin-document"
 
 type DocumentEditFormProps = {
   collection: ClientCollection
@@ -87,7 +87,7 @@ export const DocumentEditForm = ({
   latestVersion,
   aside,
 }: DocumentEditFormProps) => {
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
   const { mutateAsync, isPending } = useUpdateDocument(
     collection.slug,
     document.id
@@ -314,7 +314,7 @@ export const DocumentEditForm = ({
               widgetsZonePrefix="cms.document.details"
               preferredLayoutId="cms:two-column"
               hasOutlet={false}
-              data={{ collection, document } satisfies CmsDocumentWidgetData}
+              data={{ collection, document } satisfies DocumentWidgetData}
               sections={{ main: null, side: null }}
             />
           </PageBlocksContext.Provider>

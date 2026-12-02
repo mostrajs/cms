@@ -1,8 +1,6 @@
 import { z } from "zod"
-import {
-  buildTextSchema,
-  CONTROL_CHARACTERS_MESSAGE,
-} from "../build-text-schema"
+import { buildTextSchema } from "../build-text-schema"
+import { CONTROL_CHARACTERS_MESSAGE } from "../constants/control-characters"
 
 describe("buildTextSchema", () => {
   it("takes a text without control characters as it is", () => {
