@@ -9,7 +9,7 @@ import { isDocumentEmpty } from "../../../../../../shared/rich-text/utils/is-doc
 import { DEFAULT_FEATURES } from "../../../../../../shared/rich-text/features/constants/default-features"
 import type { ManagerFormInputProps } from "../../types/input-props"
 import { EDITOR_MIN_HEIGHT } from "../constants/editor-height"
-import { BlockDragHandle } from "./block-drag-handle"
+import { BlockDragHandle } from "./drag-handle"
 import { EditablePlugin } from "./editable-plugin/editable-plugin"
 import { EDITOR_STYLES } from "./constants/editor-theme"
 import { buildFieldEditorExtension } from "./extensions/build-field-editor-extension"
