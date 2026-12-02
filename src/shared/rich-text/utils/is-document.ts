@@ -1,5 +1,4 @@
-import type { RichTextDocument } from "../types/feature"
-
+import type { RichTextDocument } from "../types/document"
 /**
  * Tells whether a value has the shape of a rich text document: an object whose `root` is a node of type
  * `root` with a list of children. The nodes inside are not checked.

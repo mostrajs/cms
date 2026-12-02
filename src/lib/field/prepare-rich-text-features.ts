@@ -6,12 +6,12 @@ import type {
   RichTextFeatureKey,
   RichTextHeading,
 } from "../../shared/rich-text/types/feature"
-import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/constants/url"
 import { type LinkPolicy } from "../../shared/sanitize/types/link-policy"
 import { buildConfigError } from "../config/build-config-error"
 import { prepareConfigValue } from "../config/prepare-config-value"
 import type { ConfigValue } from "../config/types"
 import { prepareLinkPolicy } from "./prepare-link-policy"
+import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/constants/link-policy"
 
 /** Every built-in feature's key. */
 const FEATURE_KEYS = Object.keys(FEATURE_DEFINITIONS) as RichTextFeatureKey[]

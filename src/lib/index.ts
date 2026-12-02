@@ -31,8 +31,8 @@ export { UnorderedListFeature } from "../shared/rich-text/features/unordered-lis
 export { findFeature } from "../shared/rich-text/utils/find-feature"
 export type {
   ResolvedRichTextFeature,
-  RichTextDocument,
   RichTextFeature,
   RichTextFeatureKey,
   RichTextHeading,
 } from "../shared/rich-text/types/feature"
+export type { RichTextDocument } from "../shared/rich-text/types/document"

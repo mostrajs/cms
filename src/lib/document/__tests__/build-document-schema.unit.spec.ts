@@ -1,6 +1,5 @@
 import { z } from "zod"
 import { buildDocumentSchema } from "../build-document-schema"
-import { CONTROL_CHARACTERS_MESSAGE } from "../../../shared/sanitize/constants/url"
 import { BoldFeature } from "../../../shared/rich-text/features/bold-feature"
 import { LinkFeature } from "../../../shared/rich-text/features/link-feature"
 import { prepareRegistry } from "../../registry/prepare-registry"
@@ -13,6 +12,7 @@ import type {
   DocumentSchemaOptions,
   DocumentError,
 } from "../types"
+import { CONTROL_CHARACTERS_MESSAGE } from "../../../shared/sanitize/constants/control-characters"
 
 /** A callout's body: a rich text document of one paragraph. */
 const HOT = {

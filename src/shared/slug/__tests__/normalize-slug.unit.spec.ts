@@ -1,5 +1,5 @@
 import { normalizeSlug } from "../normalize-slug"
-import { SLUG_FORMAT } from "../constants/letter-replacements"
+import { SLUG_FORMAT } from "../constants/slug-format"
 
 describe("normalizeSlug", () => {
   it.each([

@@ -1,7 +1,5 @@
-import type { RichTextError, RichTextSettings } from "../../types/feature"
-
-/** Where a node sits in its document, as an error names it. */
-export type Path = RichTextError["path"]
+import type { RichTextSettings } from "../../types/settings"
+import type { RichTextError } from "./validation-error"
 
 /** What checking one document reads at every node, and the errors it collects. */
 export type ValidationContext = {

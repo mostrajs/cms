@@ -1,8 +1,10 @@
 import { FORMAT_NAMES } from "./constants/validation-messages"
 import { formatWordList } from "../../message/format-word-list"
-import { FORMAT_BITS, UNREADABLE_NODE_MESSAGE } from "../constants/format-bits"
+import { FORMAT_BITS } from "../constants/format-bits"
 import { pushError } from "./push-error"
-import type { Path, ValidationContext } from "./types/validation-context"
+import type { ValidationContext } from "./types/validation-context"
+import { UNREADABLE_NODE_MESSAGE } from "../constants/unreadable-node"
+import type { Path } from "./types/validation-error"
 
 /** Every bit Lexical gives a format; a `format` past them holds a bit no format has. */
 const KNOWN_FORMATS = Object.values(FORMAT_BITS).reduce(

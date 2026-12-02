@@ -1,10 +1,10 @@
 import { formatWordList } from "../../message/format-word-list"
 import type {
-  RichTextFeatureDefinition,
   RichTextFeatureOf,
   RichTextFeatureProps,
   RichTextHeading,
 } from "../types/feature"
+import type { RichTextFeatureDefinition } from "../types/feature-definition"
 
 /** Every heading level there is, in order. */
 export const HEADINGS: RichTextHeading[] = ["h1", "h2", "h3", "h4", "h5", "h6"]

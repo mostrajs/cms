@@ -1,8 +1,6 @@
 import { FORMAT_BITS } from "../constants/format-bits"
-import type {
-  RichTextFeatureDefinition,
-  RichTextFeatureOf,
-} from "../types/feature"
+import type { RichTextFeatureOf } from "../types/feature"
+import type { RichTextFeatureDefinition } from "../types/feature-definition"
 
 /**
  * Code within a line of text, Lexical's format bit 16.

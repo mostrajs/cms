@@ -1,7 +1,4 @@
-import type {
-  RichTextFeatureDefinition,
-  RichTextFeatureKey,
-} from "../types/feature"
+import type { RichTextFeatureKey } from "../types/feature"
 import { BLOCKQUOTE_FEATURE_DEFINITION } from "./blockquote-feature"
 import { BOLD_FEATURE_DEFINITION } from "./bold-feature"
 import { HEADING_FEATURE_DEFINITION } from "./heading-feature"
@@ -14,6 +11,7 @@ import { SUBSCRIPT_FEATURE_DEFINITION } from "./subscript-feature"
 import { SUPERSCRIPT_FEATURE_DEFINITION } from "./superscript-feature"
 import { UNDERLINE_FEATURE_DEFINITION } from "./underline-feature"
 import { UNORDERED_LIST_FEATURE_DEFINITION } from "./unordered-list-feature"
+import type { RichTextFeatureDefinition } from "../types/feature-definition"
 
 /**
  * Every built-in feature's definition, by its key: what the check of a document and the editor read

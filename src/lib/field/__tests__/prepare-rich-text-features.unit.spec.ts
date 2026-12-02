@@ -3,8 +3,8 @@ import { DEFAULT_FEATURES } from "../../../shared/rich-text/features/constants/d
 import { HeadingFeature } from "../../../shared/rich-text/features/heading-feature"
 import { LinkFeature } from "../../../shared/rich-text/features/link-feature"
 import type { RichTextFeature } from "../../../shared/rich-text/types/feature"
-import { DEFAULT_LINK_POLICY } from "../../../shared/sanitize/constants/url"
 import { prepareRichTextFeatures } from "../prepare-rich-text-features"
+import { DEFAULT_LINK_POLICY } from "../../../shared/sanitize/constants/link-policy"
 
 const PATH = "config: richText"
 

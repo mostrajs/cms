@@ -1,6 +1,6 @@
 export { escapeHtml } from "./sanitize/escape-html"
 export { isSafeLinkUrl } from "./sanitize/is-safe-link-url"
-export { DEFAULT_LINK_POLICY } from "./sanitize/constants/url"
+export { DEFAULT_LINK_POLICY } from "./sanitize/constants/link-policy"
 export type { LinkPolicy } from "./sanitize/types/link-policy"
 export { sanitizeUrl } from "./sanitize/sanitize-url"
 export { validateUrl } from "./sanitize/validate-url"

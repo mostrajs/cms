@@ -3,24 +3,6 @@ import type { LinkPolicy } from "../../sanitize/types/link-policy"
 /** A heading level a rich text field may offer. */
 export type RichTextHeading = "h1" | "h2" | "h3" | "h4" | "h5" | "h6"
 
-/**
- * The features that add a text format, each with Lexical's name of its format, which is not always the
- * key: `inlineCode` adds `code`. The plugin's own names, as `./shared` imports no Lexical.
- */
-export type RichTextTextFormatByKey = {
-  bold: "bold"
-  italic: "italic"
-  underline: "underline"
-  strikethrough: "strikethrough"
-  inlineCode: "code"
-  subscript: "subscript"
-  superscript: "superscript"
-}
-
-/** Lexical's name of a text format a feature adds. */
-export type RichTextTextFormat =
-  RichTextTextFormatByKey[keyof RichTextTextFormatByKey]
-
 /** The props of a feature that takes no option. */
 type NoProps = Record<string, never>
 
@@ -75,7 +57,7 @@ export type RichTextFeatureOf<TKey extends RichTextFeatureKey> = {
 }
 
 /** A feature of one key, its options resolved. */
-export type ResolvedRichTextFeatureOf<TKey extends RichTextFeatureKey> = {
+type ResolvedRichTextFeatureOf<TKey extends RichTextFeatureKey> = {
   key: TKey
   props: ResolvedRichTextFeatureProps[TKey]
 }
@@ -92,69 +74,3 @@ export type RichTextFeature = {
 export type ResolvedRichTextFeature = {
   [TKey in RichTextFeatureKey]: ResolvedRichTextFeatureOf<TKey>
 }[RichTextFeatureKey]
-
-/**
- * What the check of a document and the editor read for a feature's key: the nodes it registers, the
- * text format it adds, and the check of its own nodes against its options.
- */
-export type RichTextFeatureDefinition<
-  TKey extends RichTextFeatureKey = RichTextFeatureKey,
-> = {
-  key: TKey
-  /** The node types it registers; none for a text format. */
-  nodeTypes: string[]
-  /**
-   * Whether a node of its types is its own; every one when left out. A `list` is the feature of its
-   * `listType`.
-   *
-   * @param node - The node.
-   * @returns Whether the feature owns it.
-   */
-  ownsNode?: (node: RichTextNode) => boolean
-  /** The bit it sets in a text node's `format`, as Lexical numbers them. */
-  formatBit?: number
-  /** Lexical's name of the format it adds, which the editor toggles. Set together with `formatBit`. */
-  textFormat?: TKey extends keyof RichTextTextFormatByKey
-    ? RichTextTextFormatByKey[TKey]
-    : never
-  /** The message of a node of its own in a field without the feature. */
-  missingMessage?: string
-  /**
-   * Finds why the feature's options refuse a node of its own.
-   *
-   * @param node - The node.
-   * @param props - The feature's resolved options.
-   * @returns Why the node is refused; none for a node the feature takes.
-   */
-  findNodeErrors?: (
-    node: RichTextNode,
-    props: ResolvedRichTextFeatureProps[TKey]
-  ) => string[]
-}
-
-/**
- * A node of a rich text document, as Lexical serializes it: its `type`, the keys of that type, and the
- * nodes it holds when it is an element.
- */
-export type RichTextNode = {
-  type: string
-  children?: RichTextNode[]
-  [key: string]: unknown
-}
-
-/** A rich text document, as Lexical serializes its editor's state. */
-export type RichTextDocument = {
-  root: RichTextNode & { type: "root"; children: RichTextNode[] }
-}
-
-/** What a rich text field allows: its features, each with its options. */
-export type RichTextSettings = {
-  features: readonly ResolvedRichTextFeature[]
-}
-
-/** Why a document is refused, at the node that breaks a rule. */
-export type RichTextError = {
-  /** The keys from the document to the node, e.g. `["root", "children", 0]`. */
-  path: (string | number)[]
-  message: string
-}

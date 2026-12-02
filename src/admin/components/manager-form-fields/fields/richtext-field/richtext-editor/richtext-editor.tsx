@@ -7,7 +7,6 @@ import { useRef, useState } from "react"
 import { isDocument } from "../../../../../../shared/rich-text/utils/is-document"
 import { isDocumentEmpty } from "../../../../../../shared/rich-text/utils/is-document-empty"
 import { DEFAULT_FEATURES } from "../../../../../../shared/rich-text/features/constants/default-features"
-import type { RichTextDocument } from "../../../../../../shared/rich-text/types/feature"
 import type { ManagerFormInputProps } from "../../types"
 import { EDITOR_MIN_HEIGHT } from "../constants"
 import { EditablePlugin } from "./editable-plugin"
@@ -16,6 +15,7 @@ import { buildFieldEditorExtension } from "./extensions/build-field-editor-exten
 import { FullScreenContext } from "./hooks/use-full-screen"
 import { useFullScreenState } from "./hooks/use-full-screen-state"
 import { Toolbar, TOOLBAR_CONTROLS } from "./toolbar"
+import type { RichTextDocument } from "../../../../../../shared/rich-text/types/document"
 
 /**
  * A Lexical editor bound to a form's value, a serialized document: the toolbar of the field's features,

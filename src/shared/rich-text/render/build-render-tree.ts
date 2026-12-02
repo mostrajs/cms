@@ -4,14 +4,28 @@ import { isSafeLinkUrl } from "../../sanitize/is-safe-link-url"
 import { validateUrl } from "../../sanitize/validate-url"
 import { HEADINGS } from "../features/heading-feature"
 import { parseDocument } from "../utils/parse-document"
-import { MAX_DEPTH } from "../constants/format-bits"
-import type { RichTextNode } from "../types/feature"
 import type {
   RenderElementNode,
   RenderKey,
   RenderNode,
-  RichTextRenderOptions,
 } from "./types/render-tree"
+import { MAX_DEPTH } from "../constants/max-depth"
+import type { RichTextNode } from "../types/document"
+import type { LinkPolicy } from "../../sanitize/types/link-policy"
+
+/** How the render tree is built. */
+export type RichTextRenderOptions = {
+  /**
+   * Narrows the links rendered beyond the safety floor every renderer applies: a link this policy
+   * refuses renders its text only.
+   */
+  linkPolicy?: LinkPolicy
+  /**
+   * Called once per node type and render for a node the renderer does not know, one that breaks the
+   * format's shape, or one nested too deep. `console.warn` when left out; `false` silences it.
+   */
+  onUnknownNode?: ((node: RichTextNode) => void) | false
+}
 
 /** The depth limit as a reason to report, apart from every node type, which is text. */
 const DEPTH_REASON = Symbol("depth")

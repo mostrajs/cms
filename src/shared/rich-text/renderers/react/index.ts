@@ -1,2 +1,6 @@
 export { RichText } from "./rich-text"
-export type * from "./types"
+export type {
+  ReactRichTextComponentProps,
+  ReactRichTextComponents,
+  RichTextProps,
+} from "./rich-text"

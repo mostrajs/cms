@@ -3,9 +3,7 @@ import type { RegistryArea } from "../area/types"
 import type { ClientBlock } from "../block/types"
 import type { ClientCollection } from "../collection/types"
 import { isOptionsHookSource } from "../field/is-options-hook-source"
-import { SLUG_FORMAT } from "../../shared/slug/constants/letter-replacements"
 import { buildTextSchema } from "../../shared/sanitize/build-text-schema"
-import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/constants/url"
 import { validateUrl } from "../../shared/sanitize/validate-url"
 import { isDocument } from "../../shared/rich-text/utils/is-document"
 import { isDocumentEmpty } from "../../shared/rich-text/utils/is-document-empty"
@@ -14,6 +12,8 @@ import { DEFAULT_FEATURES } from "../../shared/rich-text/features/constants/defa
 import type { AnyField, FieldSchemas, ModelSchemas } from "../field/types"
 import type { DocumentSchemaOptions } from "./types"
 import { REQUIRED_MESSAGE } from "./constants"
+import { SLUG_FORMAT } from "../../shared/slug/constants/slug-format"
+import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/constants/link-policy"
 
 type Zod = typeof zod
 

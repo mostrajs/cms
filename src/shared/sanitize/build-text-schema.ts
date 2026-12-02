@@ -1,6 +1,6 @@
 import type { z as zod } from "zod"
 import { hasControlCharacters } from "./has-control-characters"
-import { CONTROL_CHARACTERS_MESSAGE } from "./constants/url"
+import { CONTROL_CHARACTERS_MESSAGE } from "./constants/control-characters"
 
 /**
  * Builds the schema of a text value: any text without a control character. The text is never changed,

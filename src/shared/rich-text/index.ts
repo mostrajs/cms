@@ -17,6 +17,18 @@ export { isDocumentEmpty } from "./utils/is-document-empty"
 export { parseDocument } from "./utils/parse-document"
 export { buildRenderTree } from "./render/build-render-tree"
 export { formatHtml } from "./render/format-html"
+export type { RichTextRenderOptions } from "./render/build-render-tree"
+export type {
+  HtmlComponent,
+  HtmlComponentProps,
+  HtmlComponents,
+  RichTextHtmlOptions,
+} from "./render/format-html"
 export type * from "./render/types/render-tree"
+export type * from "./types/document"
 export type * from "./types/feature"
+export type * from "./types/feature-definition"
+export type * from "./types/settings"
+export type * from "./types/text-format"
+export type { RichTextError } from "./validate/types/validation-error"
 export { validateDocument } from "./validate/validate-document"

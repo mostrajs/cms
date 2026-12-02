@@ -1,11 +1,10 @@
 import { FEATURE_DEFINITIONS } from "../features/feature-definitions"
-import type {
-  ResolvedRichTextFeature,
-  RichTextFeatureDefinition,
-  RichTextNode,
-} from "../types/feature"
+import type { ResolvedRichTextFeature } from "../types/feature"
 import { pushError } from "./push-error"
-import type { Path, ValidationContext } from "./types/validation-context"
+import type { ValidationContext } from "./types/validation-context"
+import type { RichTextNode } from "../types/document"
+import type { RichTextFeatureDefinition } from "../types/feature-definition"
+import type { Path } from "./types/validation-error"
 
 /**
  * Runs the check of each of the field's features owning a node against the feature's options: a

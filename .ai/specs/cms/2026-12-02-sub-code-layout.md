@@ -1,7 +1,7 @@
 # Code Layout
 
 **Date:** 2026-12-02
-**Status:** review
+**Status:** in_progress
 **Area:** backend | admin | shared
 **Related:** [main-spec](./2026-11-04-main-spec.md),
 [sub-rich-text](./2026-11-17-sub-rich-text.md),
@@ -282,5 +282,10 @@ with their imports renamed.
 
 ## Short Tracker
 
-- `pending` - **1a, `shared/`**: P1a.1, the renames, once this sub-spec is approved.
+- `in_progress` - **1a, `shared/`** (user, 2026-12-02). P1a.1 and P1a.2 are built. The renames are
+  in a commit of their own. `src/shared/` holds no `types.ts` or `constants.ts`, and its three entries
+  lose only `RichTextTextFormat` and `ResolvedRichTextFeatureOf`. The gate passes, with 1295 unit tests.
+  Beyond the steps: `eslint.config.ts` no longer lists `types` among the server folders, as a domain's
+  `types/` shares the name of `src/types/`, which holds only `multer.d.ts`. Next: the exit gate, the
+  host's storefront rendering rich text through `./shared/rich-text` after `yalc publish`.
 - `pending` - 1b to 1d, then Phases 2 and 3, each written into steps when it is next.

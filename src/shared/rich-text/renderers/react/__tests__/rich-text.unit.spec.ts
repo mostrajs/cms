@@ -1,8 +1,11 @@
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
-import type { RichTextNode } from "../../../types/feature"
-import { RichText } from "../rich-text"
-import type { ReactRichTextComponentProps, RichTextProps } from "../types"
+import {
+  RichText,
+  type ReactRichTextComponentProps,
+  type RichTextProps,
+} from "../rich-text"
+import type { RichTextNode } from "../../../types/document"
 
 /**
  * Builds a text node.

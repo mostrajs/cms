@@ -1,12 +1,9 @@
 import { hasControlCharacters } from "../../sanitize/has-control-characters"
 import { validateUrl } from "../../sanitize/validate-url"
-import { UNREADABLE_NODE_MESSAGE } from "../constants/format-bits"
-import type {
-  RichTextFeatureDefinition,
-  RichTextFeatureOf,
-  RichTextFeatureProps,
-} from "../types/feature"
-import { CONTROL_CHARACTERS_MESSAGE } from "../../sanitize/constants/url"
+import type { RichTextFeatureOf, RichTextFeatureProps } from "../types/feature"
+import { CONTROL_CHARACTERS_MESSAGE } from "../../sanitize/constants/control-characters"
+import { UNREADABLE_NODE_MESSAGE } from "../constants/unreadable-node"
+import type { RichTextFeatureDefinition } from "../types/feature-definition"
 
 /**
  * Links, Lexical's `link` and `autolink` nodes, whose URLs pass the field's link policy.

@@ -1,16 +1,12 @@
-import {
-  PLAIN_TYPES,
-  UNOWNED_NODE_MESSAGES,
-} from "./constants/validation-messages"
-import { UNREADABLE_NODE_MESSAGE } from "../constants/format-bits"
+import { UNOWNED_NODE_MESSAGES } from "./constants/validation-messages"
 import { FEATURE_DEFINITIONS } from "../features/feature-definitions"
 import { findFeature } from "../utils/find-feature"
-import type {
-  ResolvedRichTextFeature,
-  RichTextFeatureDefinition,
-  RichTextNode,
-} from "../types/feature"
+import type { ResolvedRichTextFeature } from "../types/feature"
 import type { ValidationContext } from "./types/validation-context"
+import { UNREADABLE_NODE_MESSAGE } from "../constants/unreadable-node"
+import type { RichTextNode } from "../types/document"
+import type { RichTextFeatureDefinition } from "../types/feature-definition"
+import { PLAIN_TYPES } from "./constants/node-types"
 
 /** Every built-in feature's definition. */
 const DEFINITIONS = Object.values(

@@ -6,6 +6,3 @@ export const LETTER_REPLACEMENTS: Record<string, string> = {
   ø: "o",
   đ: "d",
 }
-
-/** The format every slug must have: lowercase ASCII letters and digits, in groups joined by single hyphens. */
-export const SLUG_FORMAT = /^[a-z0-9]+(?:-[a-z0-9]+)*$/

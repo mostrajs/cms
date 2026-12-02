@@ -1,6 +1,6 @@
 import type { FieldKind } from "../../../../lib/field/types"
 import { formatPlainText } from "../../../../shared/rich-text/utils/format-plain-text"
-import type { RichTextDocument } from "../../../../shared/rich-text/types/feature"
+import type { RichTextDocument } from "../../../../shared/rich-text/types/document"
 
 /** What an empty value shows. */
 export const EMPTY_FIELD_VALUE = "—"

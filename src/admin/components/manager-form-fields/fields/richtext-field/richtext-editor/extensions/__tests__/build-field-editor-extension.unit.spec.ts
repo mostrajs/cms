@@ -15,12 +15,12 @@ import {
   type LexicalEditor,
   type TextFormatType,
 } from "lexical"
-import { DEFAULT_LINK_POLICY } from "../../../../../../../../shared/sanitize/constants/url"
 import type {
   ResolvedRichTextFeature,
   RichTextFeatureKey,
 } from "../../../../../../../../shared/rich-text/types/feature"
 import { buildFieldEditorExtension } from "../build-field-editor-extension"
+import { DEFAULT_LINK_POLICY } from "../../../../../../../../shared/sanitize/constants/link-policy"
 
 /**
  * Resolves a feature of a key as the registry would by default: headings `h2`, the default links.

@@ -1,5 +1,5 @@
 import type { ResolvedRichTextFeature } from "../../types/feature"
-import { DEFAULT_LINK_POLICY } from "../../../sanitize/constants/url"
+import { DEFAULT_LINK_POLICY } from "../../../sanitize/constants/link-policy"
 
 /**
  * The built-in features, a field's `defaultFeatures`, resolved: every feature, headings `h2` to `h4`,
