@@ -24,8 +24,8 @@
       "sourceType": "github"
     },
     "codee-medusa-admin-dashboard": {
-      "commit": "9ca8be224c43aebc78338ace3ea40349898090bf",
-      "computedHash": "ebc37e1cc9a1b67bdb66724f77a19a7c8c16305fa4a00ea21a0bc839779f9f79",
+      "commit": "11cfb732ff9082834010e35844edb64d26bbac1b",
+      "computedHash": "53d65473f2cd3ec40eaf45638500d85fdb1a8fc9731358002f70117dedcd08f8",
       "skillPath": "frameworks/medusa/codee-medusa-admin-dashboard/SKILL.md",
       "source": "codee-sh/codee-skills",
       "sourceType": "github"
@@ -39,8 +39,8 @@
       "sourceType": "github"
     },
     "codee-medusa-backend-conventions": {
-      "commit": "dd45213e26bcfc389fd057cd7df592f8d2412d89",
-      "computedHash": "2c96826ba78091a49455453904f5231c8d6ef5ede2238cfb998e9972fc87ac08",
+      "commit": "11cfb732ff9082834010e35844edb64d26bbac1b",
+      "computedHash": "3398cf47c6e02861ae611830a518ea1439e7dad408a682fc5baeabc202512d94",
       "skillPath": "frameworks/medusa/codee-medusa-backend-conventions/SKILL.md",
       "source": "codee-sh/codee-skills",
       "sourceType": "github"
@@ -140,8 +140,8 @@
       "sourceType": "github"
     },
     "codee-spec-writing": {
-      "commit": "c5de89ed450d9901652f21b923b0c940c904ce61",
-      "computedHash": "58b5697c0119401e6aa89722b5179b2da3cc29aea84eeb91551d071c57485855",
+      "commit": "11cfb732ff9082834010e35844edb64d26bbac1b",
+      "computedHash": "8a6966969c7a696c4c58cb70756515dcb7759b348e2a6c72799a5760718797a0",
       "installMode": "copy",
       "skillPath": "general/codee-spec-writing/SKILL.md",
       "source": "codee-sh/codee-skills",
@@ -156,8 +156,8 @@
       "sourceType": "github"
     },
     "codee-ts-code-conventions": {
-      "commit": "9081aede091c84e18948eb9b52549edfd5961413",
-      "computedHash": "62b85f01820a9ffe3933d0c1a1ae3aace05be5da5d4dbe8e285172053eccc0bd",
+      "commit": "11cfb732ff9082834010e35844edb64d26bbac1b",
+      "computedHash": "bff5f8742fc871a5867077b1c19534c5f739b4eac79b66b1bc78ba6ce8d99823",
       "skillPath": "general/codee-ts-code-conventions/SKILL.md",
       "source": "codee-sh/codee-skills",
       "sourceType": "github"
