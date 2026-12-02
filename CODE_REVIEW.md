@@ -55,6 +55,12 @@ short.
 
 ## Repo-specific checks
 
+- **File layout by role.** Every file in scope is checked against the folder roles of
+  `codee-ts-code-conventions`, `references/code-layout.md`, not only against its names. A helper sits
+  in the `utils/` beside its owner, a constant or a type other files import in its domain folder's
+  `constants.ts` or `types.ts`, and a subfolder holds only a part the rest reads as a unit. A table that
+  configures a component or a domain, such as a toolbar's controls, keeps a file named after it. A domain
+  review walks every file of the domain this way, and a reviewer it delegates to loads `code-layout.md`.
 - **Cache write without `clear({ key })` - blocker.** Also a blocker: a test cache mock that overwrites a
   live key. Background: [clear-a-cache-key-before-rewriting-it](.ai/lessons/clear-a-cache-key-before-rewriting-it.md).
 - **A migration file in the diff - blocker.** The one exception is the test module's

@@ -442,7 +442,7 @@ document at the edges only:
   features or the selection holds what it sets, so a stored document can be cleaned up. A new feature's
   controls join as one more entry; a host's own feature (Phase 3) adds its entry and its extensions.
 - **Files:** `richtext-field/` holds the field (`richtext-field.tsx`, the lazy entry), the editor
-  (`richtext-editor.tsx`) and `editor-min-height.ts`. The files importing Lexical sit in
+  (`richtext-editor.tsx`) and `constants.ts`, with the editor's height. The files importing Lexical sit in
   `richtext-field/editor/`, imported by `richtext-editor.tsx` alone, so they stay in its lazy chunk.
   Under `editor/`:
   - `types.ts`, and `theme.ts`, the classes of what the editor renders
