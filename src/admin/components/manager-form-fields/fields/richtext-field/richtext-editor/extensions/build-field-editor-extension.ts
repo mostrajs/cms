@@ -8,6 +8,7 @@ import { findFeature } from "../../../../../../../shared/rich-text/utils/find-fe
 import { EDITOR_THEME } from "../constants/editor-theme"
 import { throwEditorError } from "../utils/throw-editor-error"
 import { FeatureGuardExtension } from "./feature-guard-extension"
+import { MarkdownShortcutsExtension } from "./markdown-shortcuts-extension"
 import type { RichTextSettings } from "../../../../../../../shared/rich-text/types/settings"
 import { HISTORY_MAX_DEPTH } from "../constants/history"
 
@@ -31,7 +32,8 @@ export type FieldEditorInput = {
 /**
  * Builds the root extension of a field's editor: rich text, a history of at most 100 steps, the list and
  * link extensions - present whatever the field allows, so a stored list or link can be removed - and
- * the guard, which lets through only what the field's features add. A link is made only when the field
+ * the guard, which lets through only what the field's features add, and the Markdown shortcuts of
+ * those features. A link is made only when the field
  * has the link feature and its URL passes that feature's link policy.
  *
  * @param input - The field's name, its stored document, whether it is disabled, and its settings.
@@ -63,6 +65,9 @@ export const buildFieldEditorExtension = ({
           validateUrl(url, linkFeature.props.linkPolicy) === true,
       }),
       configExtension(FeatureGuardExtension, { features: settings.features }),
+      configExtension(MarkdownShortcutsExtension, {
+        features: settings.features,
+      }),
     ],
   })
 }
