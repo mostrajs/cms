@@ -10,21 +10,21 @@ This page covers a field's config, every field type and its options, relationshi
 
 A field's `type` sets what the Admin shows and which column type the field needs in your model. When Medusa starts, the plugin checks the column of each field and refuses a field whose column has another type.
 
-| `type` | Column | What the Admin shows |
-|---|---|---|
-| `text` | text | a one-line input |
-| `textarea` | text | a multi-line input |
-| `number` | number, float or bigNumber | a number input |
-| `boolean` | boolean | a switch |
-| `date` | dateTime | a date input (schemas and the APIs get the value as ISO text) |
-| `select` | text or enum | a dropdown of the options listed in the config (see [below](#fields-that-pick-from-options)) |
-| `combobox` | text or enum, or array with `multiple: true` | a searchable list of the options from the config or from a hook (see [below](#fields-that-pick-from-options)) |
-| `text_list` | array | a list of texts, entered as chips |
-| `slug` | text | an input that fills from the `from` field as the editor types. On an existing document, it stays locked until the editor unlocks it (`admin.lockOnEdit`, `true` by default). |
-| `media` | text, or array with `multiple: true` | a picker of the files from the media provider (see [Media](./media.md)) |
-| `url` | text | a link input checked against a link policy (see [Text, links and safe output](#text-links-and-safe-output)) |
-| `richtext` | text, holding the document as JSON | a rich text editor (see [Rich text](#rich-text)) |
-| `relationship` | the foreign key of a `belongsTo` | a text input for the id, or the combobox of your hook (see [Relationships](#relationships)) |
+| `type`         | Column                                       | What the Admin shows                                                                                                                                                         |
+| -------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `text`         | text                                         | a one-line input                                                                                                                                                             |
+| `textarea`     | text                                         | a multi-line input                                                                                                                                                           |
+| `number`       | number, float or bigNumber                   | a number input                                                                                                                                                               |
+| `boolean`      | boolean                                      | a switch                                                                                                                                                                     |
+| `date`         | dateTime                                     | a date input (schemas and the APIs get the value as ISO text)                                                                                                                |
+| `select`       | text or enum                                 | a dropdown of the options listed in the config (see [below](#fields-that-pick-from-options))                                                                                 |
+| `combobox`     | text or enum, or array with `multiple: true` | a searchable list of the options from the config or from a hook (see [below](#fields-that-pick-from-options))                                                                |
+| `text_list`    | array                                        | a list of texts, entered as chips                                                                                                                                            |
+| `slug`         | text                                         | an input that fills from the `from` field as the editor types. On an existing document, it stays locked until the editor unlocks it (`admin.lockOnEdit`, `true` by default). |
+| `media`        | text, or array with `multiple: true`         | a picker of the files from the media provider (see [Media](./media.md))                                                                                                      |
+| `url`          | text                                         | a link input checked against a link policy (see [Text, links and safe output](#text-links-and-safe-output))                                                                  |
+| `richtext`     | text, holding the document as JSON           | a rich text editor (see [Rich text](#rich-text))                                                                                                                             |
+| `relationship` | the foreign key of a `belongsTo`             | a text input for the id, or the combobox of your hook (see [Relationships](#relationships))                                                                                  |
 
 A `textarea` is a text field shown on several lines. Everything this page says about text fields applies to it too.
 
@@ -45,13 +45,13 @@ seo_title: {
 
 Each key of a field belongs to one group. Where the key sits in the field config tells you where it takes effect:
 
-| Group | Keys | Where it works |
-|---|---|---|
-| Data rules, at the top | `type`, `label`, `options`, `from`, `multiple`, `max`, `stores`, `linkPolicy`, `features`, `relationTo` | The server enforces them on every save, and the Admin mirrors them for the editor. |
-| Server functions, named `server*` | `serverValidation` and `serverPublishValidation` (Zod schemas), `serverTransform` (for a slug) | The server only. The Admin marks a field as required when the schemas require it, and shows their messages as the editor types. |
-| Admin code, referenced by name | `options: { hook }`, and a layout node `{ type: "component" }` | Your own Admin code. The server checks only the type of the value. |
-| Editor hints, under `admin` | `description`, `recommendedLength`, `placeholderFrom`, `lockOnEdit`, `mimeTypes` | The Admin only. Nothing here changes what the server accepts on a save. |
-| Store API, under `store` | `hidden`, `filterable` | How the field behaves in the Store API (see [Store API](./store-api.md#a-fields-store-config)). |
+| Group                             | Keys                                                                                                    | Where it works                                                                                                                  |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Data rules, at the top            | `type`, `label`, `options`, `from`, `multiple`, `max`, `stores`, `linkPolicy`, `features`, `relationTo` | The server enforces them on every save, and the Admin mirrors them for the editor.                                              |
+| Server functions, named `server*` | `serverValidation` and `serverPublishValidation` (Zod schemas), `serverTransform` (for a slug)          | The server only. The Admin marks a field as required when the schemas require it, and shows their messages as the editor types. |
+| Admin code, referenced by name    | `options: { hook }`, and a layout node `{ type: "component" }`                                          | Your own Admin code. The server checks only the type of the value.                                                              |
+| Editor hints, under `admin`       | `description`, `recommendedLength`, `placeholderFrom`, `lockOnEdit`, `mimeTypes`                        | The Admin only. Nothing here changes what the server accepts on a save.                                                         |
+| Store API, under `store`          | `hidden`, `filterable`                                                                                  | How the field behaves in the Store API (see [Store API](./store-api.md#a-fields-store-config)).                                 |
 
 When the Admin must act on a rule, such as a limit it enforces in the input, make it a data rule (`max`). When a message is enough, make it a schema.
 
@@ -73,12 +73,12 @@ A field with no schema may stay empty. If the database requires the column, give
 
 Every kind of field takes the schemas. The base schema depends on the value the field holds:
 
-| Field | Schema |
-|---|---|
-| a select, a date, or a combobox or media field of one value | `z.string()` |
-| a list | `z.array(z.string())` |
-| a boolean | `z.boolean()` |
-| a number | `z.number()` |
+| Field                                                       | Schema                |
+| ----------------------------------------------------------- | --------------------- |
+| a select, a date, or a combobox or media field of one value | `z.string()`          |
+| a list                                                      | `z.array(z.string())` |
+| a boolean                                                   | `z.boolean()`         |
+| a number                                                    | `z.number()`          |
 
 ### The types a media field takes
 
@@ -110,9 +110,9 @@ product_ids: {
 },
 ```
 
-| Type | Column | Options | In the Admin |
-|---|---|---|---|
-| `select` | text or enum | a list in the config | a dropdown, for a few options |
+| Type       | Column                                       | Options                         | In the Admin                                                                                                                        |
+| ---------- | -------------------------------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `select`   | text or enum                                 | a list in the config            | a dropdown, for a few options                                                                                                       |
 | `combobox` | text or enum, or array with `multiple: true` | a list in the config, or a hook | a list the editor searches while typing, loaded a page at a time. With `multiple`, the values show as chips, at most `max` of them. |
 
 ### Options from a hook
@@ -149,9 +149,13 @@ The hook fetches the options in the browser, from any source: Medusa's API, your
    export const useProductOptions = ({ value }: OptionsHookInput) =>
      useComboboxData({
        queryKey: ["cms-options", "products"],
-       queryFn: (params) => sdk.admin.product.list({ ...params, fields: "id,title" }),
+       queryFn: (params) =>
+         sdk.admin.product.list({ ...params, fields: "id,title" }),
        getOptions: (data) =>
-         data.products.map((product) => ({ value: product.id, label: product.title })),
+         data.products.map((product) => ({
+           value: product.id,
+           label: product.title,
+         })),
        defaultValue: value ?? undefined,
      })
    ```
@@ -196,9 +200,13 @@ export const useProductHandleOptions = ({ value }: OptionsHookInput) =>
     { handle?: string; q?: string; offset?: number; limit?: number }
   >({
     queryKey: ["cms-options", "product-handles"],
-    queryFn: (params) => sdk.admin.product.list({ ...params, fields: "id,title,handle" }),
+    queryFn: (params) =>
+      sdk.admin.product.list({ ...params, fields: "id,title,handle" }),
     getOptions: (data) =>
-      data.products.map((product) => ({ value: product.handle, label: product.title })),
+      data.products.map((product) => ({
+        value: product.handle,
+        label: product.title,
+      })),
     defaultValueKey: "handle",
     defaultValue: value ?? undefined,
   })
@@ -235,7 +243,9 @@ A `relationship` field points at a document of another collection in your config
 // src/modules/content/models/page-settings.ts
 export const PageSettings = model.define("page_settings", {
   id: model.id({ prefix: "pgset" }).primaryKey(),
-  homepage: model.belongsTo(() => ContentPage, { mappedBy: "homepage_of" }).nullable(),
+  homepage: model
+    .belongsTo(() => ContentPage, { mappedBy: "homepage_of" })
+    .nullable(),
   // ...the columns every collection's model carries
 })
 
@@ -302,7 +312,13 @@ Both return the live rows of any collection that point at the document, leaving 
 
 ```json
 {
-  "references": [{ "collection": "page_settings", "field": "homepage_id", "id": "pgset_01..." }]
+  "references": [
+    {
+      "collection": "page_settings",
+      "field": "homepage_id",
+      "id": "pgset_01..."
+    }
+  ]
 }
 ```
 
@@ -344,7 +360,11 @@ export const cmsConfig = defineConfig({
       fields: {
         cta_href: { type: "url", label: "Button link" },
         // its own links, each key over the config's
-        partner_url: { type: "url", label: "Partner", linkPolicy: { protocols: ["https"], relative: false } },
+        partner_url: {
+          type: "url",
+          label: "Partner",
+          linkPolicy: { protocols: ["https"], relative: false },
+        },
       },
     },
   ],
@@ -360,10 +380,10 @@ type LinkPolicy = {
 }
 ```
 
-| Option | Type | Default | Description |
-|---|---|---|---|
-| `linkPolicy` in the config | `Partial<LinkPolicy>` | `http`, `https`, `mailto`, `tel`, and relative links | The links every `url` field takes, unless the field sets its own. |
-| `linkPolicy` in a `url` field | `Partial<LinkPolicy>` | the config's | The links this field takes, each key overriding the same key of the config. |
+| Option                        | Type                  | Default                                              | Description                                                                 |
+| ----------------------------- | --------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------- |
+| `linkPolicy` in the config    | `Partial<LinkPolicy>` | `http`, `https`, `mailto`, `tel`, and relative links | The links every `url` field takes, unless the field sets its own.           |
+| `linkPolicy` in a `url` field | `Partial<LinkPolicy>` | the config's                                         | The links this field takes, each key overriding the same key of the config. |
 
 A relative link starts with `/`, `#`, or `?`. The `linkPolicy` of the config applies to `url` fields only. Links in rich text follow their own policy, set on [the link feature](#links-in-rich-text).
 
@@ -386,16 +406,18 @@ In the storefront, pass every stored link through `sanitizeUrl`. It returns `#` 
 import { sanitizeUrl } from "@mostrajs/cms/shared"
 
 // a url field holds null when it is empty
-{block.cta_href && <a href={sanitizeUrl(block.cta_href)}>{block.cta_label}</a>}
+{
+  block.cta_href && <a href={sanitizeUrl(block.cta_href)}>{block.cta_label}</a>
+}
 ```
 
-| Function | Returns | Description |
-|---|---|---|
-| `sanitizeUrl(url, policy?)` | the link, or `#` | Checks the link against the default policy, or against the policy you pass as the second argument. |
-| `isSafeLinkUrl(url)` | a boolean | Whether a link is safe to write whatever its field's policy, as the rich text renderers check every link. See [Rendering rich text](./rendering-rich-text.md#links). |
-| `escapeHtml(text)` | a text | The text with `&`, `<`, `>`, `"`, and `'` written as entities, for any value you write into an element or a quoted attribute. |
-| `validateUrl(url, policy)` | `true` or the message | Checks a link against a policy. |
-| `DEFAULT_LINK_POLICY` | a `LinkPolicy` | The default policy, as in the config above. |
+| Function                    | Returns               | Description                                                                                                                                                          |
+| --------------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sanitizeUrl(url, policy?)` | the link, or `#`      | Checks the link against the default policy, or against the policy you pass as the second argument.                                                                   |
+| `isSafeLinkUrl(url)`        | a boolean             | Whether a link is safe to write whatever its field's policy, as the rich text renderers check every link. See [Rendering rich text](./rendering-rich-text.md#links). |
+| `escapeHtml(text)`          | a text                | The text with `&`, `<`, `>`, `"`, and `'` written as entities, for any value you write into an element or a quoted attribute.                                        |
+| `validateUrl(url, policy)`  | `true` or the message | Checks a link against a policy.                                                                                                                                      |
+| `DEFAULT_LINK_POLICY`       | a `LinkPolicy`        | The default policy, as in the config above.                                                                                                                          |
 
 > [!NOTE]
 > `@mostrajs/cms/shared` loads in a browser, because it imports nothing from Medusa.
@@ -413,7 +435,7 @@ summary: { type: "richtext", label: "Summary" },
 - **What you read.** The Admin and the Store API give you the document as an object.
 - **Where Lexical runs.** Lexical runs in the Admin only. The server checks a document against the features of its field without Lexical.
 - **No stored HTML.** The plugin stores no HTML. Your storefront renders the document with the plugin's renderers or your own, as [Rendering rich text](./rendering-rich-text.md) shows.
-A rich text field works in a collection and in a block. A table cannot show it as a column.
+  A rich text field works in a collection and in a block. A table cannot show it as a column.
 
 ### Turning an existing field into rich text
 
@@ -426,22 +448,43 @@ You can change a field's `type` from `"text"` or `"textarea"` to `"richtext"` wi
 
 The features of a field set what the rich text editor offers and what the server accepts on a save. `@mostrajs/cms` exports a factory for each feature:
 
-| Factory | Key | What it allows |
-|---|---|---|
-| `BoldFeature()` | `bold` | bold text |
-| `ItalicFeature()` | `italic` | italic text |
-| `UnderlineFeature()` | `underline` | underlined text |
-| `StrikethroughFeature()` | `strikethrough` | struck-through text |
-| `InlineCodeFeature()` | `inlineCode` | code within a line of text |
-| `SubscriptFeature()` | `subscript` | subscript text |
-| `SuperscriptFeature()` | `superscript` | superscript text |
-| `HeadingFeature({ enabledHeadingSizes })` | `heading` | headings of the listed levels, from `h1` to `h6`, or all six when the option is left out |
-| `UnorderedListFeature()` | `unorderedList` | bulleted lists, nested ones included |
-| `OrderedListFeature()` | `orderedList` | numbered lists, nested ones included |
-| `BlockquoteFeature()` | `blockquote` | quotes |
-| `LinkFeature({ linkPolicy })` | `link` | links whose URL the policy allows |
+| Factory                                   | Key             | What it allows                                                                           |
+| ----------------------------------------- | --------------- | ---------------------------------------------------------------------------------------- |
+| `BoldFeature()`                           | `bold`          | bold text                                                                                |
+| `ItalicFeature()`                         | `italic`        | italic text                                                                              |
+| `UnderlineFeature()`                      | `underline`     | underlined text                                                                          |
+| `StrikethroughFeature()`                  | `strikethrough` | struck-through text                                                                      |
+| `InlineCodeFeature()`                     | `inlineCode`    | code within a line of text                                                               |
+| `SubscriptFeature()`                      | `subscript`     | subscript text                                                                           |
+| `SuperscriptFeature()`                    | `superscript`   | superscript text                                                                         |
+| `HeadingFeature({ enabledHeadingSizes })` | `heading`       | headings of the listed levels, from `h1` to `h6`, or all six when the option is left out |
+| `UnorderedListFeature()`                  | `unorderedList` | bulleted lists, nested ones included                                                     |
+| `OrderedListFeature()`                    | `orderedList`   | numbered lists, nested ones included                                                     |
+| `BlockquoteFeature()`                     | `blockquote`    | quotes                                                                                   |
+| `LinkFeature({ linkPolicy })`             | `link`          | links whose URL the policy allows                                                        |
 
 Paragraphs, text, and line breaks need no feature.
+
+### Markdown shortcuts
+
+The editor turns Markdown you type into what the field's features allow:
+
+| You type                                 | You get                 | Feature                             |
+| ---------------------------------------- | ----------------------- | ----------------------------------- |
+| `# ` to `###### ` at the start of a line | a heading of that level | `heading`, when it offers the level |
+| `> `                                     | a quote                 | `blockquote`                        |
+| `- `, `* ` or `+ `                       | a bulleted list         | `unorderedList`                     |
+| `1. `                                    | a numbered list         | `orderedList`                       |
+| `**text**` or `__text__`                 | bold text               | `bold`                              |
+| `*text*` or `_text_`                     | italic text             | `italic`                            |
+| `~~text~~`                               | struck-through text     | `strikethrough`                     |
+| `` `text` ``                             | inline code             | `inlineCode`                        |
+
+Markdown you paste, from a text editor, a `.md` file or a page that shows Markdown, turns the same way. A shortcut of a feature the field lacks stays as you typed or pasted it. A link has no shortcut: add it with the link button, which checks its URL.
+
+### Moving paragraphs
+
+Point at a paragraph, a heading, a list or a quote, and a handle shows on its left. Drag the handle to move it above or below another. A list moves whole.
 
 ### Where a field's features come from
 
@@ -451,10 +494,10 @@ A field takes the first of these that is set:
 2. the config's `richText.features`
 3. the built-in features, `DEFAULT_FEATURES` from `@mostrajs/cms/shared/rich-text` (every feature above, headings `h2` to `h4`, and links by the default link policy)
 
-| Option | Type | Default | Description |
-|---|---|---|---|
-| `richText.features` in the config | `RichTextFeature[]`, or a function of `{ defaultFeatures }` | the built-in features | The features of every rich text field in the config. |
-| `features` in a field | `RichTextFeature[]`, or a function of `{ defaultFeatures, rootFeatures }` | the config's `richText.features` | The field's own features. |
+| Option                            | Type                                                                      | Default                          | Description                                          |
+| --------------------------------- | ------------------------------------------------------------------------- | -------------------------------- | ---------------------------------------------------- |
+| `richText.features` in the config | `RichTextFeature[]`, or a function of `{ defaultFeatures }`               | the built-in features            | The features of every rich text field in the config. |
+| `features` in a field             | `RichTextFeature[]`, or a function of `{ defaultFeatures, rootFeatures }` | the config's `richText.features` | The field's own features.                            |
 
 - **A list** replaces the features it would otherwise fall back to.
 - **A function** runs once, when Medusa starts. `defaultFeatures` holds the built-in features, and `rootFeatures` holds the features of the config.

@@ -4545,6 +4545,7 @@ __metadata:
     "@lexical/history": "npm:0.53.0"
     "@lexical/link": "npm:0.53.0"
     "@lexical/list": "npm:0.53.0"
+    "@lexical/markdown": "npm:0.53.0"
     "@lexical/react": "npm:0.53.0"
     "@lexical/rich-text": "npm:0.53.0"
     "@lexical/selection": "npm:0.53.0"

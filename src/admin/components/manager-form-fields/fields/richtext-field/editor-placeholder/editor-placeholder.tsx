@@ -1,5 +1,5 @@
 import { Text } from "@medusajs/ui"
-import { EDITOR_MIN_HEIGHT } from "./constants/editor-height"
+import { EDITOR_MIN_HEIGHT } from "../constants/editor-height"
 
 type EditorPlaceholderProps = {
   /** What shows in place of the editor. */

@@ -5,10 +5,10 @@ import {
 } from "@lexical/list"
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext"
 import { ListBullet } from "@medusajs/icons"
-import { useManagerFormFieldsTranslation } from "../../../../hooks/use-manager-form-fields-translation"
-import { findFeature } from "../../../../../../../shared/rich-text/utils/find-feature"
-import type { ToolbarControlProps } from "./types/toolbar-control"
-import { ToolbarButton } from "./toolbar-button"
+import { useManagerFormFieldsTranslation } from "../../../../../hooks/use-manager-form-fields-translation"
+import { findFeature } from "../../../../../../../../shared/rich-text/utils/find-feature"
+import type { ToolbarControlProps } from "../types/toolbar-control"
+import { ToolbarButton } from "../toolbar-button"
 
 /**
  * The bulleted and numbered list buttons: each turns the selected blocks into its list, pressed while

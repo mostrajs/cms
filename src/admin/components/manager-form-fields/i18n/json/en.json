@@ -84,6 +84,7 @@
     "linkRemove": "Remove link",
     "linkNotAllowed": "This field takes no links. Remove this one.",
     "openFullScreen": "Open full screen",
-    "closeFullScreen": "Close full screen"
+    "closeFullScreen": "Close full screen",
+    "dragHandle": "Drag to move"
   }
 }

@@ -3,9 +3,9 @@ import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext
 import { useExtensionSignalValue } from "@lexical/react/useExtensionSignalValue"
 import { ArrowUturnLeft } from "@medusajs/icons"
 import { REDO_COMMAND, UNDO_COMMAND } from "lexical"
-import { useManagerFormFieldsTranslation } from "../../../../hooks/use-manager-form-fields-translation"
-import type { ToolbarControlProps } from "./types/toolbar-control"
-import { ToolbarButton } from "./toolbar-button"
+import { useManagerFormFieldsTranslation } from "../../../../../hooks/use-manager-form-fields-translation"
+import type { ToolbarControlProps } from "../types/toolbar-control"
+import { ToolbarButton } from "../toolbar-button"
 
 /**
  * Undo and redo, each disabled while the history holds nothing to undo or redo.
