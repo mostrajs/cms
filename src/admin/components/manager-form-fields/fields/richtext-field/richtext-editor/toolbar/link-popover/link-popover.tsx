@@ -8,7 +8,7 @@ import { useManagerFormFieldsTranslation } from "../../../../../hooks/use-manage
 import { findFeature } from "../../../../../../../../shared/rich-text/utils/find-feature"
 import { validateUrl } from "../../../../../../../../shared/sanitize/validate-url"
 import { useLinkShortcut } from "./hooks/use-link-shortcut"
-import type { ToolbarControlProps } from "../types/toolbar-control"
+import type { ToolbarControlProps } from "../types/editor-item"
 import { $restoreLinkSelection } from "./utils/restore-link-selection"
 import { ToolbarButton } from "../toolbar-button"
 

@@ -1,5 +1,5 @@
 import { Fragment } from "react"
-import type { ToolbarControl } from "./types/toolbar-control"
+import type { ToolbarControl } from "./types/editor-item"
 import { useSelectionState } from "./hooks/use-selection-state"
 import type { RichTextSettings } from "../../../../../../../shared/rich-text/types/settings"
 

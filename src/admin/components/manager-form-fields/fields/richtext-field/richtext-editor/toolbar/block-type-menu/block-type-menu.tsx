@@ -2,7 +2,7 @@ import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext
 import { ChevronDownMini } from "@medusajs/icons"
 import { Button, DropdownMenu } from "@medusajs/ui"
 import { useManagerFormFieldsTranslation } from "../../../../../hooks/use-manager-form-fields-translation"
-import type { ToolbarControlProps } from "../types/toolbar-control"
+import type { ToolbarControlProps } from "../types/editor-item"
 import { listBlockTypeOptions } from "../utils/list-block-type-options"
 import { $setBlockType } from "./utils/set-block-type"
 import type { RichTextBlockType } from "../types/block-type"
