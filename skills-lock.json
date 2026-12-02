@@ -1,8 +1,8 @@
 {
   "skills": {
     "codee-code-review": {
-      "commit": "ed49010a7316ea2696ec5011a18606386a8fd2e7",
-      "computedHash": "d3d1093fbe956ad897bc10ca3a4dd5eefc9b898c8169c570f56b676219e48dee",
+      "commit": "3b0759bb8f7560c60d76dac960e621a2b949510d",
+      "computedHash": "4d0a9cc2dbf184c77125c3677084bfcd0de94aec44ad518745d307f5fa8e76f8",
       "skillPath": "general/codee-code-review/SKILL.md",
       "source": "codee-sh/codee-skills",
       "sourceType": "github"

@@ -69,6 +69,11 @@ rules are in [CODE_REVIEW.md](CODE_REVIEW.md).
   tests, and prune the lessons per `codee-lessons`, "Pruning".
 - **MUST keep shared rules in the repository.** A working rule belongs in this file or a `.ai/lessons/`
   record, never in an agent's private memory.
+- **MUST report a proposed skill change** at the end of the task whenever a skill stood in the way of the
+  work: the user overrode one of its rules, the work filled a gap it leaves, or the code or an installed
+  package proved one of its statements wrong. Name the skill, the file, the change and why. A change that
+  holds for every project goes to the skill, in codee-skills. A change for this repository only goes to
+  this file or a lesson.
 - **MUST call `clear({ key })` before `set`** on any Caching Module key meant to be replaced, and make test
   cache mocks reject writes over a live key. Why:
   [clear-a-cache-key-before-rewriting-it](.ai/lessons/clear-a-cache-key-before-rewriting-it.md).
@@ -217,7 +222,7 @@ waiting to be asked. `SKILL.md` specifies which references to load for a given s
 | Review a Medusa specification | `.ai/specs/**`, when a spec is reviewed | `codee-spec-review-medusa` |
 | Working notes, including exploration for one spec module | `.ai/notes/**` | `codee-spec-notes` |
 | Non-obvious finding worth recording, or looking one up | `.ai/lessons/**`, `.ai/lessons.md` | `codee-lessons` |
-| Code review of any scope: a change, a spec, a domain, files, or a folder | the scope the user names | `codee-code-review` |
+| Code review of any scope: a change, the code a spec built, a domain, files, or a folder | the scope the user names | `codee-code-review` |
 | Pull request description | `.ai/pr-description.md` | `codee-generate-pr-description` |
 | New agent skill | | `codee-skill-creator` |
 | Configure or re-configure the agent pipeline | `.ai/agentic.config.json` | `codee-setup-agent-pipeline` |
