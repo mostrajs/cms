@@ -4,10 +4,9 @@ import medusa from "@medusajs/eslint-plugin"
 const TOOLKIT_FILES = "src/admin/components/**/*.{ts,tsx}"
 const RICH_TEXT_FIELD =
   "src/admin/components/manager-form-fields/fields/richtext-field"
-// The editor and the folder of the parts it is built from, which only the editor imports.
+// The editor's folder, with the parts it is built from, which only the editor imports.
 const RICH_TEXT_EDITOR = [
-  `${RICH_TEXT_FIELD}/richtext-editor.tsx`,
-  `${RICH_TEXT_FIELD}/editor/**/*.{ts,tsx}`,
+  `${RICH_TEXT_FIELD}/richtext-editor/**/*.{ts,tsx}`,
 ]
 
 // The form toolkit is the base other plugins take, so it knows nothing of the CMS (main spec D31).
@@ -33,14 +32,15 @@ const LEXICAL_BOUNDARY = [
     message: "Import RichTextField, which loads the editor lazily.",
   },
   {
-    regex: "/richtext-field/editor/",
+    regex: "/richtext-field/richtext-editor/",
     message: EDITOR_PARTS_MESSAGE,
   },
 ]
 
-// Inside the rich text field, the editor's parts are `./editor/`; only richtext-editor.tsx imports them.
+// Inside the rich text field, the editor and its parts are `./richtext-editor/`, which RichTextField
+// loads lazily.
 const LOCAL_EDITOR_BOUNDARY = {
-  regex: "^\\./editor/",
+  regex: "^\\./richtext-editor/",
   message: EDITOR_PARTS_MESSAGE,
 }
 
