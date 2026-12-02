@@ -11,6 +11,7 @@ import { DEFAULT_FEATURES } from "../../../../../../shared/rich-text/features/co
 import type { ManagerFormInputProps } from "../../types/input-props"
 import { EDITOR_MIN_HEIGHT } from "../constants/editor-height"
 import { DragHandle } from "./drag-handle"
+import { MarkdownView } from "./markdown-view"
 import { EditablePlugin } from "./editable-plugin"
 import { EDITOR_STYLES } from "./constants/editor-theme"
 import { buildFieldEditorExtension } from "./extensions/build-field-editor-extension"
@@ -32,6 +33,10 @@ import type { RichTextDocument } from "../../../../../../shared/rich-text/types/
  * history. While full screen it is a modal dialog named after the field: Escape closes it, and Tab
  * stays inside it.
  *
+ * In the Markdown view a text area takes the editable area's place and the attributes of `Form.Control`.
+ * The editable area stays mounted and hidden, so the editor keeps its document and history, and the
+ * drag handle does not show.
+ *
  * Built from Lexical's extensions under `LexicalExtensionComposer`, which renders no editable area of
  * its own. The entry of the Admin into Lexical, loaded through `RichTextField`; only it imports the
  * `editor/` folder.
@@ -51,6 +56,7 @@ const RichTextEditor = ({
   const fullScreen = useFullScreenState(wrapper)
   const { isFullScreen } = fullScreen
   const editorView = useEditorViewState()
+  const isMarkdownView = editorView.view === "markdown"
   // The element around the editable area, where the drag handle is placed once it is mounted.
   const [anchor, setAnchor] = useState<HTMLDivElement | null>(null)
   // Built once per mounted field: a new extension would build a new editor and drop what was typed.
@@ -118,20 +124,30 @@ const RichTextEditor = ({
                   isFullScreen && "mx-auto w-full max-w-[720px]"
                 )}
               >
+                {/* Hidden, not unmounted, in the Markdown view, so React keeps the editor. */}
                 <ContentEditable
-                  {...control}
+                  {...(isMarkdownView ? {} : control)}
                   onBlur={field.onBlur}
                   className={clx(
                     "txt-small text-ui-fg-base py-2 outline-none",
                     // Room on the left for the drag handle, which a disabled field does not show.
-                    config.disabled ? "px-3" : "pl-8 pr-3"
+                    config.disabled ? "px-3" : "pl-8 pr-3",
+                    isMarkdownView && "hidden"
                   )}
                   // Inline, as the dashboard's styles hold no class of this height.
                   style={{ minHeight: EDITOR_MIN_HEIGHT }}
                 />
+                {isMarkdownView && (
+                  <MarkdownView
+                    {...control}
+                    features={settings.features}
+                    disabled={config.disabled}
+                    onBlur={field.onBlur}
+                  />
+                )}
               </div>
             </div>
-            {anchor && <DragHandle anchorElem={anchor} />}
+            {anchor && !isMarkdownView && <DragHandle anchorElem={anchor} />}
             <OnChangePlugin ignoreSelectionChange onChange={onChange} />
             <EditablePlugin disabled={config.disabled} />
             <style>{EDITOR_STYLES}</style>
