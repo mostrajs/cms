@@ -37,6 +37,15 @@ User, 2026-12-02, before the steps of 3b and 3d:
   API the editor moved to in 1c. `@lexical/react`'s `HorizontalRuleNode` is not registered.
 - **A checklist item draws its box with a class of the plugin's own,** in a rule of `EDITOR_STYLES`, as
   the list markers do: the dashboard holds no class that draws a box.
+- **The shortcuts always run:** no switch turns them off, globally or on a field.
+- **Pasted Markdown joins 3b,** ahead of 1e: a paste of plain text turns its Markdown into what the
+  field allows, with the shortcuts' transformers.
+- **Blocks can be moved, in 3h:** a drag handle beside each top-level block, as Lexical's
+  `website-notion` example builds it on 0.53.0, and Alt+Shift+Up and Down for the keyboard. This
+  amends the Settled of 2026-11-29 for the drag handle only: the slash menu and the "+" button stay out.
+- **3g also takes a host's own toolbar actions,** registered through the Admin extension registry, as
+  the playground's actions bar shows. The playground's own actions are not built: the raw Markdown
+  view, the JSON import and export, sharing, speech and the read-only lock.
 
 User, 2026-12-02, after the review of the rich text domain:
 
@@ -559,7 +568,8 @@ the key.
 
 #### What Phase 3 leaves out
 
-- A Notion-like editor: the slash menu, the drag handle and the "+" button (Settled, 2026-11-29).
+- A Notion-like editor's slash menu and "+" button (Settled, 2026-11-29). The drag handle comes in 3h
+  (Settled, 2026-12-02).
 - Presentation, which the format refuses: font family and size, text and background colour, highlight,
   alignment, the case transforms.
 - The playground's own nodes (images, polls, Excalidraw, sticky notes, equations, tweets, Figma), which
@@ -711,7 +721,8 @@ plain text.
 | **3d Rule and checklist** | `horizontalRule` and `checklist`, outside the defaults (Settled, 2026-12-01); `@lexical/extension` in `dependencies`; after `sub-storefront-rendering` 1c | A rule and a checklist inserted, ticked, saved and rendered |
 | **3e Images** (deferred) | Images from the media library | An image inserted and rendered |
 | **3f Commerce links** (deferred) | Links to products and categories | A product link inserted and rendered |
-| **3g A host's own features** (deferred) | Through the Admin extension registry; a host's blocks come with `BlocksFeature` of [sub-rich-text-blocks](./2026-11-29-sub-rich-text-blocks.md) | A host's feature in the toolbar |
+| **3h Moving blocks** | A drag handle beside each top-level block, through `DraggableBlockPlugin_EXPERIMENTAL` of `@lexical/react`; Alt+Shift+Up and Down move the block or the list item holding the caret (Settled, 2026-12-02) | A paragraph, a heading, a list and a quote dragged above and below each other, and a list item moved with the keyboard |
+| **3g A host's own features** (deferred) | Through the Admin extension registry, with a host's own toolbar actions; a host's blocks come with `BlocksFeature` of [sub-rich-text-blocks](./2026-11-29-sub-rich-text-blocks.md) | A host's feature in the toolbar |
 | **4a The rich text entry** | `@mostrajs/cms/shared/rich-text` with the shorter names, `constants.ts`, the check split in `validate/` (Settled, 2026-12-02) | A storefront renders and checks rich text through the new entry |
 
 Later sub-phases get their steps when they are next. 3a is done. 3c comes next, as it needs no package.
@@ -1130,9 +1141,58 @@ defaults. The toolbar offers each, a save checks each, and the plugin's renderer
    - **Verification:** the gate passes. A unit test on a headless editor turns `## ` into an `h2` and
      leaves `> ` as text in a field without `blockquote`.
 
+4. **P3b.4 - Pasted Markdown**
+   - **Outcome:** `richtext-editor/extensions/markdown-paste-extension.ts` handles `PASTE_COMMAND` when
+     the clipboard holds plain text and no HTML: `$generateNodesFromMarkdownString` builds the nodes with
+     the field's transformers, and the selection takes them. A paste with HTML keeps Lexical's own
+     handling, which 1e filters. `buildFieldEditorExtension` adds it, and `docs/fields.md` and the
+     changeset say a paste of Markdown is turned too.
+   - **Areas:** `richtext-editor/extensions/`, `docs/fields.md`, `.changeset/`.
+   - **Verification:** the gate passes. A unit test on a headless editor pastes `## Title` and a
+     bulleted list into a heading and a list, leaves `> quote` as text in a field without `blockquote`,
+     and leaves a paste with HTML to Lexical.
+
 **Exit gate of 3b:** the gate passes, and in the host `## `, `- `, `1. `, `> `, `**bold**` and `` `code` ``
 typed into a field make a heading, two lists, a quote, bold text and inline code, while a field without
-a feature leaves its shortcut as text.
+a feature leaves its shortcut as text. Markdown pasted from a text editor turns into the same.
+
+### Sub-phase 3h - Moving blocks
+
+Lexical 0.53.0 ships `DraggableBlockPlugin_EXPERIMENTAL` in `@lexical/react`, already a dependency. Its
+`website-notion` example renders it under `LexicalExtensionComposer`, as this editor is built. It moves
+the root's children only, so a list moves whole. It works with the mouse alone, through HTML drag and
+drop, which a touch screen does not fire. It positions its handle and its drop line inside an
+`anchorElem`, listens for the mouse on that element's parent, and shows the handle only while the
+editor is editable. The handle and the line are ours, and its API is marked experimental.
+
+1. **P3h.1 - The handle**
+   - **Outcome:** `richtext-editor/block-drag-handle/block-drag-handle.tsx`, with its `index.ts`, renders
+     the plugin with a handle of `DotsSix` from `@medusajs/icons`, as the dashboard's own drag handles
+     draw it, and a drop line in `bg-ui-fg-interactive`. Each class is one the dashboard holds
+     (`cursor-grab`, `cursor-grabbing`, `pointer-events-none`, `opacity-0`), or a `cms-rich-text-*`
+     class drawn by `EDITOR_STYLES`. `richtext-editor.tsx` wraps `ContentEditable` in a `relative`
+     element, the anchor, with room on its left for the handle, in the card and in full screen. The
+     handle's label is in `en.json` and `pl.json`.
+   - **Areas:** `richtext-editor/`, the toolkit's `i18n/json/`.
+   - **Verification:** the gate passes. The walkthrough of the exit gate checks the dragging, as a
+     headless editor fires no drag events.
+2. **P3h.2 - The keyboard**
+   - **Outcome:** `richtext-editor/extensions/move-block-extension.ts` moves the block holding the caret
+     one place up or down on Alt+Shift+Up and Down, Option+Shift on macOS: a list item within its list,
+     any other block among the root's children. The caret stays in the moved block, and the move is one
+     step of undo. `buildFieldEditorExtension` adds it.
+   - **Areas:** `richtext-editor/extensions/`.
+   - **Verification:** a unit test on a headless editor moves a paragraph down past a heading, a list
+     item up within its list, and leaves the first block where it is on Up.
+3. **P3h.3 - The docs**
+   - **Outcome:** `docs/fields.md` says how a block is moved, and a `patch` changeset says it in one
+     sentence.
+   - **Areas:** `docs/fields.md`, `.changeset/`.
+   - **Verification:** the gate passes.
+
+**Exit gate of 3h:** the gate passes, and in the host a paragraph, a heading, a list and a quote are
+dragged above and below each other in the card, in full screen and in a Drawer; Alt+Shift+Up and Down
+move a paragraph and a list item; a disabled field shows no handle.
 
 ### Sub-phase 4a - The rich text entry
 
@@ -1228,8 +1288,14 @@ a feature leaves its shortcut as text.
   nothing; the user's walkthrough: a storefront renders a page's rich text.
 - `in_progress` - **Phase 3, the editor's next additions** (user, 2026-11-29). Its open questions are
   answered (user, 2026-12-01, Settled). 3c is done: P3c.5's walkthrough in the host passes (user,
-  2026-12-02), released in 0.2.0. Next: 3b, its steps written (user, 2026-12-02), from P3b.1, the
-  dependency the user adds; then 3d.
+  2026-12-02), released in 0.2.0. 3b is built to P3b.3 (user, 2026-12-02). Next: the exit gate of
+  3b, the user's walkthrough in the host; then 3d.
+- `done` - 3b / P3b.1 to P3b.3 (2026-12-02). `@lexical/markdown` 0.53.0 is in `dependencies`, added by
+  the user. `listMarkdownTransformers` lists the shortcuts of a field's features, with a heading
+  transformer of the plugin's own that refuses a level the field does not offer, and no `LINK`.
+  `MarkdownShortcutsExtension` registers them in every field's editor. `docs/fields.md` has "Markdown
+  shortcuts", and a `patch` changeset names them. The gate passes, with 1303 unit tests, among them a
+  headless editor typing `## `, `# `, `> ` and `- `.
   `sub-storefront-rendering` 1c, which 3c and 3d need, is released. 3e to 3g stay deferred.
 - `done` - 3c / P3c.1 to P3c.4 (2026-12-01). The five features carry `textFormat`, typed by
   `RichTextTextFormatByKey`. They are in the defaults and exported from the package root and
