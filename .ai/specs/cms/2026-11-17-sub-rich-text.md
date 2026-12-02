@@ -986,6 +986,8 @@ defaults. The toolbar offers each, a save checks each, and the plugin's renderer
      - Lexical gives text with both underline and strikethrough one class alone. Two of the dashboard's
        classes would draw one line, as each sets `text-decoration-line`. So the editor renders a `style`
        element with a rule for a class of the plugin's own (`editor/editor-styles.ts`).
+     - Lexical renders text that is bold and italic as `strong` alone and marks the italic only by the
+       theme's class. The dashboard holds no `italic`, so italic takes a class of the plugin's own too.
      - The labels go to `en.json` and `pl.json` (`codee-ui-copy`).
    - **Areas:** `editor/types.ts`, `editor/hooks/use-selection-state.ts`, `editor/toolbar/text-formats.ts`,
      `editor/utils/list-text-formats.ts`, `editor/utils/get-text-format.ts`,
@@ -1097,6 +1099,13 @@ defaults. The toolbar offers each, a save checks each, and the plugin's renderer
   class, as the dashboard holds no `font-semibold` or `italic`: `strong` and `em` draw them. The
   changeset stays a `patch`, and the README's `Upgrading` section is removed, as the changelog
   carries what changes (user, 2026-12-02).
+- `done` - review of the rich text domain (2026-12-02), its findings fixed (user, 2026-12-02).
+  - Lexical draws bold with italic as `strong` alone, so italic takes the class `cms-rich-text-italic`.
+  - The dashboard holds no `list-disc`, `list-decimal` or `last:mb-0`, so the lists and the last
+    paragraph take classes of the plugin's own, drawn by `editor/editor-styles.ts`.
+  - The editor follows a `disabled` that changes after it mounts.
+  - The resolved feature lists, `DEFAULT_RICH_TEXT_FEATURES` included, are typed `readonly`.
+  - The changeset's snippet points at the config's `richText.features` only.
 - `done` - 3a / P3a.1 and P3a.2 (approved by the user, 2026-12-01): `FullScreenContext` and
   `useFullScreen` in `editor/hooks/use-full-screen.ts`, `FullScreenButton` last in `TOOLBAR_CONTROLS`,
   the wrapper switching between the card and `fixed inset-0 z-50`, the label in its own slot, the text

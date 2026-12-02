@@ -285,8 +285,8 @@ type RichTextField = FieldBase & {
   features?: ConfigValue<
     RichTextFeature[],
     {
-      defaultFeatures: ResolvedRichTextFeature[]
-      rootFeatures: ResolvedRichTextFeature[]
+      defaultFeatures: readonly ResolvedRichTextFeature[]
+      rootFeatures: readonly ResolvedRichTextFeature[]
     }
   >
 }
@@ -700,7 +700,7 @@ export type RichTextConfig = {
    */
   features?: ConfigValue<
     RichTextFeature[],
-    { defaultFeatures: ResolvedRichTextFeature[] }
+    { defaultFeatures: readonly ResolvedRichTextFeature[] }
   >
 }
 

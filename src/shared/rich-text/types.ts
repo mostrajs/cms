@@ -149,7 +149,7 @@ export type RichTextDocument = {
 
 /** What a rich text field allows: its features, each with its options. */
 export type RichTextSettings = {
-  features: ResolvedRichTextFeature[]
+  features: readonly ResolvedRichTextFeature[]
 }
 
 /** Why a document is refused, at the node that breaks a rule. */

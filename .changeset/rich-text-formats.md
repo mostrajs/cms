@@ -5,7 +5,7 @@
 A rich text field offers underline, strikethrough, inline code, subscript, and superscript, and the plugin's renderers draw them as `<u>`, `<s>`, `<code>`, `<sub>`, and `<sup>`.
 
 **Behaviour changes - read before upgrading**
-- A rich text field that uses the default features shows the five new format buttons after the upgrade. To keep a field as it was, give it features of its own, on the field or in the config's `richText.features`:
+- A rich text field that uses the default features shows the five new format buttons after the upgrade. So does a config whose `richText.features` is a function of `defaultFeatures`. To keep the fields as they were, filter the five out in the config's `richText.features`:
 
   ```ts
   features: ({ defaultFeatures }) =>

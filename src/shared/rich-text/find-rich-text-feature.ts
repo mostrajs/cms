@@ -8,7 +8,7 @@ import type { ResolvedRichTextFeature, RichTextFeatureKey } from "./types"
  * @returns The feature, or nothing when the field lacks it.
  */
 export const findRichTextFeature = <TKey extends RichTextFeatureKey>(
-  features: ResolvedRichTextFeature[],
+  features: readonly ResolvedRichTextFeature[],
   key: TKey
 ): Extract<ResolvedRichTextFeature, { key: TKey }> | undefined =>
   features.find(

@@ -31,8 +31,9 @@ in every Admin, whatever Tailwind scans. In 2.22.7 it holds `underline`, `line-t
 fits, take a state the component holds (`open !== index && "hidden"`), compute the case in code instead
 of a variant (`index > 0 && "border-t pt-4"`), or set an inline `style`. A library may set classes and
 take no inline style, as Lexical's theme does. Then render a `style` element with a rule for a class of
-the plugin's own. The rich text editor does this for underline with strikethrough
-(`editor/editor-styles.ts`). To check, look a class up in `node_modules/@medusajs/dashboard/dist`,
+the plugin's own. The rich text editor does this for italic, underline with strikethrough, the lists'
+markers and the last paragraph's margin (`editor/editor-styles.ts`), as the dashboard holds no
+`italic`, `list-disc`, `list-decimal` or `last:mb-0`. To check, look a class up in `node_modules/@medusajs/dashboard/dist`,
 `app.css` included, and in `node_modules/@medusajs/ui/dist`. A class found in neither does not exist
 in a project's Admin. Check the Admin on a project that installs the package, not only
 through yalc.

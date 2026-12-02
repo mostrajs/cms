@@ -20,7 +20,7 @@ export type BlockTypeOptions = {
  * @returns The options, and whether the control shows.
  */
 export const getBlockTypeOptions = (
-  features: ResolvedRichTextFeature[],
+  features: readonly ResolvedRichTextFeature[],
   current: CurrentBlockType | null
 ): BlockTypeOptions => {
   const heading = findRichTextFeature(features, "heading")

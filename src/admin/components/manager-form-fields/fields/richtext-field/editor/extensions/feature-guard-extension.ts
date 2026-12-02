@@ -19,7 +19,7 @@ import type { ResolvedRichTextFeature } from "../../../../../../../shared/rich-t
 
 /** What the guard lets through: the field's features. */
 export type FeatureGuardConfig = {
-  features: ResolvedRichTextFeature[]
+  features: readonly ResolvedRichTextFeature[]
 }
 
 /**

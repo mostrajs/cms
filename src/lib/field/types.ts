@@ -93,7 +93,7 @@ export type Field<TText = string> = {
   /** The links a `url` field takes, its own `linkPolicy` resolved over the config's. */
   linkPolicy?: LinkPolicy
   /** The features a `richtext` field allows, its own or the config's `richText.features`, resolved. */
-  features?: ResolvedRichTextFeature[]
+  features?: readonly ResolvedRichTextFeature[]
 }
 
 /** A field of the registry, its texts prepared: strings or translations for the Admin. */
@@ -113,7 +113,7 @@ export type FieldDefaults = {
    * The config's `richText.features`, resolved, or the built-in ones: a field's `rootFeatures`, and
    * its features when it sets none.
    */
-  richTextFeatures: ResolvedRichTextFeature[]
+  richTextFeatures: readonly ResolvedRichTextFeature[]
 }
 
 /** A section of the Admin's form, with its position filled in. */

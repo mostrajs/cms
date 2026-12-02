@@ -183,7 +183,7 @@ const validateFeatureList = (features: unknown, path: string): unknown[] => {
 const prepareRichTextFeatureList = (
   features: unknown,
   path: string
-): ResolvedRichTextFeature[] => {
+): readonly ResolvedRichTextFeature[] => {
   const resolved = validateFeatureList(features, path).map((feature) =>
     prepareRichTextFeature(feature, path)
   )
@@ -207,13 +207,13 @@ const prepareRichTextFeatureList = (
  * @throws When a function throws or returns anything but a list, or a feature cannot be used.
  */
 export const prepareRichTextFeatures = <
-  TParams extends Record<string, ResolvedRichTextFeature[]>,
+  TParams extends Record<string, readonly ResolvedRichTextFeature[]>,
 >(
   features: ConfigValue<RichTextFeature[], TParams> | undefined,
   params: TParams,
-  fallback: ResolvedRichTextFeature[],
+  fallback: readonly ResolvedRichTextFeature[],
   path: string
-): ResolvedRichTextFeature[] => {
+): readonly ResolvedRichTextFeature[] => {
   if (features === undefined) {
     return fallback
   }

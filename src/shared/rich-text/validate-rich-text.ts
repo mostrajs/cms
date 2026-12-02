@@ -236,7 +236,7 @@ const validateFeatureNodes = (
   context: ValidationContext,
   node: RichTextNode,
   path: Path,
-  features: ResolvedRichTextFeature[]
+  features: readonly ResolvedRichTextFeature[]
 ): void => {
   for (const feature of features) {
     const definition = RICH_TEXT_FEATURE_DEFINITIONS[
@@ -261,7 +261,7 @@ const validateFeatureNodes = (
 const findNodeFeatures = (
   context: ValidationContext,
   node: RichTextNode
-): ResolvedRichTextFeature[] | string => {
+): readonly ResolvedRichTextFeature[] | string => {
   const { type } = node
   const registering = DEFINITIONS.filter((definition) =>
     definition.nodeTypes.includes(type)

@@ -25,6 +25,7 @@ export type FieldEditorInput = {
   name: string
   /** The field's stored document as JSON, or nothing for an empty field. */
   initialState?: string
+  /** Whether the field is disabled when it mounts; `EditablePlugin` follows a later change. */
   disabled?: boolean
   settings: RichTextSettings
 }

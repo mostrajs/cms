@@ -5,7 +5,7 @@ import type { ResolvedRichTextFeature } from "../types"
  * The built-in features, a field's `defaultFeatures`, resolved: every feature, headings `h2` to `h4`,
  * and links by the default link policy - `http`, `https`, `mailto`, `tel` and relative links.
  */
-export const DEFAULT_RICH_TEXT_FEATURES: ResolvedRichTextFeature[] = [
+export const DEFAULT_RICH_TEXT_FEATURES: readonly ResolvedRichTextFeature[] = [
   { key: "bold", props: {} },
   { key: "italic", props: {} },
   { key: "underline", props: {} },
