@@ -4,15 +4,15 @@ import { useExtensionSignalValue } from "@lexical/react/useExtensionSignalValue"
 import { ArrowUturnLeft } from "@medusajs/icons"
 import { REDO_COMMAND, UNDO_COMMAND } from "lexical"
 import { useManagerFormFieldsTranslation } from "../../../../../hooks/use-manager-form-fields-translation"
-import type { ToolbarControlProps } from "../types/editor-item"
+import type { EditorItemProps } from "../types/editor-item"
 import { ToolbarButton } from "../toolbar-button"
 
 /**
  * Undo and redo, each disabled while the history holds nothing to undo or redo.
  *
- * @param props - What every toolbar control gets; it reads whether the editor is disabled.
+ * @param props - What every editor item gets; it reads whether the editor is disabled.
  */
-export const HistoryButtons = ({ disabled }: ToolbarControlProps) => {
+export const HistoryButtons = ({ disabled }: EditorItemProps) => {
   const [editor] = useLexicalComposerContext()
   const { t } = useManagerFormFieldsTranslation()
   const canUndo = useExtensionSignalValue(HistoryExtension, "canUndo")

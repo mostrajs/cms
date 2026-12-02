@@ -8,7 +8,7 @@ import { useManagerFormFieldsTranslation } from "../../../../../hooks/use-manage
 import { findFeature } from "../../../../../../../../shared/rich-text/utils/find-feature"
 import { validateUrl } from "../../../../../../../../shared/sanitize/validate-url"
 import { useLinkShortcut } from "./hooks/use-link-shortcut"
-import type { ToolbarControlProps } from "../types/editor-item"
+import type { EditorItemProps } from "../types/editor-item"
 import { $restoreLinkSelection } from "./utils/restore-link-selection"
 import { ToolbarButton } from "../toolbar-button"
 
@@ -18,14 +18,14 @@ import { ToolbarButton } from "../toolbar-button"
  * opens it too. In a field without the link feature it shows only over a stored link, which it can
  * remove.
  *
- * @param props - What every toolbar control gets; it reads the field's link feature, with its link
+ * @param props - What every editor item gets; it reads the field's link feature, with its link
  * policy, and the link the selection sits in.
  */
 export const LinkPopover = ({
   settings,
   selection,
   disabled,
-}: ToolbarControlProps) => {
+}: EditorItemProps) => {
   const [editor] = useLexicalComposerContext()
   const { link, isCollapsed } = selection
   const linkFeature = findFeature(settings.features, "link")

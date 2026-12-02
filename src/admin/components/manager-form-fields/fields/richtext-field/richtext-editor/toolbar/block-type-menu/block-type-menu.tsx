@@ -2,7 +2,7 @@ import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext
 import { ChevronDownMini } from "@medusajs/icons"
 import { Button, DropdownMenu } from "@medusajs/ui"
 import { useManagerFormFieldsTranslation } from "../../../../../hooks/use-manager-form-fields-translation"
-import type { ToolbarControlProps } from "../types/editor-item"
+import type { EditorItemProps } from "../types/editor-item"
 import { listBlockTypeOptions } from "../utils/list-block-type-options"
 import { $setBlockType } from "./utils/set-block-type"
 import type { RichTextBlockType } from "../types/block-type"
@@ -12,14 +12,14 @@ import type { RichTextBlockType } from "../types/block-type"
  * quote. Its button names the current block, one the field does not allow included; it is disabled in a
  * list, which the list buttons turn back into paragraphs.
  *
- * @param props - What every toolbar control gets; it reads the field's heading and blockquote features
+ * @param props - What every editor item gets; it reads the field's heading and blockquote features
  * and the block the selection sits in.
  */
 export const BlockTypeMenu = ({
   settings,
   selection,
   disabled,
-}: ToolbarControlProps) => {
+}: EditorItemProps) => {
   const [editor] = useLexicalComposerContext()
   const { t } = useManagerFormFieldsTranslation()
   const current = selection.block

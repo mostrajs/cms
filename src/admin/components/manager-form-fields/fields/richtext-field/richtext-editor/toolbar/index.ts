@@ -1,2 +1,2 @@
 export { Toolbar } from "./toolbar"
-export { TOOLBAR_CONTROLS } from "./editor-items"
+export { EDITOR_ITEMS } from "./editor-items"

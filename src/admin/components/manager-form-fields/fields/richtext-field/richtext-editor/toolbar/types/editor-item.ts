@@ -1,29 +1,45 @@
 import type { ComponentType } from "react"
-import type { RichTextSettings } from "../../../../../../../../shared/rich-text/types/settings"
+import type { RichTextEditorSettings } from "../../../types/editor-settings"
+import type { EditorView } from "../../types/editor-view"
 import type { SelectionState } from "./selection-state"
 
-/** What every toolbar control gets. */
-export type ToolbarControlProps = {
-  settings: RichTextSettings
+/** What decides whether an editor item shows. */
+export type EditorItemContext = {
+  /** The field's features and actions, each with its options. */
+  settings: RichTextEditorSettings
+  /** What the selection holds. */
   selection: SelectionState
+  /** The view the editor shows. */
+  view: EditorView
+}
+
+/** What every editor item gets. */
+export type EditorItemProps = EditorItemContext & {
+  /** Set by the toolbar or the menu: outside the item's views, or in a disabled field. */
   disabled?: boolean
 }
 
 /**
- * A group of the toolbar: the controls of one or more features, shown when the field has one of them or
- * the selection holds what they set, so a stored document can be cleaned up. The toolbar renders every
- * control it is given the same way, in its order.
+ * An item of the editor: a group of the toolbar, or an entry of the "Actions" menu. A feature's item
+ * shows when the field has one of its features or the selection holds what it sets, so a stored
+ * document can be cleaned up; an action's when the field turned the action on. The toolbar and the menu
+ * render every item they are given the same way, in its order, and work out `disabled` for it.
  */
-export type ToolbarControl = {
-  /** Unique among the toolbar's controls. */
-  name: string
+export type EditorItem = {
+  /** Unique among the editor's items. */
+  key: string
+  /** Where it shows: the toolbar, or the "Actions" menu. */
+  placement: "toolbar" | "actions"
+  /** The views it works in. In any other view it shows disabled. Rich text alone when left out. */
+  views?: EditorView[]
+  /** Whether it works in a disabled field, as full screen does. */
+  readOnly?: boolean
   /**
-   * Whether the control shows for the field and the selection.
+   * Whether the item shows for the field, the selection and the view. It always shows when left out.
    *
-   * @param settings - The field's features, each with its options.
-   * @param selection - What the selection holds.
-   * @returns Whether to render the control.
+   * @param context - The field's settings, the selection and the view.
+   * @returns Whether to render the item.
    */
-  isShown: (settings: RichTextSettings, selection: SelectionState) => boolean
-  Component: ComponentType<ToolbarControlProps>
+  isShown?: (context: EditorItemContext) => boolean
+  Component: ComponentType<EditorItemProps>
 }

@@ -7,7 +7,7 @@ import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext
 import { ListBullet } from "@medusajs/icons"
 import { useManagerFormFieldsTranslation } from "../../../../../hooks/use-manager-form-fields-translation"
 import { findFeature } from "../../../../../../../../shared/rich-text/utils/find-feature"
-import type { ToolbarControlProps } from "../types/editor-item"
+import type { EditorItemProps } from "../types/editor-item"
 import { ToolbarButton } from "../toolbar-button"
 
 /**
@@ -15,14 +15,14 @@ import { ToolbarButton } from "../toolbar-button"
  * the selection sits in one, and turns that list back into paragraphs when pressed. Each shows when the
  * field has its list feature or the selection sits in its list, so a stored list can be removed.
  *
- * @param props - What every toolbar control gets; it reads the field's list features and the list the
+ * @param props - What every editor item gets; it reads the field's list features and the list the
  * selection sits in.
  */
 export const ListButtons = ({
   settings,
   selection,
   disabled,
-}: ToolbarControlProps) => {
+}: EditorItemProps) => {
   const [editor] = useLexicalComposerContext()
   const { listType } = selection
   const { t } = useManagerFormFieldsTranslation()

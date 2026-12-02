@@ -16,7 +16,9 @@ import { EDITOR_STYLES } from "./constants/editor-theme"
 import { buildFieldEditorExtension } from "./extensions/build-field-editor-extension"
 import { FullScreenContext } from "./hooks/use-full-screen"
 import { useFullScreenState } from "./hooks/use-full-screen-state"
-import { Toolbar, TOOLBAR_CONTROLS } from "./toolbar"
+import { EditorViewContext } from "./hooks/use-editor-view"
+import { useEditorViewState } from "./hooks/use-editor-view-state"
+import { EDITOR_ITEMS, Toolbar } from "./toolbar"
 import type { RichTextDocument } from "../../../../../../shared/rich-text/types/document"
 
 /**
@@ -48,6 +50,7 @@ const RichTextEditor = ({
   const wrapper = useRef<HTMLDivElement>(null)
   const fullScreen = useFullScreenState(wrapper)
   const { isFullScreen } = fullScreen
+  const editorView = useEditorViewState()
   // The element around the editable area, where the drag handle is placed once it is mounted.
   const [anchor, setAnchor] = useState<HTMLDivElement | null>(null)
   // Built once per mounted field: a new extension would build a new editor and drop what was typed.
@@ -76,60 +79,64 @@ const RichTextEditor = ({
   return (
     <LexicalExtensionComposer extension={extension} contentEditable={null}>
       <FullScreenContext.Provider value={fullScreen}>
-        {/* One element in both states, so React keeps the editor; its children keep their places too. */}
-        <div
-          ref={wrapper}
-          role={isFullScreen ? "dialog" : undefined}
-          aria-modal={isFullScreen ? true : undefined}
-          aria-label={isFullScreen ? config.label : undefined}
-          className={clx(
-            isFullScreen
-              ? "bg-ui-bg-base fixed inset-0 z-50 flex flex-col"
-              : "bg-ui-bg-field shadow-borders-base focus-within:shadow-borders-interactive-with-active rounded-md"
-          )}
-        >
-          {isFullScreen && (
-            <div className="border-b px-3 py-2">
-              <Text size="small" leading="compact" weight="plus">
-                {config.label}
-              </Text>
-            </div>
-          )}
-          <Toolbar
-            settings={settings}
-            controls={TOOLBAR_CONTROLS}
-            disabled={config.disabled}
-          />
+        <EditorViewContext.Provider value={editorView}>
+          {/* One element in both states, so React keeps the editor; its children keep their places too. */}
           <div
-            className={clx(isFullScreen && "min-h-0 flex-1 overflow-y-auto")}
-            // Inline, as the dashboard's styles hold no `overscroll-*` class.
-            style={isFullScreen ? { overscrollBehavior: "contain" } : undefined}
+            ref={wrapper}
+            role={isFullScreen ? "dialog" : undefined}
+            aria-modal={isFullScreen ? true : undefined}
+            aria-label={isFullScreen ? config.label : undefined}
+            className={clx(
+              isFullScreen
+                ? "bg-ui-bg-base fixed inset-0 z-50 flex flex-col"
+                : "bg-ui-bg-field shadow-borders-base focus-within:shadow-borders-interactive-with-active rounded-md"
+            )}
           >
+            {isFullScreen && (
+              <div className="border-b px-3 py-2">
+                <Text size="small" leading="compact" weight="plus">
+                  {config.label}
+                </Text>
+              </div>
+            )}
+            <Toolbar
+              settings={settings}
+              items={EDITOR_ITEMS}
+              disabled={config.disabled}
+            />
             <div
-              ref={setAnchor}
-              className={clx(
-                "relative",
-                isFullScreen && "mx-auto w-full max-w-[720px]"
-              )}
+              className={clx(isFullScreen && "min-h-0 flex-1 overflow-y-auto")}
+              // Inline, as the dashboard's styles hold no `overscroll-*` class.
+              style={
+                isFullScreen ? { overscrollBehavior: "contain" } : undefined
+              }
             >
-              <ContentEditable
-                {...control}
-                onBlur={field.onBlur}
+              <div
+                ref={setAnchor}
                 className={clx(
-                  "txt-small text-ui-fg-base py-2 outline-none",
-                  // Room on the left for the drag handle, which a disabled field does not show.
-                  config.disabled ? "px-3" : "pl-8 pr-3"
+                  "relative",
+                  isFullScreen && "mx-auto w-full max-w-[720px]"
                 )}
-                // Inline, as the dashboard's styles hold no class of this height.
-                style={{ minHeight: EDITOR_MIN_HEIGHT }}
-              />
+              >
+                <ContentEditable
+                  {...control}
+                  onBlur={field.onBlur}
+                  className={clx(
+                    "txt-small text-ui-fg-base py-2 outline-none",
+                    // Room on the left for the drag handle, which a disabled field does not show.
+                    config.disabled ? "px-3" : "pl-8 pr-3"
+                  )}
+                  // Inline, as the dashboard's styles hold no class of this height.
+                  style={{ minHeight: EDITOR_MIN_HEIGHT }}
+                />
+              </div>
             </div>
+            {anchor && <DragHandle anchorElem={anchor} />}
+            <OnChangePlugin ignoreSelectionChange onChange={onChange} />
+            <EditablePlugin disabled={config.disabled} />
+            <style>{EDITOR_STYLES}</style>
           </div>
-          {anchor && <DragHandle anchorElem={anchor} />}
-          <OnChangePlugin ignoreSelectionChange onChange={onChange} />
-          <EditablePlugin disabled={config.disabled} />
-          <style>{EDITOR_STYLES}</style>
-        </div>
+        </EditorViewContext.Provider>
       </FullScreenContext.Provider>
     </LexicalExtensionComposer>
   )

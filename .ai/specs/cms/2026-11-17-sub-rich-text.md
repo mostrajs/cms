@@ -1603,7 +1603,13 @@ the text area sits in. No package and no Open Question.
   Found on the way: `HistoryExtension` is off where there is no `window`, so the test turns it on
   ([lesson](../../lessons/lexical-history-is-off-where-there-is-no-window.md)); and in a field with
   `italic` but not `bold`, `**bold**` turns into plain text rather than staying as its Markdown. The gate
-  passes, with 1329 unit tests. Next: P3i.3.
+  passes, with 1329 unit tests.
+- `done` - 3i / P3i.3 (2026-12-02). The rename in a commit of its own, then `EditorItem`,
+  `EditorItemProps`, `EditorItemContext` and `EDITOR_ITEMS`. `Toolbar` renders the shown items of
+  `placement: "toolbar"` and disables each through `isItemDisabled`. `EditorViewContext` and
+  `useEditorViewState` hold the view, rich text only until P3i.4. Full screen declares both views and
+  `readOnly`. The gate passes, with 1333 unit tests. Left: the toolbar checked in the host, which the
+  exit gate's walkthrough covers. Next: P3i.4.
 - `done` - 3b / P3b.1 to P3b.3 (2026-12-02). `@lexical/markdown` 0.53.0 is in `dependencies`, added by
   the user. `listMarkdownTransformers` lists the shortcuts of a field's features, with a heading
   transformer of the plugin's own that refuses a level the field does not offer, and no `LINK`.
