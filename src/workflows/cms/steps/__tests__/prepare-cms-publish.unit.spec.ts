@@ -5,7 +5,7 @@ import {
   prepareCmsPublishStep,
 } from "../prepare-cms-publish"
 import type { DocumentWrite } from "../../../../lib/document/types/document-write"
-import type { CmsDocument } from "../../types/document"
+import type { DocumentRow } from "../../types/document"
 import type { CmsVersionRecord } from "../../types/version-record"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
@@ -39,7 +39,7 @@ const buildRichText = (text: string) => ({
  * @returns The step's output.
  */
 const runStep = async (
-  status: CmsDocument["status"],
+  status: DocumentRow["status"],
   latest?: Partial<CmsVersionRecord>,
   areas: Record<string, unknown> = {}
 ): Promise<DocumentWrite> => {
@@ -55,7 +55,7 @@ const runStep = async (
     stepInput: PrepareCmsPublishInput,
     context: { container: typeof container }
   ) => Promise<{ output: DocumentWrite }>
-  const stored: CmsDocument = {
+  const stored: DocumentRow = {
     id: "trec_1",
     status,
     updated_at: "2026-11-09T10:00:00.000Z",

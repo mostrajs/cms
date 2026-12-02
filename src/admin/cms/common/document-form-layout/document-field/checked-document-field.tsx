@@ -1,6 +1,6 @@
 import { Button, Text } from "@medusajs/ui"
 import { useState } from "react"
-import { useCmsTranslation } from "../../../../hooks/use-admin-translation"
+import { useAdminTranslation } from "../../../../hooks/use-admin-translation"
 import { ManagerFormField } from "../../../../components/manager-form-fields"
 import { useSlugFill } from "../../hooks/use-slug-fill"
 import { useTakenValueCheck } from "../../hooks/use-taken-value-check"
@@ -21,7 +21,7 @@ import type { DocumentFieldProps } from "./document-field"
 export const CheckedDocumentField = ({ field }: DocumentFieldProps) => {
   const { form, collection, documentId, autoFilled, onTakenChange } =
     useDocumentForm()
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
   const [unlocked, setUnlocked] = useState(false)
   const locked =
     documentId !== undefined &&

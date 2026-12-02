@@ -58,14 +58,14 @@ export const sdk = new Medusa({
   publishableKey: process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY,
 })
 
-type CmsDocument = { id: string; [field: string]: unknown }
+type DocumentRow = { id: string; [field: string]: unknown }
 
-const { document } = await sdk.client.fetch<{ document: CmsDocument }>(
+const { document } = await sdk.client.fetch<{ document: DocumentRow }>(
   "/store/cms/page/slug/about-us"
 )
 
 const { documents, count } = await sdk.client.fetch<{
-  documents: CmsDocument[]
+  documents: DocumentRow[]
   count: number
   limit: number
   offset: number

@@ -1,5 +1,5 @@
 import { Button, Heading, Text } from "@medusajs/ui"
-import { useCmsTranslation } from "../../hooks/use-admin-translation"
+import { useAdminTranslation } from "../../hooks/use-admin-translation"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
 import { DocumentActionMenu } from "../document-action-menu"
 import type { AdminDocument } from "../../../workflows/cms/types/admin-document"
@@ -37,7 +37,7 @@ export const DocumentEditHeader = ({
   isDirty,
   onStale,
 }: DocumentEditHeaderProps) => {
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
   const published = document.status === "published"
   const savesDraft = collection.drafts && published
   const title = collection.admin.useAsTitle

@@ -2,7 +2,7 @@
  * A React hook that gives a `combobox` its options and the state of fetching them. Its result fits the
  * dashboard's `Combobox`, and `useComboboxData` returns it as it is.
  */
-export type OptionsHook = (input: { value: string | string[] | null }) => {
+export type FieldOptionsHook = (input: { value: string | string[] | null }) => {
   options: { value: string; label: string }[]
   isPending: boolean
   isError: boolean

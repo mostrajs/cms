@@ -7,5 +7,5 @@ import { CMS_I18N_NS } from "../../shared/i18n/constants/i18n-namespaces"
  *
  * @returns `useTranslation`'s result over both namespaces.
  */
-export const useCmsTranslation = () =>
+export const useAdminTranslation = () =>
   useTranslation([CMS_I18N_NS, "translation"])

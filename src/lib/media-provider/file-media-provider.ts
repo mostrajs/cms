@@ -1,8 +1,8 @@
 import type { IFileModuleService } from "@medusajs/framework/types"
 import { MedusaError, Modules } from "@medusajs/framework/utils"
 import { isMimeTypeList } from "./is-mime-type-list"
-import { AbstractCmsMediaProvider } from "./abstract-media-provider"
-import type { CmsMedia, CmsMediaUpload, CmsMediaStore } from "./types/media"
+import { AbstractMediaProvider } from "./abstract-media-provider"
+import type { Media, MediaUpload, MediaStore } from "./types/media"
 import { DEFAULT_MAX_FILE_SIZE } from "./constants/file-size"
 
 /** The options of `FileMediaProvider`. */
@@ -21,9 +21,9 @@ export type FileMediaProviderOptions = {
  * Its URLs are the file provider's: on S3, signed URLs that expire, as Medusa's own `retrieveFile`
  * answers them.
  */
-export class FileMediaProvider extends AbstractCmsMediaProvider<FileMediaProviderOptions> {
+export class FileMediaProvider extends AbstractMediaProvider<FileMediaProviderOptions> {
   static identifier = "file"
-  static stores: CmsMediaStore[] = ["id"]
+  static stores: MediaStore[] = ["id"]
 
   /**
    * Checks that `maxFileSize`, when given, is a positive number, and `mimeTypes` a list of MIME types.
@@ -75,7 +75,7 @@ export class FileMediaProvider extends AbstractCmsMediaProvider<FileMediaProvide
    * @param values - The file keys media fields hold.
    * @returns The files found.
    */
-  async retrieve(values: string[]): Promise<CmsMedia[]> {
+  async retrieve(values: string[]): Promise<Media[]> {
     const fileModule = this.container.resolve<IFileModuleService>(Modules.FILE)
 
     const files = await Promise.all(
@@ -96,7 +96,7 @@ export class FileMediaProvider extends AbstractCmsMediaProvider<FileMediaProvide
       })
     )
 
-    return files.filter((file): file is CmsMedia => file !== null)
+    return files.filter((file): file is Media => file !== null)
   }
 
   /**
@@ -106,7 +106,7 @@ export class FileMediaProvider extends AbstractCmsMediaProvider<FileMediaProvide
    * @param file - The file the Admin uploaded.
    * @returns The File Module's key and URL, with the upload's name, type and size.
    */
-  async upload(file: CmsMediaUpload): Promise<CmsMedia> {
+  async upload(file: MediaUpload): Promise<Media> {
     const fileModule = this.container.resolve<IFileModuleService>(Modules.FILE)
 
     const { id, url } = await fileModule.createFiles({
@@ -130,7 +130,7 @@ export class FileMediaProvider extends AbstractCmsMediaProvider<FileMediaProvide
    *
    * @param media - The record `upload` answered.
    */
-  async delete(media: CmsMedia): Promise<void> {
+  async delete(media: Media): Promise<void> {
     const fileModule = this.container.resolve<IFileModuleService>(Modules.FILE)
 
     await fileModule.deleteFiles(media.id)

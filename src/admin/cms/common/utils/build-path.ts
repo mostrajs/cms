@@ -8,7 +8,7 @@
  * @throws When there is no route: a collection on none has no page, which the start keeps from being
  * linked.
  */
-export const buildCmsPath = (
+export const buildPath = (
   route: string | undefined,
   ...segments: string[]
 ): string => {

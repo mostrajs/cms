@@ -4,12 +4,12 @@ import { prepareDocumentWrite } from "../../../lib/document/prepare-document-wri
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
 import type { DocumentWrite } from "../../../lib/document/types/document-write"
-import type { PreparedCmsDocument } from "../types/prepared-document"
+import type { PreparedDocument } from "../types/prepared-document"
 
 export type PrepareCmsWriteInput = {
   /** The collection's slug. */
   collection: string
-  document: PreparedCmsDocument
+  document: PreparedDocument
   /** The document as stored, when an existing one is edited; without it, the document is new. */
   stored?: Record<string, unknown>
 }

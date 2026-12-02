@@ -13,7 +13,7 @@ rebuilds it only when the lockfile or its config changes, which a `yalc` push to
 restart of the host does not rebuild it either.
 
 So the browser runs a registry older than the plugin's Admin around it. On 2026-11-13 the host failed with
-`defineCmsFieldComponent is not a function`; on 2026-11-14 the host's picker, registered with a loader,
+`defineFieldComponent is not a function`; on 2026-11-14 the host's picker, registered with a loader,
 reached the old registry, which stored `{ load }` as a component, and the new `CustomField` rendered it:
 `React.jsx: type is invalid ... but got: object`. Both times the host's and the plugin's
 `registry.js` already held the new code, and only the file under `.vite/deps` was older. Deleting

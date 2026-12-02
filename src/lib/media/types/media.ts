@@ -1,4 +1,4 @@
-import type { CmsMediaStore } from "../../media-provider/types/media"
+import type { MediaStore } from "../../media-provider/types/media"
 import type { MediaProviderClass } from "../../config/types/media"
 
 /** The config's media provider, checked: what the CMS creates and tells the Admin. */
@@ -7,7 +7,7 @@ export type RegistryMedia = {
   options: Record<string, unknown>
   identifier: string
   /** What the provider's fields may store. */
-  stores: CmsMediaStore[]
+  stores: MediaStore[]
 }
 
 /** What the Admin is told about the media provider; `null` for a config without one. */

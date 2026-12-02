@@ -1,4 +1,4 @@
-import type { CmsDocument } from "../../../../workflows/cms/types/document"
+import type { DocumentRow } from "../../../../workflows/cms/types/document"
 /**
  * Lists the values one field holds across a page of documents, each once in the page's order, a list
  * field's values taken apart and empty values left out: what a column's cells ask a read with, so they
@@ -9,7 +9,7 @@ import type { CmsDocument } from "../../../../workflows/cms/types/document"
  * @returns The values.
  */
 export const listPageValues = (
-  documents: CmsDocument[],
+  documents: DocumentRow[],
   name: string
 ): string[] => {
   const values = documents.flatMap((document) => {

@@ -1,8 +1,8 @@
 import { Text } from "@medusajs/ui"
 import { Fragment } from "react"
 import { useDocuments } from "../../../../hooks/api/documents/documents"
-import { useCmsCollection } from "../../../../hooks/use-collection"
-import { useCmsTranslation } from "../../../../hooks/use-admin-translation"
+import { useCollection } from "../../../../hooks/use-collection"
+import { useAdminTranslation } from "../../../../hooks/use-admin-translation"
 
 type RelationTitlesProps = {
   /** The target collection's slug. */
@@ -26,8 +26,8 @@ export const RelationTitles = ({
   ids,
   readIds,
 }: RelationTitlesProps) => {
-  const { t } = useCmsTranslation()
-  const target = useCmsCollection(relationTo)
+  const { t } = useAdminTranslation()
+  const target = useCollection(relationTo)
   const { data } = useDocuments(relationTo, {
     id: readIds,
     limit: readIds.length,

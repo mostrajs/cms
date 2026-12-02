@@ -4,7 +4,7 @@ import type {
   RegistryCollection,
 } from "../collection/types/collection"
 import { buildConfigError } from "../config/build-config-error"
-import { prepareCmsText } from "../config/prepare-config-text"
+import { prepareConfigText } from "../config/prepare-config-text"
 import { prepareConfigValue } from "../config/prepare-config-value"
 import type { EntryTableContext } from "./prepare-entry-table"
 import { prepareRouteEntries } from "./prepare-route-entries"
@@ -13,7 +13,7 @@ import { validateRouteNodes } from "./validate-route-nodes"
 import { type PlacedRoute } from "./types/route"
 import { validateRouteReach } from "./validate-route-reach"
 import type { ClientText } from "../config/types/text"
-import type { CmsRoute } from "../config/types/route"
+import type { Route } from "../config/types/route"
 import type { Config } from "../config/types/config"
 
 /**
@@ -34,7 +34,7 @@ const prepareRouteLabel = (
   const where = `admin "routes" route "${route.slug}"`
 
   if (route.label !== undefined) {
-    return prepareCmsText(route.label, translationNs, `${where} label`)
+    return prepareConfigText(route.label, translationNs, `${where} label`)
   }
 
   if (entries.length > 1) {
@@ -65,7 +65,7 @@ const listRegistryRoutes = (
     slug: entry.route.slug,
     label: prepareRouteLabel(entry, context.collections, context.translationNs),
     ...(entry.route.description !== undefined && {
-      description: prepareCmsText(
+      description: prepareConfigText(
         entry.route.description,
         context.translationNs,
         `admin "routes" route "${entry.route.slug}" description`
@@ -101,7 +101,7 @@ export const prepareRoutes = (
   routes: RegistryRoute[]
 } => {
   const ordered = Object.values(collections)
-  const defaults: CmsRoute[] = ordered.map(({ slug }) => ({
+  const defaults: Route[] = ordered.map(({ slug }) => ({
     slug,
     collections: [slug],
   }))

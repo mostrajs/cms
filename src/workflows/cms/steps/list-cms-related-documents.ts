@@ -1,7 +1,7 @@
 import { pluralize } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { getCollection } from "../../../lib/registry/get-collection"
-import type { CmsRelatedDocuments } from "../types/related-documents"
+import type { RelatedDocuments } from "../types/related-documents"
 
 export type ListCmsRelatedDocumentsInput = {
   /** The collection's slug. */
@@ -51,7 +51,7 @@ export const listCmsRelatedDocumentsStep = createStep(
       })
     )
 
-    return new StepResponse<CmsRelatedDocuments>(
+    return new StepResponse<RelatedDocuments>(
       Object.fromEntries(
         held.map(({ field, target, id }) => [
           field,

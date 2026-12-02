@@ -1,5 +1,5 @@
 /** What the Admin hands an options hook. */
-export type CmsOptionsHookInput = {
+export type OptionsHookInput = {
   /**
    * The stored value, so that the hook can fetch its label: a text for a field of one value, a list for a
    * field of several, `null` when empty.
@@ -8,7 +8,7 @@ export type CmsOptionsHookInput = {
 }
 
 /** What an options hook returns: the options and the state of fetching them. */
-export type CmsOptionsHookResult = {
+export type OptionsHookResult = {
   options: { value: string; label: string }[]
   isPending: boolean
   isError: boolean
@@ -24,6 +24,4 @@ export type CmsOptionsHookResult = {
  * A React hook of the host's Admin that gives a field its options, from any source it reads. The
  * result of the dashboard's `useComboboxData` fits it as it is.
  */
-export type CmsOptionsHook = (
-  input: CmsOptionsHookInput
-) => CmsOptionsHookResult
+export type OptionsHook = (input: OptionsHookInput) => OptionsHookResult

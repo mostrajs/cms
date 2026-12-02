@@ -1,5 +1,5 @@
 import { listPageValues } from "../list-page-values"
-import type { CmsDocument } from "../../../../../workflows/cms/types/document"
+import type { DocumentRow } from "../../../../../workflows/cms/types/document"
 
 /**
  * Builds a page's document with one field.
@@ -8,7 +8,7 @@ import type { CmsDocument } from "../../../../../workflows/cms/types/document"
  * @param value - The field's value.
  * @returns The document.
  */
-const documentOf = (id: string, value: unknown): CmsDocument => ({
+const documentOf = (id: string, value: unknown): DocumentRow => ({
   id,
   status: "published",
   updated_at: "2026-11-23",

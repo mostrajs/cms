@@ -4,8 +4,8 @@ import { CMS_MODULE } from "../../../../modules/cms"
 import { listCmsMediaStep } from "../list-cms-media"
 import type { Config } from "../../../../lib/config/types/config"
 import type {
-  CmsMediaList,
-  CmsMediaListQuery,
+  MediaList,
+  MediaListQuery,
 } from "../../../../lib/media-provider/types/media-list"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
@@ -27,7 +27,7 @@ class SearchableProvider extends FileMediaProvider {
    * @param query - The search.
    * @returns One record and its count.
    */
-  async list(query: CmsMediaListQuery): Promise<CmsMediaList> {
+  async list(query: MediaListQuery): Promise<MediaList> {
     return {
       media: [
         { id: "a.png", url: "http://localhost/a.png", filename: query.q },
@@ -45,7 +45,7 @@ class SearchableProvider extends FileMediaProvider {
  * @param config - The config the CMS module holds; the test config when left out.
  * @returns What the step resolves to.
  */
-const runStep = (query: CmsMediaListQuery, config?: Config) => {
+const runStep = (query: MediaListQuery, config?: Config) => {
   let step = listCmsMediaStep
 
   if (config) {
@@ -63,9 +63,9 @@ const runStep = (query: CmsMediaListQuery, config?: Config) => {
     },
   }
   const invoke = step as unknown as (
-    input: CmsMediaListQuery,
+    input: MediaListQuery,
     context: { container: typeof container }
-  ) => Promise<{ output: CmsMediaList }>
+  ) => Promise<{ output: MediaList }>
 
   return invoke(query, { container })
 }

@@ -1,6 +1,6 @@
 import { useContext } from "react"
-import { getCmsBlockPlaceContext } from "./registry"
-import type { CmsBlockPlace } from "./types/block-place"
+import { getBlockPlaceContext } from "./registry"
+import type { BlockPlaceLevel } from "./types/block-place"
 
 /**
  * Reads the place of the block the component sits in, from the document down: one area and index per
@@ -8,5 +8,5 @@ import type { CmsBlockPlace } from "./types/block-place"
  *
  * @returns The place, or `undefined` for a component of the document's own fields.
  */
-export const useBlockPlace = (): CmsBlockPlace[] | undefined =>
-  useContext(getCmsBlockPlaceContext())
+export const useBlockPlace = (): BlockPlaceLevel[] | undefined =>
+  useContext(getBlockPlaceContext())

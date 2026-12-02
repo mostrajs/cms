@@ -1,6 +1,6 @@
 import { Modules } from "@medusajs/framework/utils"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { CmsMedia } from "../../../../lib/media-provider/types/media"
+import type { Media } from "../../../../lib/media-provider/types/media"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
   type CreateCmsMediaInput,
@@ -26,9 +26,9 @@ const [invoke, compensate] = createCmsMediaStep as unknown as [
   (
     input: CreateCmsMediaInput,
     context: { container: Container }
-  ) => Promise<{ output: CmsMedia; compensateInput: CmsMedia }>,
+  ) => Promise<{ output: Media; compensateInput: Media }>,
   (
-    media: CmsMedia | undefined,
+    media: Media | undefined,
     context: { container: Container }
   ) => Promise<void>,
 ]

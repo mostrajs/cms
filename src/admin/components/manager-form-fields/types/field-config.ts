@@ -1,7 +1,7 @@
 import type { RichTextSettings } from "../../../../shared/rich-text/types/settings"
-import type { OptionsHook } from "./options-hook"
+import type { FieldOptionsHook } from "./options-hook"
 import type { CustomFieldComponent, CustomFieldLoader } from "./custom-field"
-import type { MediaStore } from "../../media/types/media-record"
+import type { MediaFieldStore } from "../../media/types/media-record"
 
 export type ManagerFormFieldType =
   | "text"
@@ -59,7 +59,7 @@ export type ManagerFormFieldConfig = {
   /** With `combobox` and `multiple`: the most values; no more are offered once it holds them. */
   maxItems?: number
   /** With `combobox`: the hook that gives its options; with a source named and no hook, it is disabled. */
-  optionsHook?: OptionsHook
+  optionsHook?: FieldOptionsHook
   /** With `custom`: the component that draws the input; with neither it nor a loader, the field is disabled. */
   // A component typed for its own keys fits no narrower type, as its props are read where it is called.
   component?: CustomFieldComponent<any>
@@ -75,7 +75,7 @@ export type ManagerFormFieldConfig = {
   step?: number
   /** With `media`: what the value names a record by, the MIME types, and how many files it holds. */
   media?: {
-    store: MediaStore
+    store: MediaFieldStore
     accept?: string[]
     multiple?: boolean
     /** With `multiple`, the most files the field holds. */

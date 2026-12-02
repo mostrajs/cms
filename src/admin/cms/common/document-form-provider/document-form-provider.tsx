@@ -6,12 +6,12 @@ import {
   useMemo,
 } from "react"
 import type { UseFormReturn } from "react-hook-form"
-import { getCmsDocumentContext } from "../../../../admin-extensions/registry"
+import { getDocumentContext } from "../../../../admin-extensions/registry"
 import type { ClientCollection } from "../../../../lib/collection/types/collection"
 import type { DocumentFormValues } from "../types/document-form"
 import { buildDocumentValue } from "../utils/build-document-value"
 import type { DocumentError } from "../../../../lib/document/types/document-errors"
-import type { CmsDocumentSource } from "../../../../admin-extensions/types/document-source"
+import type { DocumentSource } from "../../../../admin-extensions/types/document-source"
 
 /** What the fields of one document form share. */
 type DocumentFormContextValue = {
@@ -73,7 +73,7 @@ export const DocumentFormProvider = ({
     ]
   )
 
-  const documentSource = useMemo<CmsDocumentSource>(
+  const documentSource = useMemo<DocumentSource>(
     () => ({
       subscribe: (onChange) =>
         form.subscribe({
@@ -85,7 +85,7 @@ export const DocumentFormProvider = ({
     }),
     [form, collection]
   )
-  const DocumentContext = getCmsDocumentContext()
+  const DocumentContext = getDocumentContext()
 
   return (
     <DocumentFormContext.Provider value={value}>

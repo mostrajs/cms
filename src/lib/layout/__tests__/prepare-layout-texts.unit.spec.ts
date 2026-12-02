@@ -1,5 +1,5 @@
 import { prepareLayoutTexts } from "../prepare-layout-texts"
-import type { CmsText } from "../../config/types/text"
+import type { ConfigText } from "../../config/types/text"
 import type { LayoutSectionConfig } from "../../config/types/layout"
 
 /**
@@ -9,7 +9,7 @@ import type { LayoutSectionConfig } from "../../config/types/layout"
  * @returns The text's function.
  */
 const textOf =
-  (key: string): CmsText =>
+  (key: string): ConfigText =>
   ({ t }) =>
     t(key)
 

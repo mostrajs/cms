@@ -9,7 +9,7 @@ import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
 import type { StoreQuery } from "../../../lib/collection/types/store-query"
 import type { MediaRead } from "../../../lib/document/types/media-read"
-import type { CmsStoreDocument } from "../types/store-document"
+import type { StoreDocument } from "../types/store-document"
 
 type Logger = { warn: (message: string) => void }
 
@@ -59,13 +59,13 @@ export const prepareCmsStoreDocumentsStep = createStep(
       }
     }
 
-    return new StepResponse<CmsStoreDocument[]>(
+    return new StepResponse<StoreDocument[]>(
       input.documents.map(
         (document) =>
           buildStoreDocument(
             buildReadDocument(document, input.media),
             selection
-          ) as CmsStoreDocument
+          ) as StoreDocument
       )
     )
   }

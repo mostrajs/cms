@@ -7,7 +7,7 @@ import {
 } from "../get-cms-document"
 import type { LayoutSectionConfig } from "../../../../lib/config/types/layout"
 import type { Config } from "../../../../lib/config/types/config"
-import type { CmsDocument } from "../../types/document"
+import type { DocumentRow } from "../../types/document"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")
@@ -53,7 +53,7 @@ const runStep = async (
   query = createQuery(),
   config?: Config,
   logger = { warn: jest.fn() }
-): Promise<CmsDocument> => {
+): Promise<DocumentRow> => {
   const dependencies: Record<string, unknown> = {
     [CMS_MODULE]: { getConfig: () => config ?? buildTestConfig() },
     [ContainerRegistrationKeys.QUERY]: query,
@@ -78,7 +78,7 @@ const runStep = async (
   const invoke = step as unknown as (
     stepInput: GetCmsDocumentInput,
     context: { container: typeof container }
-  ) => Promise<{ output: CmsDocument }>
+  ) => Promise<{ output: DocumentRow }>
 
   return (await invoke(input, { container })).output
 }

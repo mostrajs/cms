@@ -442,6 +442,46 @@ Its file mounts the layout component, as a route's page mounts its own.
 **Exit gate of Phase 2:** the gate passes, and the host's Admin lists, edits and saves a document, and
 shows a singleton's sections, after `yalc publish`.
 
+### Phase 3 - Names without `Cms`
+
+The user chose the new names (2026-12-02). The scope is every name of the plugin, not the public ones
+alone. What keeps `Cms`:
+
+- the steps and workflows, with their ids, files, `*Input` and `*Output`;
+- what Medusa derives from the module and its model: `CMS_MODULE`, `CmsModuleService`,
+  `CmsModuleOptions`, the service's generated methods and `CmsVersion*`;
+- the routes' validators, middlewares and query configs, named after their route under `/admin/cms` as
+  Medusa names `AdminGetProductsParams` after `/admin/products`;
+- `CMS_I18N_NS`, which names the `cms` namespace beside `MANAGER_FORM_FIELDS_I18N_NS`;
+- `layouts/cms-two-column-layout.tsx`, named after the layout id `cms:two-column`, which the Admin holds
+  for every plugin.
+
+| Today | New name |
+|---|---|
+| `CmsText` | `ConfigText`, and `prepareCmsText` becomes `prepareConfigText` |
+| `CmsDocument`, `CmsDocumentStatus` | `DocumentRow`, `DocumentStatus` |
+| `useCmsTranslation`, `useCmsCollections` | `useAdminTranslation`, `useCollectionList` |
+| `CmsBlockPlace` | `BlockPlaceLevel` |
+| `CmsOptionsHook`, `CmsMediaStore` | `OptionsHook`, `MediaStore`; the toolkit's own become `FieldOptionsHook` and `MediaFieldStore`, as `MediaRecordStore` is taken |
+| `CmsMediaList` | `MediaList`, shadowing the DOM's `MediaList` where it is imported (user, 2026-12-02) |
+| every other name | the same name without `Cms`, such as `TableConfig`, `Media`, `defineFieldComponent`, `useRoute` and `buildPath` |
+
+1. **P3.1 - The file renames**
+   - **Outcome:** the files named after a renamed export move with `git mv`, with their tests, in a
+     commit of their own: `build-cms-path.ts`, `prepare-cms-text.ts`, and `use-cms-collection.ts`,
+     `use-cms-collections.ts`, `use-cms-route.ts` and `use-cms-translation.ts`.
+   - **Verification:** `git status --short` shows `R`, not `RM`. The gate passes.
+2. **P3.2 - The names**
+   - **Outcome:** the toolkit's `OptionsHook` and `MediaStore` take their new names first. Then each
+     name of the table changes in `src/`, `integration-tests/`, `docs/`, `README.md` and `.ai/lessons/`.
+     A `minor` changeset lists each public name with its new one.
+   - **Verification:** the gate passes. No name outside the kept groups carries `Cms`. The public entries
+     export the same names, each renamed by the table. `CMS_DOCS_DIR=<plugin> yarn sync:docs` passes
+     in mostra-docs.
+
+**Exit gate of Phase 3:** the gate passes, and the hosts build against the new names after
+`yalc publish`, their imports renamed.
+
 ## Short Tracker
 
 - `in_progress` - **1a, `shared/`** (user, 2026-12-02). P1a.1 and P1a.2 are built. The renames are
@@ -474,5 +514,11 @@ shows a singleton's sections, after `yalc publish`.
   `CmsVersionChangeType` in `src/modules/cms/types/`. `./workflows` exports the same names, the
   `Admin*` types staying private. No `types.ts` or `constants.ts` is left in `src/`. The gate passes,
   with 1295 unit tests. Next: the exit gates of Phases 1 and 2 in the host after `yalc publish`.
-- `pending` - Phase 3, written into steps when it is next. Its eight clashing names need a new noun
-  each, which the user chooses.
+- `in_progress` - **Phase 3** (user, 2026-12-02). P3.1 and P3.2 are built. The six file renames are in
+  a commit of their own. 747 names changed in `src/`, `integration-tests/`, `docs/`, `README.md` and
+  `.ai/lessons/`, after the toolkit's `OptionsHook` and `MediaStore` became `FieldOptionsHook` and
+  `MediaFieldStore`. No name outside the kept groups carries `Cms`, but the integration tests' own
+  `listCmsEvents` and `listCmsEventNames`, which read the global `cms.*` events. The public entries
+  export the names the table gives, a `minor` changeset lists them, and `sync:docs` builds the 15
+  pages from the plugin's checkout. The gate passes, with 1295 unit tests. Next: the exit gates of
+  Phases 1 to 3 in the hosts after `yalc publish`, their imports renamed.

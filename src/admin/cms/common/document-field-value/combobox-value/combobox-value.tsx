@@ -1,4 +1,4 @@
-import { getCmsOptionsHook } from "../../../../../admin-extensions/registry"
+import { getOptionsHook } from "../../../../../admin-extensions/registry"
 import { isOptionsHookSource } from "../../../../../lib/field/is-options-hook-source"
 import { ExtensionErrorBoundary } from "../../../../components/manager-form-fields/extension-error-boundary"
 import { labelOptionValues } from "../../utils/label-option-values"
@@ -23,7 +23,7 @@ export const ComboboxValue = ({
   }
 
   const source = field.options.hook
-  const useOptions = getCmsOptionsHook(source)
+  const useOptions = getOptionsHook(source)
   const stored = labelOptionValues(value, [])
 
   if (!useOptions) {

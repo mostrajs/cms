@@ -1,6 +1,6 @@
 import type { DmlEntity } from "@medusajs/framework/utils"
 import type { z } from "@medusajs/framework/zod"
-import type { CmsText } from "./text"
+import type { ConfigText } from "./text"
 import type { FieldConfig } from "./field"
 /** A DML model of the host project, as `model.define()` returns it. */
 export type DmlModel = DmlEntity<any, any>
@@ -14,7 +14,7 @@ export type DmlModel = DmlEntity<any, any>
  */
 export type ModelValidation = z.ZodType
 
-export type Labels<TText = CmsText> = { singular: TText; plural: TText }
+export type Labels<TText = ConfigText> = { singular: TText; plural: TText }
 
 /** The keys every content type shares. */
 export type ContentTypeConfig = {

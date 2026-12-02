@@ -1,10 +1,10 @@
 import { RouteFocusModal } from "@medusajs/dashboard/components"
 import { useParams } from "react-router-dom"
 import { DocumentCreateRouteForm } from "../../../../../../cms/document-create-form"
-import { buildCmsPath } from "../../../../../../cms/common/utils/build-path"
+import { buildPath } from "../../../../../../cms/common/utils/build-path"
 import { findPageTable } from "../../../../../../cms/common/utils/find-page-table"
-import { useCmsCollection } from "../../../../../../hooks/use-collection"
-import { useCmsRoute } from "../../../../../../hooks/use-route"
+import { useCollection } from "../../../../../../hooks/use-collection"
+import { useRoute } from "../../../../../../hooks/use-route"
 
 /**
  * The modal over a route's page that creates a document from **Add** of one of the page's tables, named
@@ -16,10 +16,10 @@ import { useCmsRoute } from "../../../../../../hooks/use-route"
  */
 const TableDocumentCreatePage = () => {
   const { slug, table: key } = useParams()
-  const route = useCmsRoute(slug!)
+  const route = useRoute(slug!)
   const tableSlug =
     route.data && findPageTable(route.data.route, route.data.collections, key!)
-  const table = useCmsCollection(tableSlug ?? "")
+  const table = useCollection(tableSlug ?? "")
 
   if (route.isError) {
     throw route.error
@@ -30,12 +30,12 @@ const TableDocumentCreatePage = () => {
   }
 
   return (
-    <RouteFocusModal prev={buildCmsPath(slug)}>
+    <RouteFocusModal prev={buildPath(slug)}>
       {table.data && (
         <DocumentCreateRouteForm
           collection={table.data}
           successPath={
-            table.data.admin.edit === "drawer" ? buildCmsPath(slug) : undefined
+            table.data.admin.edit === "drawer" ? buildPath(slug) : undefined
           }
         />
       )}

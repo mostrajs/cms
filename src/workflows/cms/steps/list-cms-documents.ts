@@ -10,14 +10,14 @@ import { buildStoreSelection } from "../../../lib/document/build-store-selection
 import { formatEntityName } from "../../../lib/model/format-entity-name"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
-import type { CmsDocumentStatus, CmsDocument } from "../types/document"
+import type { DocumentStatus, DocumentRow } from "../types/document"
 
 export type ListCmsDocumentsInput = {
   /** The collection's slug. */
   collection: string
   /** Free text matched against the model's searchable columns. */
   q?: string
-  status?: CmsDocumentStatus
+  status?: DocumentStatus
   /** A scalar column, with `-` in front for descending, as in Medusa's `order`. */
   order?: string
   limit: number
@@ -37,7 +37,7 @@ export type ListCmsDocumentsInput = {
 }
 
 export type ListCmsDocumentsOutput = {
-  documents: CmsDocument[]
+  documents: DocumentRow[]
   count: number
 }
 

@@ -6,7 +6,7 @@ import {
   listCmsTakenValuesStep,
 } from "../list-cms-taken-values"
 import type { Config } from "../../../../lib/config/types/config"
-import type { CmsTakenValues } from "../../types/taken-values"
+import type { TakenValues } from "../../types/taken-values"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")
@@ -45,7 +45,7 @@ const runStep = async (
   service = createTestModuleService(),
   config?: Config,
   id?: string
-): Promise<CmsTakenValues> => {
+): Promise<TakenValues> => {
   const dependencies: Record<string, unknown> = {
     [CMS_MODULE]: { getConfig: () => config ?? buildTestConfig() },
     [TEST_CONTENT_MODULE]: service,
@@ -69,7 +69,7 @@ const runStep = async (
   const invoke = step as unknown as (
     stepInput: ListCmsTakenValuesInput,
     context: { container: typeof container }
-  ) => Promise<{ output: CmsTakenValues }>
+  ) => Promise<{ output: TakenValues }>
 
   return (await invoke({ collection: "recipe", document, id }, { container }))
     .output

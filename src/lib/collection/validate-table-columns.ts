@@ -4,7 +4,7 @@ import {
   DOCUMENT_SYSTEM_COLUMNS,
   SORTABLE_SYSTEM_COLUMNS,
 } from "./constants/document-columns"
-import type { CmsTableColumn, CmsTableConfig } from "../config/types/table"
+import type { TableColumn, TableConfig } from "../config/types/table"
 import type { CollectionConfig } from "../config/types/collection"
 import { PAGE_SIZE_MAX } from "./constants/table"
 
@@ -49,7 +49,7 @@ const validateTableField = (
  * @param column - The column.
  * @returns The field's or the system column's name.
  */
-const describeColumn = (column: CmsTableColumn): string =>
+const describeColumn = (column: TableColumn): string =>
   "field" in column ? column.field : column.system
 
 /**
@@ -59,7 +59,7 @@ const describeColumn = (column: CmsTableColumn): string =>
  * @param column - The column.
  * @returns Whether the table sorts by it.
  */
-const isSortableColumn = (column: CmsTableColumn): boolean =>
+const isSortableColumn = (column: TableColumn): boolean =>
   "field" in column
     ? column.sortable !== false
     : SORTABLE_SYSTEM_COLUMNS.includes(column.system)
@@ -75,7 +75,7 @@ const isSortableColumn = (column: CmsTableColumn): boolean =>
  * @throws At the first column that is not one, cannot be shown, or repeats.
  */
 const validateColumnList = (
-  table: CmsTableConfig,
+  table: TableConfig,
   columns: string[],
   config: CollectionConfig,
   path: string,
@@ -123,7 +123,7 @@ const validateColumnList = (
  * @throws When either does not fit.
  */
 const validateSortAndPageSize = (
-  table: CmsTableConfig,
+  table: TableConfig,
   path: string,
   where: string
 ): void => {
@@ -170,7 +170,7 @@ const validateSortAndPageSize = (
  * @throws At the first part of the table that does not fit.
  */
 export const validateTable = (
-  table: CmsTableConfig,
+  table: TableConfig,
   columns: string[],
   config: CollectionConfig,
   path: string,

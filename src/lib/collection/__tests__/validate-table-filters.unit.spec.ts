@@ -1,5 +1,5 @@
 import { validateTableFilters } from "../validate-table-filters"
-import type { CmsTableConfig } from "../../config/types/table"
+import type { TableConfig } from "../../config/types/table"
 import type { CollectionConfig } from "../../config/types/collection"
 
 /** A collection with a field of each kind the check reads; only `fields` matters to it. */
@@ -28,8 +28,8 @@ const collection = {
  * @param filters - The table's filters.
  * @returns The table.
  */
-const tableWith = (filters: unknown): CmsTableConfig =>
-  ({ columns: [{ field: "title" }], filters }) as CmsTableConfig
+const tableWith = (filters: unknown): TableConfig =>
+  ({ columns: [{ field: "title" }], filters }) as TableConfig
 
 /**
  * Runs the check and returns its error message.
@@ -37,7 +37,7 @@ const tableWith = (filters: unknown): CmsTableConfig =>
  * @param table - The table.
  * @returns The message, or an empty text when the check passed.
  */
-const errorOf = (table: CmsTableConfig): string => {
+const errorOf = (table: TableConfig): string => {
   try {
     validateTableFilters(table, collection, 'collection "recipe"', "table")
     return ""

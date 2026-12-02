@@ -1,6 +1,6 @@
-import type { CmsMedia } from "./media"
+import type { Media } from "./media"
 /** A search of a provider's records. */
-export type CmsMediaListQuery = {
+export type MediaListQuery = {
   q?: string
   /** The MIME types to keep, exact or `type/*`; any type when left out. */
   mime_type?: string[]
@@ -9,7 +9,7 @@ export type CmsMediaListQuery = {
 }
 
 /** One page of a search, with the number of records it matches. */
-export type CmsMediaList = {
-  media: CmsMedia[]
+export type MediaList = {
+  media: Media[]
   count: number
 }

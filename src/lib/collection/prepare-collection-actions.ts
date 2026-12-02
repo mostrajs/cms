@@ -1,5 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-import { prepareCmsText } from "../config/prepare-config-text"
+import { prepareConfigText } from "../config/prepare-config-text"
 import { prepareConfigValue } from "../config/prepare-config-value"
 import type { ClientText } from "../config/types/text"
 import type {
@@ -70,7 +70,7 @@ const validateAction = (
     throw buildConfigError(`${where}: "route" "${String(route)}" is no route`)
   }
 
-  // A label is a text or a function of the config, which prepareCmsText checks once this passes.
+  // A label is a text or a function of the config, which prepareConfigText checks once this passes.
   const hasLabel =
     typeof label === "function" ||
     (typeof label === "string" && Boolean(label.trim()))
@@ -176,7 +176,7 @@ export const prepareCollectionActions = (
     action.type === "link"
       ? {
           ...action,
-          label: prepareCmsText(
+          label: prepareConfigText(
             action.label,
             translationNs,
             `${path}: admin "actions" [${index}] label`

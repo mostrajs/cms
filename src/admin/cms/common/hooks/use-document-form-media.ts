@@ -1,6 +1,6 @@
 import { useMemo } from "react"
 import type { UseFormReturn } from "react-hook-form"
-import { CMS_MEDIA_PAGE_SIZE } from "../../../../api/admin/cms/media/query-config"
+import { MEDIA_PAGE_SIZE } from "../../../../api/admin/cms/media/query-config"
 import {
   type MediaRecord,
   type MediaSource,
@@ -36,7 +36,7 @@ export const useDocumentFormMedia = (
         ? {
             maxFileSize: mediaProvider.maxFileSize,
             searchable: mediaProvider.searchable,
-            pageSize: CMS_MEDIA_PAGE_SIZE,
+            pageSize: MEDIA_PAGE_SIZE,
             useList: useMediaList,
           }
         : undefined,

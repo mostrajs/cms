@@ -7,10 +7,10 @@ import type { FieldBinding, ManagerFormInputProps } from "../types/input-props"
 import { limitOptions } from "./utils/limit-options"
 import { toComboboxOptions } from "./utils/to-combobox-options"
 import { withStoredOptions } from "./utils/with-stored-options"
-import type { OptionsHook } from "../../types/options-hook"
+import type { FieldOptionsHook } from "../../types/options-hook"
 
 type HookComboboxProps = ManagerFormInputProps & {
-  useOptions: OptionsHook
+  useOptions: FieldOptionsHook
 }
 
 type UnavailableComboboxProps = ManagerFormInputProps & {

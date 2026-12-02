@@ -2,7 +2,7 @@ import { mapDocumentBlocks } from "./map-document-blocks"
 import type { RegistryField } from "../field/types/field"
 import { findMediaRecord } from "./find-media-record"
 import { listHeldValues } from "./list-held-values"
-import type { CmsMedia } from "../media-provider/types/media"
+import type { Media } from "../media-provider/types/media"
 import type { MediaRead, MediaRecords } from "./types/media-read"
 
 /**
@@ -32,7 +32,7 @@ const mapFieldRecords = (
           field.multiple
             ? values
                 .map((value) => findMediaRecord(records, field.stores!, value))
-                .filter((record): record is CmsMedia => record !== undefined)
+                .filter((record): record is Media => record !== undefined)
             : (findMediaRecord(records, field.stores!, values[0]) ?? null),
         ]
       })

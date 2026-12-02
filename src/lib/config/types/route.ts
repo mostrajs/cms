@@ -1,5 +1,5 @@
-import type { CmsText } from "./text"
-import type { CmsTableConfig } from "./table"
+import type { ConfigText } from "./text"
+import type { TableConfig } from "./table"
 /**
  * A collection on a route's page, with its place there: a list as its table, its heading and its
  * settings, the collection's `admin.table` keys, given here for this page; a singleton as its sections,
@@ -8,8 +8,8 @@ import type { CmsTableConfig } from "./table"
  * @example
  * { collection: "page_settings_segment", key: "homepages", pageSize: 20 }
  */
-export type CmsRouteEntryConfig<TText = CmsText> = Partial<
-  CmsTableConfig<TText>
+export type RouteEntryConfig<TText = ConfigText> = Partial<
+  TableConfig<TText>
 > & {
   collection: string
   /**
@@ -26,7 +26,7 @@ export type CmsRouteEntryConfig<TText = CmsText> = Partial<
 }
 
 /** A collection on a route's page: its slug, or its place and table there. */
-export type CmsRouteEntry = string | CmsRouteEntryConfig
+export type RouteEntry = string | RouteEntryConfig
 
 /**
  * A page of the Admin, a node of `admin.routes`: the `collections` its page shows, each drawn as its kind
@@ -44,19 +44,19 @@ export type CmsRouteEntry = string | CmsRouteEntryConfig
  *   collections: ["page_settings", { collection: "page_settings_segment", pageSize: 20 }],
  * }
  */
-export type CmsRoute = {
+export type Route = {
   /**
    * The page's address, `/cms/<slug>`, its documents at `/cms/<slug>/<collection>/<id>`: snake_case,
    * unique among the routes.
    */
   slug: string
   /** The collections the page shows, in order: one at least. */
-  collections: CmsRouteEntry[]
-  label?: CmsText
-  description?: CmsText
+  collections: RouteEntry[]
+  label?: ConfigText
+  description?: ConfigText
   /**
    * Pages under this one, in this one's breadcrumbs' place: on a route of one list, buttons of its
    * table's header; on any other, a list under its collections.
    */
-  children?: CmsRoute[]
+  children?: Route[]
 }

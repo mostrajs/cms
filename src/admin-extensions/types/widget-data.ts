@@ -1,5 +1,5 @@
 /** What a widget in `cms.route.details` or `cms.route.details.side` gets as its `data`. */
-export type CmsRouteWidgetData = {
+export type RouteWidgetData = {
   /** The route; every route's page shares the zones, so a widget checks `slug`. */
   route: { slug: string; label: string }
   /** The collections the page shows, in its order. */
@@ -13,7 +13,7 @@ export type CmsRouteWidgetData = {
 }
 
 /** What a widget in `cms.document.details` or `cms.document.details.side` gets as its `data`. */
-export type CmsDocumentWidgetData = {
+export type DocumentWidgetData = {
   /** The document's collection; every document's page shares the zones, so a widget checks `slug`. */
   collection: { slug: string; labels: { singular: string; plural: string } }
   /** The document's columns, as its page read them: its row, what is published. */

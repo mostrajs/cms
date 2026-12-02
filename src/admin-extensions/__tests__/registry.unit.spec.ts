@@ -1,9 +1,9 @@
 import { ADMIN_EXTENSIONS_STORE_KEY } from "../registry"
 import type {
-  CmsFieldComponent,
-  CmsFieldComponentLoader,
+  FieldComponent,
+  FieldComponentLoader,
 } from "../types/field-component"
-import type { CmsOptionsHook } from "../types/options-hook"
+import type { OptionsHook } from "../types/options-hook"
 
 /** A copy of the registry module of its own, as a second bundle would load it. */
 type RegistryModule = typeof import("../registry")
@@ -30,7 +30,7 @@ const loadRegistryCopy = (): RegistryModule => {
  * @returns The hook.
  */
 const buildHook =
-  (label: string): CmsOptionsHook =>
+  (label: string): OptionsHook =>
   () => ({
     options: [{ value: "id_1", label }],
     isPending: false,
@@ -42,7 +42,7 @@ const buildHook =
  *
  * @returns The component.
  */
-const buildComponent = (): CmsFieldComponent => (props) =>
+const buildComponent = (): FieldComponent => (props) =>
   String(Object.values(props.values)[0])
 
 /**
@@ -50,7 +50,7 @@ const buildComponent = (): CmsFieldComponent => (props) =>
  *
  * @returns The loader.
  */
-const buildLoader = (): CmsFieldComponentLoader => ({
+const buildLoader = (): FieldComponentLoader => ({
   load: async () => ({ default: buildComponent() }),
 })
 
@@ -65,23 +65,23 @@ describe("the options hook registry", () => {
     const registry = loadRegistryCopy()
     const hook = buildHook("Shirt")
 
-    registry.defineCmsOptionsHook("products", hook)
+    registry.defineOptionsHook("products", hook)
 
-    expect(registry.getCmsOptionsHook("products")).toBe(hook)
+    expect(registry.getOptionsHook("products")).toBe(hook)
   })
 
   it("replaces a hook registered again under the same name", () => {
     const registry = loadRegistryCopy()
     const later = buildHook("Trousers")
 
-    registry.defineCmsOptionsHook("products", buildHook("Shirt"))
-    registry.defineCmsOptionsHook("products", later)
+    registry.defineOptionsHook("products", buildHook("Shirt"))
+    registry.defineOptionsHook("products", later)
 
-    expect(registry.getCmsOptionsHook("products")).toBe(later)
+    expect(registry.getOptionsHook("products")).toBe(later)
   })
 
   it("finds nothing under a name no one registered", () => {
-    expect(loadRegistryCopy().getCmsOptionsHook("products")).toBeUndefined()
+    expect(loadRegistryCopy().getOptionsHook("products")).toBeUndefined()
   })
 
   it("finds a hook registered through another copy of the module", () => {
@@ -89,10 +89,10 @@ describe("the options hook registry", () => {
     const pluginCopy = loadRegistryCopy()
     const hook = buildHook("Shirt")
 
-    hostCopy.defineCmsOptionsHook("products", hook)
+    hostCopy.defineOptionsHook("products", hook)
 
     expect(pluginCopy).not.toBe(hostCopy)
-    expect(pluginCopy.getCmsOptionsHook("products")).toBe(hook)
+    expect(pluginCopy.getOptionsHook("products")).toBe(hook)
   })
 })
 
@@ -101,24 +101,24 @@ describe("the field component registry", () => {
     const registry = loadRegistryCopy()
     const component = buildComponent()
 
-    registry.defineCmsFieldComponent("product-picker", component)
+    registry.defineFieldComponent("product-picker", component)
 
-    expect(registry.getCmsFieldComponent("product-picker")).toBe(component)
+    expect(registry.getFieldComponent("product-picker")).toBe(component)
   })
 
   it("replaces a component registered again under the same name", () => {
     const registry = loadRegistryCopy()
     const later = buildComponent()
 
-    registry.defineCmsFieldComponent("product-picker", buildComponent())
-    registry.defineCmsFieldComponent("product-picker", later)
+    registry.defineFieldComponent("product-picker", buildComponent())
+    registry.defineFieldComponent("product-picker", later)
 
-    expect(registry.getCmsFieldComponent("product-picker")).toBe(later)
+    expect(registry.getFieldComponent("product-picker")).toBe(later)
   })
 
   it("finds nothing under a name no one registered", () => {
     expect(
-      loadRegistryCopy().getCmsFieldComponent("product-picker")
+      loadRegistryCopy().getFieldComponent("product-picker")
     ).toBeUndefined()
   })
 
@@ -127,9 +127,9 @@ describe("the field component registry", () => {
     const pluginCopy = loadRegistryCopy()
     const component = buildComponent()
 
-    hostCopy.defineCmsFieldComponent("product-picker", component)
+    hostCopy.defineFieldComponent("product-picker", component)
 
-    expect(pluginCopy.getCmsFieldComponent("product-picker")).toBe(component)
+    expect(pluginCopy.getFieldComponent("product-picker")).toBe(component)
   })
 
   it("keeps an options hook and a component under one name apart", () => {
@@ -137,11 +137,11 @@ describe("the field component registry", () => {
     const hook = buildHook("Shirt")
     const component = buildComponent()
 
-    registry.defineCmsOptionsHook("products", hook)
-    registry.defineCmsFieldComponent("products", component)
+    registry.defineOptionsHook("products", hook)
+    registry.defineFieldComponent("products", component)
 
-    expect(registry.getCmsOptionsHook("products")).toBe(hook)
-    expect(registry.getCmsFieldComponent("products")).toBe(component)
+    expect(registry.getOptionsHook("products")).toBe(hook)
+    expect(registry.getFieldComponent("products")).toBe(component)
   })
 
   it("adds components to a store an older copy created with options hooks alone", () => {
@@ -154,10 +154,10 @@ describe("the field component registry", () => {
 
     const registry = loadRegistryCopy()
 
-    registry.defineCmsFieldComponent("product-picker", component)
+    registry.defineFieldComponent("product-picker", component)
 
-    expect(registry.getCmsOptionsHook("products")).toBe(hook)
-    expect(registry.getCmsFieldComponent("product-picker")).toBe(component)
+    expect(registry.getOptionsHook("products")).toBe(hook)
+    expect(registry.getFieldComponent("product-picker")).toBe(component)
   })
 })
 
@@ -166,10 +166,10 @@ describe("the lazy field component registry", () => {
     const registry = loadRegistryCopy()
     const loader = buildLoader()
 
-    registry.defineCmsFieldComponent("rich-text", loader)
+    registry.defineFieldComponent("rich-text", loader)
 
-    expect(registry.getCmsFieldComponentLoader("rich-text")).toBe(loader)
-    expect(registry.getCmsFieldComponent("rich-text")).toBeUndefined()
+    expect(registry.getFieldComponentLoader("rich-text")).toBe(loader)
+    expect(registry.getFieldComponent("rich-text")).toBeUndefined()
   })
 
   it("replaces a component registered again as a loader, and a loader as a component", () => {
@@ -177,16 +177,16 @@ describe("the lazy field component registry", () => {
     const loader = buildLoader()
     const component = buildComponent()
 
-    registry.defineCmsFieldComponent("rich-text", buildComponent())
-    registry.defineCmsFieldComponent("rich-text", loader)
+    registry.defineFieldComponent("rich-text", buildComponent())
+    registry.defineFieldComponent("rich-text", loader)
 
-    expect(registry.getCmsFieldComponent("rich-text")).toBeUndefined()
-    expect(registry.getCmsFieldComponentLoader("rich-text")).toBe(loader)
+    expect(registry.getFieldComponent("rich-text")).toBeUndefined()
+    expect(registry.getFieldComponentLoader("rich-text")).toBe(loader)
 
-    registry.defineCmsFieldComponent("rich-text", component)
+    registry.defineFieldComponent("rich-text", component)
 
-    expect(registry.getCmsFieldComponent("rich-text")).toBe(component)
-    expect(registry.getCmsFieldComponentLoader("rich-text")).toBeUndefined()
+    expect(registry.getFieldComponent("rich-text")).toBe(component)
+    expect(registry.getFieldComponentLoader("rich-text")).toBeUndefined()
   })
 
   it("adds loaders to a store an older copy created without them", () => {
@@ -202,19 +202,17 @@ describe("the lazy field component registry", () => {
 
     const registry = loadRegistryCopy()
 
-    registry.defineCmsFieldComponent("rich-text", loader)
+    registry.defineFieldComponent("rich-text", loader)
 
-    expect(registry.getCmsFieldComponent("product-picker")).toBe(component)
-    expect(registry.getCmsFieldComponentLoader("rich-text")).toBe(loader)
+    expect(registry.getFieldComponent("product-picker")).toBe(component)
+    expect(registry.getFieldComponentLoader("rich-text")).toBe(loader)
   })
 
   it("hands every copy the same document and block place contexts", () => {
     const first = loadRegistryCopy()
     const second = loadRegistryCopy()
 
-    expect(second.getCmsDocumentContext()).toBe(first.getCmsDocumentContext())
-    expect(second.getCmsBlockPlaceContext()).toBe(
-      first.getCmsBlockPlaceContext()
-    )
+    expect(second.getDocumentContext()).toBe(first.getDocumentContext())
+    expect(second.getBlockPlaceContext()).toBe(first.getBlockPlaceContext())
   })
 })

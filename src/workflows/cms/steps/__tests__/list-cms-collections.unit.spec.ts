@@ -4,7 +4,7 @@ import { CMS_MODULE } from "../../../../modules/cms"
 import { listCmsCollectionsStep } from "../list-cms-collections"
 import type { LayoutSectionConfig } from "../../../../lib/config/types/layout"
 import type { Config } from "../../../../lib/config/types/config"
-import type { CmsCollectionWithCount } from "../../types/collection"
+import type { CollectionWithCount } from "../../types/collection"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")
@@ -41,7 +41,7 @@ const createTestModuleService = (count: number) => ({
 const runStep = async (
   service: ReturnType<typeof createTestModuleService>,
   config?: Config
-): Promise<CmsCollectionWithCount[]> => {
+): Promise<CollectionWithCount[]> => {
   let step = listCmsCollectionsStep
 
   if (config) {
@@ -65,7 +65,7 @@ const runStep = async (
   const invoke = step as unknown as (
     input: void,
     context: { container: typeof container }
-  ) => Promise<{ output: CmsCollectionWithCount[] }>
+  ) => Promise<{ output: CollectionWithCount[] }>
 
   return (await invoke(undefined, { container })).output
 }

@@ -2,8 +2,8 @@ import { buildConfigError } from "./build-config-error"
 import { prepareConfigValue } from "./prepare-config-value"
 import type {
   ClientText,
-  CmsText,
-  CmsTranslate,
+  ConfigText,
+  Translate,
   TranslatedText,
 } from "./types/text"
 
@@ -67,7 +67,7 @@ const validateTranslation = (
  * @throws When it is neither, or the translation does not fit.
  */
 const validatePreparedText = (
-  text: CmsText,
+  text: ConfigText,
   prepared: unknown,
   where: string
 ): ClientText => {
@@ -103,8 +103,8 @@ const validatePreparedText = (
  * @throws When the text is neither a string nor a function, the function throws or returns anything but
  * a string or a translation, or the translation does not fit.
  */
-export const prepareCmsText = (
-  text: CmsText,
+export const prepareConfigText = (
+  text: ConfigText,
   translationNs: string | undefined,
   where: string
 ): ClientText => {
@@ -115,7 +115,7 @@ export const prepareCmsText = (
    * @param options - i18next's options, with the namespace.
    * @returns The translation, checked once the function returns.
    */
-  const t: CmsTranslate = (key, { ns = translationNs, ...options } = {}) => ({
+  const t: Translate = (key, { ns = translationNs, ...options } = {}) => ({
     type: "translation",
     key,
     ns: ns as string,

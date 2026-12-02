@@ -17,7 +17,7 @@ import type {
 import { normalizeSlug } from "../../../shared/slug/normalize-slug"
 import { FileMediaProvider } from "../../media-provider/file-media-provider"
 import { buildTestConfig, TestSection } from "../../__tests__/fixtures"
-import type { CmsText } from "../../config/types/text"
+import type { ConfigText } from "../../config/types/text"
 import type {
   LayoutBlockSectionConfig,
   LayoutItemConfig,
@@ -2784,7 +2784,7 @@ describe("prepareRegistry, on media", () => {
       (config) => {
         config.media = { provider: { resolve: {} as never } }
       },
-      "media.provider: resolve must be a class extending AbstractCmsMediaProvider",
+      "media.provider: resolve must be a class extending AbstractMediaProvider",
     ],
     [
       "a provider without an identifier",
@@ -3435,7 +3435,7 @@ describe("prepareRegistry, on rich text", () => {
  * @returns The text's function.
  */
 const textOf =
-  (key: string): CmsText =>
+  (key: string): ConfigText =>
   ({ t }) =>
     t(key)
 

@@ -2,7 +2,7 @@ import { buildReadDocument } from "../../../lib/document/build-read-document"
 import { mapDocumentBlocks } from "../../../lib/document/map-document-blocks"
 import type { ReadPlacement } from "../../../lib/document/types/read-placement"
 import type { MediaRead } from "../../../lib/document/types/media-read"
-import type { CmsDocument } from "../types/document"
+import type { DocumentRow } from "../types/document"
 import type { CmsVersionRecord } from "../types/version-record"
 import type {
   AdminDocument,
@@ -18,7 +18,7 @@ import type {
  * @returns Whether the document is published with changes.
  */
 export const hasUnpublishedChanges = (
-  row: CmsDocument,
+  row: DocumentRow,
   latest?: Pick<CmsVersionRecord, "status"> | null
 ): boolean => row.status === "published" && latest?.status === "draft"
 
@@ -35,7 +35,7 @@ export const hasUnpublishedChanges = (
  * @returns The document as the table lists it.
  */
 export const buildAdminListedDocument = (
-  document: CmsDocument,
+  document: DocumentRow,
   latestVersions: CmsVersionRecord[],
   publishedVersions: CmsVersionRecord[]
 ): AdminListedDocument => {
@@ -63,7 +63,7 @@ export const buildAdminListedDocument = (
 const omitAreaRows = ({
   areas: _areas,
   ...document
-}: CmsDocument): CmsDocument => document
+}: DocumentRow): DocumentRow => document
 
 /**
  * Leaves out of each block of a document, at any depth, what only a save needs: its `rank` and
@@ -93,7 +93,7 @@ const omitBlockPlaces = (
  * without versions.
  */
 export const buildAdminDocumentRead = (
-  row: CmsDocument,
+  row: DocumentRow,
   latest?: CmsVersionRecord | null
 ): AdminDocumentRead => ({
   document: {

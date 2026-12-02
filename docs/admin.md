@@ -28,15 +28,15 @@ Without `admin.routes`, every collection becomes a top-level route under its own
 
 ### A route
 
-Each route is a `CmsRoute`:
+Each route is a `Route`:
 
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `slug` | `string` | Required | The route's address, in snake_case. |
-| `collections` | `CmsRouteEntry[]` | Required | The collections the route's page shows, one or several. |
-| `label` | `CmsText` | On a route of one collection, that collection's page label | The route's name in **Content**, required on a route of several collections. |
-| `description` | `CmsText` | On a route of one collection, that collection's description in **Content** | The text under the route's name in **Content**, and under the page heading on a route of one list. |
-| `children` | `CmsRoute[]` | - | The routes under this route's page. |
+| `collections` | `RouteEntry[]` | Required | The collections the route's page shows, one or several. |
+| `label` | `ConfigText` | On a route of one collection, that collection's page label | The route's name in **Content**, required on a route of several collections. |
+| `description` | `ConfigText` | On a route of one collection, that collection's description in **Content** | The text under the route's name in **Content**, and under the page heading on a route of one list. |
+| `children` | `Route[]` | - | The routes under this route's page. |
 
 **Content** lists the top-level routes in config order, each by its `label`. A route's page draws each collection by its kind: a list as a table, a singleton as its sections. Every collection stands on exactly one route.
 
@@ -59,8 +59,8 @@ collections: [
 | `collection` | `string` | Required | The collection's slug. |
 | `key` | `string` | The collection's slug | The entry's name on the page and in the table's address. |
 | `position` | `"main" \| "side"` | - | The page column a list stands in. |
-| `label` | `CmsText` | - | The heading of a list's table on that page. |
-| `description` | `CmsText` | - | The description of a list's table on that page. |
+| `label` | `ConfigText` | - | The heading of a list's table on that page. |
+| `description` | `ConfigText` | - | The description of a list's table on that page. |
 | `columns`, `defaultSort`, `pageSize`, `filters` | As in [`admin.table`](#the-tables-options) | The collection's `admin.table` keys | The settings of a list's table, for that page alone. |
 
 A singleton keeps the columns, order, and headings of its sections on every route, so a singleton's entry takes none of these options.
@@ -116,7 +116,7 @@ Each action is a `CollectionAction`, one of:
 - **`{ type: "create" }`** - the **Create** button.
 - **`{ type: "collection", collection: "<slug>" }`** - opens the page of the route that holds that collection. The button shows the collection's page label.
 - **`{ type: "route", route: "<slug>" }`** - opens the route's page. The button shows the route's label.
-- **`{ type: "link", label, to }`** - opens `to`, any Admin path that starts with `/`. The `label` is a `CmsText`, like any other text in the config.
+- **`{ type: "link", label, to }`** - opens `to`, any Admin path that starts with `/`. The `label` is a `ConfigText`, like any other text in the config.
 
 A singleton takes no actions, because its page has no header.
 
@@ -156,11 +156,11 @@ A singleton takes neither key, because an editor edits its sections from their c
 
 ### The table's options
 
-`admin.table` is a `CmsTableConfig`:
+`admin.table` is a `TableConfig`:
 
 | Option | Type | Default | Description |
 |---|---|---|---|
-| `columns` | `CmsTableColumn[]` | Required | The table's exact columns, in order. |
+| `columns` | `TableColumn[]` | Required | The table's exact columns, in order. |
 | `defaultSort` | `{ column: string; direction: "asc" \| "desc" }` | - | Orders the table until an editor sorts it. |
 | `pageSize` | `number` | - | The number of rows on a page of the table, from 1 to 100. |
 | `filters` | `string[]` | - | The fields an editor can filter the table by, besides the status. |
@@ -223,7 +223,7 @@ A section is a `LayoutSectionConfig`:
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `key` | `string` | Required | The section's name, unique in the collection. |
-| `label` | `CmsText` | - | The section's heading. |
+| `label` | `ConfigText` | - | The section's heading. |
 | `fields` | `LayoutItemConfig[]` | Required | The section's fields, in the order shown. |
 | `areas` | `string[]` | - | The areas drawn after the section's fields. |
 | `position` | `"main" \| "side"` | `"main"` | The column the section stands in: `main`, or `side` beside it. |
@@ -250,10 +250,10 @@ The plugin's pages have their own widget zones. You add a widget to them as you 
 
 | Zone | Where the widget stands | The widget's `data` |
 |---|---|---|
-| `cms.route.details` | A route's page, under the route's collections | `CmsRouteWidgetData` |
-| `cms.route.details.side` | The side column of a route's page | `CmsRouteWidgetData` |
-| `cms.document.details` | A document's page, under the form | `CmsDocumentWidgetData` |
-| `cms.document.details.side` | The side column of a document's page, under the document's status and history | `CmsDocumentWidgetData` |
+| `cms.route.details` | A route's page, under the route's collections | `RouteWidgetData` |
+| `cms.route.details.side` | The side column of a route's page | `RouteWidgetData` |
+| `cms.document.details` | A document's page, under the form | `DocumentWidgetData` |
+| `cms.document.details.side` | The side column of a document's page, under the document's status and history | `DocumentWidgetData` |
 
 Every route's page shares the two route zones, and every document's page shares the two document zones. So a widget checks the slug in its `data` and returns `null` on the pages where it does not belong.
 
@@ -264,7 +264,7 @@ The page's **Customize layout** arranges your widgets. The plugin's own sections
 `@mostrajs/cms/admin-extensions` exports both types. The labels already come in the editor's language.
 
 ```ts
-type CmsRouteWidgetData = {
+type RouteWidgetData = {
   route: { slug: string; label: string }
   collections: {
     slug: string
@@ -278,7 +278,7 @@ type CmsRouteWidgetData = {
 `collections` holds the collections the page shows, in the page's order. A singleton also carries `document`, which holds the columns of the singleton's document, or `null` until an editor first saves it. A list carries no `document`, so a widget that needs the list's documents reads them itself.
 
 ```ts
-type CmsDocumentWidgetData = {
+type DocumentWidgetData = {
   collection: { slug: string; labels: { singular: string; plural: string } }
   document: { id: string; [column: string]: unknown }
 }
@@ -319,11 +319,11 @@ This widget shows the storefront address of a `page` document on that document's
 import { defineWidgetConfig } from "@medusajs/admin-sdk"
 import type { DetailWidgetProps } from "@medusajs/framework/types"
 import { Container, Heading, Text } from "@medusajs/ui"
-import type { CmsDocumentWidgetData } from "@mostrajs/cms/admin-extensions"
+import type { DocumentWidgetData } from "@mostrajs/cms/admin-extensions"
 
 const PageAddressWidget = ({
   data,
-}: DetailWidgetProps<CmsDocumentWidgetData>) => {
+}: DetailWidgetProps<DocumentWidgetData>) => {
   if (data.collection.slug !== "page") {
     return null
   }

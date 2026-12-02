@@ -9,7 +9,7 @@ import type {
 import { getRegistry } from "../../../lib/registry/get-registry"
 import type { ClientText } from "../../../lib/config/types/text"
 import type { Registry } from "../../../lib/registry/types/registry"
-import type { CmsCollectionWithCount } from "../types/collection"
+import type { CollectionWithCount } from "../types/collection"
 
 type ListAndCount = (
   filters: Record<string, unknown>,
@@ -115,6 +115,6 @@ export const listCmsCollectionsStep = createStep(
       }))
     )
 
-    return new StepResponse<CmsCollectionWithCount[]>(collections)
+    return new StepResponse<CollectionWithCount[]>(collections)
   }
 )

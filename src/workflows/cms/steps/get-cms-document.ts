@@ -15,7 +15,7 @@ import { LOG_PREFIX } from "../../../shared/message/constants/log-prefix"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
 import type { DocumentAreaRow } from "../../../lib/document/types/document-areas"
-import type { CmsDocument, CmsDocumentStatus } from "../types/document"
+import type { DocumentRow, DocumentStatus } from "../types/document"
 
 type Logger = { warn: (message: string) => void }
 
@@ -28,7 +28,7 @@ export type GetCmsDocumentInput = {
    */
   with_areas?: boolean
   /** Only a document in this status is found, as the store reads published ones only. */
-  status?: CmsDocumentStatus
+  status?: DocumentStatus
   /**
    * Read through the Caching Module; `false` by default. Only the store's reads set it: the Admin and a
    * write read the database.
@@ -151,10 +151,10 @@ export const getCmsDocumentStep = createStep(
     }
 
     if (!withAreas) {
-      return new StepResponse<CmsDocument>(document)
+      return new StepResponse<DocumentRow>(document)
     }
 
-    const read: CmsDocument = {
+    const read: DocumentRow = {
       ...document,
       areas: (document.areas as DocumentAreaRow[]).map(
         ({ id, name, parent_id }) => ({ id, name, parent_id })
@@ -178,6 +178,6 @@ export const getCmsDocumentStep = createStep(
         )
     }
 
-    return new StepResponse<CmsDocument>(read)
+    return new StepResponse<DocumentRow>(read)
   }
 )

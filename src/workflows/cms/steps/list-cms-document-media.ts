@@ -2,7 +2,7 @@ import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { buildReadPlacement } from "../../../lib/document/build-read-placement"
 import { listMediaSlots } from "../../../lib/document/list-media-slots"
 import { MEDIA_STORES } from "../../../lib/media-provider/constants/media-stores"
-import type { CmsMediaStore } from "../../../lib/media-provider/types/media"
+import type { MediaStore } from "../../../lib/media-provider/types/media"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getMediaProvider } from "../../../lib/registry/get-media-provider"
 import { getRegistry } from "../../../lib/registry/get-registry"
@@ -30,7 +30,7 @@ export const listCmsDocumentMediaStep = createStep(
     const registry = getRegistry(container)
     const { collection } = getCollection(container, input.collection)
     const placement = buildReadPlacement(registry, collection)
-    const values: Record<CmsMediaStore, Set<string>> = {
+    const values: Record<MediaStore, Set<string>> = {
       id: new Set(),
       url: new Set(),
     }

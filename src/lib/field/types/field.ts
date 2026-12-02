@@ -4,7 +4,7 @@ import type {
   FieldStoreConfig,
   OptionsHookSource,
 } from "../../config/types/field"
-import type { CmsMediaStore } from "../../media-provider/types/media"
+import type { MediaStore } from "../../media-provider/types/media"
 import type { LinkPolicy } from "../../../shared/sanitize/types/link-policy"
 import type { ClientText } from "../../config/types/text"
 
@@ -61,7 +61,7 @@ export type Field<TText = string> = {
   /** Whether the document page shows a slug locked until the editor unlocks it. */
   lockOnEdit?: boolean
   /** What a media field's column holds for a record: its id or its URL. */
-  stores?: CmsMediaStore
+  stores?: MediaStore
   /** The MIME types a media field's picker offers and takes, exact or `type/*`. */
   mimeTypes?: string[]
   /** Whether a media field or a combobox holds several values, on an array column. */

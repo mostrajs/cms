@@ -2,7 +2,7 @@ import { buildTestConfig } from "../../__tests__/fixtures"
 import { prepareRegistry } from "../prepare-registry"
 import type { RegistryRoute } from "../types/route"
 import type { LayoutSectionConfig } from "../../config/types/layout"
-import type { CmsRoute } from "../../config/types/route"
+import type { Route } from "../../config/types/route"
 import type { Config } from "../../config/types/config"
 
 /** The test config's settings section, holding every field of the singleton. */
@@ -274,18 +274,16 @@ describe("prepareRoutes", () => {
   })
 
   it("runs a routes function once, on a copy of the default", () => {
-    const routes = jest.fn(
-      ({ defaultRoutes }: { defaultRoutes: CmsRoute[] }) => {
-        defaultRoutes[0].collections.push("tag")
+    const routes = jest.fn(({ defaultRoutes }: { defaultRoutes: Route[] }) => {
+      defaultRoutes[0].collections.push("tag")
 
-        return [...defaultRoutes].reverse().map((route) => ({
-          ...route,
-          collections: route.collections.filter(
-            (entry, index) => index === 0 || entry !== "tag"
-          ),
-        }))
-      }
-    )
+      return [...defaultRoutes].reverse().map((route) => ({
+        ...route,
+        collections: route.collections.filter(
+          (entry, index) => index === 0 || entry !== "tag"
+        ),
+      }))
+    })
     const registry = prepareRegistry(configWith(routes))
 
     expect(routes).toHaveBeenCalledTimes(1)
@@ -321,12 +319,12 @@ describe("prepareRoutes", () => {
   it.each<[string, () => Config, string]>([
     [
       "a route list that is no list",
-      () => configWith((() => "recipe") as unknown as () => CmsRoute[]),
+      () => configWith((() => "recipe") as unknown as () => Route[]),
       'admin "routes" must be a list of routes',
     ],
     [
       "a route without a slug",
-      () => configWith([{ collections: ["recipe"] } as unknown as CmsRoute]),
+      () => configWith([{ collections: ["recipe"] } as unknown as Route]),
       'admin "routes": a route needs a "slug" of text',
     ],
     [
@@ -362,7 +360,7 @@ describe("prepareRoutes", () => {
     ],
     [
       "a route without collections",
-      () => configWith([{ slug: "recipe" } as CmsRoute]),
+      () => configWith([{ slug: "recipe" } as Route]),
       'admin "routes": route "recipe" "collections" must be a list of one collection at least',
     ],
     [

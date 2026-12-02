@@ -1,13 +1,13 @@
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { getCollection } from "../../../lib/registry/get-collection"
 import type { DocumentWrite } from "../../../lib/document/types/document-write"
-import type { CmsDocument } from "../types/document"
+import type { DocumentRow } from "../types/document"
 
 export type PrepareCmsDeleteInput = {
   /** The collection's slug. */
   collection: string
   /** The document as stored. */
-  stored: CmsDocument
+  stored: DocumentRow
 }
 
 /**

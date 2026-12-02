@@ -4,8 +4,8 @@ import { useParams } from "react-router-dom"
 import { listSectionCards } from "../../../../../../../cms/page-sections/utils/list-section-cards"
 import { useSingletonDocuments } from "../../../../../../../cms/common/hooks/use-singleton-documents"
 import { DocumentDrawerRouteForm } from "../../../../../../../cms/document-drawer-form"
-import { buildCmsPath } from "../../../../../../../cms/common/utils/build-path"
-import { useCmsRoute } from "../../../../../../../hooks/use-route"
+import { buildPath } from "../../../../../../../cms/common/utils/build-path"
+import { useRoute } from "../../../../../../../hooks/use-route"
 
 /**
  * The drawer over a route's page that edits one section of a singleton the route shows, the singleton
@@ -17,7 +17,7 @@ import { useCmsRoute } from "../../../../../../../hooks/use-route"
  */
 const SingletonSectionEditPage = () => {
   const { slug, singleton, section } = useParams()
-  const route = useCmsRoute(slug!)
+  const route = useRoute(slug!)
   const collection = route.data?.collections.find(
     (candidate) => candidate.slug === singleton && candidate.singleton
   )
@@ -42,7 +42,7 @@ const SingletonSectionEditPage = () => {
   }
 
   return (
-    <RouteDrawer prev={buildCmsPath(slug)}>
+    <RouteDrawer prev={buildPath(slug)}>
       <RouteDrawer.Header>
         <RouteDrawer.Title asChild>
           <Heading>{card?.label}</Heading>
@@ -56,7 +56,7 @@ const SingletonSectionEditPage = () => {
           collection={collection}
           sections={[card]}
           document={document}
-          successPath={buildCmsPath(slug)}
+          successPath={buildPath(slug)}
         />
       )}
     </RouteDrawer>

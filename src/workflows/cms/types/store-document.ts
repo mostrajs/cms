@@ -1,5 +1,5 @@
 /** A published document as the store answers it. */
-export type CmsStoreDocument = {
+export type StoreDocument = {
   id: string
   [column: string]: unknown
 }

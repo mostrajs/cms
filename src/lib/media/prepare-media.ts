@@ -19,7 +19,7 @@ const validateMediaProvider = (
   options: Record<string, unknown>
 ): MediaProviderClass => {
   // Checked by shape, not `instanceof`: a second copy of the plugin, or a test's isolated modules,
-  // brings its own AbstractCmsMediaProvider.
+  // brings its own AbstractMediaProvider.
   if (
     typeof resolve !== "function" ||
     PROVIDER_METHODS.some(
@@ -31,7 +31,7 @@ const validateMediaProvider = (
     typeof resolve.validateOptions !== "function"
   ) {
     throw buildConfigError(
-      `${PATH}: resolve must be a class extending AbstractCmsMediaProvider`
+      `${PATH}: resolve must be a class extending AbstractMediaProvider`
     )
   }
 

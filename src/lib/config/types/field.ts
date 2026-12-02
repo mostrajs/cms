@@ -1,12 +1,12 @@
 import type { z } from "@medusajs/framework/zod"
-import type { CmsMediaStore } from "../../media-provider/types/media"
+import type { MediaStore } from "../../media-provider/types/media"
 import type { LinkPolicy } from "../../../shared/sanitize/types/link-policy"
 import type {
   ResolvedRichTextFeature,
   RichTextFeature,
 } from "../../../shared/rich-text/types/feature"
 import type { ConfigValue } from "./config-value"
-import type { CmsText } from "./text"
+import type { ConfigText } from "./text"
 
 /**
  * A Zod schema a field's value must pass, e.g. `z.string().min(3)`. It gets a value of the field's type
@@ -24,7 +24,7 @@ export type FieldValidation = z.ZodType
  */
 export type FieldAdminConfig = {
   /** Help shown under the field's label. */
-  description?: CmsText
+  description?: ConfigText
 }
 
 /**
@@ -36,7 +36,7 @@ export type FieldAdminConfig = {
  */
 type FieldBase = {
   /** The field's label in the Admin. */
-  label: CmsText
+  label: ConfigText
   /**
    * The schema every save checks the field with, a draft's or a publish's. One that refuses `null`
    * makes the field required at every save, which a column the database requires needs; left out,
@@ -102,7 +102,7 @@ type TextField = FieldBase & {
 }
 
 /** One choice of a select field. */
-export type FieldOption<TText = CmsText> = {
+export type FieldOption<TText = ConfigText> = {
   /** What is stored. */
   value: string
   /** What the Admin shows. */
@@ -110,7 +110,7 @@ export type FieldOption<TText = CmsText> = {
 }
 
 /**
- * Options a hook of the host's Admin gives, registered under this name with `defineCmsOptionsHook` from
+ * Options a hook of the host's Admin gives, registered under this name with `defineOptionsHook` from
  * `@mostrajs/cms/admin-extensions`. The server checks only that the value is a
  * text.
  */
@@ -181,7 +181,7 @@ export type MediaFieldAdminConfig = FieldAdminConfig & {
 type MediaField = FieldBase & {
   type: "media"
   /** What the column holds for a record: its id or its URL. The provider must be able to read it back. */
-  stores: CmsMediaStore
+  stores: MediaStore
   /** Several files, on an array column, in the array's order. */
   multiple?: boolean
   /** With `multiple`, the most files the field holds. */

@@ -1,4 +1,4 @@
-import { prepareCmsText } from "../config/prepare-config-text"
+import { prepareConfigText } from "../config/prepare-config-text"
 import type {
   FieldConfig,
   FieldOption,
@@ -33,7 +33,7 @@ const prepareFieldOptions = (
     ? options
     : options.map((option) => ({
         ...option,
-        label: prepareCmsText(
+        label: prepareConfigText(
           option.label,
           translationNs,
           `${where} option "${option.value}" label`
@@ -61,7 +61,7 @@ export const prepareField = (
 ): RegistryField => ({
   name: column.name,
   kind: FIELD_TYPES[override.type].kind,
-  label: prepareCmsText(
+  label: prepareConfigText(
     override.label,
     translationNs,
     `${path}: field "${column.name}" label`
@@ -70,7 +70,7 @@ export const prepareField = (
   description:
     override.admin?.description === undefined
       ? undefined
-      : prepareCmsText(
+      : prepareConfigText(
           override.admin.description,
           translationNs,
           `${path}: field "${column.name}" description`

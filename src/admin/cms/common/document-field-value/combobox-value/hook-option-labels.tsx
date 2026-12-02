@@ -1,9 +1,9 @@
 import { labelOptionValues } from "../../utils/label-option-values"
-import type { CmsOptionsHook } from "../../../../../admin-extensions/types/options-hook"
+import type { OptionsHook } from "../../../../../admin-extensions/types/options-hook"
 
 type HookOptionLabelsProps = {
   /** The host's hook that gives the field its options. */
-  useOptions: CmsOptionsHook
+  useOptions: OptionsHook
   /** The stored value: a text, or a list for a field of several values. */
   value: unknown
   /** The values the hook is asked with, a table column's on its page; the stored value when left out. */

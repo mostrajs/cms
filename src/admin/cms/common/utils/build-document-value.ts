@@ -3,8 +3,8 @@ import type { ClientCollection } from "../../../../lib/collection/types/collecti
 import { mapDocumentBlocks } from "../../../../lib/document/map-document-blocks"
 import type { BlockPlace } from "../../../../lib/document/types/document-shape"
 import type {
-  CmsBlockValue,
-  CmsDocumentValue,
+  BlockValue,
+  DocumentValue,
 } from "../../../../admin-extensions/types/document-value"
 
 /**
@@ -58,7 +58,7 @@ const toBlockValue = (
 export const buildDocumentValue = (
   collection: ClientCollection,
   document: Record<string, unknown>
-): CmsDocumentValue => {
+): DocumentValue => {
   const blocks = mapDocumentBlocks(collection, document, toBlockValue)
 
   return {
@@ -66,7 +66,7 @@ export const buildDocumentValue = (
     areas: Object.fromEntries(
       collection.areas.map(({ name }) => [
         name,
-        (Array.isArray(blocks[name]) ? blocks[name] : []) as CmsBlockValue[],
+        (Array.isArray(blocks[name]) ? blocks[name] : []) as BlockValue[],
       ])
     ),
   }

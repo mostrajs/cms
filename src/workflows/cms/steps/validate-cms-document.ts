@@ -14,8 +14,8 @@ import type { DocumentError } from "../../../lib/document/types/document-errors"
 import type { DocumentSchemaMode } from "../../../lib/document/types/document-schema"
 import type { SubmittedBlock } from "../../../lib/document/types/document-write"
 import type { MediaRead } from "../../../lib/document/types/media-read"
-import type { CmsRelatedDocuments } from "../types/related-documents"
-import type { CmsTakenValues } from "../types/taken-values"
+import type { RelatedDocuments } from "../types/related-documents"
+import type { TakenValues } from "../types/taken-values"
 
 export type ValidateCmsDocumentInput = {
   /** The collection's slug. */
@@ -27,7 +27,7 @@ export type ValidateCmsDocumentInput = {
    * them itself; an area left out is not checked.
    */
   areas?: Record<string, SubmittedBlock[]>
-  taken: CmsTakenValues
+  taken: TakenValues
   /** The document as stored, when an existing one is edited; the values are checked over it. */
   stored?: Record<string, unknown>
   /**
@@ -47,7 +47,7 @@ export type ValidateCmsDocumentInput = {
    * The live documents the submitted relationship fields name, as `list-cms-related-documents` read
    * them; an id that names none is refused. Left out, relationship values are not checked.
    */
-  related?: CmsRelatedDocuments
+  related?: RelatedDocuments
 }
 
 export type ValidateCmsDocumentOutput = {

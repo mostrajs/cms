@@ -1,15 +1,15 @@
 import type { QueryConfig } from "@medusajs/framework/types"
 import type { DefaultsValue } from "./config-value"
-import type { CmsText } from "./text"
+import type { ConfigText } from "./text"
 import type { ContentTypeConfig } from "./content-type"
 import type { LayoutSectionConfig } from "./layout"
-import type { CmsTableConfig } from "./table"
+import type { TableConfig } from "./table"
 import type { AreaConfig } from "./area"
 /**
  * A button in the header of a list collection's table: the dashboard's **Create**, the page of a
  * collection under its page label, or any Admin path under a label of the config's own.
  */
-export type CollectionAction<TText = CmsText> =
+export type CollectionAction<TText = ConfigText> =
   | { type: "create" }
   | { type: "collection"; collection: string }
   /** The page of a route, under the route's label. */
@@ -79,7 +79,7 @@ export type CollectionConfig = ContentTypeConfig & {
      *   pageSize: 50,
      * }
      */
-    table?: CmsTableConfig
+    table?: TableConfig
     /**
      * Where a row of the collection's tables is edited: `"page"`, its document's page, by default, or
      * `"drawer"`, a drawer over the table, saved live, which takes no drafts and no areas. A
@@ -90,7 +90,7 @@ export type CollectionConfig = ContentTypeConfig & {
      * edit: "drawer"
      */
     edit?: "page" | "drawer"
-    description?: CmsText
+    description?: ConfigText
     /**
      * The buttons in the header of the collection's table: a list, which replaces the defaults, or a
      * function of the defaults, run once at start - a `route` button per child of its route in

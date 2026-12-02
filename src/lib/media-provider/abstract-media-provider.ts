@@ -1,6 +1,6 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
-import type { CmsMedia, CmsMediaUpload, CmsMediaStore } from "./types/media"
-import type { CmsMediaList, CmsMediaListQuery } from "./types/media-list"
+import type { Media, MediaUpload, MediaStore } from "./types/media"
+import type { MediaList, MediaListQuery } from "./types/media-list"
 
 /**
  * The base of every media provider: how the CMS reaches the source its media records come from. The
@@ -19,25 +19,25 @@ import type { CmsMediaList, CmsMediaListQuery } from "./types/media-list"
  *
  * @example
  * // In a project with a plugin of its own media library, registered as the `asset` module.
- * export class AssetMediaProvider extends AbstractCmsMediaProvider {
+ * export class AssetMediaProvider extends AbstractMediaProvider {
  *   static identifier = "asset"
- *   static stores: CmsMediaStore[] = ["id"]
+ *   static stores: MediaStore[] = ["id"]
  *
- *   async retrieve(values: string[]): Promise<CmsMedia[]> {
+ *   async retrieve(values: string[]): Promise<Media[]> {
  *     const assetModule = this.container.resolve<AssetModuleService>("asset")
  *     // read the assets and answer each as `{ id, url, ... }`
  *   }
  *   // upload, delete, maxFileSize, and list to be searchable
  * }
  */
-export abstract class AbstractCmsMediaProvider<
+export abstract class AbstractMediaProvider<
   TOptions extends Record<string, unknown> = Record<string, unknown>,
 > {
   /** A name for logs and errors. */
   static identifier: string
 
   /** What a media field may hold for this provider: what `retrieve` reads back. */
-  static stores: CmsMediaStore[]
+  static stores: MediaStore[]
 
   protected readonly container: MedusaContainer
   protected readonly options: TOptions
@@ -81,7 +81,7 @@ export abstract class AbstractCmsMediaProvider<
    * @param by - Whether the values are ids or URLs, as the fields' `stores` says.
    * @returns The records found, in any order, without the values it found nothing for.
    */
-  abstract retrieve(values: string[], by: CmsMediaStore): Promise<CmsMedia[]>
+  abstract retrieve(values: string[], by: MediaStore): Promise<Media[]>
 
   /**
    * Stores a file.
@@ -89,14 +89,14 @@ export abstract class AbstractCmsMediaProvider<
    * @param file - The file the Admin uploaded.
    * @returns Its record.
    */
-  abstract upload(file: CmsMediaUpload): Promise<CmsMedia>
+  abstract upload(file: MediaUpload): Promise<Media>
 
   /**
    * Removes what `upload` stored. The CMS calls it only to undo an upload whose workflow failed.
    *
    * @param media - The record `upload` answered.
    */
-  abstract delete(media: CmsMedia): Promise<void>
+  abstract delete(media: Media): Promise<void>
 
   /**
    * Searches the records. A provider without it cannot be searched, and the Admin offers upload only.
@@ -105,5 +105,5 @@ export abstract class AbstractCmsMediaProvider<
    * every subtype.
    * @returns The page of records and how many match.
    */
-  list?(query: CmsMediaListQuery): Promise<CmsMediaList>
+  list?(query: MediaListQuery): Promise<MediaList>
 }

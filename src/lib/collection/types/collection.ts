@@ -3,7 +3,7 @@ import type { RegistryArea } from "../../area/types/area"
 import type { ClientBlock } from "../../block/types/block"
 import type { ClientText } from "../../config/types/text"
 import type { Labels } from "../../config/types/content-type"
-import type { CmsTableConfig } from "../../config/types/table"
+import type { TableConfig } from "../../config/types/table"
 import type { CollectionAction } from "../../config/types/collection"
 import type { RegistryAreaLink } from "../../area/types/area-model"
 import type { StoreQuery } from "./store-query"
@@ -66,7 +66,7 @@ export type PreparedCollection<TText = ClientText> = PreparedFields<TText> & {
   admin: {
     useAsTitle?: string
     /** The documents table, the default filled in; none for a singleton. */
-    table?: CmsTableConfig<TText>
+    table?: TableConfig<TText>
     /** Where a row is edited, `"page"` when left out; none for a singleton. */
     edit?: "page" | "drawer"
     description?: TText

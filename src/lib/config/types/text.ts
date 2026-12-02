@@ -17,7 +17,7 @@ export type TranslatedText = {
  * Names a translation. `options.ns` names its namespace - any, Medusa's `translation` included, as a
  * text only reads it; left out, it is the config's `admin.translationNs`.
  */
-export type CmsTranslate = (
+export type Translate = (
   key: string,
   options?: TranslationOptions & { ns?: string }
 ) => TranslatedText
@@ -26,9 +26,9 @@ export type CmsTranslate = (
  * A text of the config the Admin shows: a string, shown as written in every language, or a function given
  * `{ t }`, which returns a string or a translation, e.g. `({ t }) => t("page.singular")`.
  */
-export type CmsText = ConfigValue<
+export type ConfigText = ConfigValue<
   string,
-  { t: CmsTranslate },
+  { t: Translate },
   string | TranslatedText
 >
 

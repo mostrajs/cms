@@ -1,6 +1,6 @@
-import { prepareCmsText } from "../config/prepare-config-text"
+import { prepareConfigText } from "../config/prepare-config-text"
 import type { ClientText } from "../config/types/text"
-import type { CmsTableColumn, CmsTableConfig } from "../config/types/table"
+import type { TableColumn, TableConfig } from "../config/types/table"
 
 /**
  * Prepares a column's label, when it has one.
@@ -11,13 +11,16 @@ import type { CmsTableColumn, CmsTableConfig } from "../config/types/table"
  * @returns The column, its label prepared.
  */
 const prepareColumnLabel = (
-  column: CmsTableColumn,
+  column: TableColumn,
   translationNs: string | undefined,
   where: string
-): CmsTableColumn<ClientText> =>
+): TableColumn<ClientText> =>
   column.label === undefined
-    ? (column as CmsTableColumn<ClientText>)
-    : { ...column, label: prepareCmsText(column.label, translationNs, where) }
+    ? (column as TableColumn<ClientText>)
+    : {
+        ...column,
+        label: prepareConfigText(column.label, translationNs, where),
+      }
 
 /**
  * Prepares the labels of a table's columns, which `validateTable` has checked.
@@ -28,10 +31,10 @@ const prepareColumnLabel = (
  * @returns The table, its labels prepared.
  */
 export const prepareTableLabels = (
-  table: CmsTableConfig,
+  table: TableConfig,
   translationNs: string | undefined,
   where: string
-): CmsTableConfig<ClientText> => ({
+): TableConfig<ClientText> => ({
   ...table,
   columns: table.columns.map((column, index) =>
     prepareColumnLabel(

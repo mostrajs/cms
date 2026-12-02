@@ -2,7 +2,7 @@ import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { formatEntityName } from "../../../lib/model/format-entity-name"
 import { getRegistry } from "../../../lib/registry/get-registry"
-import type { CmsReference } from "../types/reference"
+import type { Reference } from "../types/reference"
 
 export type ListCmsReferencesInput = {
   /** The slug of the collection the document belongs to. */
@@ -46,6 +46,6 @@ export const listCmsReferencesStep = createStep(
       })
     )
 
-    return new StepResponse<CmsReference[]>(references.flat())
+    return new StepResponse<Reference[]>(references.flat())
   }
 )

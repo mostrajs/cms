@@ -1,7 +1,7 @@
 import { DataTable } from "@medusajs/dashboard/components"
 import { Container } from "@medusajs/ui"
-import { useCmsCollections } from "../../hooks/use-collection-list"
-import { buildCmsPath } from "../common/utils/build-path"
+import { useCollectionList } from "../../hooks/use-collection-list"
+import { buildPath } from "../common/utils/build-path"
 import { useRouteColumns } from "./columns"
 import type { RouteRow } from "./types/route-row"
 
@@ -27,7 +27,7 @@ export const RouteListTable = ({
   headingLevel,
 }: RouteListTableProps) => {
   const columns = useRouteColumns()
-  const { data, isLoading, isError, error } = useCmsCollections()
+  const { data, isLoading, isError, error } = useCollectionList()
 
   if (isError) {
     throw error
@@ -62,7 +62,7 @@ export const RouteListTable = ({
         columns={columns}
         getRowId={(row) => row.slug}
         // The table passes its own row, typed as the data, whose `id` is what getRowId returned.
-        rowHref={(row) => buildCmsPath((row as unknown as { id: string }).id)}
+        rowHref={(row) => buildPath((row as unknown as { id: string }).id)}
         rowCount={rows.length}
         enablePagination={false}
         enableSearch={false}

@@ -1,11 +1,11 @@
 import { type Context, createContext } from "react"
 import type {
-  AnyCmsFieldComponent,
-  CmsFieldComponentLoader,
+  AnyFieldComponent,
+  FieldComponentLoader,
 } from "./types/field-component"
-import type { CmsOptionsHook } from "./types/options-hook"
-import type { CmsDocumentSource } from "./types/document-source"
-import type { CmsBlockPlace } from "./types/block-place"
+import type { OptionsHook } from "./types/options-hook"
+import type { DocumentSource } from "./types/document-source"
+import type { BlockPlaceLevel } from "./types/block-place"
 
 /**
  * Where the store sits on `globalThis`. The plugin's Admin and a host's Admin load this module as two
@@ -26,17 +26,17 @@ export const ADMIN_EXTENSIONS_STORE_KEY = Symbol.for(
 
 /** The entries a host registers, one map per kind, each by the name a config gives. */
 type AdminExtensionStore = {
-  optionsHooks: Map<string, CmsOptionsHook>
-  components: Map<string, AnyCmsFieldComponent>
+  optionsHooks: Map<string, OptionsHook>
+  components: Map<string, AnyFieldComponent>
   /** Kept apart from `components`, so a copy of this module that knows no loader never renders one. */
-  lazyComponents: Map<string, CmsFieldComponentLoader>
+  lazyComponents: Map<string, FieldComponentLoader>
   /**
    * The document form a component sits in, provided by the plugin's Admin. One context object for every
    * copy of this module, as React tells contexts apart by the object.
    */
-  documentContext: Context<CmsDocumentSource | null>
+  documentContext: Context<DocumentSource | null>
   /** The place of the block a component sits in, provided by the plugin's Admin. */
-  blockPlaceContext: Context<CmsBlockPlace[] | undefined>
+  blockPlaceContext: Context<BlockPlaceLevel[] | undefined>
 }
 
 /**
@@ -55,8 +55,8 @@ const getStore = (): AdminExtensionStore => {
   store.optionsHooks ??= new Map()
   store.components ??= new Map()
   store.lazyComponents ??= new Map()
-  store.documentContext ??= createContext<CmsDocumentSource | null>(null)
-  store.blockPlaceContext ??= createContext<CmsBlockPlace[] | undefined>(
+  store.documentContext ??= createContext<DocumentSource | null>(null)
+  store.blockPlaceContext ??= createContext<BlockPlaceLevel[] | undefined>(
     undefined
   )
 
@@ -72,11 +72,11 @@ const getStore = (): AdminExtensionStore => {
  * @param useOptions - The hook.
  *
  * @example
- * defineCmsOptionsHook("products", useProductOptions)
+ * defineOptionsHook("products", useProductOptions)
  */
-export const defineCmsOptionsHook = (
+export const defineOptionsHook = (
   name: string,
-  useOptions: CmsOptionsHook
+  useOptions: OptionsHook
 ): void => {
   getStore().optionsHooks.set(name, useOptions)
 }
@@ -87,7 +87,7 @@ export const defineCmsOptionsHook = (
  * @param name - The name a field's config gives.
  * @returns The hook, or `undefined` when no one registered the name.
  */
-export const getCmsOptionsHook = (name: string): CmsOptionsHook | undefined =>
+export const getOptionsHook = (name: string): OptionsHook | undefined =>
   getStore().optionsHooks.get(name)
 
 /**
@@ -102,7 +102,7 @@ export const getCmsOptionsHook = (name: string): CmsOptionsHook | undefined =>
  *
  * @example
  * // The default way: the component's module is imported when a form first shows it.
- * defineCmsFieldComponent("category-product-picker", {
+ * defineFieldComponent("category-product-picker", {
  *   load: () =>
  *     import("./category-product-picker").then((module) => ({
  *       default: module.CategoryProductPicker,
@@ -111,11 +111,11 @@ export const getCmsOptionsHook = (name: string): CmsOptionsHook | undefined =>
  *
  * @example
  * // A small component, given as it is, shows at once.
- * defineCmsFieldComponent("color-swatch", ColorSwatch)
+ * defineFieldComponent("color-swatch", ColorSwatch)
  */
-export const defineCmsFieldComponent = (
+export const defineFieldComponent = (
   name: string,
-  component: AnyCmsFieldComponent | CmsFieldComponentLoader
+  component: AnyFieldComponent | FieldComponentLoader
 ): void => {
   const store = getStore()
 
@@ -134,9 +134,9 @@ export const defineCmsFieldComponent = (
  * @param name - The name a layout node gives.
  * @returns The component, or `undefined` when no one registered the name.
  */
-export const getCmsFieldComponent = (
+export const getFieldComponent = (
   name: string
-): AnyCmsFieldComponent | undefined => getStore().components.get(name)
+): AnyFieldComponent | undefined => getStore().components.get(name)
 
 /**
  * Finds the loader of the field component registered lazily under a name.
@@ -144,16 +144,16 @@ export const getCmsFieldComponent = (
  * @param name - The name a layout node gives.
  * @returns The loader, or `undefined` when no one registered the name lazily.
  */
-export const getCmsFieldComponentLoader = (
+export const getFieldComponentLoader = (
   name: string
-): CmsFieldComponentLoader | undefined => getStore().lazyComponents.get(name)
+): FieldComponentLoader | undefined => getStore().lazyComponents.get(name)
 
 /**
  * Finds the context that hands a component the document form it sits in.
  *
  * @returns The context every copy of this module shares.
  */
-export const getCmsDocumentContext = (): Context<CmsDocumentSource | null> =>
+export const getDocumentContext = (): Context<DocumentSource | null> =>
   getStore().documentContext
 
 /**
@@ -161,6 +161,6 @@ export const getCmsDocumentContext = (): Context<CmsDocumentSource | null> =>
  *
  * @returns The context every copy of this module shares.
  */
-export const getCmsBlockPlaceContext = (): Context<
-  CmsBlockPlace[] | undefined
+export const getBlockPlaceContext = (): Context<
+  BlockPlaceLevel[] | undefined
 > => getStore().blockPlaceContext

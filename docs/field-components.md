@@ -12,9 +12,9 @@ Inside the component, everything is yours: as many inputs as you like, and data 
 
    ```ts
    // src/admin/cms/cms-extensions.ts
-   import { defineCmsFieldComponent } from "@mostrajs/cms/admin-extensions"
+   import { defineFieldComponent } from "@mostrajs/cms/admin-extensions"
 
-   defineCmsFieldComponent("cta-link", {
+   defineFieldComponent("cta-link", {
      load: () => import("./cta-link.js").then((module) => ({ default: module.CtaLink })),
    })
    ```
@@ -33,11 +33,11 @@ Inside the component, everything is yours: as many inputs as you like, and data 
 
    ```tsx
    // src/admin/cms/cta-link.tsx
-   import { type CmsFieldComponentProps, useDocumentValue } from "@mostrajs/cms/admin-extensions"
+   import { type FieldComponentProps, useDocumentValue } from "@mostrajs/cms/admin-extensions"
    import { Form } from "@medusajs/dashboard/components"
    import { Input, Switch } from "@medusajs/ui"
 
-   export const CtaLink = ({ fields, inputProps, disabled }: CmsFieldComponentProps<"cta_href" | "cta_external">) => {
+   export const CtaLink = ({ fields, inputProps, disabled }: FieldComponentProps<"cta_href" | "cta_external">) => {
      const title = useDocumentValue((document) => document.fields.title)
      const isOffer = typeof title === "string" && title.toLowerCase().includes("offer")
 
@@ -76,12 +76,12 @@ Inside the component, everything is yours: as many inputs as you like, and data 
    }
    ```
 
-### `defineCmsFieldComponent(name, component)`
+### `defineFieldComponent(name, component)`
 
 Registers a component under the name that a layout node gives in `component`. The second argument is either a loader or the component itself:
 
 - **A loader**, `{ load }` - `load` resolves to a module whose default export is the component, the shape that `React.lazy` takes. The Admin imports the module when a form first shows the node.
-- **The component itself** - `defineCmsFieldComponent("cta-link", CtaLink)`. When you pass a small component this way, the editor does not see `Loading` for a moment.
+- **The component itself** - `defineFieldComponent("cta-link", CtaLink)`. When you pass a small component this way, the editor does not see `Loading` for a moment.
 
 > [!NOTE]
 > The loader imports a `.js` path because the Node16 module resolution of the Admin requires it for a dynamic import. Vite resolves that path to the `.tsx` source.
@@ -93,8 +93,8 @@ Registers a component under the name that a layout node gives in `component`. Th
 | `type` | `"component"` | - | Marks the node as a field component. |
 | `component` | `string` | - | The name that the component is registered under. |
 | `fields` | `string[]` or `Record<string, string>` | - | The fields that the component edits. |
-| `label` | `CmsText` | - | A header over a node of several fields. |
-| `description` | `CmsText` | - | A text under the header, shown only when the node has a `label`. |
+| `label` | `ConfigText` | - | A header over a node of several fields. |
+| `description` | `ConfigText` | - | A text under the header, shown only when the node has a `label`. |
 
 `fields` takes one of two forms:
 
@@ -108,7 +108,7 @@ What the plugin draws around the component depends on how many fields the node h
 
 ### The component's props
 
-`values`, `fields`, `errors`, and `inputProps` are records with one entry per key, and `onChange` and `onBlur` take a key. `CmsFieldComponentProps<"cta_href" | "cta_external">` types the keys, so a typo fails the typecheck:
+`values`, `fields`, `errors`, and `inputProps` are records with one entry per key, and `onChange` and `onBlur` take a key. `FieldComponentProps<"cta_href" | "cta_external">` types the keys, so a typo fails the typecheck:
 
 | Prop | What it holds |
 |---|---|
@@ -156,18 +156,18 @@ Returns what the selector picks from the document. The hook renders the componen
 const title = useDocumentValue((document) => document.fields.title)
 ```
 
-The hook gives the document as `CmsDocumentValue`, a shape made for components rather than the shape the form holds:
+The hook gives the document as `DocumentValue`, a shape made for components rather than the shape the form holds:
 
 ```ts
-type CmsDocumentValue = {
+type DocumentValue = {
   fields: Record<string, unknown>
-  areas: Record<string, CmsBlockValue[]> // each area's blocks, in order
+  areas: Record<string, BlockValue[]> // each area's blocks, in order
 }
 
-type CmsBlockValue = {
+type BlockValue = {
   type: string
   fields: Record<string, unknown>
-  areas: Record<string, CmsBlockValue[]>
+  areas: Record<string, BlockValue[]>
 }
 ```
 

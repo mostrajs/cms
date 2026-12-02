@@ -1,12 +1,12 @@
 import { buildConfigError } from "../config/build-config-error"
-import { prepareCmsText } from "../config/prepare-config-text"
+import { prepareConfigText } from "../config/prepare-config-text"
 import {
   type EntryTableContext,
   prepareEntryTable,
 } from "./prepare-entry-table"
 import type { RegistryRouteEntry } from "./types/route"
 import type { PlacedRoute } from "./types/route"
-import type { CmsRouteEntryConfig } from "../config/types/route"
+import type { RouteEntryConfig } from "../config/types/route"
 import { LIST_KEYS } from "./constants/route-entry-keys"
 
 /**
@@ -20,7 +20,7 @@ import { LIST_KEYS } from "./constants/route-entry-keys"
  * @throws When it gives a list's key.
  */
 const prepareSingletonEntry = (
-  entry: CmsRouteEntryConfig,
+  entry: RouteEntryConfig,
   key: string,
   where: string
 ): RegistryRouteEntry => {
@@ -49,7 +49,7 @@ const prepareSingletonEntry = (
  * @throws When its column is neither `main` nor `side`, a text does not fit, or its table does not fit.
  */
 const prepareListEntry = (
-  entry: CmsRouteEntryConfig,
+  entry: RouteEntryConfig,
   key: string,
   where: string,
   context: EntryTableContext
@@ -65,14 +65,14 @@ const prepareListEntry = (
     key,
     position,
     ...(entry.label !== undefined && {
-      label: prepareCmsText(
+      label: prepareConfigText(
         entry.label,
         context.translationNs,
         `${where} label`
       ),
     }),
     ...(entry.description !== undefined && {
-      description: prepareCmsText(
+      description: prepareConfigText(
         entry.description,
         context.translationNs,
         `${where} description`

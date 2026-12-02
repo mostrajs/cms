@@ -1,7 +1,7 @@
 import type { AnyField } from "../../../../lib/field/types/field"
 import type {
-  CmsMedia,
-  CmsMediaStore,
+  Media,
+  MediaStore,
 } from "../../../../lib/media-provider/types/media"
 
 /**
@@ -12,13 +12,13 @@ import type {
  * @param store - What the field stores.
  * @returns The stored value, or an empty text for an empty field.
  */
-const toMediaValue = (value: unknown, store: CmsMediaStore): string => {
+const toMediaValue = (value: unknown, store: MediaStore): string => {
   if (typeof value === "string") {
     return value
   }
 
   return value && typeof value === "object"
-    ? ((value as CmsMedia)[store] ?? "")
+    ? ((value as Media)[store] ?? "")
     : ""
 }
 

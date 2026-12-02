@@ -1,11 +1,11 @@
 import { createDataTableFilterHelper, type DataTableFilter } from "@medusajs/ui"
 import { useMemo } from "react"
 import type { Field } from "../../../lib/field/types/field"
-import { useCmsTranslation } from "../../hooks/use-admin-translation"
+import { useAdminTranslation } from "../../hooks/use-admin-translation"
 import { buildFieldFilters } from "./utils/build-field-filters"
-import type { CmsDocument } from "../../../workflows/cms/types/document"
+import type { DocumentRow } from "../../../workflows/cms/types/document"
 
-const filterHelper = createDataTableFilterHelper<CmsDocument>()
+const filterHelper = createDataTableFilterHelper<DocumentRow>()
 
 /** What a table's filters are built from. */
 export type DocumentFiltersInput = {
@@ -29,7 +29,7 @@ export const useDocumentFilters = ({
   fields,
   names,
 }: DocumentFiltersInput): DataTableFilter[] => {
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
 
   return useMemo(
     () => [

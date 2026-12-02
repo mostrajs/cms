@@ -1,9 +1,9 @@
-export type CmsDocumentStatus = "draft" | "published"
+export type DocumentStatus = "draft" | "published"
 
 /** A document as a list returns it: the row's columns, without relations or areas. */
-export type CmsDocument = {
+export type DocumentRow = {
   id: string
-  status: CmsDocumentStatus
+  status: DocumentStatus
   updated_at: string | Date
   [column: string]: unknown
 }

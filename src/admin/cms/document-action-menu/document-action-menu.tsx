@@ -1,11 +1,11 @@
 import { ActionMenu } from "@medusajs/dashboard/components"
 import { ArrowUturnLeft, Trash } from "@medusajs/icons"
 import { toast, usePrompt } from "@medusajs/ui"
-import { useCmsTranslation } from "../../hooks/use-admin-translation"
+import { useAdminTranslation } from "../../hooks/use-admin-translation"
 import { useNavigate } from "react-router-dom"
 import { isStaleVersionMessage } from "../../../lib/document/stale-version"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
-import { buildCmsPath } from "../common/utils/build-path"
+import { buildPath } from "../common/utils/build-path"
 import {
   useDocumentVersionAction,
   useDeleteDocument,
@@ -37,7 +37,7 @@ export const DocumentActionMenu = ({
   baseVersion,
   onStale,
 }: DocumentActionMenuProps) => {
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
   const prompt = usePrompt()
   const navigate = useNavigate()
   const { mutateAsync } = useDeleteDocument(collection.slug)
@@ -104,7 +104,7 @@ export const DocumentActionMenu = ({
     await mutateAsync(document.id, {
       onSuccess: () => {
         toast.success(t("documents.delete.success"))
-        navigate(buildCmsPath(collection.admin.route), { replace: true })
+        navigate(buildPath(collection.admin.route), { replace: true })
       },
       onError: (error) => {
         toast.error(t("documents.delete.failed"), {

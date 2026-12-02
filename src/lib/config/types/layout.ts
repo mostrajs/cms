@@ -1,4 +1,4 @@
-import type { CmsText } from "./text"
+import type { ConfigText } from "./text"
 /** Fields side by side in the Admin's form; it stores nothing. */
 export type LayoutRowConfig = {
   type: "row"
@@ -7,7 +7,7 @@ export type LayoutRowConfig = {
 }
 
 /** Fields under one label in the Admin's form; it only groups them and stores nothing. */
-export type LayoutGroupConfig<TText = CmsText> = {
+export type LayoutGroupConfig<TText = ConfigText> = {
   type: "group"
   label: TText
   description?: TText
@@ -16,10 +16,10 @@ export type LayoutGroupConfig<TText = CmsText> = {
 
 /**
  * Fields a host's component edits together in the Admin's form: the component registered with
- * `defineCmsFieldComponent` under its name draws every input, label and error of the fields it owns,
+ * `defineFieldComponent` under its name draws every input, label and error of the fields it owns,
  * and hands back one value per field, which a save checks by its type. It stores nothing itself.
  */
-export type LayoutComponentConfig<TText = CmsText> = {
+export type LayoutComponentConfig<TText = ConfigText> = {
   type: "component"
   /** The name the component is registered under. */
   component: string
@@ -34,7 +34,7 @@ export type LayoutComponentConfig<TText = CmsText> = {
 }
 
 /** Fields under a header the editor opens and closes in the Admin's form; it stores nothing. */
-export type LayoutCollapsibleConfig<TText = CmsText> = {
+export type LayoutCollapsibleConfig<TText = ConfigText> = {
   type: "collapsible"
   label: TText
   description?: TText
@@ -49,7 +49,7 @@ export type LayoutCollapsibleConfig<TText = CmsText> = {
 }
 
 /** One tab of a section's tabs: the fields shown while it is open. */
-export type LayoutTabConfig<TText = CmsText> = {
+export type LayoutTabConfig<TText = ConfigText> = {
   label: TText
   description?: TText
   fields: (
@@ -62,14 +62,14 @@ export type LayoutTabConfig<TText = CmsText> = {
 }
 
 /** Tabs inside a section, showing one tab's fields at a time; it stores nothing. */
-export type LayoutTabsConfig<TText = CmsText> = {
+export type LayoutTabsConfig<TText = ConfigText> = {
   type: "tabs"
   /** At least two tabs, the first one open. */
   tabs: LayoutTabConfig<TText>[]
 }
 
 /** What a section lays out: a field's name, or a node holding names. */
-export type LayoutItemConfig<TText = CmsText> =
+export type LayoutItemConfig<TText = ConfigText> =
   | string
   | LayoutGroupConfig<TText>
   | LayoutRowConfig
@@ -78,7 +78,7 @@ export type LayoutItemConfig<TText = CmsText> =
   | LayoutComponentConfig<TText>
 
 /** A section of the Admin's form that lays the document's fields and areas out; it stores nothing. */
-export type LayoutSectionConfig<TText = CmsText> = {
+export type LayoutSectionConfig<TText = ConfigText> = {
   /** The name the section goes by, unique among the collection's sections. */
   key: string
   /**
@@ -96,7 +96,7 @@ export type LayoutSectionConfig<TText = CmsText> = {
 }
 
 /** A section of a block's card, under the card's other fields: it holds fields only. */
-export type LayoutBlockSectionConfig<TText = CmsText> = Omit<
+export type LayoutBlockSectionConfig<TText = ConfigText> = Omit<
   LayoutSectionConfig<TText>,
   "key" | "areas" | "position" | "label"
 > & { label: TText }

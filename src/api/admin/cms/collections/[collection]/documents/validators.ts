@@ -1,5 +1,5 @@
 import { z } from "@medusajs/framework/zod"
-import { CMS_DOCUMENTS_PAGE_SIZE } from "./query-config"
+import { DOCUMENTS_PAGE_SIZE } from "./query-config"
 
 export const AdminGetCmsDocumentsParams = z.object({
   /** One document's id or several: a relation's targets, read by the page that shows their titles. */
@@ -12,7 +12,7 @@ export const AdminGetCmsDocumentsParams = z.object({
   q: z.string().optional(),
   status: z.enum(["draft", "published"]).optional(),
   order: z.string().optional(),
-  limit: z.coerce.number().int().min(1).default(CMS_DOCUMENTS_PAGE_SIZE),
+  limit: z.coerce.number().int().min(1).default(DOCUMENTS_PAGE_SIZE),
   offset: z.coerce.number().int().min(0).default(0),
 })
 

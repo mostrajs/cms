@@ -3,7 +3,7 @@ import { Button, Drawer, Heading, Text, toast } from "@medusajs/ui"
 import { useQueryClient } from "@tanstack/react-query"
 import { useMemo } from "react"
 import { useForm } from "react-hook-form"
-import { useCmsTranslation } from "../../hooks/use-admin-translation"
+import { useAdminTranslation } from "../../hooks/use-admin-translation"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
 import { MediaFieldsProvider } from "../../components/media"
 import {
@@ -61,7 +61,7 @@ export const DocumentDrawerForm = ({
   onSaved,
   Frame,
 }: DocumentDrawerFormProps) => {
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
   const queryClient = useQueryClient()
   const create = useCreateDocument(collection.slug)
   const update = useUpdateDocument(collection.slug, document?.id ?? "")

@@ -8,7 +8,7 @@ import {
   validateCmsDocumentStep,
 } from "../validate-cms-document"
 import type { Config } from "../../../../lib/config/types/config"
-import type { CmsTakenValues } from "../../types/taken-values"
+import type { TakenValues } from "../../types/taken-values"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")
@@ -48,7 +48,7 @@ const buildRichText = (text: string) => ({
  */
 const runStep = async (
   document: Record<string, unknown>,
-  taken: CmsTakenValues = {},
+  taken: TakenValues = {},
   config?: Config,
   report?: boolean,
   stored?: Record<string, unknown>,

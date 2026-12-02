@@ -1,5 +1,5 @@
 import type { AdminDocumentsQuery } from "../../../hooks/api/documents/documents"
-import type { CmsTableConfig } from "../../../../lib/config/types/table"
+import type { TableConfig } from "../../../../lib/config/types/table"
 
 /** A documents table's state as the dashboard's `DataTable` keeps it in the URL. */
 export type DocumentTableParams = {
@@ -71,7 +71,7 @@ const buildTableFilters = (
 export const buildDocumentTableQuery = (
   { q, order, status, offset, filters }: DocumentTableParams,
   pageSize: number,
-  defaultSort?: CmsTableConfig["defaultSort"]
+  defaultSort?: TableConfig["defaultSort"]
 ): AdminDocumentsQuery => {
   const tableFilters = buildTableFilters(filters)
 

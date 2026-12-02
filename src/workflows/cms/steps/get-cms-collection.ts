@@ -1,6 +1,6 @@
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { getCollection } from "../../../lib/registry/get-collection"
-import type { CmsCollectionOptions } from "../types/collection"
+import type { CollectionOptions } from "../types/collection"
 
 export type GetCmsCollectionInput = {
   /** The collection's slug. */
@@ -18,7 +18,7 @@ export const getCmsCollectionStep = createStep(
   async (input: GetCmsCollectionInput, { container }) => {
     const { collection } = getCollection(container, input.collection)
 
-    return new StepResponse<CmsCollectionOptions>({
+    return new StepResponse<CollectionOptions>({
       slug: collection.slug,
       drafts: collection.drafts,
     })

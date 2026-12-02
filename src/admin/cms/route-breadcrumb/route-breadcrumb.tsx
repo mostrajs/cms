@@ -1,8 +1,8 @@
 import { TriangleRightMini } from "@medusajs/icons"
 import { Fragment } from "react"
 import { Link, useMatches } from "react-router-dom"
-import { useCmsCollections } from "../../hooks/use-collection-list"
-import { buildCmsPath } from "../common/utils/build-path"
+import { useCollectionList } from "../../hooks/use-collection-list"
+import { buildPath } from "../common/utils/build-path"
 import { listRouteChain } from "../common/utils/list-route-chain"
 
 type RouteBreadcrumbProps = {
@@ -21,7 +21,7 @@ type RouteBreadcrumbProps = {
  * @param props - The route's slug and the path of the route's match.
  */
 export const RouteBreadcrumb = ({ slug, pathname }: RouteBreadcrumbProps) => {
-  const { data } = useCmsCollections()
+  const { data } = useCollectionList()
   const matches = useMatches()
   const chain = listRouteChain(data?.routes ?? [], slug)
   // The dashboard links every breadcrumb but the last; a link cannot hold another.
@@ -41,7 +41,7 @@ export const RouteBreadcrumb = ({ slug, pathname }: RouteBreadcrumbProps) => {
           <Fragment key={route.slug}>
             {isLast ? (
               <Link
-                to={buildCmsPath(route.slug)}
+                to={buildPath(route.slug)}
                 className="transition-fg hover:text-ui-fg-subtle"
               >
                 {route.label}

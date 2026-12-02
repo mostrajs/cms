@@ -3,7 +3,7 @@ import { Form, LayoutComposer } from "@medusajs/dashboard/components"
 import { Container, toast } from "@medusajs/ui"
 import { type ReactNode, useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
-import { useCmsTranslation } from "../../hooks/use-admin-translation"
+import { useAdminTranslation } from "../../hooks/use-admin-translation"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
 import { isStaleVersionMessage } from "../../../lib/document/stale-version"
 import { MediaFieldsProvider } from "../../components/media"
@@ -36,7 +36,7 @@ import {
 import { DocumentEditHeader } from "./document-edit-header"
 import { DocumentSectionCard } from "./document-section-card"
 import { StaleVersionAlert } from "./stale-version-alert"
-import type { CmsDocumentWidgetData } from "../../../admin-extensions/types/widget-data"
+import type { DocumentWidgetData } from "../../../admin-extensions/types/widget-data"
 import type {
   AdminDocument,
   AdminLatestVersion,
@@ -87,7 +87,7 @@ export const DocumentEditForm = ({
   latestVersion,
   aside,
 }: DocumentEditFormProps) => {
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
   const { mutateAsync, isPending } = useUpdateDocument(
     collection.slug,
     document.id
@@ -314,7 +314,7 @@ export const DocumentEditForm = ({
               widgetsZonePrefix="cms.document.details"
               preferredLayoutId="cms:two-column"
               hasOutlet={false}
-              data={{ collection, document } satisfies CmsDocumentWidgetData}
+              data={{ collection, document } satisfies DocumentWidgetData}
               sections={{ main: null, side: null }}
             />
           </PageBlocksContext.Provider>

@@ -1,6 +1,6 @@
 import { RouteFocusModal, useRouteModal } from "@medusajs/dashboard/components"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
-import { buildCmsPath } from "../common/utils/build-path"
+import { buildPath } from "../common/utils/build-path"
 import { DocumentCreateForm } from "./document-create-form"
 
 type DocumentCreateRouteFormProps = {
@@ -29,7 +29,7 @@ export const DocumentCreateRouteForm = ({
       onSaved={(created) =>
         handleSuccess(
           successPath ??
-            buildCmsPath(collection.admin.route, collection.slug, created.id)
+            buildPath(collection.admin.route, collection.slug, created.id)
         )
       }
     />

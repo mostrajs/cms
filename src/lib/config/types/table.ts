@@ -1,6 +1,6 @@
-import type { CmsText } from "./text"
+import type { ConfigText } from "./text"
 /** A column of a collection's documents table in the Admin. */
-export type CmsTableColumn<TText = CmsText> =
+export type TableColumn<TText = ConfigText> =
   /**
    * A field's value, drawn by its type: a select by its option's label, a relationship by its target's
    * title. `label` defaults to the field's; the column sorts unless `sortable` is `false`.
@@ -14,9 +14,9 @@ export type CmsTableColumn<TText = CmsText> =
     }
 
 /** A collection's documents table in the Admin: exactly its columns, in order. */
-export type CmsTableConfig<TText = CmsText> = {
+export type TableConfig<TText = ConfigText> = {
   /** Exactly the columns shown, in order, each once. */
-  columns: CmsTableColumn<TText>[]
+  columns: TableColumn<TText>[]
   /** The order the table opens in: one of its columns that sorts. */
   defaultSort?: { column: string; direction: "asc" | "desc" }
   /** How many documents a page shows, from 1 to 100; the page's own size when left out. */

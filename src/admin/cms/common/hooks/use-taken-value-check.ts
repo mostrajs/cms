@@ -1,6 +1,6 @@
 import { type MutableRefObject, useEffect, useState } from "react"
 import { type UseFormReturn, useWatch } from "react-hook-form"
-import { useCmsTranslation } from "../../../hooks/use-admin-translation"
+import { useAdminTranslation } from "../../../hooks/use-admin-translation"
 import type { DocumentFormValues } from "../types/document-form"
 import type { ClientCollection } from "../../../../lib/collection/types/collection"
 import type { Field } from "../../../../lib/field/types/field"
@@ -44,7 +44,7 @@ export const useTakenValueCheck = ({
   autoFilled,
   onTakenChange,
 }: UseTakenValueCheckInput) => {
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
   const column = field.name
   const unique = collection.unique.includes(column)
   const name = `document.${column}` as const

@@ -3,7 +3,7 @@ import { LayoutComposer } from "@medusajs/dashboard/components"
 import { useMemo } from "react"
 import type { ClientCollection } from "../../../lib/collection/types/collection"
 import type { RegistryRoute } from "../../../lib/registry/types/route"
-import { useCmsTranslation } from "../../hooks/use-admin-translation"
+import { useAdminTranslation } from "../../hooks/use-admin-translation"
 import { buildFieldDefaults } from "../common/utils/build-field-defaults"
 import { PageBlocksContext } from "../page-layout/page-blocks-context"
 import { listSectionCards } from "../page-sections/utils/list-section-cards"
@@ -11,7 +11,7 @@ import { RouteListTable } from "../route-list-table"
 import { useSingletonDocuments } from "../common/hooks/use-singleton-documents"
 import { SingletonSectionCard } from "./singleton-section-card"
 import { ListEntry } from "./list-entry"
-import type { CmsRouteWidgetData } from "../../../admin-extensions/types/widget-data"
+import type { RouteWidgetData } from "../../../admin-extensions/types/widget-data"
 
 type RoutePageProps = {
   route: RegistryRoute<string>
@@ -30,7 +30,7 @@ type RoutePageProps = {
  * @throws The singletons' requests' error, for the dashboard's error boundary.
  */
 export const RoutePage = ({ route, collections }: RoutePageProps) => {
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
   const singletons = useMemo(
     () => collections.filter(({ singleton }) => singleton),
     [collections]
@@ -141,7 +141,7 @@ export const RoutePage = ({ route, collections }: RoutePageProps) => {
               singleton,
               ...(singleton && { document: documents[slug] }),
             })),
-          } satisfies CmsRouteWidgetData
+          } satisfies RouteWidgetData
         }
         sections={{ main: null, side: null }}
       />

@@ -1,6 +1,6 @@
 import { useCallback, useRef } from "react"
 import type { UseFormReturn } from "react-hook-form"
-import { useCmsTranslation } from "../../../hooks/use-admin-translation"
+import { useAdminTranslation } from "../../../hooks/use-admin-translation"
 import type { DocumentFormValues } from "../types/document-form"
 import type { DocumentError } from "../../../../lib/document/types/document-errors"
 
@@ -15,7 +15,7 @@ import type { DocumentError } from "../../../../lib/document/types/document-erro
 export const useDocumentFormChecks = (
   form: UseFormReturn<DocumentFormValues>
 ) => {
-  const { t } = useCmsTranslation()
+  const { t } = useAdminTranslation()
   // The unique columns whose current value another live document holds, as the checks last reported.
   const takenColumns = useRef(new Set<string>())
   // The server errors on the fields, as the last check reported.

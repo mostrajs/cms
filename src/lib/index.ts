@@ -8,7 +8,7 @@ export type {
 export * from "./config/define-config"
 export { translationKey } from "./config/translation-key"
 export { normalizeSlug } from "../shared/slug/normalize-slug"
-export { AbstractCmsMediaProvider } from "./media-provider/abstract-media-provider"
+export { AbstractMediaProvider } from "./media-provider/abstract-media-provider"
 export { FileMediaProvider } from "./media-provider/file-media-provider"
 export type { FileMediaProviderOptions } from "./media-provider/file-media-provider"
 export type * from "./media-provider/types/media"

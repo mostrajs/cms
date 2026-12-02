@@ -1,12 +1,12 @@
 import { useEffect, useRef } from "react"
 import { createPendingMediaValue } from "../utils/pending-media-value"
-import type { MediaRecord, MediaStore } from "../types/media-record"
+import type { MediaRecord, MediaFieldStore } from "../types/media-record"
 
 /** A file chosen in a media field, kept until a save uploads it. */
 type PendingMedia = {
   file: File
   /** What the field stores, so the save puts the uploaded record's `id` or `url` in its place. */
-  store: MediaStore
+  store: MediaFieldStore
   /** The record the field shows meanwhile, previewing the file from the browser. */
   preview: MediaRecord
 }
@@ -23,7 +23,7 @@ export type MediaRecordStore = {
    * @param value - The field's value.
    * @returns The record, or `undefined` when the form has not seen it.
    */
-  get: (store: MediaStore, value: string) => MediaRecord | undefined
+  get: (store: MediaFieldStore, value: string) => MediaRecord | undefined
   /**
    * Keeps a record the editor picked, or one a save uploaded. The store does not re-render anything, so
    * a record is kept before the field's value names it: the field then re-renders and finds it.
@@ -38,7 +38,7 @@ export type MediaRecordStore = {
    * @param store - What the field stores.
    * @returns The record that previews it, whose `id` is the value the field holds meanwhile.
    */
-  addPending: (file: File, store: MediaStore) => MediaRecord
+  addPending: (file: File, store: MediaFieldStore) => MediaRecord
   /**
    * Finds a chosen file by the value its field holds.
    *

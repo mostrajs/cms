@@ -2,8 +2,8 @@ import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { splitDocumentAreas } from "../../../lib/document/split-document-areas"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { findFreeValue } from "../utils/find-free-value"
-import type { CmsTakenValues } from "../types/taken-values"
-import type { PreparedCmsDocument } from "../types/prepared-document"
+import type { TakenValues } from "../types/taken-values"
+import type { PreparedDocument } from "../types/prepared-document"
 
 export type PrepareCmsDocumentInputInput = {
   /** The collection's slug. */
@@ -12,7 +12,7 @@ export type PrepareCmsDocumentInputInput = {
   actor_id: string
   /** The submitted values. */
   document: Record<string, unknown>
-  taken: CmsTakenValues
+  taken: TakenValues
   /** The document as stored, when an existing one is edited. */
   stored?: Record<string, unknown>
 }
@@ -62,14 +62,14 @@ export const prepareCmsDocumentInputStep = createStep(
     }
 
     if (input.stored) {
-      return new StepResponse<PreparedCmsDocument>({
+      return new StepResponse<PreparedDocument>({
         values,
         areas,
         updated_by: input.actor_id,
       })
     }
 
-    return new StepResponse<PreparedCmsDocument>({
+    return new StepResponse<PreparedDocument>({
       values,
       areas,
       created_by: input.actor_id,

@@ -1,4 +1,4 @@
-import type { CmsMedia, CmsMediaStore } from "../media-provider/types/media"
+import type { Media, MediaStore } from "../media-provider/types/media"
 import type { MediaRecords } from "./types/media-read"
 
 /**
@@ -11,7 +11,6 @@ import type { MediaRecords } from "./types/media-read"
  */
 export const findMediaRecord = (
   records: MediaRecords,
-  store: CmsMediaStore,
+  store: MediaStore,
   value: string | undefined
-): CmsMedia | undefined =>
-  records[store].find((record) => record[store] === value)
+): Media | undefined => records[store].find((record) => record[store] === value)

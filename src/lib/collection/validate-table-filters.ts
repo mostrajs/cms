@@ -1,5 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { CmsTableConfig } from "../config/types/table"
+import type { TableConfig } from "../config/types/table"
 import type { CollectionConfig } from "../config/types/collection"
 import { FILTER_FIELD_TYPES, TABLE_PARAMS } from "./constants/table-filters"
 
@@ -14,7 +14,7 @@ import { FILTER_FIELD_TYPES, TABLE_PARAMS } from "./constants/table-filters"
  * @throws At the first filter that is no such field, or repeats.
  */
 export const validateTableFilters = (
-  table: CmsTableConfig,
+  table: TableConfig,
   config: CollectionConfig,
   path: string,
   where: string

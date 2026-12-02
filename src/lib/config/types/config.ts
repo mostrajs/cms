@@ -1,6 +1,6 @@
 import type { LinkPolicy } from "../../../shared/sanitize/types/link-policy"
 import type { DefaultsValue } from "./config-value"
-import type { CmsRoute } from "./route"
+import type { Route } from "./route"
 import type { CollectionConfig } from "./collection"
 import type { BlockConfig } from "./block"
 import type { MediaConfig } from "./media"
@@ -60,6 +60,6 @@ export type Config = {
      *   },
      * ]
      */
-    routes?: DefaultsValue<CmsRoute[], "defaultRoutes">
+    routes?: DefaultsValue<Route[], "defaultRoutes">
   }
 }

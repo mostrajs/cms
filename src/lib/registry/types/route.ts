@@ -1,6 +1,6 @@
 import type { ClientText } from "../../config/types/text"
-import type { CmsTableConfig } from "../../config/types/table"
-import type { CmsRoute, CmsRouteEntryConfig } from "../../config/types/route"
+import type { TableConfig } from "../../config/types/table"
+import type { Route, RouteEntryConfig } from "../../config/types/route"
 
 /** A collection on a route's page, resolved. */
 export type RegistryRouteEntry<TText = ClientText> = {
@@ -13,7 +13,7 @@ export type RegistryRouteEntry<TText = ClientText> = {
   label?: TText
   description?: TText
   /** A list's table: its `admin.table`, the entry's settings in place; none for a singleton. */
-  table?: CmsTableConfig<TText>
+  table?: TableConfig<TText>
 }
 
 /** A page of the Admin, placed in the routes' tree. */
@@ -33,8 +33,8 @@ export type RegistryRoute<TText = ClientText> = {
 
 /** A route of the tree, with the slug of the route whose page its own sits under. */
 export type PlacedRoute = {
-  route: CmsRoute
+  route: Route
   parent?: string
   /** The collections the route's page shows, each as an object, in order. */
-  entries: CmsRouteEntryConfig[]
+  entries: RouteEntryConfig[]
 }

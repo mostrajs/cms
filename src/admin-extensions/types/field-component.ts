@@ -5,7 +5,7 @@ import type { ReactNode, RefCallback } from "react"
  * key - the field's name, or the component's own key a layout node maps to it - nothing else of the form.
  * `TKey` names the keys the component reads, so a typo fails the typecheck.
  */
-export type CmsFieldComponentProps<TKey extends string = string> = {
+export type FieldComponentProps<TKey extends string = string> = {
   /** Each field's stored value, as its type holds it: a text, a list of texts, a number... */
   values: Record<TKey, unknown>
   /** Writes one of its fields; a save checks the value by that field's type. */
@@ -48,20 +48,20 @@ export type CmsFieldComponentProps<TKey extends string = string> = {
  * one field the CMS draws its label, description and error around it, for several the component draws
  * every input, label and error of its fields itself.
  */
-export type CmsFieldComponent<TKey extends string = string> = (
-  props: CmsFieldComponentProps<TKey>
+export type FieldComponent<TKey extends string = string> = (
+  props: FieldComponentProps<TKey>
 ) => ReactNode
 
 /**
  * A field component loaded when a form first shows its layout node: `load` resolves to a module with
  * the component as its default export, as `React.lazy` takes it.
  */
-export type CmsFieldComponentLoader = {
-  load: () => Promise<{ default: AnyCmsFieldComponent }>
+export type FieldComponentLoader = {
+  load: () => Promise<{ default: AnyFieldComponent }>
 }
 
 /**
  * A field component of any keys, as the registry holds it: a component typed for its own keys, such as
- * `CmsFieldComponent<"product_id">`, fits no narrower type, as its props are read where it is called.
+ * `FieldComponent<"product_id">`, fits no narrower type, as its props are read where it is called.
  */
-export type AnyCmsFieldComponent = CmsFieldComponent<any>
+export type AnyFieldComponent = FieldComponent<any>

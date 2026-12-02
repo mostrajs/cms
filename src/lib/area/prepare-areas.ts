@@ -1,5 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-import { prepareCmsText } from "../config/prepare-config-text"
+import { prepareConfigText } from "../config/prepare-config-text"
 import type { ModelDescription } from "../model/types/model-description"
 import type { RegistryArea } from "./types/area"
 import type { AreaConfig } from "../config/types/area"
@@ -70,7 +70,7 @@ export const prepareAreas = (
     return {
       ...area,
       name,
-      label: prepareCmsText(
+      label: prepareConfigText(
         area.label,
         translationNs,
         `${path}: area "${name}" label`

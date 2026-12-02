@@ -5,14 +5,14 @@ import { splitDocumentAreas } from "../../../lib/document/split-document-areas"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
 import type { DocumentWrite } from "../../../lib/document/types/document-write"
-import type { CmsDocument } from "../types/document"
+import type { DocumentRow } from "../types/document"
 import type { CmsVersionRecord } from "../types/version-record"
 
 export type PrepareCmsPublishInput = {
   /** The collection's slug. */
   collection: string
   /** The document as stored, with its areas as `get-cms-document` reads them. */
-  stored: CmsDocument
+  stored: DocumentRow
   /** Its latest version, with its snapshot, if it has one. */
   latest?: CmsVersionRecord
 }

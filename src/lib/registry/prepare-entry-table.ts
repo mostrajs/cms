@@ -3,7 +3,7 @@ import type { PreparedCollection } from "../collection/types/collection"
 import { prepareTableLabels } from "../collection/prepare-table-labels"
 import { validateTable } from "../collection/validate-table-columns"
 import type { ClientText } from "../config/types/text"
-import type { CmsTableConfig } from "../config/types/table"
+import type { TableConfig } from "../config/types/table"
 import type { CollectionConfig } from "../config/types/collection"
 
 /** What resolving a list entry's table reads beside the entry's settings. */
@@ -25,9 +25,9 @@ export type EntryTableContext = {
  * @returns The table.
  */
 const mergeSectionTable = <TText>(
-  base: CmsTableConfig<TText>,
-  { columns, defaultSort, pageSize, filters }: Partial<CmsTableConfig<TText>>
-): CmsTableConfig<TText> => ({
+  base: TableConfig<TText>,
+  { columns, defaultSort, pageSize, filters }: Partial<TableConfig<TText>>
+): TableConfig<TText> => ({
   ...base,
   ...(columns !== undefined && { columns }),
   ...(defaultSort !== undefined && { defaultSort }),
@@ -50,10 +50,10 @@ const mergeSectionTable = <TText>(
  */
 export const prepareEntryTable = (
   collection: string,
-  settings: Partial<CmsTableConfig>,
+  settings: Partial<TableConfig>,
   where: string,
   { collections, configs, translationNs }: EntryTableContext
-): CmsTableConfig<ClientText> => {
+): TableConfig<ClientText> => {
   const target = collections[collection]
   const targetConfig = configs.find(({ slug }) => slug === collection)
 
@@ -72,7 +72,7 @@ export const prepareEntryTable = (
 
   // The checks read no label, so the resolved table stands in for the config's.
   validateTable(
-    mergeSectionTable(target.admin.table as CmsTableConfig, settings),
+    mergeSectionTable(target.admin.table as TableConfig, settings),
     target.columns,
     targetConfig,
     where,
