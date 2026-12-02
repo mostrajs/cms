@@ -1,3 +1,4 @@
+import type { ResolvedRichTextAction } from "../../../shared/rich-text/types/action"
 import type { ResolvedRichTextFeature } from "../../../shared/rich-text/types/feature"
 import type {
   FieldOption,
@@ -72,6 +73,8 @@ export type Field<TText = string> = {
   linkPolicy?: LinkPolicy
   /** The features a `richtext` field allows, its own or the config's `richText.features`, resolved. */
   features?: readonly ResolvedRichTextFeature[]
+  /** The items of a `richtext` field's "Actions" menu, its own or the config's, resolved. */
+  actions?: readonly ResolvedRichTextAction[]
 }
 
 /** A field of the registry, its texts prepared: strings or translations for the Admin. */

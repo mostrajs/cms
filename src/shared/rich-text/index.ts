@@ -1,3 +1,4 @@
+export { MarkdownViewAction } from "./actions/markdown-view-action"
 export { BlockquoteFeature } from "./features/blockquote-feature"
 export { BoldFeature } from "./features/bold-feature"
 export { DEFAULT_FEATURES } from "./features/constants/default-features"
@@ -25,6 +26,7 @@ export type {
   RichTextHtmlOptions,
 } from "./render/format-html"
 export type * from "./render/types/render-tree"
+export type * from "./types/action"
 export type * from "./types/document"
 export type * from "./types/feature"
 export type * from "./types/feature-definition"

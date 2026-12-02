@@ -8,7 +8,9 @@ import type { ModelColumn } from "../model/types/model-description"
 import { FIELD_TYPES } from "./constants/field-types"
 import { isOptionsHookSource } from "./is-options-hook-source"
 import { prepareLinkPolicy } from "./prepare-link-policy"
+import { prepareRichTextActions } from "./prepare-rich-text-actions"
 import { prepareRichTextFeatures } from "./prepare-rich-text-features"
+import { DEFAULT_ACTIONS } from "../../shared/rich-text/actions/constants/default-actions"
 import { DEFAULT_FEATURES } from "../../shared/rich-text/features/constants/default-features"
 import type { RegistryField } from "./types/field"
 import type { ClientText } from "../config/types/text"
@@ -49,8 +51,8 @@ const prepareFieldOptions = (
  * @param translationNs - The config's `admin.translationNs`.
  * @param path - Where the config sits, for error messages.
  * @returns The field.
- * @throws At a `url` field whose `linkPolicy` cannot be used, or a `richtext` field whose features
- * cannot.
+ * @throws At a `url` field whose `linkPolicy` cannot be used, or a `richtext` field whose features or
+ * actions cannot.
  */
 export const prepareField = (
   column: ModelColumn,
@@ -126,6 +128,15 @@ export const prepareField = (
         rootFeatures: defaults.richTextFeatures,
       },
       defaults.richTextFeatures,
+      `${path}: field "${column.name}"`
+    ),
+    actions: prepareRichTextActions(
+      override.admin?.actions,
+      {
+        defaultActions: DEFAULT_ACTIONS,
+        rootActions: defaults.richTextActions,
+      },
+      defaults.richTextActions,
       `${path}: field "${column.name}"`
     ),
   }),

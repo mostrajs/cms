@@ -14,6 +14,11 @@ import type {
   ResolvedRichTextFeature,
   RichTextFeature,
 } from "../../../shared/rich-text/types/feature"
+import { MarkdownViewAction } from "../../../shared/rich-text/actions/markdown-view-action"
+import type {
+  ResolvedRichTextAction,
+  RichTextAction,
+} from "../../../shared/rich-text/types/action"
 import { normalizeSlug } from "../../../shared/slug/normalize-slug"
 import { FileMediaProvider } from "../../media-provider/file-media-provider"
 import { buildTestConfig, TestSection } from "../../__tests__/fixtures"
@@ -3425,6 +3430,77 @@ describe("prepareRegistry, on rich text", () => {
     expect(errorOf(config)).toContain(
       'richtext "body" cannot sit on a searchable column, as a search would match the JSON of its document'
     )
+  })
+
+  it("gives a richtext field no action when neither it nor the config turns one on", () => {
+    expect(fieldOf(buildRichTextConfig())?.actions).toEqual([])
+  })
+
+  it("gives it the config's actions, which its own list replaces whole", () => {
+    const withConfig = buildRichTextConfig()
+    withConfig.richText = { admin: { actions: [MarkdownViewAction()] } }
+    const withOwn = buildRichTextConfig({ admin: { actions: [] } })
+    withOwn.richText = { admin: { actions: [MarkdownViewAction()] } }
+
+    expect(fieldOf(withConfig)?.actions).toEqual([
+      { key: "markdownView", props: {} },
+    ])
+    expect(fieldOf(withOwn)?.actions).toEqual([])
+  })
+
+  it("runs a field's actions function with the built-in and the config's actions", () => {
+    const actions = jest.fn(
+      ({
+        rootActions,
+      }: {
+        defaultActions: readonly ResolvedRichTextAction[]
+        rootActions: readonly ResolvedRichTextAction[]
+      }) => [...rootActions]
+    )
+    const config = buildRichTextConfig({ admin: { actions } })
+    config.richText = { admin: { actions: [MarkdownViewAction()] } }
+
+    expect(fieldOf(config)?.actions).toEqual([
+      { key: "markdownView", props: {} },
+    ])
+    expect(actions).toHaveBeenCalledWith({
+      defaultActions: [],
+      rootActions: [{ key: "markdownView", props: {} }],
+    })
+  })
+
+  it.each([
+    [
+      "a config's action that is not built in",
+      (config: Config) => {
+        config.richText = {
+          admin: {
+            actions: [{ key: "share" } as unknown as RichTextAction],
+          },
+        }
+      },
+      'config: richText: "admin.actions" must hold the plugin\'s actions, such as MarkdownViewAction(); their keys are markdownView',
+    ],
+    [
+      "a field's actions function that throws",
+      (config: Config) => {
+        config.collections[0].fields!.cover = {
+          type: "richtext",
+          label: "Body",
+          admin: {
+            actions: () => {
+              throw new Error("no actions")
+            },
+          },
+        }
+      },
+      'field "cover": the "admin.actions" function threw: no actions',
+    ],
+  ])("refuses %s", (_name, breakConfig, expected) => {
+    const config = buildTestConfig()
+    breakConfig(config)
+
+    expect(errorOf(config)).toContain(expected)
   })
 })
 

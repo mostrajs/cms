@@ -69,6 +69,8 @@ export const buildFieldConfig = (field: Field): ManagerFormFieldConfig => {
           }
         : undefined,
     richText:
-      field.kind === "richtext" ? { features: field.features! } : undefined,
+      field.kind === "richtext"
+        ? { features: field.features!, actions: field.actions! }
+        : undefined,
   }
 }

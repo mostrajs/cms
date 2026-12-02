@@ -29,6 +29,7 @@ export type * from "./config/types/rich-text"
 export type * from "./config/types/route"
 export type * from "./config/types/table"
 export type * from "./config/types/text"
+export { MarkdownViewAction } from "../shared/rich-text/actions/markdown-view-action"
 export { BlockquoteFeature } from "../shared/rich-text/features/blockquote-feature"
 export { BoldFeature } from "../shared/rich-text/features/bold-feature"
 export { HeadingFeature } from "../shared/rich-text/features/heading-feature"
@@ -48,4 +49,9 @@ export type {
   RichTextFeatureKey,
   RichTextHeading,
 } from "../shared/rich-text/types/feature"
+export type {
+  ResolvedRichTextAction,
+  RichTextAction,
+  RichTextActionKey,
+} from "../shared/rich-text/types/action"
 export type { RichTextDocument } from "../shared/rich-text/types/document"

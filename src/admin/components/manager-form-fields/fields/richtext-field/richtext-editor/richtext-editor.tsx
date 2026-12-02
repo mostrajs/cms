@@ -6,6 +6,7 @@ import type { EditorState } from "lexical"
 import { useRef, useState } from "react"
 import { isDocument } from "../../../../../../shared/rich-text/utils/is-document"
 import { isDocumentEmpty } from "../../../../../../shared/rich-text/utils/is-document-empty"
+import { DEFAULT_ACTIONS } from "../../../../../../shared/rich-text/actions/constants/default-actions"
 import { DEFAULT_FEATURES } from "../../../../../../shared/rich-text/features/constants/default-features"
 import type { ManagerFormInputProps } from "../../types/input-props"
 import { EDITOR_MIN_HEIGHT } from "../constants/editor-height"
@@ -40,7 +41,10 @@ const RichTextEditor = ({
   field,
   ...control
 }: ManagerFormInputProps) => {
-  const settings = config.richText ?? { features: DEFAULT_FEATURES }
+  const settings = config.richText ?? {
+    features: DEFAULT_FEATURES,
+    actions: DEFAULT_ACTIONS,
+  }
   const wrapper = useRef<HTMLDivElement>(null)
   const fullScreen = useFullScreenState(wrapper)
   const { isFullScreen } = fullScreen
