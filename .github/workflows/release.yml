@@ -119,4 +119,13 @@ jobs:
           grep -q ".medusa/server/src/admin/index.js" pack-contents.txt || { cat pack-contents.txt; echo "The package would ship without its Admin."; exit 1; }
 
       - name: Publish, tag and create the GitHub release
+        id: publish
         uses: changesets/action/publish@v2
+
+      # The docs site (mostra-docs) builds its CMS pages from the latest release tag, so a release
+      # rebuilds it through the site's Netlify build hook.
+      - name: Rebuild the docs site
+        if: steps.publish.outputs.published == 'true'
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: curl --fail --silent --show-error -X POST -d '{}' "$NETLIFY_BUILD_HOOK"
