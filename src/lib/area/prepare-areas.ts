@@ -1,7 +1,7 @@
 import { buildConfigError } from "../config/build-config-error"
 import { prepareCmsText } from "../config/prepare-cms-text"
-import type { ModelDescription } from "../model/types"
-import type { RegistryArea } from "./types"
+import type { ModelDescription } from "../model/types/model-description"
+import type { RegistryArea } from "./types/area"
 import type { AreaConfig } from "../config/types/area"
 import type { BlockConfig } from "../config/types/block"
 

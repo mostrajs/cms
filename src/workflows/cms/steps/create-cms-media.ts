@@ -1,6 +1,6 @@
 import { MedusaError } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import type { CmsMedia } from "../../../lib/media-provider/types"
+import type { CmsMedia } from "../../../lib/media-provider/types/media"
 import { matchesMimeType } from "../../../shared/media/matches-mime-type"
 import { getMediaProvider } from "../../../lib/registry/get-media-provider"
 

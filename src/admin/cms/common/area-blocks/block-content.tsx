@@ -1,8 +1,8 @@
 import { clx } from "@medusajs/ui"
 import { useContext, useMemo } from "react"
 import { getCmsBlockPlaceContext } from "../../../../admin-extensions/registry"
-import type { RegistryArea } from "../../../../lib/area/types"
-import type { ClientBlock } from "../../../../lib/block/types"
+import type { RegistryArea } from "../../../../lib/area/types/area"
+import type { ClientBlock } from "../../../../lib/block/types/block"
 import {
   FormLayout,
   LayoutHeading,

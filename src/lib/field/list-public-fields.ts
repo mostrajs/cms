@@ -1,4 +1,4 @@
-import type { RegistryField } from "./types"
+import type { RegistryField } from "./types/field"
 
 /**
  * Lists the names of the fields the store may answer, leaving out each one with `store: { hidden: true }`.

@@ -1,4 +1,4 @@
-import type { ModelColumn } from "../model/types"
+import type { ModelColumn } from "../model/types/model-description"
 
 /**
  * Tells whether the model itself makes a column required: not nullable, and without a default.

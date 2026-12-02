@@ -1,6 +1,6 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { ModelDescription } from "../model/types"
-import type { RegistryAreaLink } from "./types"
+import type { ModelDescription } from "../model/types/model-description"
+import type { RegistryAreaLink } from "./types/area"
 
 /**
  * Tells whether a `CHECK` expression names a column as a whole word.

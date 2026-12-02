@@ -1,6 +1,6 @@
 import { DataTable } from "@medusajs/dashboard/components"
 import { Container } from "@medusajs/ui"
-import type { ClientCollection } from "../../../lib/collection/types"
+import type { ClientCollection } from "../../../lib/collection/types/collection"
 import type { CmsDocument } from "../../../workflows/cms/steps/list-cms-documents"
 import { useDocuments } from "../../hooks/api/documents/documents"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"

@@ -8,8 +8,8 @@ import {
 import type { UseFormReturn } from "react-hook-form"
 import { getCmsDocumentContext } from "../../../../admin-extensions/registry"
 import type { CmsDocumentSource } from "../../../../admin-extensions/types"
-import type { ClientCollection } from "../../../../lib/collection/types"
-import type { DocumentError } from "../../../../lib/document/types"
+import type { ClientCollection } from "../../../../lib/collection/types/collection"
+import type { DocumentError } from "../../../../lib/document/types/document-shape"
 import type { DocumentFormValues } from "../types"
 import { buildDocumentValue } from "../utils/build-document-value"
 

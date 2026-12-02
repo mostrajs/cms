@@ -1,6 +1,9 @@
 import { buildReadDocument } from "../../../lib/document/build-read-document"
 import { mapDocumentBlocks } from "../../../lib/document/map-document-blocks"
-import type { MediaRead, ReadPlacement } from "../../../lib/document/types"
+import type {
+  MediaRead,
+  ReadPlacement,
+} from "../../../lib/document/types/document-shape"
 import type { CmsDocument } from "../steps/list-cms-documents"
 import type { CmsVersionRecord } from "../steps/list-cms-versions"
 

@@ -1,4 +1,4 @@
-import type { RegistryRoute } from "../../../../../lib/registry/types"
+import type { RegistryRoute } from "../../../../../lib/registry/types/route"
 import { findPageTable } from "../find-page-table"
 
 /**

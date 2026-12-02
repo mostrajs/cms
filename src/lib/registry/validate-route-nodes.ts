@@ -1,7 +1,7 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { PreparedCollection } from "../collection/types"
+import type { PreparedCollection } from "../collection/types/collection"
 import { validateContentTypeSlug } from "./validate-content-type-slug"
-import { PlacedRoute } from "./types"
+import { PlacedRoute } from "./types/route"
 import type { CmsRoute, CmsRouteEntryConfig } from "../config/types/route"
 
 /** What walking the tree reads and adds to. */

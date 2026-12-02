@@ -1,9 +1,9 @@
 import { generateEntityId, MedusaError } from "@medusajs/framework/utils"
-import type { RegistryField } from "../field/types"
-import type { RegistryArea } from "../area/types"
-import type { RegistryBlock } from "../block/types"
-import type { RegistryCollection } from "../collection/types"
-import type { Registry } from "../registry/types"
+import type { RegistryField } from "../field/types/field"
+import type { RegistryArea } from "../area/types/area"
+import type { RegistryBlock } from "../block/types/block"
+import type { RegistryCollection } from "../collection/types/collection"
+import type { Registry } from "../registry/types/route"
 import { buildDocumentShape } from "./build-document-shape"
 import { findAreaRow } from "./find-area-row"
 import { normalizeRichText } from "./normalize-rich-text"
@@ -14,7 +14,7 @@ import type {
   DocumentWrite,
   PlacedBlock,
   SubmittedBlock,
-} from "./types"
+} from "./types/document-shape"
 
 type RowCalls = DocumentWrite["create"]
 

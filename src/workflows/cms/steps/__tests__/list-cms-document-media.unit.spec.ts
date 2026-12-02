@@ -1,6 +1,6 @@
 import { Modules } from "@medusajs/framework/utils"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { MediaRead } from "../../../../lib/document/types"
+import type { MediaRead } from "../../../../lib/document/types/document-shape"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
   type ListCmsDocumentMediaInput,

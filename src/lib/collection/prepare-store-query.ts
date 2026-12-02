@@ -4,12 +4,15 @@ import {
   createSelectParams,
 } from "@medusajs/medusa/api/utils/validators"
 import { z } from "@medusajs/framework/zod"
-import type { RegistryArea } from "../area/types"
+import type { RegistryArea } from "../area/types/area"
 import { buildConfigError } from "../config/build-config-error"
-import type { RegistryField } from "../field/types"
+import type { RegistryField } from "../field/types/field"
 import { listPublicFields } from "../field/list-public-fields"
-import type { StoreQuery, StoreQueryInput } from "./types"
-import { STORE_PAGE_SIZE, STORE_PAGE_SIZE_MAX } from "./constants"
+import type { StoreQuery, StoreQueryInput } from "./types/collection"
+import {
+  STORE_PAGE_SIZE,
+  STORE_PAGE_SIZE_MAX,
+} from "./constants/document-columns"
 import type { CollectionStoreConfig } from "../config/types/collection"
 
 /**

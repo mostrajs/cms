@@ -1,7 +1,7 @@
 import { productValidators } from "@medusajs/framework/utils"
 import { z } from "@medusajs/framework/zod"
-import type { RegistryField } from "../field/types"
-import { ADMIN_FILTER_KINDS } from "./constants"
+import type { RegistryField } from "../field/types/field"
+import { ADMIN_FILTER_KINDS } from "./constants/document-columns"
 
 /** A text filter's value: one value, or a list of them, which matches any. */
 const textFilter = z

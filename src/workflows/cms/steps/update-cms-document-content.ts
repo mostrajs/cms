@@ -1,15 +1,15 @@
 import { pluralize } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import type { RegistryCollection } from "../../../lib/collection/types"
+import type { RegistryCollection } from "../../../lib/collection/types/collection"
 import { buildDocumentShape } from "../../../lib/document/build-document-shape"
 import { listDocumentBlocks } from "../../../lib/document/list-document-blocks"
 import type {
   DocumentAreaRow,
   DocumentWrite,
-} from "../../../lib/document/types"
+} from "../../../lib/document/types/document-shape"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
-import type { Registry } from "../../../lib/registry/types"
+import type { Registry } from "../../../lib/registry/types/route"
 
 export type UpdateCmsDocumentContentInput = {
   /** The collection's slug. */

@@ -1,5 +1,5 @@
 import type { z } from "@medusajs/framework/zod"
-import type { CmsMediaStore } from "../../media-provider/types"
+import type { CmsMediaStore } from "../../media-provider/types/media"
 import type { LinkPolicy } from "../../../shared/sanitize/types/link-policy"
 import type {
   ResolvedRichTextFeature,

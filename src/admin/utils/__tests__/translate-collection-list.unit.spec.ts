@@ -1,5 +1,8 @@
-import type { ClientBlock } from "../../../lib/block/types"
-import type { Field, RegistryLayoutSection } from "../../../lib/field/types"
+import type { ClientBlock } from "../../../lib/block/types/block"
+import type {
+  Field,
+  RegistryLayoutSection,
+} from "../../../lib/field/types/field"
 import type { CmsCollectionWithCount } from "../../../workflows/cms/steps/list-cms-collections"
 import {
   translateCollectionList,

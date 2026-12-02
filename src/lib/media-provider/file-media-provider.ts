@@ -7,8 +7,8 @@ import type {
   CmsMediaUpload,
   CmsMediaStore,
   FileMediaProviderOptions,
-} from "./types"
-import { DEFAULT_MAX_FILE_SIZE } from "./constants"
+} from "./types/media"
+import { DEFAULT_MAX_FILE_SIZE } from "./constants/media-stores"
 
 /**
  * The plugin's media provider over Medusa's File Module, with no table of its own: a media field holds

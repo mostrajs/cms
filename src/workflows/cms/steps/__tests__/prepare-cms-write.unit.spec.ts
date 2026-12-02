@@ -1,5 +1,5 @@
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { DocumentWrite } from "../../../../lib/document/types"
+import type { DocumentWrite } from "../../../../lib/document/types/document-shape"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
   type PrepareCmsWriteInput,

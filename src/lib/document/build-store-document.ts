@@ -3,7 +3,7 @@ import type {
   StoreAreaSelection,
   StoreBlockSelection,
   StoreSelection,
-} from "./types"
+} from "./types/document-shape"
 
 /**
  * Copies the given keys a row holds.

@@ -1,4 +1,4 @@
-import type { Field } from "../../../../lib/field/types"
+import type { Field } from "../../../../lib/field/types/field"
 import { ComponentNode } from "../component-node"
 import {
   FormLayout,

@@ -1,9 +1,9 @@
 import { z } from "zod"
-import type { ClientCollection } from "../../../lib/collection/types"
+import type { ClientCollection } from "../../../lib/collection/types/collection"
 import { buildDocumentSchema } from "../../../lib/document/build-document-schema"
 import { buildFieldDefaults } from "../common/utils/build-field-defaults"
 import type { DocumentFormValues } from "../common/types"
-import type { Field } from "../../../lib/field/types"
+import type { Field } from "../../../lib/field/types/field"
 import { collectLayoutNames } from "../../components/manager-form-fields/layout/utils/collect-layout-names"
 import { pruneLayoutToShown } from "../../components/manager-form-fields/layout/utils/prune-layout-to-shown"
 

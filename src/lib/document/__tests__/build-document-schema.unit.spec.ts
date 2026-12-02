@@ -5,12 +5,12 @@ import { LinkFeature } from "../../../shared/rich-text/features/link-feature"
 import { prepareRegistry } from "../../registry/prepare-registry"
 import { buildDocumentErrors } from "../build-document-errors"
 import { buildTestConfig } from "../../__tests__/fixtures"
-import type { FieldSchemas } from "../../field/types"
+import type { FieldSchemas } from "../../field/types/field"
 import type {
   DocumentSchemaMode,
   DocumentSchemaOptions,
   DocumentError,
-} from "../types"
+} from "../types/document-shape"
 import { CONTROL_CHARACTERS_MESSAGE } from "../../../shared/sanitize/constants/control-characters"
 import type { Config } from "../../config/types/config"
 

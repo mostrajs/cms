@@ -1,4 +1,4 @@
-import type { ClientCollection } from "../../../../../lib/collection/types"
+import type { ClientCollection } from "../../../../../lib/collection/types/collection"
 import { buildDocumentValue } from "../build-document-value"
 
 /** A collection of two fields and one area, whose area takes a hero block. */

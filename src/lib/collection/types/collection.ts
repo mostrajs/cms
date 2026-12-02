@@ -1,16 +1,16 @@
 import type { BaseEntity, QueryConfig } from "@medusajs/framework/types"
 import type { z } from "@medusajs/framework/zod"
-import type { RegistryArea, RegistryAreaLink } from "../area/types"
-import type { ClientBlock, RegistryBlock } from "../block/types"
+import type { RegistryArea, RegistryAreaLink } from "../../area/types/area"
+import type { ClientBlock, RegistryBlock } from "../../block/types/block"
 import type {
   PreparedFields,
   RegistryField,
   RegistryLayoutSection,
-} from "../field/types"
-import type { ClientText } from "../config/types/text"
-import type { Labels } from "../config/types/content-type"
-import type { CmsTableConfig } from "../config/types/table"
-import type { CollectionAction } from "../config/types/collection"
+} from "../../field/types/field"
+import type { ClientText } from "../../config/types/text"
+import type { Labels } from "../../config/types/content-type"
+import type { CmsTableConfig } from "../../config/types/table"
+import type { CollectionAction } from "../../config/types/collection"
 
 /**
  * What the Admin is told about a collection: what its table and form show and check, with every block

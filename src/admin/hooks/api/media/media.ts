@@ -8,7 +8,7 @@ import type {
   CmsMedia,
   CmsMediaList,
   CmsMediaListQuery,
-} from "../../../../lib/media-provider/types"
+} from "../../../../lib/media-provider/types/media"
 import { sdk } from "../../../lib/client"
 import { queryKeysFactory } from "../../../lib/query-key-factory"
 

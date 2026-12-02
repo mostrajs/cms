@@ -1,7 +1,7 @@
 import { buildConfigError } from "../config/build-config-error"
-import { MEDIA_STORES } from "../media-provider/constants"
-import type { RegistryMedia } from "./types"
-import { PATH, PROVIDER_METHODS } from "./constants"
+import { MEDIA_STORES } from "../media-provider/constants/media-stores"
+import type { RegistryMedia } from "./types/media"
+import { PATH, PROVIDER_METHODS } from "./constants/provider-methods"
 import type { MediaConfig, MediaProviderClass } from "../config/types/media"
 
 /**

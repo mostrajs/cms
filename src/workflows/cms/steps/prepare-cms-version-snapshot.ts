@@ -3,15 +3,15 @@ import {
   deepEqualObj,
 } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import type { RegistryArea } from "../../../lib/area/types"
-import type { SubmittedBlock } from "../../../lib/document/types"
+import type { RegistryArea } from "../../../lib/area/types/area"
+import type { SubmittedBlock } from "../../../lib/document/types/document-shape"
 import { buildDocumentShape } from "../../../lib/document/build-document-shape"
 import { mapDocumentBlocks } from "../../../lib/document/map-document-blocks"
 import { normalizeRichText } from "../../../lib/document/normalize-rich-text"
-import type { RegistryField } from "../../../lib/field/types"
+import type { RegistryField } from "../../../lib/field/types/field"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
-import type { Registry } from "../../../lib/registry/types"
+import type { Registry } from "../../../lib/registry/types/route"
 import { LOG_PREFIX } from "../../../shared/message/constants/log-prefix"
 
 export type PrepareCmsVersionSnapshotInput = {

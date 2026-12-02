@@ -1,5 +1,5 @@
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import type { DocumentWrite } from "../../../lib/document/types"
+import type { DocumentWrite } from "../../../lib/document/types/document-shape"
 import { getCollection } from "../../../lib/registry/get-collection"
 import type { CmsDocument } from "./list-cms-documents"
 

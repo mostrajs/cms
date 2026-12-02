@@ -5,7 +5,7 @@ import { formatDocumentErrors } from "../../../lib/document/document-errors"
 import { findMissingMedia } from "../../../lib/document/find-missing-media"
 import { findMissingRelations } from "../../../lib/document/find-missing-relations"
 import { parseRichTextFields } from "../../../lib/document/parse-rich-text-fields"
-import type { MediaRead } from "../../../lib/document/types"
+import type { MediaRead } from "../../../lib/document/types/document-shape"
 import { getCollection } from "../../../lib/registry/get-collection"
 import { getRegistry } from "../../../lib/registry/get-registry"
 import type { CmsRelatedDocuments } from "./list-cms-related-documents"
@@ -17,7 +17,7 @@ import type {
   DocumentError,
   DocumentShape,
   SubmittedBlock,
-} from "../../../lib/document/types"
+} from "../../../lib/document/types/document-shape"
 
 export type ValidateCmsDocumentInput = {
   /** The collection's slug. */

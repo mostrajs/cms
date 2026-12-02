@@ -2,7 +2,7 @@ import {
   createWorkflow,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
-import type { CmsMediaListQuery } from "../../../lib/media-provider/types"
+import type { CmsMediaListQuery } from "../../../lib/media-provider/types/media"
 import { listCmsMediaStep } from "../steps/list-cms-media"
 
 /**

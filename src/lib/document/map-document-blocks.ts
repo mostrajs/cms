@@ -1,7 +1,11 @@
-import type { RegistryArea } from "../area/types"
+import type { RegistryArea } from "../area/types/area"
 import { findShapeBlock } from "./find-shape-block"
 import { isBlockValue } from "./is-block-value"
-import type { BlockPlace, DocumentShape, ShapeBlock } from "./types"
+import type {
+  BlockPlace,
+  DocumentShape,
+  ShapeBlock,
+} from "./types/document-shape"
 
 /** Turns one block into what the copy holds in its place, or `null` to leave it out. */
 export type MapBlock<Type extends ShapeBlock> = (

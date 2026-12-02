@@ -1,7 +1,7 @@
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
 import { buildReadPlacement } from "../../../../lib/document/build-read-placement"
-import type { MediaRead } from "../../../../lib/document/types"
+import type { MediaRead } from "../../../../lib/document/types/document-shape"
 import { prepareRegistry } from "../../../../lib/registry/prepare-registry"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {

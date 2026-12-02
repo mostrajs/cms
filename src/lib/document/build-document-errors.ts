@@ -1,4 +1,4 @@
-import type { DocumentError } from "./types"
+import type { DocumentError } from "./types/document-shape"
 
 /** An issue of a failed parse, as Zod reports it, in the part this file reads. */
 type SchemaIssue = {

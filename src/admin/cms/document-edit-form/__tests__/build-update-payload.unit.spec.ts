@@ -1,4 +1,4 @@
-import type { ClientCollection } from "../../../../lib/collection/types"
+import type { ClientCollection } from "../../../../lib/collection/types/collection"
 import { buildUpdatePayload } from "../config"
 
 const collection = {

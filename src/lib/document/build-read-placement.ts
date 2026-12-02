@@ -1,8 +1,8 @@
 import { listReachableBlocks } from "../block/list-reachable-blocks"
-import type { RegistryCollection } from "../collection/types"
-import type { RegistryField } from "../field/types"
-import type { Registry } from "../registry/types"
-import type { ReadPlacement } from "./types"
+import type { RegistryCollection } from "../collection/types/collection"
+import type { RegistryField } from "../field/types/field"
+import type { Registry } from "../registry/types/route"
+import type { ReadPlacement } from "./types/document-shape"
 
 /**
  * Tells whether a field holds media.

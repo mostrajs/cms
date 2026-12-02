@@ -9,14 +9,14 @@ import {
   usePrompt,
 } from "@medusajs/ui"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"
-import type { ClientCollection } from "../../../lib/collection/types"
+import type { ClientCollection } from "../../../lib/collection/types/collection"
 import { isStaleVersionMessage } from "../../../lib/document/stale-version"
 import {
   useDocumentVersion,
   useDocumentVersionAction,
 } from "../../hooks/api/documents/documents"
-import type { SubmittedBlock } from "../../../lib/document/types"
-import type { Field } from "../../../lib/field/types"
+import type { SubmittedBlock } from "../../../lib/document/types/document-shape"
+import type { Field } from "../../../lib/field/types/field"
 import { findSummaryField } from "../common/utils/find-summary-field"
 
 type DocumentVersionViewProps = {

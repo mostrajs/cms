@@ -1,5 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-import { FILTER_FIELD_TYPES, TABLE_PARAMS } from "./constants"
+import { FILTER_FIELD_TYPES, TABLE_PARAMS } from "./constants/document-columns"
 import type { CmsTableConfig } from "../config/types/table"
 import type { CollectionConfig } from "../config/types/collection"
 

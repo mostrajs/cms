@@ -5,7 +5,7 @@ import {
   transform,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
-import { DocumentEvents } from "../../../lib/document/constants"
+import { DocumentEvents } from "../../../lib/document/constants/tree-columns"
 import { validateCmsDraftsStep } from "../steps/validate-cms-drafts"
 import { clearCmsCacheStep } from "../steps/clear-cms-cache"
 import { createCmsDocumentContentStep } from "../steps/create-cms-document-content"

@@ -1,4 +1,4 @@
-import type { RegistryRoute } from "../../../../lib/registry/types"
+import type { RegistryRoute } from "../../../../lib/registry/types/route"
 
 /**
  * Lists a route with the routes whose pages its own sits under, as the tree chains them. A route sits

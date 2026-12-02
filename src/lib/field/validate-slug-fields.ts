@@ -1,5 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { ModelDescription } from "../model/types"
+import type { ModelDescription } from "../model/types/model-description"
 import type { ContentTypeConfig } from "../config/types/content-type"
 
 /**

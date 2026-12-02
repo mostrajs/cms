@@ -1,5 +1,8 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { ModelColumn, ModelDescription } from "../model/types"
+import type {
+  ModelColumn,
+  ModelDescription,
+} from "../model/types/model-description"
 
 /**
  * Finds the column a config field names: one of the model's, or a `belongsTo`'s foreign key.

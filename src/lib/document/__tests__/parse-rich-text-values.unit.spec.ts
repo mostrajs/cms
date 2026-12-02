@@ -1,6 +1,6 @@
-import type { RegistryField } from "../../field/types"
+import type { RegistryField } from "../../field/types/field"
 import { parseRichTextValues } from "../parse-rich-text-values"
-import type { ReadPlacement } from "../types"
+import type { ReadPlacement } from "../types/document-shape"
 
 /** A rich text document of one paragraph. */
 const DOCUMENT = {

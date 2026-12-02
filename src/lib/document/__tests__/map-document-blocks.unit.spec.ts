@@ -1,6 +1,6 @@
-import type { RegistryArea } from "../../area/types"
+import type { RegistryArea } from "../../area/types/area"
 import { mapDocumentBlocks } from "../map-document-blocks"
-import type { DocumentShape } from "../types"
+import type { DocumentShape } from "../types/document-shape"
 
 const SECTIONS: RegistryArea = {
   name: "sections",

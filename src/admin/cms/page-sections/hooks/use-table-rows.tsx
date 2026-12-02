@@ -1,7 +1,7 @@
 import { PencilSquare, Trash } from "@medusajs/icons"
 import { useCallback } from "react"
 import { useNavigate } from "react-router-dom"
-import type { ClientCollection } from "../../../../lib/collection/types"
+import type { ClientCollection } from "../../../../lib/collection/types/collection"
 import type { CmsDocument } from "../../../../workflows/cms/steps/list-cms-documents"
 import { useCmsTranslation } from "../../../hooks/use-cms-translation"
 import { buildCmsPath } from "../../common/utils/build-cms-path"

@@ -4,7 +4,7 @@ import type {
 } from "../../../components/manager-form-fields"
 import { getCmsOptionsHook } from "../../../../admin-extensions/registry"
 import { isOptionsHookSource } from "../../../../lib/field/is-options-hook-source"
-import type { Field, FieldKind } from "../../../../lib/field/types"
+import type { Field, FieldKind } from "../../../../lib/field/types/field"
 
 /** The `ManagerFormField` type of each kind. */
 const FIELD_TYPES: Record<FieldKind, ManagerFormFieldType> = {

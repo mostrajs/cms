@@ -4,7 +4,7 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useMemo } from "react"
 import { useForm } from "react-hook-form"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"
-import type { ClientCollection } from "../../../lib/collection/types"
+import type { ClientCollection } from "../../../lib/collection/types/collection"
 import type { AdminDocument } from "../../../workflows/cms/utils/build-admin-document"
 import { MediaFieldsProvider } from "../../components/media"
 import {

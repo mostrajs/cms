@@ -1,6 +1,6 @@
 import { Modules } from "@medusajs/framework/utils"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { CmsMedia } from "../../../../lib/media-provider/types"
+import type { CmsMedia } from "../../../../lib/media-provider/types/media"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
   type CreateCmsMediaInput,

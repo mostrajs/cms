@@ -1,5 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { ModelDescription } from "./types"
+import type { ModelDescription } from "./types/model-description"
 
 /**
  * Checks that a model has each of the columns the plugin writes, with its DML type.

@@ -2,7 +2,7 @@ import { buildTestConfig } from "../../__tests__/fixtures"
 import { prepareRegistry } from "../../registry/prepare-registry"
 import { buildReadPlacement } from "../build-read-placement"
 import { mapMediaRecords } from "../map-media-records"
-import type { MediaRead } from "../types"
+import type { MediaRead } from "../types/document-shape"
 
 const registry = prepareRegistry(buildTestConfig())
 

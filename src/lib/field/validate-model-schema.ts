@@ -1,7 +1,7 @@
 import { buildConfigError } from "../config/build-config-error"
 import { describeInputJsonSchema } from "./describe-input-json-schema"
 import { isZodSchema } from "./is-zod-schema"
-import type { RegistryField, ValidationKey } from "./types"
+import type { RegistryField, ValidationKey } from "./types/field"
 
 /**
  * Checks one of a model's rules: a Zod object schema whose keys are fields of the model, so a typo in a

@@ -4,8 +4,8 @@ import {
   transform,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
-import { DocumentEvents } from "../../../lib/document/constants"
-import { type DocumentUpdatedEventData } from "../../../lib/document/types"
+import { DocumentEvents } from "../../../lib/document/constants/tree-columns"
+import { type DocumentUpdatedEventData } from "../../../lib/document/types/document-shape"
 import { validateCmsDraftsStep } from "../steps/validate-cms-drafts"
 import { getCmsDocumentStep } from "../steps/get-cms-document"
 import { listCmsVersionsStep } from "../steps/list-cms-versions"

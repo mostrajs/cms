@@ -1,9 +1,9 @@
 import { CMS_DOCUMENTS_PAGE_SIZE } from "../../../api/admin/cms/collections/[collection]/documents/query-config"
-import type { ClientCollection } from "../../../lib/collection/types"
+import type { ClientCollection } from "../../../lib/collection/types/collection"
 import type {
   RegistryRoute,
   RegistryRouteEntry,
-} from "../../../lib/registry/types"
+} from "../../../lib/registry/types/route"
 import { useCmsCollections } from "../../hooks/use-cms-collections"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"
 import { buildHeaderActions } from "../common/utils/build-header-actions"

@@ -1,8 +1,11 @@
 import { buildConfigError } from "../config/build-config-error"
 import { describeModel } from "../model/describe-model"
-import type { ModelRelation, RelationType } from "../model/types"
+import type {
+  ModelRelation,
+  RelationType,
+} from "../model/types/model-description"
 import { validateDmlModel } from "../model/validate-dml-model"
-import { PATH } from "./constants"
+import { PATH } from "./constants/area-columns"
 import type { DmlModel } from "../config/types/content-type"
 import type { Config } from "../config/types/config"
 

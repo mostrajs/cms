@@ -2,7 +2,7 @@ import type { ICachingModuleService } from "@medusajs/framework/types"
 import { Modules } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import { buildCollectionCacheTag } from "../../../lib/cache/build-collection-cache-tag"
-import type { DocumentWrite } from "../../../lib/document/types"
+import type { DocumentWrite } from "../../../lib/document/types/document-shape"
 import { getCollection } from "../../../lib/registry/get-collection"
 
 export type ClearCmsCacheInput = {

@@ -1,4 +1,4 @@
-import type { RegistryField } from "../../field/types"
+import type { RegistryField } from "../../field/types/field"
 import { parseRichTextFields } from "../parse-rich-text-fields"
 
 /** A rich text document of one paragraph. */

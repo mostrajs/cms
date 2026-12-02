@@ -1,5 +1,5 @@
-import type { ClientCollection } from "../../../../lib/collection/types"
-import type { RegistryRoute } from "../../../../lib/registry/types"
+import type { ClientCollection } from "../../../../lib/collection/types/collection"
+import type { RegistryRoute } from "../../../../lib/registry/types/route"
 import { buildCmsPath } from "./build-cms-path"
 import { collectionPageLabel } from "./collection-page-label"
 

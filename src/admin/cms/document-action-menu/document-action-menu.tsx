@@ -4,7 +4,7 @@ import { toast, usePrompt } from "@medusajs/ui"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"
 import { useNavigate } from "react-router-dom"
 import { isStaleVersionMessage } from "../../../lib/document/stale-version"
-import type { ClientCollection } from "../../../lib/collection/types"
+import type { ClientCollection } from "../../../lib/collection/types/collection"
 import type { AdminDocument } from "../../../workflows/cms/utils/build-admin-document"
 import { buildCmsPath } from "../common/utils/build-cms-path"
 import {

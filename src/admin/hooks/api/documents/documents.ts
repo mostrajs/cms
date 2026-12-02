@@ -14,7 +14,7 @@ import type {
 import { sdk } from "../../../lib/client"
 import { queryKeysFactory } from "../../../lib/query-key-factory"
 import { collectionsQueryKeys } from "../collections/collections"
-import type { DocumentError } from "../../../../lib/document/types"
+import type { DocumentError } from "../../../../lib/document/types/document-shape"
 
 export type AdminDocumentsQuery = Omit<ListCmsDocumentsInput, "collection"> & {
   /** The documents of these ids alone. */

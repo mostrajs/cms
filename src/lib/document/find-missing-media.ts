@@ -1,6 +1,6 @@
 import { findMediaRecord } from "./find-media-record"
 import { listMediaSlots } from "./list-media-slots"
-import type { DocumentError, MediaRead } from "./types"
+import type { DocumentError, MediaRead } from "./types/document-shape"
 
 /**
  * Finds each media value of a document that the provider found no record for, at its field's path.

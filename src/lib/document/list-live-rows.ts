@@ -1,8 +1,8 @@
-import type { RegistryCollection } from "../collection/types"
-import type { Registry } from "../registry/types"
+import type { RegistryCollection } from "../collection/types/collection"
+import type { Registry } from "../registry/types/route"
 import { buildDocumentShape } from "./build-document-shape"
 import { listDocumentBlocks } from "./list-document-blocks"
-import type { DocumentAreaRow, RowIds } from "./types"
+import type { DocumentAreaRow, RowIds } from "./types/document-shape"
 
 /**
  * Lists the live rows of a document as `get-cms-document` reads it, per model: the document, its area

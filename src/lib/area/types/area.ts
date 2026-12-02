@@ -1,5 +1,5 @@
-import type { ClientText } from "../config/types/text"
-import type { AreaConfig } from "../config/types/area"
+import type { ClientText } from "../../config/types/text"
+import type { AreaConfig } from "../../config/types/area"
 
 /** The model that ties a document's areas to their blocks, written through the generated methods of `key`. */
 export type RegistryAreaModel = {

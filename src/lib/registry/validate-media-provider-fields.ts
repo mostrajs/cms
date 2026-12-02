@@ -1,6 +1,6 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { RegistryField } from "../field/types"
-import type { RegistryMedia } from "../media/types"
+import type { RegistryField } from "../field/types/field"
+import type { RegistryMedia } from "../media/types/media"
 
 /**
  * Checks every media field against the config's provider: there must be one, and it must read back

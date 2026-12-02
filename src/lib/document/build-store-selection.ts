@@ -1,13 +1,13 @@
-import type { RegistryArea } from "../area/types"
-import type { RegistryBlock } from "../block/types"
+import type { RegistryArea } from "../area/types/area"
+import type { RegistryBlock } from "../block/types/block"
 import { listPublicFields } from "../field/list-public-fields"
-import type { RegistryCollection } from "../collection/types"
-import type { Registry } from "../registry/types"
+import type { RegistryCollection } from "../collection/types/collection"
+import type { Registry } from "../registry/types/route"
 import type {
   StoreAreaSelection,
   StoreBlockSelection,
   StoreSelection,
-} from "./types"
+} from "./types/document-shape"
 
 /**
  * Finds a block type an area allows.

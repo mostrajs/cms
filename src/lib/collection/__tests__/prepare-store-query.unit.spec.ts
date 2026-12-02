@@ -3,12 +3,12 @@ import {
   prepareRetrieveQuery,
 } from "@medusajs/framework/http"
 import { buildTestConfig } from "../../__tests__/fixtures"
-import type { Field } from "../../field/types"
+import type { Field } from "../../field/types/field"
 import { prepareRegistry } from "../../registry/prepare-registry"
 import { listStoreColumns } from "../list-store-columns"
 import { prepareStoreQuery } from "../prepare-store-query"
-import type { StoreQueryInput } from "../types"
-import type { StoreRouteQuery } from "../types"
+import type { StoreQueryInput } from "../types/collection"
+import type { StoreRouteQuery } from "../types/collection"
 import type { Config } from "../../config/types/config"
 
 /**

@@ -1,8 +1,8 @@
-import type { AnyField } from "../../../../lib/field/types"
+import type { AnyField } from "../../../../lib/field/types/field"
 import type {
   CmsMedia,
   CmsMediaStore,
-} from "../../../../lib/media-provider/types"
+} from "../../../../lib/media-provider/types/media"
 
 /**
  * Turns what a read holds for one file - its record, or a stored value - into the value its field

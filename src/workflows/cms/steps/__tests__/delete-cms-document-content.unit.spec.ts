@@ -1,6 +1,6 @@
 import { TEST_CONTENT_MODULE } from "../../../../../integration-tests/modules/test-content"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { RowIds } from "../../../../lib/document/types"
+import type { RowIds } from "../../../../lib/document/types/document-shape"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
   type DeleteCmsDocumentContentInput,

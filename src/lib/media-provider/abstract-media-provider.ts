@@ -5,7 +5,7 @@ import type {
   CmsMediaListQuery,
   CmsMediaUpload,
   CmsMediaStore,
-} from "./types"
+} from "./types/media"
 
 /**
  * The base of every media provider: how the CMS reaches the source its media records come from. The

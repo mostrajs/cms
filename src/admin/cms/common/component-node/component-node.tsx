@@ -3,7 +3,7 @@ import {
   getCmsFieldComponent,
   getCmsFieldComponentLoader,
 } from "../../../../admin-extensions/registry"
-import type { Field } from "../../../../lib/field/types"
+import type { Field } from "../../../../lib/field/types/field"
 import {
   type KeyedItem,
   type LayoutComponentConfig,

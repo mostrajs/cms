@@ -1,5 +1,5 @@
-import type { DocumentError } from "./types"
-import { ERROR_LINE } from "./constants"
+import type { DocumentError } from "./types/document-shape"
+import { ERROR_LINE } from "./constants/tree-columns"
 
 /**
  * Writes errors as the message of an `INVALID_DATA` error.

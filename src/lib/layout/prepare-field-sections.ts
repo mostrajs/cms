@@ -2,7 +2,7 @@ import { buildConfigError } from "../config/build-config-error"
 import { validateFieldSections } from "./validate-field-sections"
 import { validateSectionKeys } from "./validate-section-keys"
 import { prepareLayoutTexts } from "./prepare-layout-texts"
-import type { RegistryField, RegistryLayoutSection } from "../field/types"
+import type { RegistryField, RegistryLayoutSection } from "../field/types/field"
 import type { LayoutSectionConfig } from "../config/types/layout"
 
 /**

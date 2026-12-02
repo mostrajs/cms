@@ -1,6 +1,6 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { RegistryField } from "../field/types"
-import type { ModelDescription } from "../model/types"
+import type { RegistryField } from "../field/types/field"
+import type { ModelDescription } from "../model/types/model-description"
 import type { CollectionConfig } from "../config/types/collection"
 import type { BlockConfig } from "../config/types/block"
 

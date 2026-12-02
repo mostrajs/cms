@@ -1,6 +1,6 @@
 import { Button, Heading, Text } from "@medusajs/ui"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"
-import type { ClientCollection } from "../../../lib/collection/types"
+import type { ClientCollection } from "../../../lib/collection/types/collection"
 import type { AdminDocument } from "../../../workflows/cms/utils/build-admin-document"
 import { DocumentActionMenu } from "../document-action-menu"
 

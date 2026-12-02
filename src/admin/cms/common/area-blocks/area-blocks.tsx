@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from "react"
-import type { RegistryArea } from "../../../../lib/area/types"
-import type { ClientBlock } from "../../../../lib/block/types"
+import type { RegistryArea } from "../../../../lib/area/types/area"
+import type { ClientBlock } from "../../../../lib/block/types/block"
 import {
   BlocksField,
   type BlocksFieldRenderBlock,

@@ -1,7 +1,7 @@
 import { buildConfigError } from "../config/build-config-error"
 import { describeInputJsonSchema } from "./describe-input-json-schema"
 import { isZodSchema } from "./is-zod-schema"
-import type { RegistryField, ValidationKey } from "./types"
+import type { RegistryField, ValidationKey } from "./types/field"
 
 /**
  * Lists the JSON Schema types a schema of a field may describe: the type of the value the plugin hands

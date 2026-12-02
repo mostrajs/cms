@@ -1,8 +1,8 @@
 import { buildConfigError } from "../config/build-config-error"
-import { MEDIA_STORES } from "../media-provider/constants"
+import { MEDIA_STORES } from "../media-provider/constants/media-stores"
 import { isMimeTypeList } from "../media-provider/is-mime-type-list"
-import type { ModelColumn } from "../model/types"
-import type { MediaFieldConfig } from "./types"
+import type { ModelColumn } from "../model/types/model-description"
+import type { MediaFieldConfig } from "./types/field"
 import { validateMultipleValues } from "./validate-multiple-values"
 
 /**

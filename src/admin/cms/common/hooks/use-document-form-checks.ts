@@ -2,7 +2,7 @@ import { useCallback, useRef } from "react"
 import type { UseFormReturn } from "react-hook-form"
 import { useCmsTranslation } from "../../../hooks/use-cms-translation"
 import type { DocumentFormValues } from "../types"
-import type { DocumentError } from "../../../../lib/document/types"
+import type { DocumentError } from "../../../../lib/document/types/document-shape"
 
 /**
  * Keeps what a document form's live checks last reported - the server's errors on the fields and the

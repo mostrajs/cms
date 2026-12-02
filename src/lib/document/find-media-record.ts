@@ -1,5 +1,5 @@
-import type { CmsMedia, CmsMediaStore } from "../media-provider/types"
-import type { MediaRecords } from "./types"
+import type { CmsMedia, CmsMediaStore } from "../media-provider/types/media"
+import type { MediaRecords } from "./types/document-shape"
 
 /**
  * Finds the record a stored value names.

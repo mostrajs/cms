@@ -1,6 +1,6 @@
-import type { StoreAreaSelection, StoreSelection } from "./types"
-import { AREA_ROW_FIELDS, BLOCK_PLACE_COLUMNS } from "./constants"
-import type { Registry } from "../registry/types"
+import type { StoreAreaSelection, StoreSelection } from "./types/document-shape"
+import { AREA_ROW_FIELDS, BLOCK_PLACE_COLUMNS } from "./constants/tree-columns"
+import type { Registry } from "../registry/types/route"
 
 /**
  * Gathers, per block type, the fields selected of it in any area.

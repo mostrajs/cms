@@ -1,4 +1,4 @@
-import type { ResolvedRichTextFeature } from "../../shared/rich-text/types/feature"
+import type { ResolvedRichTextFeature } from "../../../shared/rich-text/types/feature"
 import type {
   FieldConfig,
   FieldOption,
@@ -6,11 +6,11 @@ import type {
   FieldTransform,
   FieldValidation,
   OptionsHookSource,
-} from "../config/types/field"
-import type { CmsMediaStore } from "../media-provider/types"
-import type { LinkPolicy } from "../../shared/sanitize/types/link-policy"
-import type { ClientText } from "../config/types/text"
-import type { LayoutSectionConfig } from "../config/types/layout"
+} from "../../config/types/field"
+import type { CmsMediaStore } from "../../media-provider/types/media"
+import type { LinkPolicy } from "../../../shared/sanitize/types/link-policy"
+import type { ClientText } from "../../config/types/text"
+import type { LayoutSectionConfig } from "../../config/types/layout"
 
 export type FieldKind =
   | "text"

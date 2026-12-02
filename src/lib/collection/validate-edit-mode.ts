@@ -1,5 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-import { EDIT_MODES } from "./constants"
+import { EDIT_MODES } from "./constants/document-columns"
 import type { CollectionConfig } from "../config/types/collection"
 
 /**

@@ -1,6 +1,6 @@
-import type { CmsMedia, CmsMediaStore } from "../media-provider/types"
-import type { RegistryArea } from "../area/types"
-import type { ModelSchemas, RegistryField } from "../field/types"
+import type { CmsMedia, CmsMediaStore } from "../../media-provider/types/media"
+import type { RegistryArea } from "../../area/types/area"
+import type { ModelSchemas, RegistryField } from "../../field/types/field"
 
 /** One problem of a document, at its dot path (`sections.2.title`); an empty path is a general error. */
 export type DocumentError = { path: string; message: string }

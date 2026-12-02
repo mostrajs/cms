@@ -4,7 +4,7 @@ import {
   DOCUMENT_SYSTEM_COLUMNS,
   PAGE_SIZE_MAX,
   SORTABLE_SYSTEM_COLUMNS,
-} from "./constants"
+} from "./constants/document-columns"
 import type { CmsTableColumn, CmsTableConfig } from "../config/types/table"
 import type { CollectionConfig } from "../config/types/collection"
 

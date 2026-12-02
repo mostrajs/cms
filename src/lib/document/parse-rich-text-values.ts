@@ -1,4 +1,4 @@
-import type { ReadPlacement } from "./types"
+import type { ReadPlacement } from "./types/document-shape"
 import { mapDocumentBlocks } from "./map-document-blocks"
 import { parseRichTextFields } from "./parse-rich-text-fields"
 

@@ -1,6 +1,6 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
 import type { AbstractCmsMediaProvider } from "../../media-provider/abstract-media-provider"
-import type { CmsMediaStore } from "../../media-provider/types"
+import type { CmsMediaStore } from "../../media-provider/types/media"
 /** A media provider class, as the config names it: `FileMediaProvider`, or a project's own. */
 export type MediaProviderClass = {
   new (

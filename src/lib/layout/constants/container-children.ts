@@ -1,4 +1,4 @@
-import type { LayoutContainer } from "./types"
+import type { LayoutContainer } from "../types/layout-container"
 
 /**
  * The field kinds whose input carries behaviour the CMS owns, so no component draws it; a `richtext`

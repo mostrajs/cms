@@ -1,5 +1,5 @@
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { ClientCollection } from "../../../../lib/collection/types"
+import type { ClientCollection } from "../../../../lib/collection/types/collection"
 import { prepareRegistry } from "../../../../lib/registry/prepare-registry"
 import { collectLayoutNames } from "../../../components/manager-form-fields/layout/utils/collect-layout-names"
 import type { LayoutItemConfig } from "../../../components/manager-form-fields/layout/types"

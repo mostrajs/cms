@@ -4,9 +4,9 @@ import {
   type EntryTableContext,
   prepareEntryTable,
 } from "./prepare-entry-table"
-import type { RegistryRouteEntry } from "./types"
-import type { PlacedRoute } from "./types"
-import { LIST_KEYS } from "./constants"
+import type { RegistryRouteEntry } from "./types/route"
+import type { PlacedRoute } from "./types/route"
+import { LIST_KEYS } from "./constants/translation-namespaces"
 import type { CmsRouteEntryConfig } from "../config/types/route"
 
 /**

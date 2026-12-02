@@ -3,7 +3,7 @@ import { FileMediaProvider } from "../../../../lib/media-provider/file-media-pro
 import type {
   CmsMediaList,
   CmsMediaListQuery,
-} from "../../../../lib/media-provider/types"
+} from "../../../../lib/media-provider/types/media"
 import { CMS_MODULE } from "../../../../modules/cms"
 import { listCmsMediaStep } from "../list-cms-media"
 import type { Config } from "../../../../lib/config/types/config"

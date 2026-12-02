@@ -1,7 +1,7 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { ModelDescription } from "../model/types"
+import type { ModelDescription } from "../model/types/model-description"
 import { isRequiredByModel } from "./is-required-by-model"
-import type { RegistryField } from "./types"
+import type { RegistryField } from "./types/field"
 
 /**
  * Checks that the config lists every column the model requires, apart from the ones the plugin and

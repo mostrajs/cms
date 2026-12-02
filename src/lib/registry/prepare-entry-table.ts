@@ -1,5 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { PreparedCollection } from "../collection/types"
+import type { PreparedCollection } from "../collection/types/collection"
 import { prepareTableLabels } from "../collection/prepare-table-labels"
 import { validateTable } from "../collection/validate-table-columns"
 import type { ClientText } from "../config/types/text"

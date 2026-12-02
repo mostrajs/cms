@@ -1,6 +1,6 @@
 import { mapMediaRecords } from "./map-media-records"
 import { parseRichTextValues } from "./parse-rich-text-values"
-import type { MediaRead } from "./types"
+import type { MediaRead } from "./types/document-shape"
 
 /**
  * Turns a document into what a read hands on, in the document and in its blocks at any depth: each

@@ -1,4 +1,4 @@
-import { STALE_VERSION_HINT } from "./constants"
+import { STALE_VERSION_HINT } from "./constants/tree-columns"
 
 /**
  * Writes the message of a save or publish made from a version that is no longer the latest.

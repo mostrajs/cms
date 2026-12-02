@@ -1,4 +1,4 @@
-import type { Field } from "../../../../../lib/field/types"
+import type { Field } from "../../../../../lib/field/types/field"
 
 /** What the read-only view of one kind of field gets. */
 export type DocumentValueProps = {

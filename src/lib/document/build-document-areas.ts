@@ -1,9 +1,13 @@
 import { findAreaRow } from "./find-area-row"
-import type { DocumentAreaRow, DocumentAreas, DocumentBlock } from "./types"
-import { StoredBlockRow } from "./types"
-import type { RegistryArea } from "../area/types"
-import type { RegistryCollection } from "../collection/types"
-import type { Registry } from "../registry/types"
+import type {
+  DocumentAreaRow,
+  DocumentAreas,
+  DocumentBlock,
+} from "./types/document-shape"
+import { StoredBlockRow } from "./types/document-shape"
+import type { RegistryArea } from "../area/types/area"
+import type { RegistryCollection } from "../collection/types/collection"
+import type { Registry } from "../registry/types/route"
 
 /**
  * Gathers an area row's blocks across the configured block types, each with its type.

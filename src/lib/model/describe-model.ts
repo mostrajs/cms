@@ -5,7 +5,7 @@ import type {
   ModelDescription,
   ModelRelation,
   RelationType,
-} from "./types"
+} from "./types/model-description"
 import type { DmlModel } from "../config/types/content-type"
 
 type ParsedProperty = {

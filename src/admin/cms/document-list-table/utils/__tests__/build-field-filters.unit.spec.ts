@@ -1,4 +1,4 @@
-import type { Field } from "../../../../../lib/field/types"
+import type { Field } from "../../../../../lib/field/types/field"
 import { buildFieldFilters } from "../build-field-filters"
 
 /** The labels of a boolean's options. */

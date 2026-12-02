@@ -1,6 +1,6 @@
 import { listPublicFields } from "../field/list-public-fields"
-import { DOCUMENT_STORE_COLUMNS } from "./constants"
-import type { RegistryField } from "../field/types"
+import { DOCUMENT_STORE_COLUMNS } from "./constants/document-columns"
+import type { RegistryField } from "../field/types/field"
 
 /**
  * Lists a collection's columns the store answers: the document's own, `metadata` when the model has it,

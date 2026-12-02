@@ -1,6 +1,6 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { ModelDescription } from "../model/types"
-import { STATUSES } from "./constants"
+import type { ModelDescription } from "../model/types/model-description"
+import { STATUSES } from "./constants/document-columns"
 
 /**
  * Checks the choices of a document's `status` column: an enum of draft and published.

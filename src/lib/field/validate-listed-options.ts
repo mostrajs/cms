@@ -1,7 +1,7 @@
 import { buildConfigError } from "../config/build-config-error"
 import type { FieldOption } from "../config/types/field"
-import type { ModelColumn } from "../model/types"
-import type { OptionsFieldConfig } from "./types"
+import type { ModelColumn } from "../model/types/model-description"
+import type { OptionsFieldConfig } from "./types/field"
 
 /**
  * Checks the options a field's config lists: at least one, each value once, and on an enum column only

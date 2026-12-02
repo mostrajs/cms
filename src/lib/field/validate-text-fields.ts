@@ -1,5 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-import { TEXT_TYPES } from "./constants"
+import { TEXT_TYPES } from "./constants/field-types"
 import type { ContentTypeConfig } from "../config/types/content-type"
 
 /**

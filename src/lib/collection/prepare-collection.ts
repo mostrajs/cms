@@ -4,7 +4,7 @@ import { prepareLabels } from "../config/prepare-labels"
 import { validateAreaLink } from "../area/validate-area-link"
 import { prepareFieldSections } from "../layout/prepare-field-sections"
 import { prepareFields } from "../field/prepare-fields"
-import type { FieldDefaults } from "../field/types"
+import type { FieldDefaults } from "../field/types/field"
 import { validateStatusColumn } from "./validate-status-column"
 import { listStoreColumns } from "./list-store-columns"
 import { prepareCollectionTable } from "./prepare-collection-table"
@@ -17,13 +17,13 @@ import { validateTableColumns } from "./validate-table-columns"
 import { validateColumnTypes } from "../model/validate-column-types"
 import { validateDmlModel } from "../model/validate-dml-model"
 import { describeModel } from "../model/describe-model"
-import type { ModelDescription } from "../model/types"
-import type { PreparedCollection, StoreQueryInput } from "./types"
+import type { ModelDescription } from "../model/types/model-description"
+import type { PreparedCollection, StoreQueryInput } from "./types/collection"
 import {
   DOCUMENT_COLUMNS,
   DOCUMENT_COLUMN_TYPES,
   NON_SCALAR_TYPES,
-} from "./constants"
+} from "./constants/document-columns"
 import type { CollectionConfig } from "../config/types/collection"
 import type { BlockConfig } from "../config/types/block"
 

@@ -1,10 +1,10 @@
-import type { RegistryCollection } from "../collection/types"
-import type { RegistryMedia } from "../media/types"
-import type { RegistryAreaModel } from "../area/types"
-import type { RegistryBlock } from "../block/types"
-import type { ClientText } from "../config/types/text"
-import type { CmsTableConfig } from "../config/types/table"
-import type { CmsRoute, CmsRouteEntryConfig } from "../config/types/route"
+import type { RegistryCollection } from "../../collection/types/collection"
+import type { RegistryMedia } from "../../media/types/media"
+import type { RegistryAreaModel } from "../../area/types/area"
+import type { RegistryBlock } from "../../block/types/block"
+import type { ClientText } from "../../config/types/text"
+import type { CmsTableConfig } from "../../config/types/table"
+import type { CmsRoute, CmsRouteEntryConfig } from "../../config/types/route"
 
 /** A collection on a route's page, resolved. */
 export type RegistryRouteEntry<TText = ClientText> = {

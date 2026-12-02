@@ -1,4 +1,4 @@
-import type { FieldKind } from "../../../../lib/field/types"
+import type { FieldKind } from "../../../../lib/field/types/field"
 import { formatPlainText } from "../../../../shared/rich-text/utils/format-plain-text"
 import type { RichTextDocument } from "../../../../shared/rich-text/types/document"
 

@@ -1,9 +1,9 @@
 import { mapDocumentBlocks } from "./map-document-blocks"
-import type { RegistryField } from "../field/types"
+import type { RegistryField } from "../field/types/field"
 import { findMediaRecord } from "./find-media-record"
 import { listHeldValues } from "./list-held-values"
-import type { CmsMedia } from "../media-provider/types"
-import type { MediaRead, MediaRecords } from "./types"
+import type { CmsMedia } from "../media-provider/types/media"
+import type { MediaRead, MediaRecords } from "./types/document-shape"
 
 /**
  * Puts each media field's record in place of its value in a copy of the document or the block that

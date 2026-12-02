@@ -1,8 +1,8 @@
-import type { RegistryArea } from "../area/types"
-import type { PreparedFields } from "../field/types"
-import type { ClientText } from "../config/types/text"
-import type { Labels } from "../config/types/content-type"
-import type { LayoutBlockSectionConfig } from "../config/types/layout"
+import type { RegistryArea } from "../../area/types/area"
+import type { PreparedFields } from "../../field/types/field"
+import type { ClientText } from "../../config/types/text"
+import type { Labels } from "../../config/types/content-type"
+import type { LayoutBlockSectionConfig } from "../../config/types/layout"
 
 /** A block type, written through the generated methods of `key`. */
 export type RegistryBlock<TText = ClientText> = PreparedFields<TText> & {

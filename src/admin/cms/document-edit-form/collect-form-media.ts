@@ -1,7 +1,7 @@
-import type { ClientCollection } from "../../../lib/collection/types"
+import type { ClientCollection } from "../../../lib/collection/types/collection"
 import { listDocumentBlocks } from "../../../lib/document/list-document-blocks"
-import type { Field } from "../../../lib/field/types"
-import type { CmsMedia } from "../../../lib/media-provider/types"
+import type { Field } from "../../../lib/field/types/field"
+import type { CmsMedia } from "../../../lib/media-provider/types/media"
 
 /**
  * Tells whether a value is a media record, as a read puts it in place of a field's value.

@@ -3,7 +3,7 @@ import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 import type {
   CmsMediaList,
   CmsMediaListQuery,
-} from "../../../lib/media-provider/types"
+} from "../../../lib/media-provider/types/media"
 import { getMediaProvider } from "../../../lib/registry/get-media-provider"
 import { getRegistry } from "../../../lib/registry/get-registry"
 

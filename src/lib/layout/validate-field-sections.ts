@@ -1,10 +1,10 @@
 import { buildConfigError } from "../config/build-config-error"
 import { describeText } from "../config/describe-text"
-import type { RegistryField } from "../field/types"
+import type { RegistryField } from "../field/types/field"
 import { validateComponentField } from "./validate-component-field"
 import { validateComponentNode } from "./validate-component-node"
-import { CONTAINER_CHILDREN } from "./constants"
-import { LayoutContainer } from "./types"
+import { CONTAINER_CHILDREN } from "./constants/container-children"
+import { LayoutContainer } from "./types/layout-container"
 import type { ClientText } from "../config/types/text"
 import type {
   LayoutItemConfig,

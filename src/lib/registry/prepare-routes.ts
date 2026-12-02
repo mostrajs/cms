@@ -2,15 +2,15 @@ import { prepareCollectionActions } from "../collection/prepare-collection-actio
 import type {
   PreparedCollection,
   RegistryCollection,
-} from "../collection/types"
+} from "../collection/types/collection"
 import { buildConfigError } from "../config/build-config-error"
 import { prepareCmsText } from "../config/prepare-cms-text"
 import { prepareConfigValue } from "../config/prepare-config-value"
 import type { EntryTableContext } from "./prepare-entry-table"
 import { prepareRouteEntries } from "./prepare-route-entries"
-import type { RegistryRoute } from "./types"
+import type { RegistryRoute } from "./types/route"
 import { validateRouteNodes } from "./validate-route-nodes"
-import { type PlacedRoute } from "./types"
+import { type PlacedRoute } from "./types/route"
 import { validateRouteReach } from "./validate-route-reach"
 import type { ClientText } from "../config/types/text"
 import type { CmsRoute } from "../config/types/route"

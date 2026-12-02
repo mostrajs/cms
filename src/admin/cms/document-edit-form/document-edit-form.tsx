@@ -5,7 +5,7 @@ import { type ReactNode, useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
 import type { CmsDocumentWidgetData } from "../../../admin-extensions/types"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"
-import type { ClientCollection } from "../../../lib/collection/types"
+import type { ClientCollection } from "../../../lib/collection/types/collection"
 import { isStaleVersionMessage } from "../../../lib/document/stale-version"
 import type {
   AdminDocument,
