@@ -730,7 +730,7 @@ plain text.
 | **3d Rule and checklist** | `horizontalRule` and `checklist`, outside the defaults (Settled, 2026-12-01); `@lexical/extension` in `dependencies`; after `sub-storefront-rendering` 1c | A rule and a checklist inserted, ticked, saved and rendered |
 | **3e Images** (deferred) | Images from the media library | An image inserted and rendered |
 | **3f Commerce links** (deferred) | Links to products and categories | A product link inserted and rendered |
-| **3h Moving blocks** | A drag handle beside each top-level block, through `DraggableBlockPlugin_EXPERIMENTAL` of `@lexical/react` (Settled, 2026-12-02) | A paragraph, a heading, a list and a quote dragged above and below each other |
+| **3h Moving paragraphs** | A drag handle beside each top-level block, through `DraggableBlockPlugin_EXPERIMENTAL` of `@lexical/react` (Settled, 2026-12-02) | A paragraph, a heading, a list and a quote dragged above and below each other |
 | **3i Markdown view** | An "Actions" menu; the field edited as Markdown in a text area, synced to the document, with the toolbar disabled but full screen (Settled, 2026-12-02); after 3h | A description switched to Markdown, edited, saved and reloaded as rich text; the action disabled in a document with underline |
 | **3g A host's own features** (deferred) | Through the Admin extension registry, with a host's own toolbar actions; a host's blocks come with `BlocksFeature` of [sub-rich-text-blocks](./2026-11-29-sub-rich-text-blocks.md) | A host's feature in the toolbar |
 | **4a The rich text entry** | `@mostrajs/cms/shared/rich-text` with the shorter names, `constants.ts`, the check split in `validate/` (Settled, 2026-12-02) | A storefront renders and checks rich text through the new entry |
@@ -1167,7 +1167,7 @@ defaults. The toolbar offers each, a save checks each, and the plugin's renderer
 typed into a field make a heading, two lists, a quote, bold text and inline code, while a field without
 a feature leaves its shortcut as text. Markdown pasted from a text editor turns into the same.
 
-### Sub-phase 3h - Moving blocks
+### Sub-phase 3h - Moving paragraphs
 
 Lexical 0.53.0 ships `DraggableBlockPlugin_EXPERIMENTAL` in `@lexical/react`, already a dependency. Its
 `website-notion` example renders it under `LexicalExtensionComposer`, as this editor is built. It moves
@@ -1177,7 +1177,7 @@ drop, which a touch screen does not fire. It positions its handle and its drop l
 editor is editable. The handle and the line are ours, and its API is marked experimental.
 
 1. **P3h.1 - The handle**
-   - **Outcome:** `richtext-editor/block-drag-handle/block-drag-handle.tsx`, with its `index.ts`, a
+   - **Outcome:** `richtext-editor/drag-handle/drag-handle.tsx`, with its `index.ts`, a
      folder of its own from the start, so nothing moves when the handle gains parts (user, 2026-12-02),
      renders
      the plugin with a handle of `DotsSix` from `@medusajs/icons`, as the dashboard's own drag handles
@@ -1310,11 +1310,11 @@ a disabled field shows no handle.
   single `*` or `_` count too. A copied page, a copy from a Lexical editor, and a single line without
   Markdown, such as a URL pasted over a selection, stay Lexical's. `docs/fields.md` and the changeset
   name the paste. Five unit tests on a headless editor.
-- `done` - 3h / P3h.1 to P3h.3 (2026-12-02). `block-drag-handle/` renders
+- `done` - 3h / P3h.1 to P3h.3 (2026-12-02). `drag-handle/` renders
   `DraggableBlockPlugin_EXPERIMENTAL` with a `DotsSix` handle and a `bg-ui-fg-interactive` drop line,
   every class one the dashboard holds. `ContentEditable` sits in a `relative` anchor with `pl-8` for the
   handle, the anchor being the centred column in full screen. The handle's label is "Drag to move",
-  "Przeciągnij, aby przenieść". `docs/fields.md` has "Moving blocks", and a `patch` changeset names
+  "Przeciągnij, aby przenieść". `docs/fields.md` has "Moving paragraphs", and a `patch` changeset names
   it. The user's walkthrough passes (2026-12-02). P3h.2, the keyboard move, is dropped after the review
   (user, 2026-12-02).
   `sub-storefront-rendering` 1c, which 3c and 3d need, is released. 3e to 3g stay deferred.
@@ -1375,3 +1375,8 @@ a disabled field shows no handle.
   `sub-storefront-rendering` 1c. Not an independent review.
 - `done` - A block's `repeaters` became `areas` in [sub-block-areas](./2026-11-23-sub-block-areas.md)
   (2026-11-23); the steps above keep `repeaters` as built.
+- `done` - after the review of 3h (user, 2026-12-02): the handle is `DragHandle` in `drag-handle/`, and
+  the docs, the label's key and the changeset leave out "block", which names a CMS block in this
+  plugin. Each component of the rich text field has a folder of its own with an `index.ts`, as
+  `codee-medusa-admin-dashboard` now asks from the start: `editor-placeholder`, `editable-plugin`,
+  `toolbar-button`, `format-buttons`, `full-screen-button`, `history-buttons` and `list-buttons`.

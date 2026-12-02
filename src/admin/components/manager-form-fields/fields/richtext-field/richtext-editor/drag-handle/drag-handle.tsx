@@ -7,7 +7,7 @@ import { useManagerFormFieldsTranslation } from "../../../../hooks/use-manager-f
 /** The class the plugin finds the handle by, to tell a drag of it from a selection in the text. */
 const HANDLE_CLASS = "cms-rich-text-drag-handle"
 
-type BlockDragHandleProps = {
+type DragHandleProps = {
   /** The element around the editable area, which positions the handle and the drop line. */
   anchorElem: HTMLElement
 }
@@ -22,14 +22,14 @@ const isOnHandle = (element: HTMLElement): boolean =>
   element.closest(`.${HANDLE_CLASS}`) !== null
 
 /**
- * A handle beside the top-level block under the pointer, which drags the block above or below another,
- * and the line that shows where it lands. Lexical's draggable block plugin places both inside the
+ * A handle beside the paragraph, heading, list or quote under the pointer, which drags it above or
+ * below another, and the line that shows where it lands. Lexical's draggable block plugin places both inside the
  * anchor and shows the handle only while the editor is editable. It moves the root's children, so a
  * list moves whole.
  *
  * @param props - The anchor element.
  */
-export const BlockDragHandle = ({ anchorElem }: BlockDragHandleProps) => {
+export const DragHandle = ({ anchorElem }: DragHandleProps) => {
   const { t } = useManagerFormFieldsTranslation()
   const handle = useRef<HTMLDivElement>(null)
   const dropLine = useRef<HTMLDivElement>(null)
@@ -43,7 +43,7 @@ export const BlockDragHandle = ({ anchorElem }: BlockDragHandleProps) => {
       menuComponent={
         <div
           ref={handle}
-          title={t("richText.dragBlock")}
+          title={t("richText.dragHandle")}
           // A handle for the pointer only, which takes no focus.
           aria-hidden
           className={clx(

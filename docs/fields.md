@@ -482,9 +482,9 @@ The editor turns Markdown you type into what the field's features allow:
 
 Markdown you paste, from a text editor, a `.md` file or a page that shows Markdown, turns the same way. A shortcut of a feature the field lacks stays as you typed or pasted it. A link has no shortcut: add it with the link button, which checks its URL.
 
-### Moving blocks
+### Moving paragraphs
 
-Point at a paragraph, a heading, a list or a quote, and drag the handle that shows on its left to move the block above or below another. A list moves whole.
+Point at a paragraph, a heading, a list or a quote, and a handle shows on its left. Drag the handle to move it above or below another. A list moves whole.
 
 ### Where a field's features come from
 

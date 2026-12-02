@@ -4,7 +4,7 @@ import { useManagerFormFieldsTranslation } from "../../../../../hooks/use-manage
 import type { ToolbarControlProps } from "../types/toolbar-control"
 import { getTextFormat } from "../utils/get-text-format"
 import { listTextFormats } from "../utils/list-text-formats"
-import { ToolbarButton } from "../toolbar-button/toolbar-button"
+import { ToolbarButton } from "../toolbar-button"
 
 /**
  * The text format buttons, each pressed while the selection has its format.

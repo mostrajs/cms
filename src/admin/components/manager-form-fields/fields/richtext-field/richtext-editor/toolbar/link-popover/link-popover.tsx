@@ -10,7 +10,7 @@ import { validateUrl } from "../../../../../../../../shared/sanitize/validate-ur
 import { useLinkShortcut } from "./hooks/use-link-shortcut"
 import type { ToolbarControlProps } from "../types/toolbar-control"
 import { $restoreLinkSelection } from "./utils/restore-link-selection"
-import { ToolbarButton } from "../toolbar-button/toolbar-button"
+import { ToolbarButton } from "../toolbar-button"
 
 /**
  * The link button and its popover: a URL checked against the field's link policy as it is typed, with

@@ -2,4 +2,4 @@
 "@mostrajs/cms": patch
 ---
 
-A rich text block moves above or below another by the drag handle beside it.
+A paragraph, heading, list or quote in rich text moves above or below another by the drag handle beside it.

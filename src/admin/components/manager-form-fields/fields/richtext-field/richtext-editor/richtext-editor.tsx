@@ -9,8 +9,8 @@ import { isDocumentEmpty } from "../../../../../../shared/rich-text/utils/is-doc
 import { DEFAULT_FEATURES } from "../../../../../../shared/rich-text/features/constants/default-features"
 import type { ManagerFormInputProps } from "../../types/input-props"
 import { EDITOR_MIN_HEIGHT } from "../constants/editor-height"
-import { BlockDragHandle } from "./drag-handle"
-import { EditablePlugin } from "./editable-plugin/editable-plugin"
+import { DragHandle } from "./drag-handle"
+import { EditablePlugin } from "./editable-plugin"
 import { EDITOR_STYLES } from "./constants/editor-theme"
 import { buildFieldEditorExtension } from "./extensions/build-field-editor-extension"
 import { FullScreenContext } from "./hooks/use-full-screen"
@@ -44,7 +44,7 @@ const RichTextEditor = ({
   const wrapper = useRef<HTMLDivElement>(null)
   const fullScreen = useFullScreenState(wrapper)
   const { isFullScreen } = fullScreen
-  // The element around the editable area, where the block drag handle is placed once it is mounted.
+  // The element around the editable area, where the drag handle is placed once it is mounted.
   const [anchor, setAnchor] = useState<HTMLDivElement | null>(null)
   // Built once per mounted field: a new extension would build a new editor and drop what was typed.
   const [extension] = useState(() =>
@@ -113,7 +113,7 @@ const RichTextEditor = ({
                 onBlur={field.onBlur}
                 className={clx(
                   "txt-small text-ui-fg-base py-2 outline-none",
-                  // Room on the left for the block drag handle, which a disabled field does not show.
+                  // Room on the left for the drag handle, which a disabled field does not show.
                   config.disabled ? "px-3" : "pl-8 pr-3"
                 )}
                 // Inline, as the dashboard's styles hold no class of this height.
@@ -121,7 +121,7 @@ const RichTextEditor = ({
               />
             </div>
           </div>
-          {anchor && <BlockDragHandle anchorElem={anchor} />}
+          {anchor && <DragHandle anchorElem={anchor} />}
           <OnChangePlugin ignoreSelectionChange onChange={onChange} />
           <EditablePlugin disabled={config.disabled} />
           <style>{EDITOR_STYLES}</style>
