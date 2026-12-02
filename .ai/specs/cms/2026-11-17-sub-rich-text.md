@@ -941,7 +941,6 @@ or, should the walkthrough show full screen held inside the Drawer, the fallback
 with the user before anything else is built. Then the steps of 3b are written, once the Open Questions
 are answered.
 
-
 ### Sub-phase 3c - Text formats
 
 **Goal:** underline, strikethrough, inline code, subscript, and superscript, each a feature in the
@@ -1010,8 +1009,8 @@ defaults. The toolbar offers each, a save checks each, and the plugin's renderer
 
 5. **P3c.5 - The changeset and the walkthrough in the host**
    - **Outcome:** a `patch` changeset. It says that a field using the default features shows the five
-     new formats after the upgrade, and how a host leaves them out. The README's `Upgrading` section
-     says the same.
+     new formats after the upgrade, and how a host leaves them out. The README has no `Upgrading`
+     section: the changelog carries what changes (user, 2026-12-02).
    - **Verification:** the user's walkthrough under `yarn dev`, then on a host that installs the
      package:
      - A field with the default features offers the seven formats, each glyph drawn in its format.
@@ -1080,9 +1079,9 @@ defaults. The toolbar offers each, a save checks each, and the plugin's renderer
   (`build-store-document.unit.spec.ts`, checked 2026-11-21). Left: the README's renderer, and the exit
   gate, a storefront rendering a page's rich text.
 - `in_progress` - **Phase 3, the editor's next additions** (user, 2026-11-29). Its open questions are
-  answered (user, 2026-12-01, Settled). 3c is built to P3c.5 (user, 2026-12-01), whose changeset and
-  README section are written. Next: the user's walkthrough of P3c.5 in the host. `sub-storefront-rendering` 1c, which 3c and 3d need, is released.
-  3e to 3g stay deferred.
+  answered (user, 2026-12-01, Settled). 3c is built to P3c.5 (user, 2026-12-01), whose changeset is
+  written. Next: the user's walkthrough of P3c.5 in the host.
+  `sub-storefront-rendering` 1c, which 3c and 3d need, is released. 3e to 3g stay deferred.
 - `done` - 3c / P3c.1 to P3c.4 (2026-12-01). The five features carry `textFormat`, typed by
   `RichTextTextFormatByKey`. They are in the defaults and exported from the package root and
   `./shared`. `validateRichText` refuses subscript with superscript. The editor has the selection
@@ -1094,6 +1093,10 @@ defaults. The toolbar offers each, a save checks each, and the plugin's renderer
   dashboard holds no `font-semibold`, `italic`, or `font-serif`. Refusals name "inline code".
   Subscript with superscript gets one error. Tests check `TEXT_FORMATS` against the definitions and
   run the factories through `prepareRegistry`.
+- `done` - second review of 3c (2026-12-02), its findings fixed. The theme gives bold and italic no
+  class, as the dashboard holds no `font-semibold` or `italic`: `strong` and `em` draw them. The
+  changeset stays a `patch`, and the README's `Upgrading` section is removed, as the changelog
+  carries what changes (user, 2026-12-02).
 - `done` - 3a / P3a.1 and P3a.2 (approved by the user, 2026-12-01): `FullScreenContext` and
   `useFullScreen` in `editor/hooks/use-full-screen.ts`, `FullScreenButton` last in `TOOLBAR_CONTROLS`,
   the wrapper switching between the card and `fixed inset-0 z-50`, the label in its own slot, the text

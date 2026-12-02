@@ -121,20 +121,6 @@ The Admin shows a label written as a string the same in every language. To show 
 
 Continue with the guides under [Documentation](#documentation).
 
-## Upgrading from 0.1.3
-
-- **Rich text fields that use the default features show five new format buttons.** Underline, strikethrough, inline code, subscript, and superscript join the defaults. To keep a field as it was, give it features of its own, on the field or in the config's `richText.features`:
-
-  ```ts
-  features: ({ defaultFeatures }) =>
-    defaultFeatures.filter(
-      ({ key }) =>
-        !["underline", "strikethrough", "inlineCode", "subscript", "superscript"].includes(key)
-    )
-  ```
-
-- **A storefront that renders rich text by hand shows the new formats unstyled** until it reads their bits. [The rich text format](./docs/rendering-rich-text.md#the-rich-text-format) lists every bit.
-
 ## Documentation
 
 - [Models](./docs/models.md)

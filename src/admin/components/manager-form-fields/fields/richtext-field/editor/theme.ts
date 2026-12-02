@@ -23,12 +23,10 @@ export const EDITOR_THEME: EditorThemeClasses = {
     nested: { listitem: "list-none" },
   },
   link: "text-ui-fg-interactive hover:text-ui-fg-interactive-hover",
-  // Lexical renders inline code, subscript and superscript as `code`, `sub` and `sup`, which the
-  // dashboard's base styles draw. Underline with strikethrough gets one class of its own, which
-  // `EDITOR_STYLES` draws.
+  // Lexical renders bold, italic, inline code, subscript and superscript as `strong`, `em`, `code`,
+  // `sub` and `sup`, which the dashboard's base styles draw; the dashboard holds no `font-semibold` or
+  // `italic`. Underline with strikethrough gets one class of its own, which `EDITOR_STYLES` draws.
   text: {
-    bold: "font-semibold",
-    italic: "italic",
     underline: "underline",
     strikethrough: "line-through",
     underlineStrikethrough: "cms-rich-text-underline-strikethrough",
