@@ -54,6 +54,13 @@ describe("formatHtml", () => {
         }),
       ]),
       buildNode("quote", [buildText("Good coffee", { format: 2 })]),
+      buildNode("paragraph", [
+        buildText("u", { format: 8 }),
+        buildText("s", { format: 4 }),
+        buildText("c", { format: 16 }),
+        buildText("2", { format: 32 }),
+        buildText("3", { format: 64 }),
+      ]),
       buildNode(
         "list",
         [
@@ -69,6 +76,7 @@ describe("formatHtml", () => {
         "<p>Open <strong>every day</strong> and <strong><em>late</em></strong><br>" +
         '<a href="/contact" target="_blank" rel="noopener noreferrer">Contact</a></p>' +
         "<blockquote><em>Good coffee</em></blockquote>" +
+        "<p><u>u</u><s>s</s><code>c</code><sub>2</sub><sup>3</sup></p>" +
         '<ol start="3"><li>Monday</li><li>Friday</li></ol>'
     )
   })

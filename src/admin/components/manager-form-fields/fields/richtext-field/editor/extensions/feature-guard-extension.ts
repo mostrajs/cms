@@ -24,8 +24,8 @@ export type FeatureGuardConfig = {
 
 /**
  * Tells whether a text format command removes the format. Lexical toggles a format against the
- * selection's own, which at a caret is what it types with and over a range what the selected text
- * starts with.
+ * selection's own, which at a caret is what it types with and over a range what all the selected
+ * text shares.
  *
  * @param format - The format the command toggles.
  * @returns Whether the command takes the format away.

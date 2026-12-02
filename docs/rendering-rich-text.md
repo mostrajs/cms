@@ -154,7 +154,7 @@ In practice, a node the renderer does not know comes from a backend on a newer v
 
 The renderer warns once for each node type, each time you render a document. Update `@mostrajs/cms` in your storefront to render the new node. To handle the warning yourself, pass `onUnknownNode`. To turn it off, pass `onUnknownNode: false`.
 
-A node that breaks the format's shape, such as a heading whose level HTML does not have, is handled the same way. A text format the renderer does not know, such as underline, renders as plain text, without a warning.
+A node that breaks the format's shape, such as a heading whose level HTML does not have, is handled the same way. A text format the renderer does not know, such as highlight, renders as plain text, without a warning.
 
 A document nested more than 64 levels deep is handled differently. The renderer drops the nodes below that level, text included, and warns once:
 

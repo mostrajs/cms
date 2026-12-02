@@ -65,6 +65,7 @@
   },
   "richText": {
     "loading": "Wczytywanie edytora…",
+    "failed": "Nie udało się wyświetlić tego tekstu w edytorze",
     "bold": "Pogrubienie",
     "italic": "Kursywa",
     "underline": "Podkreślenie",

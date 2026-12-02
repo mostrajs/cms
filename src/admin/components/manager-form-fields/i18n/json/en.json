@@ -61,6 +61,7 @@
   },
   "richText": {
     "loading": "Loading editor…",
+    "failed": "Could not show this text in the editor",
     "bold": "Bold",
     "italic": "Italic",
     "underline": "Underline",

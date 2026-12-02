@@ -49,4 +49,14 @@ describe("isRichTextEmpty", () => {
 
     expect(isRichTextEmpty(document)).toBe(false)
   })
+
+  it("walks a document nested thousands of levels deep without overflowing the stack", () => {
+    let node: RichTextNode = { type: "text", text: "deep" }
+
+    for (let index = 0; index < 20000; index++) {
+      node = { type: "listitem", children: [node] }
+    }
+
+    expect(isRichTextEmpty(buildDocument(node))).toBe(false)
+  })
 })

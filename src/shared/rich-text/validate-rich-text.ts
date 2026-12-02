@@ -18,6 +18,12 @@ type Path = RichTextError["path"]
 /** The message of a value that is not a document at all. */
 export const NOT_A_DOCUMENT_MESSAGE = "This value is not a rich text document"
 
+/**
+ * How deep a node may sit under a document's root, the root's own children at 1. A save refuses a
+ * deeper node and a renderer drops it, so stored JSON can never overflow the stack.
+ */
+export const RICH_TEXT_MAX_DEPTH = 64
+
 const INLINE_TYPES = ["text", "linebreak", "link", "autolink"]
 
 /**
@@ -63,6 +69,12 @@ const FORMAT_NAMES: [number, string][] = [
   [1024, "capitalize"],
 ]
 
+/** The message of a node deeper than a document may nest, which a renderer would drop. */
+const DEPTH_MESSAGE = `Move this element up: rich text nests at most ${RICH_TEXT_MAX_DEPTH} levels`
+
+/** Every bit Lexical gives a format; a `format` past them holds a bit no format has. */
+const KNOWN_FORMATS = FORMAT_NAMES.reduce((bits, [bit]) => bits | bit, 0)
+
 /** Subscript and superscript together, which no text can be at once. */
 const SUBSCRIPT_AND_SUPERSCRIPT =
   (RICH_TEXT_FEATURE_DEFINITIONS.subscript.formatBit ?? 0) |
@@ -92,23 +104,22 @@ const pushError = (
 }
 
 /**
- * Writes the message of a `format` holding bits the field does not allow, naming each format.
+ * Builds the message of a `format` holding bits the field does not allow, naming each format. Each
+ * bit up to `KNOWN_FORMATS` has a name, and a bit past them is refused before.
  *
  * @param bits - The refused bits.
  * @returns The message.
  */
-const describeRefusedFormats = (bits: number): string => {
+const buildRefusedFormatsMessage = (bits: number): string => {
   const names = FORMAT_NAMES.filter(([bit]) => bits & bit).map(
     ([, name]) => name
   )
 
-  return names.length
-    ? `Remove the ${formatWordList(names, "and")} formatting: this field does not allow it`
-    : "Remove the text formatting this field does not allow"
+  return `Remove the ${formatWordList(names, "and")} formatting: this field does not allow it`
 }
 
 /**
- * Checks a `format` or a `textFormat`: a whole number, holding only the bits the field allows, and never
+ * Checks a `format` or a `textFormat`: a whole number of Lexical's bits, holding only those the field allows, and never
  * subscript with superscript.
  *
  * @param context - The check, with its errors.
@@ -124,7 +135,11 @@ const validateTextFormat = (
     return
   }
 
-  if (!Number.isInteger(format) || (format as number) < 0) {
+  if (
+    !Number.isInteger(format) ||
+    (format as number) < 0 ||
+    (format as number) > KNOWN_FORMATS
+  ) {
     pushError(context, path, UNREADABLE_NODE_MESSAGE)
     return
   }
@@ -132,7 +147,7 @@ const validateTextFormat = (
   const refused = (format as number) & ~context.allowedFormats
 
   if (refused) {
-    pushError(context, path, describeRefusedFormats(refused))
+    pushError(context, path, buildRefusedFormatsMessage(refused))
   }
 
   // A field without one of the two already refuses its bit, and removing it fixes both errors.
@@ -314,6 +329,12 @@ const validateNode = (
     return
   }
 
+  // A path is "root", then "children" and an index per level, so its length gives the node's depth.
+  if ((path.length - 1) / 2 > RICH_TEXT_MAX_DEPTH) {
+    pushError(context, path, DEPTH_MESSAGE)
+    return
+  }
+
   const element = node as RichTextNode
   const { type } = element
   const features = findNodeFeatures(context, element)
@@ -374,7 +395,7 @@ const validateElement = (
  * inline CSS, and only the text formats of the field's features; a heading level among the heading
  * feature's sizes, a list of a list feature the field has, a link the link feature's policy allows
  * opening in this tab or a new one, and text
- * without control characters other than tab and line breaks. Nothing is changed: a document breaking a
+ * without control characters other than tab and line breaks; no node deeper than `RICH_TEXT_MAX_DEPTH`. Nothing is changed: a document breaking a
  * rule is refused.
  *
  * @param document - The document, or any value sent as one.

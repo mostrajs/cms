@@ -6,6 +6,7 @@ import { NUMBER_LIST_TYPE } from "../features/ordered-list-feature"
 import { RICH_TEXT_FEATURE_DEFINITIONS } from "../features/rich-text-feature-definitions"
 import { BULLET_LIST_TYPE } from "../features/unordered-list-feature"
 import { parseRichText } from "../parse-rich-text"
+import { RICH_TEXT_MAX_DEPTH } from "../validate-rich-text"
 import type { RichTextNode } from "../types"
 import type {
   RenderElementNode,
@@ -13,9 +14,6 @@ import type {
   RenderNode,
   RichTextRenderOptions,
 } from "./types"
-
-/** How deep a node may sit under the root before it is dropped, so stored JSON cannot overflow the stack. */
-const MAX_DEPTH = 64
 
 /** The depth limit as a reason to report, apart from every node type, which is text. */
 const DEPTH_REASON = Symbol("depth")
@@ -106,7 +104,7 @@ const isRenderableNode = (value: unknown): value is RichTextNode =>
  */
 const formatUnknownNodeWarning = (reason: string | symbol): string =>
   reason === DEPTH_REASON
-    ? `${LOG_PREFIX} A rich text document nests deeper than ${MAX_DEPTH} levels. The nodes below that level are not rendered.`
+    ? `${LOG_PREFIX} A rich text document nests deeper than ${RICH_TEXT_MAX_DEPTH} levels. The nodes below that level are not rendered.`
     : `${LOG_PREFIX} A rich text node "${String(reason)}" is not one this renderer knows, or breaks the format's shape. Its children render without it. The storefront may hold an older @mostrajs/cms than the backend.`
 
 /**
@@ -340,7 +338,7 @@ const buildListNodes = (
 
 /**
  * Builds the render nodes of one stored value, by its type. A value that is no node renders nothing,
- * and a node past `MAX_DEPTH` is dropped and reported.
+ * and a node past `RICH_TEXT_MAX_DEPTH` is dropped and reported.
  *
  * @param value - The stored value.
  * @param context - The render.
@@ -356,7 +354,7 @@ const buildNodes = (
     return []
   }
 
-  if (depth > MAX_DEPTH) {
+  if (depth > RICH_TEXT_MAX_DEPTH) {
     reportUnknownNode(value, DEPTH_REASON, context)
     return []
   }

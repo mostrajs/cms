@@ -105,6 +105,24 @@ const buildParagraphDocument = (
 
 const FIRST_TEXT = ["root", "children", 0, "children", 0]
 
+/**
+ * Builds a bulleted list nesting a list in each item, a text in the innermost one.
+ *
+ * @param items - How many list items nest, each one level under a list.
+ * @returns The outermost list.
+ */
+const buildNestedList = (items: number): RichTextNode => {
+  let node = buildText("deep")
+
+  for (let index = 0; index < items; index++) {
+    node = buildElement("list", [buildElement("listitem", [node])], {
+      listType: "bullet",
+    })
+  }
+
+  return node
+}
+
 describe("validateRichText", () => {
   it("takes a document using every built-in feature, a nested list item's indent included", () => {
     const document = buildDocument(
@@ -278,7 +296,6 @@ describe("validateRichText", () => {
     ],
     [32, "Remove the subscript formatting: this field does not allow it"],
     [64, "Remove the superscript formatting: this field does not allow it"],
-    [4096, "Remove the text formatting this field does not allow"],
   ])("refuses a text format %i the features do not add", (format, message) => {
     const document = buildParagraphDocument([buildText("a", { format })])
 
@@ -475,6 +492,85 @@ describe("validateRichText", () => {
         path: ["root", "children", 0, "children", 1],
         message: "This rich text holds an element that cannot be read",
       },
+    ])
+  })
+
+  it("refuses a numbered list in a field with the unordered list feature only", () => {
+    const document = buildDocument(
+      buildElement("list", [buildElement("listitem", [buildText("a")])], {
+        listType: "number",
+      })
+    )
+
+    expect(validateRichText(document, settingsWithout("orderedList"))).toEqual([
+      {
+        path: ["root", "children", 0],
+        message: "Remove the numbered lists: this field does not allow them",
+      },
+    ])
+  })
+
+  it("takes a node 64 levels deep and refuses one deeper, at its path", () => {
+    // 31 items put the text at level 63; 32 put the innermost item at 64 and the text at 65.
+    const deepest = ["root", ...Array(65).fill(["children", 0]).flat()]
+
+    expect(
+      validateRichText(buildDocument(buildNestedList(31)), settings)
+    ).toEqual([])
+    expect(
+      validateRichText(buildDocument(buildNestedList(32)), settings)
+    ).toEqual([
+      {
+        path: deepest,
+        message: "Move this element up: rich text nests at most 64 levels",
+      },
+    ])
+  })
+
+  it("refuses a document nested thousands of levels deep without overflowing the stack", () => {
+    const errors = validateRichText(
+      buildDocument(buildNestedList(5000)),
+      settings
+    )
+
+    expect(errors).toHaveLength(1)
+  })
+
+  it.each([
+    ["a bit no format has", 2048],
+    ["a value past 32 bits", 2 ** 32 + 1],
+  ])("refuses a format holding %s", (_name, format) => {
+    const document = buildParagraphDocument([buildText("a", { format })])
+
+    expect(validateRichText(document, settings)).toEqual([
+      {
+        path: FIRST_TEXT,
+        message: "This rich text holds an element that cannot be read",
+      },
+    ])
+  })
+
+  it.each([
+    [
+      "a control character",
+      "a\u0007b",
+      "Remove the control characters from this text",
+    ],
+    [
+      "a value that is not text",
+      5,
+      "This rich text holds an element that cannot be read",
+    ],
+  ])("refuses a link title holding %s", (_name, title, message) => {
+    const document = buildParagraphDocument([
+      buildElement("link", [buildText("a")], {
+        url: "https://example.com",
+        title,
+      }),
+    ])
+
+    expect(validateRichText(document, settings)).toEqual([
+      { path: FIRST_TEXT, message },
     ])
   })
 })

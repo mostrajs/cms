@@ -11,7 +11,7 @@ import type { RenderElementNode, RenderNode } from "../types"
  */
 const getElement = (node: RenderNode): RenderElementNode => {
   if (node.kind !== "element") {
-    throw new Error(`Expected an element, got `)
+    throw new Error(`Expected an element, got ${node.kind}`)
   }
   return node
 }
