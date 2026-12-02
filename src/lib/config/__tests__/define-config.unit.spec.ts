@@ -1,5 +1,5 @@
 import { defineConfig } from "../define-config"
-import type { Config } from "../types/field"
+import type { Config } from "../types/config"
 
 describe("defineConfig", () => {
   it("returns the config it was given", () => {

@@ -1,15 +1,13 @@
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type {
-  Config,
-  LayoutSectionConfig,
-} from "../../../../lib/config/types/field"
 import { CMS_MODULE } from "../../../../modules/cms"
 import {
   type GetCmsDocumentInput,
   getCmsDocumentStep,
 } from "../get-cms-document"
 import type { CmsDocument } from "../list-cms-documents"
+import type { LayoutSectionConfig } from "../../../../lib/config/types/layout"
+import type { Config } from "../../../../lib/config/types/config"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")

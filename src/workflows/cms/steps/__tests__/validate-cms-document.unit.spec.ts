@@ -1,6 +1,5 @@
 import { z } from "@medusajs/framework/zod"
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { Config } from "../../../../lib/config/types/field"
 import { buildReadPlacement } from "../../../../lib/document/build-read-placement"
 import { prepareRegistry } from "../../../../lib/registry/prepare-registry"
 import { CMS_MODULE } from "../../../../modules/cms"
@@ -9,6 +8,7 @@ import {
   type ValidateCmsDocumentInput,
   validateCmsDocumentStep,
 } from "../validate-cms-document"
+import type { Config } from "../../../../lib/config/types/config"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")

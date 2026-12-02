@@ -6,11 +6,11 @@ import {
 import { z } from "@medusajs/framework/zod"
 import type { RegistryArea } from "../area/types"
 import { buildConfigError } from "../config/build-config-error"
-import type { CollectionStoreConfig } from "../config/types/field"
 import type { RegistryField } from "../field/types"
 import { listPublicFields } from "../field/list-public-fields"
 import type { StoreQuery, StoreQueryInput } from "./types"
 import { STORE_PAGE_SIZE, STORE_PAGE_SIZE_MAX } from "./constants"
+import type { CollectionStoreConfig } from "../config/types/collection"
 
 /**
  * Lists the paths a client may select under some areas, as Medusa's `AllowedFieldFilter` matches them:

@@ -15,17 +15,19 @@ import type {
   RichTextFeature,
 } from "../../../shared/rich-text/types/feature"
 import { normalizeSlug } from "../../../shared/slug/normalize-slug"
-import type {
-  CmsText,
-  CollectionAction,
-  CollectionConfig,
-  LayoutBlockSectionConfig,
-  Config,
-  LayoutItemConfig,
-  LayoutSectionConfig,
-} from "../../config/types/field"
 import { FileMediaProvider } from "../../media-provider/file-media-provider"
 import { buildTestConfig, TestSection } from "../../__tests__/fixtures"
+import type { CmsText } from "../../config/types/text"
+import type {
+  LayoutBlockSectionConfig,
+  LayoutItemConfig,
+  LayoutSectionConfig,
+} from "../../config/types/layout"
+import type {
+  CollectionAction,
+  CollectionConfig,
+} from "../../config/types/collection"
+import type { Config } from "../../config/types/config"
 
 /**
  * Defines a document model holding every column the plugin writes, for configs a test breaks.

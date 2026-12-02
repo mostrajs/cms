@@ -1,5 +1,4 @@
-import type { Config } from "./types/field"
-
+import type { Config } from "./types/config"
 /**
  * Types a CMS config where it is written.
  *

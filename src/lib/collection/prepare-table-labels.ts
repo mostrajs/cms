@@ -1,9 +1,6 @@
 import { prepareCmsText } from "../config/prepare-cms-text"
-import type {
-  ClientText,
-  CmsTableColumn,
-  CmsTableConfig,
-} from "../config/types/field"
+import type { ClientText } from "../config/types/text"
+import type { CmsTableColumn, CmsTableConfig } from "../config/types/table"
 
 /**
  * Prepares a column's label, when it has one.

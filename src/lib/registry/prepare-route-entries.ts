@@ -1,6 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
 import { prepareCmsText } from "../config/prepare-cms-text"
-import type { CmsRouteEntryConfig } from "../config/types/field"
 import {
   type EntryTableContext,
   prepareEntryTable,
@@ -8,6 +7,7 @@ import {
 import type { RegistryRouteEntry } from "./types"
 import type { PlacedRoute } from "./types"
 import { LIST_KEYS } from "./constants"
+import type { CmsRouteEntryConfig } from "../config/types/route"
 
 /**
  * Resolves a singleton's entry: its key alone, as its sections keep their own columns and headings and

@@ -1,0 +1,65 @@
+import type { LinkPolicy } from "../../../shared/sanitize/types/link-policy"
+import type { DefaultsValue } from "./config-value"
+import type { CmsRoute } from "./route"
+import type { CollectionConfig } from "./collection"
+import type { BlockConfig } from "./block"
+import type { MediaConfig } from "./media"
+import type { RichTextConfig } from "./rich-text"
+export type Config = {
+  /** The module whose service holds every model of the config, so one service writes a document. */
+  module: string
+  collections: CollectionConfig[]
+  /**
+   * The block types areas may hold; none when left out. The area model needs no key: it is the target
+   * of the `areas` relation of what holds areas and of each block's `area`.
+   */
+  blocks?: BlockConfig[]
+  /** Needed by any media field. */
+  media?: MediaConfig
+  /** How many levels of areas a document can nest; 4 when left out. */
+  maxDepth?: number
+  /**
+   * The links every `url` field takes unless it sets its own: `protocols`, the schemes before `:`, and
+   * `relative`, links starting with `/`, `#` or `?`. `http`, `https`, `mailto`, `tel` and relative links
+   * when left out; `javascript`, `data` and `vbscript` are never allowed. Rich text sets its own, in
+   * `LinkFeature({ linkPolicy })`.
+   */
+  linkPolicy?: Partial<LinkPolicy>
+  /** The features every `richtext` field allows unless it sets its own. */
+  richText?: RichTextConfig
+  versions?: {
+    /** How many versions a document keeps, its latest and latest published always among them; 50. */
+    maxPerDocument?: number
+  }
+  admin?: {
+    /**
+     * The i18next namespace a text's `t` names when it names none, filled by the project's
+     * `src/admin/i18n/index.ts`. Not `translation`, Medusa's, nor `medusa-plugin-cms` or
+     * `manager-form-fields`, the plugin's own.
+     */
+    translationNs?: string
+    /**
+     * The Admin's pages, as a tree: **Content** lists the top-level routes in order, and a route's
+     * children sit under its page. Each route has its address, `/cms/<slug>`, and shows its
+     * `collections`, each drawn as its kind does. A list of routes, or a
+     * function of the default, run once at start. When left out, every collection is a top-level route
+     * of its own slug, in config order. Every collection stands on exactly one route.
+     *
+     * @example
+     * routes: [
+     *   {
+     *     slug: "pages",
+     *     collections: ["page"],
+     *     children: [
+     *       {
+     *         slug: "site",
+     *         label: "Site",
+     *         collections: ["page_settings", "page_settings_segment"],
+     *       },
+     *     ],
+     *   },
+     * ]
+     */
+    routes?: DefaultsValue<CmsRoute[], "defaultRoutes">
+  }
+}

@@ -1,12 +1,10 @@
 import { buildConfigError } from "../config/build-config-error"
-import type {
-  ClientText,
-  CmsTableConfig,
-  CollectionConfig,
-} from "../config/types/field"
 import type { PreparedCollection } from "../collection/types"
 import { prepareTableLabels } from "../collection/prepare-table-labels"
 import { validateTable } from "../collection/validate-table-columns"
+import type { ClientText } from "../config/types/text"
+import type { CmsTableConfig } from "../config/types/table"
+import type { CollectionConfig } from "../config/types/collection"
 
 /** What resolving a list entry's table reads beside the entry's settings. */
 export type EntryTableContext = {

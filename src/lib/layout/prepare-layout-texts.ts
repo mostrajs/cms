@@ -1,10 +1,9 @@
 import { prepareCmsText } from "../config/prepare-cms-text"
+import type { ClientText, CmsText } from "../config/types/text"
 import type {
-  ClientText,
-  CmsText,
   LayoutItemConfig,
   LayoutSectionConfig,
-} from "../config/types/field"
+} from "../config/types/layout"
 
 /** A node that holds items under a label: a section, a tab, a group, a collapsible. */
 type LayoutBox = {

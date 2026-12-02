@@ -1,9 +1,9 @@
+import type { AdminCollectionsResponse } from "../hooks/api/collections/collections"
 import type {
   ClientText,
   TranslatedText,
   TranslationOptions,
-} from "../../lib/config/types/field"
-import type { AdminCollectionsResponse } from "../hooks/api/collections/collections"
+} from "../../lib/config/types/text"
 
 /** i18next's `t`, as far as the walk calls it. */
 export type TranslateText = (

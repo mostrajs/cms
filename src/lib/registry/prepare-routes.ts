@@ -6,13 +6,15 @@ import type {
 import { buildConfigError } from "../config/build-config-error"
 import { prepareCmsText } from "../config/prepare-cms-text"
 import { prepareConfigValue } from "../config/prepare-config-value"
-import type { ClientText, CmsRoute, Config } from "../config/types/field"
 import type { EntryTableContext } from "./prepare-entry-table"
 import { prepareRouteEntries } from "./prepare-route-entries"
 import type { RegistryRoute } from "./types"
 import { validateRouteNodes } from "./validate-route-nodes"
 import { type PlacedRoute } from "./types"
 import { validateRouteReach } from "./validate-route-reach"
+import type { ClientText } from "../config/types/text"
+import type { CmsRoute } from "../config/types/route"
+import type { Config } from "../config/types/config"
 
 /**
  * Names a route's page: its `label`, or its one collection's page label, a singleton's singular and a

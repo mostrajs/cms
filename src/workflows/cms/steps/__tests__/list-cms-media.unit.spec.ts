@@ -1,5 +1,4 @@
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { Config } from "../../../../lib/config/types/field"
 import { FileMediaProvider } from "../../../../lib/media-provider/file-media-provider"
 import type {
   CmsMediaList,
@@ -7,6 +6,7 @@ import type {
 } from "../../../../lib/media-provider/types"
 import { CMS_MODULE } from "../../../../modules/cms"
 import { listCmsMediaStep } from "../list-cms-media"
+import type { Config } from "../../../../lib/config/types/config"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")

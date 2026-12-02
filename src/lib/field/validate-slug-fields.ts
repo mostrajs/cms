@@ -1,6 +1,6 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { ContentTypeConfig } from "../config/types/field"
 import type { ModelDescription } from "../model/types"
+import type { ContentTypeConfig } from "../config/types/content-type"
 
 /**
  * Checks that every slug field and its source are text columns, its source not a `url` field, and that its

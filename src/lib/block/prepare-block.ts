@@ -6,13 +6,13 @@ import type { FieldDefaults } from "../field/types"
 import { validateColumnTypes } from "../model/validate-column-types"
 import { validateDmlModel } from "../model/validate-dml-model"
 import { describeModel } from "../model/describe-model"
-import type { BlockConfig } from "../config/types/field"
 import type { ModelDescription } from "../model/types"
 import type { RegistryBlock } from "./types"
 import { prepareBlockSections } from "./prepare-block-sections"
 import { validateBlockFields } from "./validate-block-fields"
 import { validateBlockRelation } from "./validate-block-relation"
 import { BLOCK_COLUMNS, BLOCK_COLUMN_TYPES } from "./constants"
+import type { BlockConfig } from "../config/types/block"
 
 /**
  * Checks that a block does not declare its areas under `repeaters`, their earlier key, which a JS

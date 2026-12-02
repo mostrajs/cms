@@ -13,8 +13,8 @@ import { validateRequiredField } from "./validate-required-field"
 import { validateSlugFields } from "./validate-slug-fields"
 import { validateTextFields } from "./validate-text-fields"
 import { TIMESTAMP_COLUMNS } from "./constants"
-import type { ContentTypeConfig } from "../config/types/field"
 import type { ModelDescription } from "../model/types"
+import type { ContentTypeConfig } from "../config/types/content-type"
 
 type FieldsConfig = Pick<
   ContentTypeConfig,

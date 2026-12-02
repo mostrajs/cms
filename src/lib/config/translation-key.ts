@@ -1,5 +1,4 @@
-import type { CmsText, CmsTranslate } from "./types/field"
-
+import type { CmsText, CmsTranslate } from "./types/text"
 /**
  * Names a translation as a text of the config, so a label reads as the value it stands for:
  * `label: translationKey("page.singular")`. It is `({ t }) => t(key, options)`, which the plugin runs

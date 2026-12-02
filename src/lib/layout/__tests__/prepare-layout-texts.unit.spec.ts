@@ -1,5 +1,6 @@
-import type { CmsText, LayoutSectionConfig } from "../../config/types/field"
 import { prepareLayoutTexts } from "../prepare-layout-texts"
+import type { CmsText } from "../../config/types/text"
+import type { LayoutSectionConfig } from "../../config/types/layout"
 
 /**
  * Builds a text of the config that names a key of the config's namespace.

@@ -3,7 +3,6 @@ import { prepareAreaModel } from "../area/prepare-area-model"
 import { prepareBlock } from "../block/prepare-block"
 import { prepareCollection } from "../collection/prepare-collection"
 import { buildConfigError } from "../config/build-config-error"
-import type { Config } from "../config/types/field"
 import type { RegistryBlock } from "../block/types"
 import type { PreparedCollection } from "../collection/types"
 import { prepareMedia } from "../media/prepare-media"
@@ -17,6 +16,7 @@ import { validateContentTypeSlug } from "./validate-content-type-slug"
 import { validateIdPrefixes } from "./validate-id-prefixes"
 import { DEFAULT_MAX_DEPTH, RESERVED_TRANSLATION_NS } from "./constants"
 import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/constants/link-policy"
+import type { Config } from "../config/types/config"
 
 /**
  * Checks how deep a document's areas can nest: a positive whole number.

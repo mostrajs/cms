@@ -1,5 +1,5 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { CollectionConfig } from "../config/types/field"
+import type { CollectionConfig } from "../config/types/collection"
 
 /**
  * Checks that a singleton has no areas, which are for content, no drafts, whose status, publish and

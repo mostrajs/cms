@@ -1,6 +1,7 @@
 import { buildConfigError } from "./build-config-error"
 import { prepareCmsText } from "./prepare-cms-text"
-import type { ClientText, Labels } from "./types/field"
+import type { ClientText } from "./types/text"
+import type { Labels } from "./types/content-type"
 
 /**
  * Checks that the config gives a labels object, which a JS config can leave out and the types do not.

@@ -1,6 +1,6 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { CollectionConfig } from "../config/types/field"
 import { EDIT_MODES } from "./constants"
+import type { CollectionConfig } from "../config/types/collection"
 
 /**
  * Checks how a collection's rows are edited: a singleton takes neither `admin.edit` nor `admin.table`,

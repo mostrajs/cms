@@ -112,16 +112,17 @@ rules are in [CODE_REVIEW.md](CODE_REVIEW.md).
 
 ## Plugin Contract
 
-- **The public contract** is the config types (`src/lib/config/types.ts`), what the package root,
+- **The public contract** is the config types (`src/lib/config/types/`, a file per subject, all exported
+  from the package root but `config-value.ts`), what the package root,
   `./workflows`, `./shared`, `./shared/rich-text` and `./shared/rich-text/renderers/react` export, the rich text format the store routes serve (its node
   types and their keys), the shapes of the Admin and store routes, the inputs and outputs of the exported
   workflows, and the events. From 1.0 an additive change is a minor version and anything else is
   breaking: a major version, stated in its changeset and its commit message. Below 1.0 a breaking change
   is a minor, which its changeset and commit message call breaking; anything else is a patch.
-- **Until the first release to npm the contract changes freely.** No project depends on a published
-  version yet, so a change to the contract keeps no compatibility bridge and is not marked breaking: no
-  major version and no breaking note in a spec, a changeset or a commit message. The rule above applies
-  from the first published version on.
+- **Until a project depends on a published version, the contract changes freely.** A change to the
+  contract keeps no compatibility bridge and is not marked breaking: no major version and no breaking
+  note in a spec, a changeset or a commit message. The rule above applies from the first project that
+  depends on a published version on (user, 2026-12-02).
 - **Medusa packages** are `devDependencies` at the installed version and `peerDependencies` from that
   version within 2.x, `^<version>`, so a project on a later 2.x release installs without peer warnings.
   Declare nothing Medusa or the dashboard already brings with yarn, such as `@tanstack/react-query`,

@@ -1,0 +1,122 @@
+import type { QueryConfig } from "@medusajs/framework/types"
+import type { DefaultsValue } from "./config-value"
+import type { CmsText } from "./text"
+import type { ContentTypeConfig } from "./content-type"
+import type { LayoutSectionConfig } from "./layout"
+import type { CmsTableConfig } from "./table"
+import type { AreaConfig } from "./area"
+/**
+ * A button in the header of a list collection's table: the dashboard's **Create**, the page of a
+ * collection under its page label, or any Admin path under a label of the config's own.
+ */
+export type CollectionAction<TText = CmsText> =
+  | { type: "create" }
+  | { type: "collection"; collection: string }
+  /** The page of a route, under the route's label. */
+  | { type: "route"; route: string }
+  | {
+      type: "link"
+      /** A text of the config. */
+      label: TText
+      /** An Admin path, starting with `/`. */
+      to: string
+    }
+
+/**
+ * A collection's store routes, in the shape of Medusa's `QueryConfig`, as its own
+ * `listProductQueryConfig` and `retrieveProductQueryConfig` are. What a client may select, `allowed`, is
+ * not set here: it is every field without `store: { hidden: true }`, with the areas.
+ */
+export type CollectionStoreConfig = {
+  /**
+   * The list route. `defaults` are the fields it answers without `fields`, every public field but the
+   * areas when left out, and never an area; `defaultLimit` its page size, 20 when left
+   * out and at most 100.
+   */
+  list?: Pick<
+    QueryConfig<unknown>,
+    "defaults" | "defaultLimit" | "storeRelationsLimit"
+  >
+  /**
+   * The id and slug routes. `defaults` are the fields one document answers without `fields`, every
+   * public field and area when left out.
+   */
+  retrieve?: Pick<QueryConfig<unknown>, "defaults" | "storeRelationsLimit">
+}
+
+export type CollectionConfig = ContentTypeConfig & {
+  /**
+   * `true` turns drafts and versions on: a save keeps a draft and records a version, and **Publish**
+   * makes it live. Left out, or `false`, a document is published when created and a save is live at
+   * once, with no version recorded.
+   */
+  drafts?: boolean
+  /**
+   * `true` keeps the collection to one document, which cannot be deleted. A singleton has no areas and
+   * no drafts.
+   */
+  singleton?: true
+  /** `false` keeps the collection out of the store API; an object sets its store routes. */
+  store?: false | CollectionStoreConfig
+  admin: {
+    /**
+     * The field a document is titled by: its page's heading, the breadcrumbs, a drawer, a picker and a
+     * relation's cell. It adds no column; a table that wants it lists it.
+     */
+    useAsTitle?: string
+    /**
+     * The collection's documents table. When left out: the `useAsTitle` field, or the `id` without
+     * one, the status for a collection with drafts, and `updated_at`. A singleton takes none.
+     *
+     * @example
+     * table: {
+     *   columns: [
+     *     { field: "title" },
+     *     { field: "category_id", label: "Category" },
+     *     { system: "updated_at" },
+     *   ],
+     *   defaultSort: { column: "title", direction: "asc" },
+     *   pageSize: 50,
+     * }
+     */
+    table?: CmsTableConfig
+    /**
+     * Where a row of the collection's tables is edited: `"page"`, its document's page, by default, or
+     * `"drawer"`, a drawer over the table, saved live, which takes no drafts and no areas. A
+     * singleton takes none; a collection with `"page"` needs a route in `admin.routes`, as its rows
+     * open a page of its own.
+     *
+     * @example
+     * edit: "drawer"
+     */
+    edit?: "page" | "drawer"
+    description?: CmsText
+    /**
+     * The buttons in the header of the collection's table: a list, which replaces the defaults, or a
+     * function of the defaults, run once at start - a `route` button per child of its route in
+     * `admin.routes`, in order, then `create`.
+     * A singleton takes none, as its page has no header.
+     *
+     * @example
+     * actions: ({ defaultActions }) => [
+     *   ...defaultActions,
+     *   { type: "link", label: "Import", to: "/import-pages" },
+     * ]
+     */
+    actions?: DefaultsValue<CollectionAction[], "defaultActions">
+    /**
+     * The sections of the collection's form, at least one: every field and every area sits in exactly
+     * one of them. A document's page draws a card per section under its header, and a singleton a card
+     * per section, each in its column, on the route that shows it. Other collections' tables stand on
+     * routes, `admin.routes`, not here.
+     *
+     * @example
+     * sections: [
+     *   { key: "content", label: "Content", fields: ["title", "slug"], areas: ["sections"] },
+     *   { key: "seo", label: "SEO", fields: ["seo_title"], position: "side" },
+     * ]
+     */
+    sections: LayoutSectionConfig[]
+  }
+  areas?: Record<string, AreaConfig>
+}

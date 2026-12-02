@@ -1,6 +1,5 @@
 import { prepareCmsText } from "../config/prepare-cms-text"
 import type {
-  ClientText,
   FieldConfig,
   FieldOption,
   OptionsHookSource,
@@ -13,6 +12,7 @@ import { prepareRichTextFeatures } from "./prepare-rich-text-features"
 import { DEFAULT_FEATURES } from "../../shared/rich-text/features/constants/default-features"
 import type { FieldDefaults, RegistryField } from "./types"
 import { DEFAULT_MEDIA_MIME_TYPES } from "./constants"
+import type { ClientText } from "../config/types/text"
 
 /**
  * Prepares the labels of a select's or a combobox's listed options; a hook's options are the host's to

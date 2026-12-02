@@ -1,11 +1,9 @@
 import { buildTestConfig } from "../../__tests__/fixtures"
-import type {
-  CmsRoute,
-  Config,
-  LayoutSectionConfig,
-} from "../../config/types/field"
 import { prepareRegistry } from "../prepare-registry"
 import type { RegistryRoute } from "../types"
+import type { LayoutSectionConfig } from "../../config/types/layout"
+import type { CmsRoute } from "../../config/types/route"
+import type { Config } from "../../config/types/config"
 
 /** The test config's settings section, holding every field of the singleton. */
 const SETTINGS_MAIN: LayoutSectionConfig = {

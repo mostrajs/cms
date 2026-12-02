@@ -1,6 +1,6 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { ContentTypeConfig } from "../config/types/field"
 import { TEXT_TYPES } from "./constants"
+import type { ContentTypeConfig } from "../config/types/content-type"
 
 /**
  * Checks the hints of every text field: `recommendedLength` a positive whole number, and

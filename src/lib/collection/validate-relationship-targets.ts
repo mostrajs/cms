@@ -1,7 +1,8 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { BlockConfig, CollectionConfig } from "../config/types/field"
 import type { RegistryField } from "../field/types"
 import type { ModelDescription } from "../model/types"
+import type { CollectionConfig } from "../config/types/collection"
+import type { BlockConfig } from "../config/types/block"
 
 /**
  * Checks a collection's relations against the other collections: each relationship field's

@@ -1,5 +1,5 @@
-import type { CmsTableConfig } from "../../../../lib/config/types/field"
 import type { AdminDocumentsQuery } from "../../../hooks/api/documents/documents"
+import type { CmsTableConfig } from "../../../../lib/config/types/table"
 
 /** A documents table's state as the dashboard's `DataTable` keeps it in the URL. */
 export type DocumentTableParams = {

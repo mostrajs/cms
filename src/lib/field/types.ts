@@ -1,8 +1,6 @@
 import type { ResolvedRichTextFeature } from "../../shared/rich-text/types/feature"
 import type {
-  ClientText,
   FieldConfig,
-  LayoutSectionConfig,
   FieldOption,
   FieldStoreConfig,
   FieldTransform,
@@ -11,6 +9,8 @@ import type {
 } from "../config/types/field"
 import type { CmsMediaStore } from "../media-provider/types"
 import type { LinkPolicy } from "../../shared/sanitize/types/link-policy"
+import type { ClientText } from "../config/types/text"
+import type { LayoutSectionConfig } from "../config/types/layout"
 
 export type FieldKind =
   | "text"

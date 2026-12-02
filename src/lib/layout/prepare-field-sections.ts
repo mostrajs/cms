@@ -1,9 +1,9 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { LayoutSectionConfig } from "../config/types/field"
 import { validateFieldSections } from "./validate-field-sections"
 import { validateSectionKeys } from "./validate-section-keys"
 import { prepareLayoutTexts } from "./prepare-layout-texts"
 import type { RegistryField, RegistryLayoutSection } from "../field/types"
+import type { LayoutSectionConfig } from "../config/types/layout"
 
 /**
  * Refuses a section that names a `type` or a `collection`, as a section lays out its own collection's

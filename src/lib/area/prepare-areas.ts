@@ -1,8 +1,9 @@
 import { buildConfigError } from "../config/build-config-error"
 import { prepareCmsText } from "../config/prepare-cms-text"
-import type { AreaConfig, BlockConfig } from "../config/types/field"
 import type { ModelDescription } from "../model/types"
 import type { RegistryArea } from "./types"
+import type { AreaConfig } from "../config/types/area"
+import type { BlockConfig } from "../config/types/block"
 
 /**
  * Checks one area: no column of the holder has its name, which a read returns beside the areas, it is

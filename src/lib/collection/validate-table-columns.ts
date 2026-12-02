@@ -1,15 +1,12 @@
 import { buildConfigError } from "../config/build-config-error"
-import type {
-  CmsTableColumn,
-  CmsTableConfig,
-  CollectionConfig,
-} from "../config/types/field"
 import { validateTableFilters } from "./validate-table-filters"
 import {
   DOCUMENT_SYSTEM_COLUMNS,
   PAGE_SIZE_MAX,
   SORTABLE_SYSTEM_COLUMNS,
 } from "./constants"
+import type { CmsTableColumn, CmsTableConfig } from "../config/types/table"
+import type { CollectionConfig } from "../config/types/collection"
 
 /**
  * Checks a field a table shows: a field of the collection, a scalar column of the model, and no

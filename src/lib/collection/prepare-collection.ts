@@ -17,7 +17,6 @@ import { validateTableColumns } from "./validate-table-columns"
 import { validateColumnTypes } from "../model/validate-column-types"
 import { validateDmlModel } from "../model/validate-dml-model"
 import { describeModel } from "../model/describe-model"
-import type { BlockConfig, CollectionConfig } from "../config/types/field"
 import type { ModelDescription } from "../model/types"
 import type { PreparedCollection, StoreQueryInput } from "./types"
 import {
@@ -25,6 +24,8 @@ import {
   DOCUMENT_COLUMN_TYPES,
   NON_SCALAR_TYPES,
 } from "./constants"
+import type { CollectionConfig } from "../config/types/collection"
+import type { BlockConfig } from "../config/types/block"
 
 /**
  * Describes a collection from its model and checks the config against it, its texts prepared.

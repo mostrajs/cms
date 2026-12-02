@@ -1,9 +1,7 @@
-import type {
-  ClientText,
-  CmsTableConfig,
-  CollectionConfig,
-} from "../config/types/field"
 import { prepareTableLabels } from "./prepare-table-labels"
+import type { ClientText } from "../config/types/text"
+import type { CmsTableConfig } from "../config/types/table"
+import type { CollectionConfig } from "../config/types/collection"
 
 /**
  * Builds the table of a collection that names none: its `useAsTitle` field, or the `id` without one,

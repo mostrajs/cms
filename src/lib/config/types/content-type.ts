@@ -1,0 +1,31 @@
+import type { DmlEntity } from "@medusajs/framework/utils"
+import type { z } from "@medusajs/framework/zod"
+import type { CmsText } from "./text"
+import type { FieldConfig } from "./field"
+/** A DML model of the host project, as `model.define()` returns it. */
+export type DmlModel = DmlEntity<any, any>
+
+/**
+ * A Zod object schema over a model's own fields together, e.g. a `z.object({ cta_label, cta_href })` with
+ * a `.superRefine()` that needs both. It gets every field of the model by name - an empty value as
+ * `null`, a date as its ISO text - once each field passed its own schemas, and never another model's
+ * fields. An issue's path names the field its error is shown at; any other path is the model's own
+ * error. It runs on the server only, synchronously: it reads no data.
+ */
+export type ModelValidation = z.ZodType
+
+export type Labels<TText = CmsText> = { singular: TText; plural: TText }
+
+/** The keys every content type shares. */
+export type ContentTypeConfig = {
+  /** snake_case; the name in the API and the Admin. */
+  slug: string
+  /** The DML model; the config's module must hold it under its name, e.g. `ContentPage`. */
+  model: DmlModel
+  labels: Labels
+  fields?: Record<string, FieldConfig>
+  /** The rule every save checks the model's fields with together, a draft's or a publish's. */
+  serverValidation?: ModelValidation
+  /** The rule a publish checks the model's fields with, beside `serverValidation`; a draft saves without it. */
+  serverPublishValidation?: ModelValidation
+}

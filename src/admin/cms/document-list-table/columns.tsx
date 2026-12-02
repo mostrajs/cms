@@ -2,16 +2,16 @@ import { useDate } from "@medusajs/dashboard/hooks"
 import { createDataTableColumnHelper, StatusBadge } from "@medusajs/ui"
 import { useMemo } from "react"
 import type { ClientCollection } from "../../../lib/collection/types"
-import type {
-  CmsTableColumn,
-  CmsTableConfig,
-} from "../../../lib/config/types/field"
 import type { CmsDocument } from "../../../workflows/cms/steps/list-cms-documents"
 import { useCmsTranslation } from "../../hooks/use-cms-translation"
 import { DocumentFieldValue } from "../common/document-fields"
 import { EMPTY_FIELD_VALUE } from "../common/utils/format-field-value"
 import type { DocumentRowAction } from "./types"
 import { listPageValues } from "./utils/list-page-values"
+import type {
+  CmsTableColumn,
+  CmsTableConfig,
+} from "../../../lib/config/types/table"
 
 const columnHelper = createDataTableColumnHelper<CmsDocument>()
 

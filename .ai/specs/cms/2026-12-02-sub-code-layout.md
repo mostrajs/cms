@@ -280,6 +280,27 @@ with their imports renamed.
 **Exit gate of 1a:** the gate passes, and the host's storefront renders rich text through
 `./shared/rich-text` after `yalc publish`.
 
+### Sub-phase 1b - `lib/config`
+
+1. **P1b.1 - The rename**
+   - **Outcome:** `src/lib/config/types.ts` moves with `git mv` to `src/lib/config/types/field.ts`, its
+     largest subject, with only the import paths that keep the build working, in a commit of its own.
+     `src/lib/index.ts` exports it from the new path.
+   - **Areas:** `src/lib/config/`, the 89 files that import it, `integration-tests/`.
+   - **Verification:** `git status --short` shows `R`, not `RM`. The gate passes.
+2. **P1b.2 - The subjects, the root and the contract**
+   - **Outcome:** `src/lib/config/types/` holds the 13 files of Proposed Solution, each declaration in
+     its subject's file, and the 10 private members of `FieldConfig` stay private in `field.ts`. Each
+     importer reads the subject's file. `src/lib/index.ts` exports each file but `config-value.ts`.
+     `AGENTS.md`, "Plugin Contract", points at `src/lib/config/types/` and lets the contract change
+     until a project depends on a published version.
+   - **Areas:** `src/lib/config/types/`, its importers, `src/lib/index.ts`, `AGENTS.md`.
+   - **Verification:** the gate passes. The names the package root exports differ only by
+     `ConfigValue` and `DefaultsValue`.
+
+**Exit gate of 1b:** the gate passes, and the host's config typechecks against the plugin after
+`yalc publish`.
+
 ## Short Tracker
 
 - `in_progress` - **1a, `shared/`** (user, 2026-12-02). P1a.1 and P1a.2 are built. The renames are
@@ -288,4 +309,9 @@ with their imports renamed.
   Beyond the steps: `eslint.config.ts` no longer lists `types` among the server folders, as a domain's
   `types/` shares the name of `src/types/`, which holds only `multer.d.ts`. Next: the exit gate, the
   host's storefront rendering rich text through `./shared/rich-text` after `yalc publish`.
-- `pending` - 1b to 1d, then Phases 2 and 3, each written into steps when it is next.
+- `in_progress` - **1b, `lib/config`** (user, 2026-12-02). P1b.1 and P1b.2 are built. The rename to
+  `types/field.ts` is in a commit of its own, and `lib/config/types/` holds the 13 subject files with no
+  cycle. The package root loses only `ConfigValue` and `DefaultsValue`. `AGENTS.md` points at the
+  folder and lets the contract change until a project depends on a published version. The gate passes,
+  with 1295 unit tests. Next: the exit gate, the host's config typechecking after `yalc publish`.
+- `pending` - 1c and 1d, then Phases 2 and 3, each written into steps when it is next.

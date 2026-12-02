@@ -5,7 +5,6 @@ import { LinkFeature } from "../../../shared/rich-text/features/link-feature"
 import { prepareRegistry } from "../../registry/prepare-registry"
 import { buildDocumentErrors } from "../build-document-errors"
 import { buildTestConfig } from "../../__tests__/fixtures"
-import type { Config } from "../../config/types/field"
 import type { FieldSchemas } from "../../field/types"
 import type {
   DocumentSchemaMode,
@@ -13,6 +12,7 @@ import type {
   DocumentError,
 } from "../types"
 import { CONTROL_CHARACTERS_MESSAGE } from "../../../shared/sanitize/constants/control-characters"
+import type { Config } from "../../config/types/config"
 
 /** A callout's body: a rich text document of one paragraph. */
 const HOT = {

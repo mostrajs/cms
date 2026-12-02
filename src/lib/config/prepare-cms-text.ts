@@ -5,7 +5,7 @@ import type {
   CmsText,
   CmsTranslate,
   TranslatedText,
-} from "./types/field"
+} from "./types/text"
 
 /**
  * Tells whether every option of a translation is a text, a number or a boolean, which the Admin hands

@@ -1,5 +1,4 @@
 import { buildTestConfig } from "../../../../lib/__tests__/fixtures"
-import type { Config } from "../../../../lib/config/types/field"
 import { CMS_MODULE } from "../../../../modules/cms"
 import type { CmsTakenValues } from "../list-cms-taken-values"
 import {
@@ -7,6 +6,7 @@ import {
   type PreparedCmsDocument,
   prepareCmsDocumentInputStep,
 } from "../prepare-cms-document-input"
+import type { Config } from "../../../../lib/config/types/config"
 
 jest.mock("@medusajs/framework/workflows-sdk", () => {
   const actual = jest.requireActual("@medusajs/framework/workflows-sdk")

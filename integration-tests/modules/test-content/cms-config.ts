@@ -1,5 +1,4 @@
 import { z } from "@medusajs/framework/zod"
-import type { Config } from "../../../src/lib/config/types/field"
 import { FileMediaProvider } from "../../../src/lib/media-provider/file-media-provider"
 import { TEST_CONTENT_MODULE } from "./index"
 import {
@@ -11,6 +10,7 @@ import {
   TestTag,
   TestTip,
 } from "./models"
+import type { Config } from "../../../src/lib/config/types/config"
 
 /**
  * Builds a valid config over the test models, for the unit tests and the test app alike.

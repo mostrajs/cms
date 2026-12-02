@@ -1,5 +1,6 @@
-import type { CmsTableConfig, CollectionConfig } from "../../config/types/field"
 import { validateTableFilters } from "../validate-table-filters"
+import type { CmsTableConfig } from "../../config/types/table"
+import type { CollectionConfig } from "../../config/types/collection"
 
 /** A collection with a field of each kind the check reads; only `fields` matters to it. */
 const collection = {

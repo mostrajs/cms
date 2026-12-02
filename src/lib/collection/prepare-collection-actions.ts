@@ -1,12 +1,12 @@
 import { buildConfigError } from "../config/build-config-error"
 import { prepareCmsText } from "../config/prepare-cms-text"
 import { prepareConfigValue } from "../config/prepare-config-value"
+import { ACTION_TYPES } from "./constants"
+import type { ClientText } from "../config/types/text"
 import type {
-  ClientText,
   CollectionAction,
   CollectionConfig,
-} from "../config/types/field"
-import { ACTION_TYPES } from "./constants"
+} from "../config/types/collection"
 
 /** What an action may name: the collections on a route, and the routes. */
 export type ActionTargets = {

@@ -1,5 +1,5 @@
 import { prepareCmsText } from "../prepare-cms-text"
-import type { CmsText } from "../types/field"
+import type { CmsText } from "../types/text"
 
 const WHERE = 'collection "page": field "title" label'
 

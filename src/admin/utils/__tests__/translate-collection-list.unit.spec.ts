@@ -1,14 +1,11 @@
 import type { ClientBlock } from "../../../lib/block/types"
-import type {
-  ClientText,
-  TranslatedText,
-} from "../../../lib/config/types/field"
 import type { Field, RegistryLayoutSection } from "../../../lib/field/types"
 import type { CmsCollectionWithCount } from "../../../workflows/cms/steps/list-cms-collections"
 import {
   translateCollectionList,
   type TranslateText,
 } from "../translate-collection-list"
+import type { ClientText, TranslatedText } from "../../../lib/config/types/text"
 
 /**
  * Stands in for i18next's `t`, showing the namespace, the key and the options it was given.

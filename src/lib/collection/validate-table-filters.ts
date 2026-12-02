@@ -1,6 +1,7 @@
 import { buildConfigError } from "../config/build-config-error"
-import type { CmsTableConfig, CollectionConfig } from "../config/types/field"
 import { FILTER_FIELD_TYPES, TABLE_PARAMS } from "./constants"
+import type { CmsTableConfig } from "../config/types/table"
+import type { CollectionConfig } from "../config/types/collection"
 
 /**
  * Checks the fields a table lets an editor filter by: a list of `select` and `boolean` fields of the

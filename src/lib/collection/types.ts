@@ -3,16 +3,14 @@ import type { z } from "@medusajs/framework/zod"
 import type { RegistryArea, RegistryAreaLink } from "../area/types"
 import type { ClientBlock, RegistryBlock } from "../block/types"
 import type {
-  ClientText,
-  CmsTableConfig,
-  CollectionAction,
-  Labels,
-} from "../config/types/field"
-import type {
   PreparedFields,
   RegistryField,
   RegistryLayoutSection,
 } from "../field/types"
+import type { ClientText } from "../config/types/text"
+import type { Labels } from "../config/types/content-type"
+import type { CmsTableConfig } from "../config/types/table"
+import type { CollectionAction } from "../config/types/collection"
 
 /**
  * What the Admin is told about a collection: what its table and form show and check, with every block

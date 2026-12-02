@@ -3,13 +3,13 @@ import {
   prepareRetrieveQuery,
 } from "@medusajs/framework/http"
 import { buildTestConfig } from "../../__tests__/fixtures"
-import type { Config } from "../../config/types/field"
 import type { Field } from "../../field/types"
 import { prepareRegistry } from "../../registry/prepare-registry"
 import { listStoreColumns } from "../list-store-columns"
 import { prepareStoreQuery } from "../prepare-store-query"
 import type { StoreQueryInput } from "../types"
 import type { StoreRouteQuery } from "../types"
+import type { Config } from "../../config/types/config"
 
 /**
  * Builds a field as the registry projects it.
