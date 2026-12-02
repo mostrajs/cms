@@ -28,7 +28,7 @@ otherwise, and an editor cannot pick the columns. A media field shows its stored
 
 ## Current State and Evidence
 
-- `src/admin/cms/document-list-table/columns.tsx` and `src/admin/cms/common/document-fields/` - a
+- `src/admin/cms/document-list-table/columns.tsx` and `src/admin/cms/common/document-field-value/` - a
   column draws a field's value through `DocumentFieldValue`, by its type, the values of a page read once
   per page and source.
 - `@medusajs/types` 2.22.7, `dist/http/view-configuration/admin/` and

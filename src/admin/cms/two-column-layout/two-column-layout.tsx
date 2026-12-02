@@ -1,4 +1,3 @@
-import { defineLayoutConfig } from "@medusajs/admin-sdk"
 import type { LayoutComponentProps } from "@medusajs/dashboard/components"
 import { clx } from "@medusajs/ui"
 import { usePageBlocks } from "../page-layout/use-page-blocks"
@@ -12,7 +11,10 @@ import { usePageBlocks } from "../page-layout/use-page-blocks"
  *
  * @param props - The column's widgets, and a class for the layout's root.
  */
-const CmsTwoColumnLayout = ({ sections, className }: LayoutComponentProps) => {
+export const TwoColumnLayout = ({
+  sections,
+  className,
+}: LayoutComponentProps) => {
   const blocks = usePageBlocks()
   // In view mode a column's widgets are a list, empty without any; in edit mode its drop zone.
   const hasSideWidgets = Array.isArray(sections.side)
@@ -46,13 +48,3 @@ const CmsTwoColumnLayout = ({ sections, className }: LayoutComponentProps) => {
     </div>
   )
 }
-
-export const config = defineLayoutConfig({
-  id: "cms:two-column",
-  sections: [
-    { id: "main", ordering: "list" },
-    { id: "side", ordering: "list" },
-  ],
-})
-
-export default CmsTwoColumnLayout

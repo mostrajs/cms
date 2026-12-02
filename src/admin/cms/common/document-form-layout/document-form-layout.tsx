@@ -5,7 +5,7 @@ import {
   type LayoutItemConfig,
 } from "../../../components/manager-form-fields"
 import { useDocumentForm } from "../document-form-provider"
-import { DocumentField } from "./document-field/document-field"
+import { DocumentField } from "./document-field"
 
 type DocumentFormLayoutProps = {
   /** The fields the layout names, or the fields to render one under another when there is none. */

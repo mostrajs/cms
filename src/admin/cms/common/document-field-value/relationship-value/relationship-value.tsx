@@ -1,6 +1,6 @@
 import { isOptionsHookSource } from "../../../../../lib/field/is-options-hook-source"
 import { EMPTY_FIELD_VALUE } from "../../utils/format-field-value"
-import { ComboboxValue } from "../combobox-value/combobox-value"
+import { ComboboxValue } from "../combobox-value"
 import { RelationTitles } from "./relation-titles"
 import type { DocumentValueProps } from "../types/document-value-props"
 
