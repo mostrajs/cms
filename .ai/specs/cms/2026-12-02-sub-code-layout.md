@@ -520,5 +520,13 @@ alone. What keeps `Cms`:
   `MediaFieldStore`. No name outside the kept groups carries `Cms`, but the integration tests' own
   `listCmsEvents` and `listCmsEventNames`, which read the global `cms.*` events. The public entries
   export the names the table gives, a `minor` changeset lists them, and `sync:docs` builds the 15
-  pages from the plugin's checkout. The gate passes, with 1295 unit tests. Next: the exit gates of
-  Phases 1 to 3 in the hosts after `yalc publish`, their imports renamed.
+  pages from the plugin's checkout. The gate passes, with 1295 unit tests. `AGENTS.md` names
+  `useAdminTranslation`.
+- `in_progress` - the hosts' imports (2026-12-02). The declarations reached `audo-medusa-b2b` and
+  `medusa-backend-demo` through `tsc --emitDeclarationOnly` and `yalc publish --push --no-scripts`. Only
+  the names each file imports from `@mostrajs/cms` changed, 7 files in one and 5 in the other, so a
+  host's own `CmsMedia` or `CmsPage` stays. Their typechecks show no error in the changed files, where
+  the old names gave 8 and 5. What remains failing was there before: `product-variants.spec.ts` and
+  `import.meta` in Audo's Admin, React's types in the demo's checkout. Their lint and Audo's CMS unit
+  tests pass. The hosts' changes are not committed. Next: the exit gates of Phases 1 to 3 in the hosts,
+  under the user's `yarn dev`.
