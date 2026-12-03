@@ -22,6 +22,7 @@ export type RichTextFeatureProps = {
   unorderedList: NoProps
   orderedList: NoProps
   blockquote: NoProps
+  horizontalRule: NoProps
   link: {
     /**
      * The links the field takes, each key replacing the default policy's - `http`, `https`, `mailto`,
@@ -48,6 +49,7 @@ export type ResolvedRichTextFeatureProps = {
   unorderedList: NoProps
   orderedList: NoProps
   blockquote: NoProps
+  horizontalRule: NoProps
   link: { linkPolicy: LinkPolicy }
   markdownShortcuts: NoProps
   fullScreen: NoProps

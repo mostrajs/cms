@@ -76,7 +76,6 @@
     "@changesets/changelog-github": "^1.0.1",
     "@changesets/cli": "^3.0.3",
     "@hookform/resolvers": "6.0.0",
-    "@lexical/extension": "0.53.0",
     "@medusajs/admin-sdk": "2.22.7",
     "@medusajs/cli": "2.22.7",
     "@medusajs/dashboard": "2.22.7",
@@ -159,6 +158,7 @@
   },
   "packageManager": "yarn@4.18.1+sha512.b2e1e7524f654f2749d32b4ebcb4622473cb5bcbc485df2007e12a154e50162a4d795526768bc5f5b8f81717bfd79deb2472813d86fb5ae2eb551fa9c872b08f",
   "dependencies": {
+    "@lexical/extension": "0.53.0",
     "@lexical/history": "0.53.0",
     "@lexical/link": "0.53.0",
     "@lexical/list": "0.53.0",

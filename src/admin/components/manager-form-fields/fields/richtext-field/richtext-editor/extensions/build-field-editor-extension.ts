@@ -1,3 +1,4 @@
+import { HorizontalRuleExtension } from "@lexical/extension"
 import { HistoryExtension } from "@lexical/history"
 import { LinkExtension } from "@lexical/link"
 import { ListExtension } from "@lexical/list"
@@ -25,8 +26,8 @@ export type FieldEditorInput = {
 
 /**
  * Builds the root extension of a field's editor. Its core loads any stored document, whatever the
- * field allows: rich text, a history of at most 100 steps, the list and link extensions, with no URL
- * allowed, and the nodes and theme of every registered feature. The guard refuses what the field
+ * field allows: rich text, a history of at most 100 steps, the list, horizontal rule and link
+ * extensions, with no URL allowed, and the nodes and theme of every registered feature. The guard refuses what the field
  * lacks. Then come the extensions of the field's features, whose configs Lexical merges into the
  * core's, so the link feature's `validateUrl` takes the place of the core's.
  *
@@ -51,6 +52,7 @@ export const buildFieldEditorExtension = ({
       RichTextExtension,
       configExtension(HistoryExtension, { maxDepth: HISTORY_MAX_DEPTH }),
       ListExtension,
+      HorizontalRuleExtension,
       configExtension(LinkExtension, { validateUrl: () => false }),
       configExtension(FeatureGuardExtension, {
         features: settings.features,

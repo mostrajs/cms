@@ -3,6 +3,7 @@ import { BoldFeature } from "../bold-feature"
 import { DragHandleFeature } from "../drag-handle-feature"
 import { FullScreenFeature } from "../full-screen-feature"
 import { HeadingFeature } from "../heading-feature"
+import { HorizontalRuleFeature } from "../horizontal-rule-feature"
 import { InlineCodeFeature } from "../inline-code-feature"
 import { ItalicFeature } from "../italic-feature"
 import { LinkFeature } from "../link-feature"
@@ -28,6 +29,7 @@ describe("rich text feature factories", () => {
     [UnorderedListFeature, "unorderedList"],
     [OrderedListFeature, "orderedList"],
     [BlockquoteFeature, "blockquote"],
+    [HorizontalRuleFeature, "horizontalRule"],
     [MarkdownShortcutsFeature, "markdownShortcuts"],
     [FullScreenFeature, "fullScreen"],
     [DragHandleFeature, "dragHandle"],
@@ -81,6 +83,13 @@ describe("rich text feature factories", () => {
     "markdownView",
   ] as const)("gives the editor feature %s no node and no format", (key) => {
     expect(FEATURE_DEFINITIONS[key]).toEqual({ key, nodeTypes: [] })
+  })
+
+  it("gives the horizontal rule its node and no format", () => {
+    expect(FEATURE_DEFINITIONS.horizontalRule).toMatchObject({
+      nodeTypes: ["horizontalrule"],
+    })
+    expect(FEATURE_DEFINITIONS.horizontalRule.formatBit).toBeUndefined()
   })
 
   it("defines every feature under its own key", () => {

@@ -61,5 +61,14 @@ export const LIST_TAGS = new Map([
   [NUMBER_LIST_TYPE, "ol"],
 ])
 
+/**
+ * The node types whose element holds nothing: a line break and a horizontal rule. A `Map`, as
+ * `FIXED_ELEMENTS` is.
+ */
+export const EMPTY_ELEMENTS = new Map<string, { key: RenderKey; tag: string }>([
+  ["linebreak", { key: "linebreak", tag: "br" }],
+  ["horizontalrule", { key: "horizontalRule", tag: "hr" }],
+])
+
 /** The elements of the format that hold no content and take no closing tag. */
-export const VOID_TAGS = new Set(["br"])
+export const VOID_TAGS = new Set(["br", "hr"])

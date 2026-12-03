@@ -9,6 +9,7 @@ export type RenderKey =
   | "listitem"
   | "link"
   | "linebreak"
+  | "horizontalRule"
   | "bold"
   | "italic"
   | "underline"

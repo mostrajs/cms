@@ -39,6 +39,16 @@ const buildDocument = (...blocks: RichTextNode[]) => ({
 })
 
 describe("formatHtml", () => {
+  it("writes a horizontal rule as a void hr", () => {
+    const document = buildDocument(
+      buildNode("paragraph", [buildText("a")]),
+      buildNode("horizontalrule"),
+      buildNode("paragraph", [buildText("b")])
+    )
+
+    expect(formatHtml(document)).toBe("<p>a</p><hr><p>b</p>")
+  })
+
   it("writes a document holding every node and mark of the format", () => {
     const document = buildDocument(
       buildNode("heading", [buildText("Opening hours")], { tag: "h2" }),

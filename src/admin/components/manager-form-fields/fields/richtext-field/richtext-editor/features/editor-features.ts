@@ -4,6 +4,7 @@ import { BOLD_EDITOR_FEATURE } from "./bold/bold-feature"
 import { DRAG_HANDLE_EDITOR_FEATURE } from "./drag-handle/drag-handle-feature"
 import { FULL_SCREEN_EDITOR_FEATURE } from "./full-screen/full-screen-feature"
 import { HEADING_EDITOR_FEATURE } from "./heading/heading-feature"
+import { HORIZONTAL_RULE_EDITOR_FEATURE } from "./horizontal-rule/horizontal-rule-feature"
 import { INLINE_CODE_EDITOR_FEATURE } from "./inline-code/inline-code-feature"
 import { ITALIC_EDITOR_FEATURE } from "./italic/italic-feature"
 import { LINK_EDITOR_FEATURE } from "./link/link-feature"
@@ -36,6 +37,7 @@ export const EDITOR_FEATURES: {
   unorderedList: UNORDERED_LIST_EDITOR_FEATURE,
   orderedList: ORDERED_LIST_EDITOR_FEATURE,
   blockquote: BLOCKQUOTE_EDITOR_FEATURE,
+  horizontalRule: HORIZONTAL_RULE_EDITOR_FEATURE,
   link: LINK_EDITOR_FEATURE,
   markdownShortcuts: MARKDOWN_SHORTCUTS_EDITOR_FEATURE,
   fullScreen: FULL_SCREEN_EDITOR_FEATURE,

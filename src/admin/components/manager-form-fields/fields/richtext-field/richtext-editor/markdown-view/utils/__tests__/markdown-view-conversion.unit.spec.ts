@@ -1,4 +1,7 @@
-import { buildEditorFromExtensions } from "@lexical/extension"
+import {
+  buildEditorFromExtensions,
+  HorizontalRuleExtension,
+} from "@lexical/extension"
 import { HistoryExtension } from "@lexical/history"
 import { $isLinkNode, LinkExtension } from "@lexical/link"
 import { ListExtension } from "@lexical/list"
@@ -55,6 +58,7 @@ const buildEditor = (markdown: string): LexicalEditor => {
         configExtension(HistoryExtension, { disabled: false }),
         ListExtension,
         LinkExtension,
+        HorizontalRuleExtension,
       ],
     })
   )
@@ -194,6 +198,25 @@ describe("formatMarkdown and applyMarkdown", () => {
       )
     ).toEqual(["paragraph", "paragraph"])
     expect(blockTextsOf(editor)).toEqual(["## Title", "**bold**"])
+  })
+
+  it("writes a horizontal rule as --- and reads it back only in a field with the feature", () => {
+    const withRule = buildEditor("Before\n\n---\n\nAfter")
+    const withoutRule = buildEditor("Before\n\n---\n\nAfter")
+
+    expect(openView(withRule, [{ key: "horizontalRule", props: {} }])).toBe(
+      "Before\n\n---\n\nAfter"
+    )
+    openView(withoutRule, [])
+
+    expect(
+      withRule.read(() =>
+        $getRoot()
+          .getChildren()
+          .map((block) => block.getType())
+      )
+    ).toEqual(["paragraph", "horizontalrule", "paragraph"])
+    expect(blockTextsOf(withoutRule)).toEqual(["Before", "---", "After"])
   })
 
   it("makes a link only in a field with links", () => {

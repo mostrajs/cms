@@ -79,6 +79,7 @@
     "paragraph": "Akapit",
     "heading": "Nagłówek {{level}}",
     "quote": "Cytat",
+    "horizontalRule": "Linia pozioma",
     "bulletList": "Lista punktowana",
     "numberedList": "Lista numerowana",
     "link": "Link",

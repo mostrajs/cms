@@ -122,6 +122,18 @@ describe("buildRenderTree", () => {
       ).toBe("<p>a<br></br>b</p><blockquote>c</blockquote>")
     })
 
+    it("maps a horizontal rule to an empty hr, and one that holds children to unknown", () => {
+      expect(
+        formatTree(
+          buildTree(
+            buildNode("paragraph", [buildText("a")]),
+            buildNode("horizontalrule"),
+            buildNode("horizontalrule", [buildText("x")])
+          )
+        )
+      ).toBe("<p>a</p><hr></hr>?horizontalrule(x)")
+    })
+
     it("keeps an empty paragraph, and drops an empty text", () => {
       expect(
         formatTree(buildTree(buildNode("paragraph", [buildText("")])))

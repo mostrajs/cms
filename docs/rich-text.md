@@ -33,6 +33,7 @@ The features of a field set what the rich text editor offers and what the server
 | `UnorderedListFeature()`                  | `unorderedList`     | bulleted lists, nested ones included                                                     | on                             |
 | `OrderedListFeature()`                    | `orderedList`       | numbered lists, nested ones included                                                     | on                             |
 | `BlockquoteFeature()`                     | `blockquote`        | quotes                                                                                   | on                             |
+| `HorizontalRuleFeature()`                 | `horizontalRule`    | horizontal rules between blocks, written `---` in Markdown                               | off                            |
 | `LinkFeature({ linkPolicy })`             | `link`              | links whose URL the policy allows                                                        | on, by the default link policy |
 | `MarkdownShortcutsFeature()`              | `markdownShortcuts` | [Markdown shortcuts](#markdown-shortcuts), typed and pasted                              | on                             |
 | `FullScreenFeature()`                     | `fullScreen`        | the [full-screen](#full-screen) button                                                   | on                             |
@@ -49,7 +50,7 @@ A field takes the first of these that is set:
 
 1. the field's own `features`
 2. the config's `richText.features`
-3. the built-in features, `DEFAULT_FEATURES` from `@mostrajs/cms/shared/rich-text` (every feature in the table but the Markdown view, headings `h2` to `h4`, and links by the default link policy)
+3. the built-in features, `DEFAULT_FEATURES` from `@mostrajs/cms/shared/rich-text` (every feature the table marks on, headings `h2` to `h4`, and links by the default link policy)
 
 | Option                            | Type                                                                      | Default                          | Description                                          |
 | --------------------------------- | ------------------------------------------------------------------------- | -------------------------------- | ---------------------------------------------------- |
@@ -135,6 +136,7 @@ With `MarkdownShortcutsFeature()`, the editor turns Markdown you type into what 
 | `> `                                     | a quote                 | `blockquote`                        |
 | `- `, `* ` or `+ `                       | a bulleted list         | `unorderedList`                     |
 | `1. `                                    | a numbered list         | `orderedList`                       |
+| `---` alone on a line                    | a horizontal rule       | `horizontalRule`                    |
 | `**text**` or `__text__`                 | bold text               | `bold`                              |
 | `*text*` or `_text_`                     | italic text             | `italic`                            |
 | `~~text~~`                               | struck-through text     | `strikethrough`                     |
