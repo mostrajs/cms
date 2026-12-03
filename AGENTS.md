@@ -113,9 +113,9 @@ rules are in [CODE_REVIEW.md](CODE_REVIEW.md).
 ## Plugin Contract
 
 - **The public contract** is the config types (`src/lib/config/types/`, a file per subject, all exported
-  from the package root but `config-value.ts`), what the package root,
-  `./workflows`, `./shared`, `./shared/rich-text` and `./shared/rich-text/renderers/react` export, the rich text format the store routes serve (its node
-  types and their keys), the shapes of the Admin and store routes, the inputs and outputs of the exported
+  from the package root but `config-value.ts`), what the package root, `./workflows`,
+  `./admin-extensions`, `./shared`, `./shared/rich-text` and `./shared/rich-text/renderers/react` export,
+  the rich text format the store routes serve (its node types and their keys), the shapes of the Admin and store routes, the inputs and outputs of the exported
   workflows, and the events. From 1.0 an additive change is a minor version and anything else is
   breaking: a major version, stated in its changeset and its commit message. Below 1.0 a breaking change
   is a minor, which its changeset and commit message call breaking; anything else is a patch.
