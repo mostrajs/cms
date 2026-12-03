@@ -1743,7 +1743,18 @@ each back when its factory joins the list.
     Fixed: `src/lib/field/is-plain-object.ts` and `list-last-of-each-key.ts`, each with its test.
   - Stale lines on the menu and its trigger under "Editor items" and "The view", and in P3i.5. Fixed.
   - The docs' gaps, `actions` in the editor hints and the start-up errors of actions, go to 3k.
-- `pending` - **3j, editor features** (steps written, user, 2026-12-02), then **3k, rich text docs**.
+- `done` - **3i committed** (user, 2026-12-02), in seven commits on `feat/rich-text-markdown-view`.
+- `done` - **3j / P3j.1 to P3j.3** (user, 2026-12-02). `MarkdownShortcutsFeature()`, `FullScreenFeature()`
+  and `DragHandleFeature()` in `src/shared/rich-text/features/`, each with `nodeTypes: []`, in
+  `FEATURE_DEFINITIONS` and `DEFAULT_FEATURES` after `link`, exported from the package root and
+  `./shared/rich-text`. `buildFieldEditorExtension` adds the shortcut and paste extensions only with
+  `markdownShortcuts`, the full-screen item shows only with `fullScreen`, and `RichTextEditor` renders
+  the drag handle and its room only with `dragHandle`. A `patch` changeset states the change for a field
+  with a list of its own. Beyond the step: the test of P3j.2 checks that the editor holds no shortcut or
+  paste extension without the feature, through `getPeerDependencyFromEditor`, rather than typing into a
+  headless editor, as the extensions' own tests cover what they do. Neither the demo's nor the first
+  host's config sets a list of features, so neither changes. The gate passes, with 1354 unit tests.
+  Next: the exit gate, the user's walkthrough in the host, then **3k, rich text docs**.
 - `done` - 3b / P3b.1 to P3b.3 (2026-12-02). `@lexical/markdown` 0.53.0 is in `dependencies`, added by
   the user. `listMarkdownTransformers` lists the shortcuts of a field's features, with a heading
   transformer of the plugin's own that refuses a level the field does not offer, and no `LINK`.
