@@ -1,7 +1,7 @@
+import type { Transformer } from "@lexical/markdown"
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext"
 import { HISTORY_MERGE_TAG } from "lexical"
 import { useEffect, useRef } from "react"
-import type { ResolvedRichTextFeature } from "../../../../../../../shared/rich-text/types/feature"
 import { EDITOR_MIN_HEIGHT } from "../../constants/editor-height"
 import type { FormControlAttributes } from "../../../types/input-props"
 import { useEditorView } from "../hooks/use-editor-view"
@@ -9,8 +9,8 @@ import { useTextAreaHeight } from "./hooks/use-text-area-height"
 import { applyMarkdown } from "./utils/apply-markdown"
 
 type MarkdownViewProps = FormControlAttributes & {
-  /** The field's features, which the text is read back with. */
-  features: readonly ResolvedRichTextFeature[]
+  /** What the field's features read, which the text is read back with. */
+  transformers: Transformer[]
   /** Whether the field is disabled, which leaves the text read-only. */
   disabled?: boolean
   onBlur: () => void
@@ -22,11 +22,11 @@ type MarkdownViewProps = FormControlAttributes & {
  * opens and gives it back to the editable area when it closes. It grows with its text, and takes the
  * attributes `Form.Control` hands the field.
  *
- * @param props - The field's features, whether it is disabled, its blur handler, and what `Form.Control`
+ * @param props - What the field's features read, whether it is disabled, its blur handler, and what `Form.Control`
  * hands it.
  */
 export const MarkdownView = ({
-  features,
+  transformers,
   disabled,
   onBlur,
   ...control
@@ -53,7 +53,12 @@ export const MarkdownView = ({
       readOnly={disabled}
       onBlur={onBlur}
       onChange={(event) => {
-        applyMarkdown(editor, event.target.value, features, HISTORY_MERGE_TAG)
+        applyMarkdown(
+          editor,
+          event.target.value,
+          transformers,
+          HISTORY_MERGE_TAG
+        )
         setMarkdown(event.target.value)
       }}
       className="txt-small text-ui-fg-base block w-full resize-none bg-transparent px-3 py-2 outline-none"

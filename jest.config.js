@@ -8,6 +8,16 @@ module.exports = {
         },
       },
     ],
+    // The rich text editor's feature registry holds its toolbar components, so its tests import them.
+    "^.+\\.tsx$": [
+      "@swc/jest",
+      {
+        jsc: {
+          parser: { syntax: "typescript", tsx: true },
+          transform: { react: { runtime: "automatic" } },
+        },
+      },
+    ],
   },
   // Lexical ships ES modules only, so its packages are compiled for the rich text editor's tests too.
   transformIgnorePatterns: ["/node_modules/(?!(lexical|@lexical)/)"],

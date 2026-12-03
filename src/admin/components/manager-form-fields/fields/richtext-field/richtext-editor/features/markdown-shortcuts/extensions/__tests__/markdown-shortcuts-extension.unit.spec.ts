@@ -13,6 +13,7 @@ import {
   type LexicalEditor,
 } from "lexical"
 import type { ResolvedRichTextFeature } from "../../../../../../../../../../shared/rich-text/types/feature"
+import { listFeatureMarkdown } from "../../../utils/list-feature-markdown"
 import { MarkdownShortcutsExtension } from "../markdown-shortcuts-extension"
 
 /**
@@ -29,7 +30,9 @@ const buildEditor = (features: ResolvedRichTextFeature[]): LexicalEditor => {
       dependencies: [
         RichTextExtension,
         ListExtension,
-        configExtension(MarkdownShortcutsExtension, { features }),
+        configExtension(MarkdownShortcutsExtension, {
+          transformers: listFeatureMarkdown({ features }),
+        }),
       ],
     })
   )

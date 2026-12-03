@@ -12,7 +12,7 @@ import type { RichTextBlockType } from "../../types/block-type"
  * quote. Its button names the current block, one the field does not allow included; it is disabled in a
  * list, which the list buttons turn back into paragraphs.
  *
- * @param props - What every editor item gets; it reads the field's heading and blockquote features
+ * @param props - What every editor item gets; it reads the block types of the field's features
  * and the block the selection sits in.
  */
 export const BlockTypeMenu = ({
@@ -23,7 +23,7 @@ export const BlockTypeMenu = ({
   const [editor] = useLexicalComposerContext()
   const { t } = useManagerFormFieldsTranslation()
   const current = selection.block
-  const { options } = listBlockTypeOptions(settings.features, current)
+  const { options } = listBlockTypeOptions(settings, current)
   const shown = current === null || current === "list" ? "paragraph" : current
 
   /**

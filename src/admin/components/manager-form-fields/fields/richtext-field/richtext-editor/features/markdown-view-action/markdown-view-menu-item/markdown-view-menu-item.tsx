@@ -6,6 +6,8 @@ import { useEditorView } from "../../../hooks/use-editor-view"
 import { applyMarkdown } from "../../../markdown-view/utils/apply-markdown"
 import { formatMarkdown } from "../../../markdown-view/utils/format-markdown"
 import type { EditorItemProps } from "../../../types/editor-item"
+import { listAllFeatureMarkdown } from "../../utils/list-all-feature-markdown"
+import { listFeatureMarkdown } from "../../utils/list-feature-markdown"
 
 /**
  * The "Actions" menu's way into the Markdown view, and back to rich text from it. Opening the view writes
@@ -35,9 +37,14 @@ export const MarkdownViewMenuItem = ({
       return
     }
 
-    const markdown = formatMarkdown(editor)
+    const markdown = formatMarkdown(editor, listAllFeatureMarkdown())
 
-    applyMarkdown(editor, markdown, settings.features, HISTORY_PUSH_TAG)
+    applyMarkdown(
+      editor,
+      markdown,
+      listFeatureMarkdown(settings),
+      HISTORY_PUSH_TAG
+    )
     setMarkdown(markdown)
   }
 

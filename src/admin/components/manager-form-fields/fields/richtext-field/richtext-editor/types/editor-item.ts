@@ -20,16 +20,21 @@ export type EditorItemProps = EditorItemContext & {
 }
 
 /**
- * An item of the editor: a group of the toolbar, or an entry of the "Actions" menu. A feature's item
- * shows when the field has one of its features or the selection holds what it sets, so a stored
- * document can be cleaned up; an action's when the field turned the action on. The toolbar and the menu
- * render every item they are given the same way, in its order, and work out `disabled` for it.
+ * An item of the editor: a control of the toolbar, or an entry of the "Actions" menu. A feature's item
+ * shows when the field has its feature or `isInSelection` holds, so a stored document can be cleaned
+ * up, and an action's when the field turned the action on (`listEditorItems`). The toolbar and the
+ * menu render every item the same way, in its order, and work out `disabled` for it.
  */
 export type EditorItem = {
   /** Unique among the editor's items. */
   key: string
   /** Where it shows: the toolbar, or the "Actions" menu. */
   placement: "toolbar" | "actions"
+  /**
+   * The toolbar group it joins, such as `format` for each text format; the toolbar draws a separator
+   * between two groups. An item without one is a group of its own.
+   */
+  group?: string
   /** The views it works in. In any other view it shows disabled. Rich text alone when left out. */
   views?: EditorView[]
   /**
@@ -38,7 +43,16 @@ export type EditorItem = {
    */
   readOnly?: boolean | EditorView[]
   /**
-   * Whether the item shows for the field, the selection and the view. It always shows when left out.
+   * Whether a feature's item shows in a field without the feature: the selection holds what the item
+   * sets, such as its format. It never does when left out.
+   *
+   * @param selection - What the selection holds.
+   * @returns Whether to render the item.
+   */
+  isInSelection?: (selection: SelectionState) => boolean
+  /**
+   * Whether an item of the editor's core shows, for the field, the selection and the view. It always
+   * shows when left out.
    *
    * @param context - The field's settings, the selection and the view.
    * @returns Whether to render the item.

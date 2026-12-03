@@ -18,14 +18,23 @@ const headingOf = (
 })
 
 describe("listBlockTypeOptions", () => {
-  it("offers a paragraph, the heading feature's sizes and a quote, in that order", () => {
+  it("offers a paragraph, the heading feature's sizes and a quote, in that order whatever the field's", () => {
     expect(
-      listBlockTypeOptions([BOLD, headingOf("h2", "h3"), QUOTE], "paragraph")
+      listBlockTypeOptions(
+        { features: [BOLD, headingOf("h2", "h3"), QUOTE] },
+        "paragraph"
+      )
     ).toEqual({ options: ["paragraph", "h2", "h3", "quote"], visible: true })
+    expect(
+      listBlockTypeOptions(
+        { features: [QUOTE, headingOf("h2", "h3")] },
+        "paragraph"
+      ).options
+    ).toEqual(["paragraph", "h2", "h3", "quote"])
   })
 
   it("leaves out what the field lacks, and shows with quotes alone", () => {
-    expect(listBlockTypeOptions([QUOTE], "paragraph")).toEqual({
+    expect(listBlockTypeOptions({ features: [QUOTE] }, "paragraph")).toEqual({
       options: ["paragraph", "quote"],
       visible: true,
     })
@@ -37,23 +46,29 @@ describe("listBlockTypeOptions", () => {
       { key: "unorderedList", props: {} },
     ]
 
-    expect(listBlockTypeOptions(lists, "paragraph")).toEqual({
+    expect(listBlockTypeOptions({ features: lists }, "paragraph")).toEqual({
       options: ["paragraph"],
       visible: false,
     })
-    expect(listBlockTypeOptions([headingOf()], "paragraph").visible).toBe(false)
-    expect(listBlockTypeOptions([BOLD], "list").visible).toBe(false)
-    expect(listBlockTypeOptions([BOLD], null).visible).toBe(false)
+    expect(
+      listBlockTypeOptions({ features: [headingOf()] }, "paragraph").visible
+    ).toBe(false)
+    expect(listBlockTypeOptions({ features: [BOLD] }, "list").visible).toBe(
+      false
+    )
+    expect(listBlockTypeOptions({ features: [BOLD] }, null).visible).toBe(false)
   })
 
   it("shows while the selection sits in a block the field does not allow, offering a paragraph", () => {
-    expect(listBlockTypeOptions([BOLD], "h2")).toEqual({
+    expect(listBlockTypeOptions({ features: [BOLD] }, "h2")).toEqual({
       options: ["paragraph"],
       visible: true,
     })
-    expect(listBlockTypeOptions([headingOf("h2")], "h4")).toEqual({
-      options: ["paragraph", "h2"],
-      visible: true,
-    })
+    expect(listBlockTypeOptions({ features: [headingOf("h2")] }, "h4")).toEqual(
+      {
+        options: ["paragraph", "h2"],
+        visible: true,
+      }
+    )
   })
 })

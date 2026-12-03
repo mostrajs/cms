@@ -4,23 +4,23 @@ import { OnChangePlugin } from "@lexical/react/LexicalOnChangePlugin"
 import { clx, Text } from "@medusajs/ui"
 import type { EditorState } from "lexical"
 import { useRef, useState } from "react"
-import { findFeature } from "../../../../../../shared/rich-text/utils/find-feature"
 import { isDocument } from "../../../../../../shared/rich-text/utils/is-document"
 import { isDocumentEmpty } from "../../../../../../shared/rich-text/utils/is-document-empty"
 import { DEFAULT_ACTIONS } from "../../../../../../shared/rich-text/actions/constants/default-actions"
 import { DEFAULT_FEATURES } from "../../../../../../shared/rich-text/features/constants/default-features"
 import type { ManagerFormInputProps } from "../../types/input-props"
 import { EDITOR_MIN_HEIGHT } from "../constants/editor-height"
-import { DragHandle } from "./features/drag-handle/drag-handle"
 import { MarkdownView } from "./markdown-view"
 import { EditablePlugin } from "./editable-plugin"
-import { EDITOR_STYLES } from "./constants/editor-theme"
 import { buildFieldEditorExtension } from "./extensions/build-field-editor-extension"
+import { listEditorStyles } from "./features/utils/list-editor-styles"
+import { listFeatureMarkdown } from "./features/utils/list-feature-markdown"
+import { listFieldFeatureParts } from "./features/utils/list-field-feature-parts"
 import { FullScreenContext } from "./hooks/use-full-screen"
 import { useFullScreenState } from "./hooks/use-full-screen-state"
 import { EditorViewContext } from "./hooks/use-editor-view"
 import { useEditorViewState } from "./hooks/use-editor-view-state"
-import { EDITOR_ITEMS, Toolbar } from "./toolbar"
+import { Toolbar } from "./toolbar"
 import type { RichTextDocument } from "../../../../../../shared/rich-text/types/document"
 
 /**
@@ -36,7 +36,8 @@ import type { RichTextDocument } from "../../../../../../shared/rich-text/types/
  *
  * In the Markdown view a text area takes the editable area's place and the attributes of `Form.Control`.
  * The editable area stays mounted and hidden, so the editor keeps its document and history, and the
- * drag handle does not show.
+ * features' plugins, such as the drag handle, do not show. In a disabled field they do not show either,
+ * and the editable area takes none of the features' classes.
  *
  * Built from Lexical's extensions under `LexicalExtensionComposer`, which renders no editable area of
  * its own. The entry of the Admin into Lexical, loaded through `RichTextField`; only it imports the
@@ -58,11 +59,16 @@ const RichTextEditor = ({
   const { isFullScreen } = fullScreen
   const editorView = useEditorViewState()
   const isMarkdownView = editorView.view === "markdown"
-  // A disabled field shows no drag handle, so its text needs no room for one.
-  const hasDragHandle =
-    findFeature(settings.features, "dragHandle") !== undefined &&
-    !config.disabled
-  // The element around the editable area, where the drag handle is placed once it is mounted.
+  // A disabled field shows no plugin, such as the drag handle, so its text needs no room for one.
+  const plugins = config.disabled
+    ? []
+    : listFieldFeatureParts(settings, (feature) => feature.plugins)
+  const editableClassNames = config.disabled
+    ? []
+    : listFieldFeatureParts(settings, ({ editableClassName }) =>
+        editableClassName ? [editableClassName] : []
+      )
+  // The element around the editable area, where the plugins draw once it is mounted.
   const [anchor, setAnchor] = useState<HTMLDivElement | null>(null)
   // Built once per mounted field: a new extension would build a new editor and drop what was typed.
   const [extension] = useState(() =>
@@ -110,11 +116,7 @@ const RichTextEditor = ({
                 </Text>
               </div>
             )}
-            <Toolbar
-              settings={settings}
-              items={EDITOR_ITEMS}
-              disabled={config.disabled}
-            />
+            <Toolbar settings={settings} disabled={config.disabled} />
             <div
               className={clx(isFullScreen && "min-h-0 flex-1 overflow-y-auto")}
               // Inline, as the dashboard's styles hold no `overscroll-*` class.
@@ -134,9 +136,9 @@ const RichTextEditor = ({
                   {...(isMarkdownView ? {} : control)}
                   onBlur={field.onBlur}
                   className={clx(
-                    "txt-small text-ui-fg-base py-2 outline-none",
-                    // Room on the left for the drag handle.
-                    hasDragHandle ? "pl-8 pr-3" : "px-3",
+                    "txt-small text-ui-fg-base py-2 pl-3 pr-3 outline-none",
+                    // A feature's class, such as room for the drag handle, replaces the core's padding.
+                    editableClassNames,
                     isMarkdownView && "hidden"
                   )}
                   // Inline, as the dashboard's styles hold no class of this height.
@@ -145,19 +147,21 @@ const RichTextEditor = ({
                 {isMarkdownView && (
                   <MarkdownView
                     {...control}
-                    features={settings.features}
+                    transformers={listFeatureMarkdown(settings)}
                     disabled={config.disabled}
                     onBlur={field.onBlur}
                   />
                 )}
               </div>
             </div>
-            {anchor && hasDragHandle && !isMarkdownView && (
-              <DragHandle anchorElem={anchor} />
-            )}
+            {anchor &&
+              !isMarkdownView &&
+              plugins.map((Plugin, index) => (
+                <Plugin key={index} anchorElem={anchor} />
+              ))}
             <OnChangePlugin ignoreSelectionChange onChange={onChange} />
             <EditablePlugin disabled={config.disabled} />
-            <style>{EDITOR_STYLES}</style>
+            <style>{listEditorStyles().join("\n")}</style>
           </div>
         </EditorViewContext.Provider>
       </FullScreenContext.Provider>

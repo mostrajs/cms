@@ -2,43 +2,40 @@ import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext
 import { FORMAT_TEXT_COMMAND } from "lexical"
 import { useManagerFormFieldsTranslation } from "../../../../../../hooks/use-manager-form-fields-translation"
 import type { EditorItemProps } from "../../../types/editor-item"
+import type { TextFormat } from "../../../types/text-format"
 import { getTextFormat } from "../../../utils/get-text-format"
-import { listTextFormats } from "../../../toolbar/utils/list-text-formats"
 import { ToolbarButton } from "../../../toolbar-button"
 
+type TextFormatButtonProps = EditorItemProps & {
+  /** The format it toggles, and how the button shows it. */
+  format: TextFormat
+}
+
 /**
- * The text format buttons, each pressed while the selection has its format.
+ * The button of one text format, pressed while the selection has the format.
  *
- * @param props - What every editor item gets; it reads the field's features and the selection's
- * formats.
+ * @param props - What every editor item gets, and the format; it reads the selection's formats.
  */
-export const FormatButtons = ({
-  settings,
+export const TextFormatButton = ({
+  format: { key, labelKey, glyph, glyphClassName, glyphStyle },
   selection,
   disabled,
-}: EditorItemProps) => {
+}: TextFormatButtonProps) => {
   const [editor] = useLexicalComposerContext()
   const { t } = useManagerFormFieldsTranslation()
 
   return (
-    <>
-      {listTextFormats(settings, selection).map(
-        ({ key, labelKey, glyph, glyphClassName, glyphStyle }) => (
-          <ToolbarButton
-            key={key}
-            label={t(labelKey)}
-            pressed={selection.formats[key]}
-            disabled={disabled}
-            onClick={() =>
-              editor.dispatchCommand(FORMAT_TEXT_COMMAND, getTextFormat(key))
-            }
-          >
-            <span className={glyphClassName} style={glyphStyle}>
-              {glyph}
-            </span>
-          </ToolbarButton>
-        )
-      )}
-    </>
+    <ToolbarButton
+      label={t(labelKey)}
+      pressed={selection.formats[key]}
+      disabled={disabled}
+      onClick={() =>
+        editor.dispatchCommand(FORMAT_TEXT_COMMAND, getTextFormat(key))
+      }
+    >
+      <span className={glyphClassName} style={glyphStyle}>
+        {glyph}
+      </span>
+    </ToolbarButton>
   )
 }

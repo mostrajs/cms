@@ -11,12 +11,9 @@ import {
   PASTE_COMMAND,
   safeCast,
 } from "lexical"
-import type { ResolvedRichTextFeature } from "../../../../../../../../../shared/rich-text/types/feature"
-import { listMarkdownTransformers } from "../../../utils/list-markdown-transformers"
-
-/** What a paste may make: the field's features. */
+/** What a paste may make: the shortcuts of the field's features. */
 export type MarkdownPasteConfig = {
-  features: readonly ResolvedRichTextFeature[]
+  transformers: Transformer[]
 }
 
 /** The clipboard type of a copy from a Lexical editor, which Lexical pastes as it was. */
@@ -62,16 +59,14 @@ const hasMarkdown = (
  * field's transformers make of it.
  *
  * @param editor - The editor.
- * @param config - The field's features.
+ * @param config - The shortcuts of the field's features.
  * @returns What unregisters it.
  */
 const registerMarkdownPaste = (
   editor: LexicalEditor,
-  { features }: MarkdownPasteConfig
-): (() => void) => {
-  const transformers = listMarkdownTransformers(features)
-
-  return editor.registerCommand(
+  { transformers }: MarkdownPasteConfig
+): (() => void) =>
+  editor.registerCommand(
     PASTE_COMMAND,
     (event) => {
       const clipboard = "clipboardData" in event ? event.clipboardData : null
@@ -96,7 +91,6 @@ const registerMarkdownPaste = (
     },
     COMMAND_PRIORITY_LOW
   )
-}
 
 /**
  * Turns Markdown in pasted text, from a text editor, a Markdown file or a page showing Markdown, into
@@ -105,6 +99,6 @@ const registerMarkdownPaste = (
  */
 export const MarkdownPasteExtension = defineExtension({
   name: "@mostrajs/cms/markdown-paste",
-  config: safeCast<MarkdownPasteConfig>({ features: [] }),
+  config: safeCast<MarkdownPasteConfig>({ transformers: [] }),
   register: registerMarkdownPaste,
 })

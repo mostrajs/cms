@@ -22,7 +22,8 @@ import { DEFAULT_FEATURES } from "../../../../../../../../../shared/rich-text/fe
 import { isDocumentEmpty } from "../../../../../../../../../shared/rich-text/utils/is-document-empty"
 import type { RichTextDocument } from "../../../../../../../../../shared/rich-text/types/document"
 import type { ResolvedRichTextFeature } from "../../../../../../../../../shared/rich-text/types/feature"
-import { MARKDOWN_EXPORT_TRANSFORMERS } from "../../constants/export-transformers"
+import { listAllFeatureMarkdown } from "../../../features/utils/list-all-feature-markdown"
+import { listFeatureMarkdown } from "../../../features/utils/list-feature-markdown"
 import { applyMarkdown } from "../apply-markdown"
 import { formatMarkdown } from "../format-markdown"
 
@@ -60,7 +61,7 @@ const buildEditor = (markdown: string): LexicalEditor => {
 
   editor.update(
     () => {
-      $convertFromMarkdownString(markdown, MARKDOWN_EXPORT_TRANSFORMERS)
+      $convertFromMarkdownString(markdown, listAllFeatureMarkdown())
       $getRoot().selectEnd()
     },
     { discrete: true }
@@ -106,9 +107,14 @@ const openView = (
   editor: LexicalEditor,
   features: readonly ResolvedRichTextFeature[]
 ): string => {
-  const markdown = formatMarkdown(editor)
+  const markdown = formatMarkdown(editor, listAllFeatureMarkdown())
 
-  applyMarkdown(editor, markdown, features, HISTORY_PUSH_TAG)
+  applyMarkdown(
+    editor,
+    markdown,
+    listFeatureMarkdown({ features }),
+    HISTORY_PUSH_TAG
+  )
 
   return markdown
 }
@@ -198,13 +204,13 @@ describe("formatMarkdown and applyMarkdown", () => {
     applyMarkdown(
       withLink,
       "[a](https://example.com)",
-      DEFAULT_FEATURES,
+      listFeatureMarkdown({ features: DEFAULT_FEATURES }),
       HISTORY_MERGE_TAG
     )
     applyMarkdown(
       withoutLink,
       "[a](https://example.com)",
-      features,
+      listFeatureMarkdown({ features }),
       HISTORY_MERGE_TAG
     )
 
@@ -225,7 +231,12 @@ describe("formatMarkdown and applyMarkdown", () => {
   it("makes an empty document of an empty text", () => {
     const editor = buildEditor("Some text")
 
-    applyMarkdown(editor, "", DEFAULT_FEATURES, HISTORY_MERGE_TAG)
+    applyMarkdown(
+      editor,
+      "",
+      listFeatureMarkdown({ features: DEFAULT_FEATURES }),
+      HISTORY_MERGE_TAG
+    )
 
     expect(isDocumentEmpty(documentOf(editor))).toBe(true)
   })
@@ -235,11 +246,16 @@ describe("formatMarkdown and applyMarkdown", () => {
     const before = documentOf(editor)
 
     openView(editor, DEFAULT_FEATURES)
-    applyMarkdown(editor, "Before", DEFAULT_FEATURES, HISTORY_MERGE_TAG)
+    applyMarkdown(
+      editor,
+      "Before",
+      listFeatureMarkdown({ features: DEFAULT_FEATURES }),
+      HISTORY_MERGE_TAG
+    )
     applyMarkdown(
       editor,
       "Before the edit",
-      DEFAULT_FEATURES,
+      listFeatureMarkdown({ features: DEFAULT_FEATURES }),
       HISTORY_MERGE_TAG
     )
 

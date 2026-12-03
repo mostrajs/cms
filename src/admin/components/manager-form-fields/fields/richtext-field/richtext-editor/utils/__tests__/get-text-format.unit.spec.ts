@@ -1,10 +1,19 @@
 import { getTextFormat } from "../get-text-format"
-import { TEXT_FORMATS } from "../../toolbar/constants/text-formats"
 import type { TextFormatKey } from "../../types/text-format"
 
 describe("getTextFormat", () => {
-  it("gives every format of the toolbar Lexical's name of it", () => {
-    expect(TEXT_FORMATS.map(({ key }) => getTextFormat(key))).toEqual([
+  it("gives every format feature Lexical's name of its format", () => {
+    const keys: TextFormatKey[] = [
+      "bold",
+      "italic",
+      "underline",
+      "strikethrough",
+      "inlineCode",
+      "subscript",
+      "superscript",
+    ]
+
+    expect(keys.map((key) => getTextFormat(key))).toEqual([
       "bold",
       "italic",
       "underline",

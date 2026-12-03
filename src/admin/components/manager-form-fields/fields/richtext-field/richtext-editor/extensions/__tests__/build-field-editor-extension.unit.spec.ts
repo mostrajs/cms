@@ -1,7 +1,4 @@
-import {
-  buildEditorFromExtensions,
-  getPeerDependencyFromEditor,
-} from "@lexical/extension"
+import { buildEditorFromExtensions } from "@lexical/extension"
 import { $isLinkNode, TOGGLE_LINK_COMMAND } from "@lexical/link"
 import {
   INSERT_ORDERED_LIST_COMMAND,
@@ -23,8 +20,6 @@ import type {
   RichTextFeatureKey,
 } from "../../../../../../../../shared/rich-text/types/feature"
 import { buildFieldEditorExtension } from "../build-field-editor-extension"
-import { MarkdownPasteExtension } from "../../features/markdown-shortcuts/extensions/markdown-paste-extension"
-import { MarkdownShortcutsExtension } from "../../features/markdown-shortcuts/extensions/markdown-shortcuts-extension"
 import { DEFAULT_LINK_POLICY } from "../../../../../../../../shared/sanitize/constants/link-policy"
 
 /**
@@ -226,35 +221,5 @@ describe("buildFieldEditorExtension", () => {
         .getEditorState()
         .read(() => $isLinkNode($readFirstBlock().getChildren()[0]))
     ).toBe(made)
-  })
-
-  it("takes typed and pasted Markdown only with the Markdown shortcuts feature", () => {
-    const withShortcuts = buildFieldEditor(["heading", "markdownShortcuts"])
-    const withoutShortcuts = buildFieldEditor(["heading"])
-
-    expect(
-      getPeerDependencyFromEditor<typeof MarkdownShortcutsExtension>(
-        withShortcuts,
-        MarkdownShortcutsExtension.name
-      )
-    ).toBeDefined()
-    expect(
-      getPeerDependencyFromEditor<typeof MarkdownPasteExtension>(
-        withShortcuts,
-        MarkdownPasteExtension.name
-      )
-    ).toBeDefined()
-    expect(
-      getPeerDependencyFromEditor<typeof MarkdownShortcutsExtension>(
-        withoutShortcuts,
-        MarkdownShortcutsExtension.name
-      )
-    ).toBeUndefined()
-    expect(
-      getPeerDependencyFromEditor<typeof MarkdownPasteExtension>(
-        withoutShortcuts,
-        MarkdownPasteExtension.name
-      )
-    ).toBeUndefined()
   })
 })
