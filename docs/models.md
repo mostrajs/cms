@@ -101,13 +101,13 @@ export const ContentPage = model
 
 The model of a block type has a column of its own instead, `rank`. The area model has `name` and `parent_id`. [Blocks and areas](./blocks.md) explains both.
 
-## Ids
+## Id prefixes
 
 Every model that the config registers needs an id with a [prefix](https://docs.medusajs.com/resources/references/data-model/property-types/id), such as `model.id({ prefix: "cntpage" })`. No two of these models may share a prefix. This covers the model of each collection, the model of each block type, and the area model.
 
 The plugin generates the id of each new row from the prefix, before it writes the row. So the plugin knows the id of a new block before it writes the areas of that block.
 
-### Id errors
+### Prefix errors
 
 - **A model has no prefix** - the plugin refuses the config.
 - **Two registered models use the same prefix** - the plugin refuses the config, and the error names both models.
