@@ -25,7 +25,7 @@ its own; every outward action is taken by a human or after explicit approval, pe
 | Spec review | The spec is checked structurally, then against Medusa-specific technical rules. | `codee-spec-writing` review, then `codee-spec-review-medusa` | Spec approved |
 | Implement | Locate the minimal change surface, then implement with the test the change owes and run the validation gate. | `codee-root-cause` for a bug, then `codee-medusa-testing` for the test layer | Gate passes |
 | Review | Read the diff against [CODE_REVIEW.md](CODE_REVIEW.md) while it is still uncommitted. | A human, or a skill | No blocker left |
-| Land | Commit on a topic branch and merge it into `develop` when asked, with a changeset for a user-facing change. | A human | Merged into `develop` |
+| Land | Commit on a topic branch, write the branch's changeset when the PR is about to open, and merge it into `develop` when asked. | A human, `codee-medusa-plugin-delivery` for the changeset | Merged into `develop` |
 | Verify in a project | With `yarn dev` running, walk through the change in a project linked through yalc. | A human | Works in the project |
 
 ## Definition of Ready
@@ -62,9 +62,18 @@ commit subject - a conventional commit - and with `.ai/pr-description.md` from
 `codee-generate-pr-description` as its body when it exists. The template in
 `.github/PULL_REQUEST_TEMPLATE.md` asks for What, Why, How and Testing.
 
-A user-facing change carries a changeset (`yarn changeset`), whose text becomes the release note: the
-version bump follows "Plugin Contract" in [AGENTS.md](AGENTS.md), and a breaking change also says so in its
-commit message.
+A branch with a user-facing change carries one changeset, whose text becomes the release note. It is
+written once, when the person says the PR is about to open, not with each commit or spec step. It is
+written from three sources:
+
+- the branch's commits against `develop`, for what changed
+- the last release tag, for what a host already has, so a behaviour change names only what an upgrade
+  takes away or asks for
+- the changesets already on `develop`, which the new one joins in the same release, merged with them
+  when they describe the same feature.
+
+The version bump follows "Plugin Contract" in [AGENTS.md](AGENTS.md), and a breaking change also says so
+in its commit message.
 
 A change that renames files carries the rename in its own commit, before the content edits, per
 [AGENTS.md](AGENTS.md).

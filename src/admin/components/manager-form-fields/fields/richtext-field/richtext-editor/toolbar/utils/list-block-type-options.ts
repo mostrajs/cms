@@ -1,33 +1,36 @@
-import { findFeature } from "../../../../../../../../shared/rich-text/utils/find-feature"
-import type { ResolvedRichTextFeature } from "../../../../../../../../shared/rich-text/types/feature"
-import type { CurrentBlockType, RichTextBlockType } from "../types/block-type"
+import type { RichTextSettings } from "../../../../../../../../shared/rich-text/types/settings"
+import { listFieldFeatureParts } from "../../features/utils/list-field-feature-parts"
+import type {
+  CurrentBlockType,
+  RichTextBlockType,
+} from "../../types/block-type"
 
 /** What the block type control offers, and whether it shows at all. */
 export type BlockTypeOptions = {
-  /** The block types the field allows: a paragraph always, then its headings and its quote. */
+  /** The block types the field allows: a paragraph always, then those of its features. */
   options: RichTextBlockType[]
   visible: boolean
 }
 
 /**
- * Lists the block types the block type control offers: a paragraph, the heading feature's sizes and a
- * quote with the blockquote feature. It shows when the field has headings or quotes, and also while the
- * selection sits in a block the field does not allow, so a stored heading or quote can be turned into a
- * paragraph.
+ * Lists the block types the block type control offers: a paragraph, then the block types of the
+ * field's features, such as its heading levels and a quote. It shows when a feature adds one, and also
+ * while the selection sits in a block the field does not allow, so a stored heading or quote can be
+ * turned into a paragraph.
  *
- * @param features - The field's features.
+ * @param settings - The field's features.
  * @param current - The block the selection sits in, or nothing without a selection.
  * @returns The options, and whether the control shows.
  */
 export const listBlockTypeOptions = (
-  features: readonly ResolvedRichTextFeature[],
+  settings: RichTextSettings,
   current: CurrentBlockType | null
 ): BlockTypeOptions => {
-  const heading = findFeature(features, "heading")
   const options: RichTextBlockType[] = [
     "paragraph",
-    ...(heading?.props.enabledHeadingSizes ?? []),
-    ...(findFeature(features, "blockquote") ? (["quote"] as const) : []),
+    ...listFieldFeatureParts(settings, (feature, { props }) =>
+      feature.blockTypes?.(props)
+    ),
   ]
   const outside =
     current !== null &&

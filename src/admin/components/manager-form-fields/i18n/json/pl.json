@@ -89,6 +89,9 @@
     "linkNotAllowed": "To pole nie przyjmuje linków. Usuń ten link.",
     "openFullScreen": "Otwórz pełny ekran",
     "closeFullScreen": "Zamknij pełny ekran",
-    "dragHandle": "Przeciągnij, aby przenieść"
+    "dragHandle": "Przeciągnij, aby przenieść",
+    "actions": "Akcje",
+    "editAsMarkdown": "Edytuj jako Markdown",
+    "editAsRichText": "Edytuj jako tekst sformatowany"
   }
 }

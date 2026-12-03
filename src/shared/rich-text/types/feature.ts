@@ -29,6 +29,10 @@ export type RichTextFeatureProps = {
      */
     linkPolicy?: Partial<LinkPolicy>
   }
+  markdownShortcuts: NoProps
+  fullScreen: NoProps
+  dragHandle: NoProps
+  markdownView: NoProps
 }
 
 /** Per feature key, its options as the registry resolves them, every one filled. */
@@ -45,6 +49,10 @@ export type ResolvedRichTextFeatureProps = {
   orderedList: NoProps
   blockquote: NoProps
   link: { linkPolicy: LinkPolicy }
+  markdownShortcuts: NoProps
+  fullScreen: NoProps
+  dragHandle: NoProps
+  markdownView: NoProps
 }
 
 /** The key of a built-in rich text feature. */

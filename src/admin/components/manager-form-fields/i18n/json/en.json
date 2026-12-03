@@ -85,6 +85,9 @@
     "linkNotAllowed": "This field takes no links. Remove this one.",
     "openFullScreen": "Open full screen",
     "closeFullScreen": "Close full screen",
-    "dragHandle": "Drag to move"
+    "dragHandle": "Drag to move",
+    "actions": "Actions",
+    "editAsMarkdown": "Edit as Markdown",
+    "editAsRichText": "Edit as rich text"
   }
 }

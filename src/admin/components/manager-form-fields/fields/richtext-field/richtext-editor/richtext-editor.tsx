@@ -9,13 +9,17 @@ import { isDocumentEmpty } from "../../../../../../shared/rich-text/utils/is-doc
 import { DEFAULT_FEATURES } from "../../../../../../shared/rich-text/features/constants/default-features"
 import type { ManagerFormInputProps } from "../../types/input-props"
 import { EDITOR_MIN_HEIGHT } from "../constants/editor-height"
-import { DragHandle } from "./drag-handle"
+import { MarkdownView } from "./markdown-view"
 import { EditablePlugin } from "./editable-plugin"
-import { EDITOR_STYLES } from "./constants/editor-theme"
 import { buildFieldEditorExtension } from "./extensions/build-field-editor-extension"
+import { listEditorStyles } from "./features/utils/list-editor-styles"
+import { listFeatureMarkdown } from "./features/utils/list-feature-markdown"
+import { listFieldFeatureParts } from "./features/utils/list-field-feature-parts"
 import { FullScreenContext } from "./hooks/use-full-screen"
 import { useFullScreenState } from "./hooks/use-full-screen-state"
-import { Toolbar, TOOLBAR_CONTROLS } from "./toolbar"
+import { EditorViewContext } from "./hooks/use-editor-view"
+import { useEditorViewState } from "./hooks/use-editor-view-state"
+import { Toolbar } from "./toolbar"
 import type { RichTextDocument } from "../../../../../../shared/rich-text/types/document"
 
 /**
@@ -28,6 +32,11 @@ import type { RichTextDocument } from "../../../../../../shared/rich-text/types/
  * toolbar and the text in a column. Only classes change, so the editor keeps its text, selection and
  * history. While full screen it is a modal dialog named after the field: Escape closes it, and Tab
  * stays inside it.
+ *
+ * In the Markdown view a text area takes the editable area's place and the attributes of `Form.Control`.
+ * The editable area stays mounted and hidden, so the editor keeps its document and history, and the
+ * features' plugins, such as the drag handle, do not show. In a disabled field they do not show either,
+ * and the editable area takes none of the features' classes.
  *
  * Built from Lexical's extensions under `LexicalExtensionComposer`, which renders no editable area of
  * its own. The entry of the Admin into Lexical, loaded through `RichTextField`; only it imports the
@@ -44,7 +53,18 @@ const RichTextEditor = ({
   const wrapper = useRef<HTMLDivElement>(null)
   const fullScreen = useFullScreenState(wrapper)
   const { isFullScreen } = fullScreen
-  // The element around the editable area, where the drag handle is placed once it is mounted.
+  const editorView = useEditorViewState()
+  const isMarkdownView = editorView.view === "markdown"
+  // A disabled field shows no plugin, such as the drag handle, so its text needs no room for one.
+  const plugins = config.disabled
+    ? []
+    : listFieldFeatureParts(settings, (feature) => feature.plugins)
+  const editableClassNames = config.disabled
+    ? []
+    : listFieldFeatureParts(settings, ({ editableClassName }) =>
+        editableClassName ? [editableClassName] : []
+      )
+  // The element around the editable area, where the plugins draw once it is mounted.
   const [anchor, setAnchor] = useState<HTMLDivElement | null>(null)
   // Built once per mounted field: a new extension would build a new editor and drop what was typed.
   const [extension] = useState(() =>
@@ -72,60 +92,74 @@ const RichTextEditor = ({
   return (
     <LexicalExtensionComposer extension={extension} contentEditable={null}>
       <FullScreenContext.Provider value={fullScreen}>
-        {/* One element in both states, so React keeps the editor; its children keep their places too. */}
-        <div
-          ref={wrapper}
-          role={isFullScreen ? "dialog" : undefined}
-          aria-modal={isFullScreen ? true : undefined}
-          aria-label={isFullScreen ? config.label : undefined}
-          className={clx(
-            isFullScreen
-              ? "bg-ui-bg-base fixed inset-0 z-50 flex flex-col"
-              : "bg-ui-bg-field shadow-borders-base focus-within:shadow-borders-interactive-with-active rounded-md"
-          )}
-        >
-          {isFullScreen && (
-            <div className="border-b px-3 py-2">
-              <Text size="small" leading="compact" weight="plus">
-                {config.label}
-              </Text>
-            </div>
-          )}
-          <Toolbar
-            settings={settings}
-            controls={TOOLBAR_CONTROLS}
-            disabled={config.disabled}
-          />
+        <EditorViewContext.Provider value={editorView}>
+          {/* One element in both states, so React keeps the editor; its children keep their places too. */}
           <div
-            className={clx(isFullScreen && "min-h-0 flex-1 overflow-y-auto")}
-            // Inline, as the dashboard's styles hold no `overscroll-*` class.
-            style={isFullScreen ? { overscrollBehavior: "contain" } : undefined}
+            ref={wrapper}
+            role={isFullScreen ? "dialog" : undefined}
+            aria-modal={isFullScreen ? true : undefined}
+            aria-label={isFullScreen ? config.label : undefined}
+            className={clx(
+              isFullScreen
+                ? "bg-ui-bg-base fixed inset-0 z-50 flex flex-col"
+                : "bg-ui-bg-field shadow-borders-base focus-within:shadow-borders-interactive-with-active rounded-md"
+            )}
           >
+            {isFullScreen && (
+              <div className="border-b px-3 py-2">
+                <Text size="small" leading="compact" weight="plus">
+                  {config.label}
+                </Text>
+              </div>
+            )}
+            <Toolbar settings={settings} disabled={config.disabled} />
             <div
-              ref={setAnchor}
-              className={clx(
-                "relative",
-                isFullScreen && "mx-auto w-full max-w-[720px]"
-              )}
+              className={clx(isFullScreen && "min-h-0 flex-1 overflow-y-auto")}
+              // Inline, as the dashboard's styles hold no `overscroll-*` class.
+              style={
+                isFullScreen ? { overscrollBehavior: "contain" } : undefined
+              }
             >
-              <ContentEditable
-                {...control}
-                onBlur={field.onBlur}
+              <div
+                ref={setAnchor}
                 className={clx(
-                  "txt-small text-ui-fg-base py-2 outline-none",
-                  // Room on the left for the drag handle, which a disabled field does not show.
-                  config.disabled ? "px-3" : "pl-8 pr-3"
+                  "relative",
+                  isFullScreen && "mx-auto w-full max-w-[720px]"
                 )}
-                // Inline, as the dashboard's styles hold no class of this height.
-                style={{ minHeight: EDITOR_MIN_HEIGHT }}
-              />
+              >
+                {/* Hidden, not unmounted, in the Markdown view, so React keeps the editor. */}
+                <ContentEditable
+                  {...(isMarkdownView ? {} : control)}
+                  onBlur={field.onBlur}
+                  className={clx(
+                    "txt-small text-ui-fg-base py-2 pl-3 pr-3 outline-none",
+                    // A feature's class, such as room for the drag handle, replaces the core's padding.
+                    editableClassNames,
+                    isMarkdownView && "hidden"
+                  )}
+                  // Inline, as the dashboard's styles hold no class of this height.
+                  style={{ minHeight: EDITOR_MIN_HEIGHT }}
+                />
+                {isMarkdownView && (
+                  <MarkdownView
+                    {...control}
+                    transformers={listFeatureMarkdown(settings)}
+                    disabled={config.disabled}
+                    onBlur={field.onBlur}
+                  />
+                )}
+              </div>
             </div>
+            {anchor &&
+              !isMarkdownView &&
+              plugins.map((Plugin, index) => (
+                <Plugin key={index} anchorElem={anchor} />
+              ))}
+            <OnChangePlugin ignoreSelectionChange onChange={onChange} />
+            <EditablePlugin disabled={config.disabled} />
+            <style>{listEditorStyles().join("\n")}</style>
           </div>
-          {anchor && <DragHandle anchorElem={anchor} />}
-          <OnChangePlugin ignoreSelectionChange onChange={onChange} />
-          <EditablePlugin disabled={config.disabled} />
-          <style>{EDITOR_STYLES}</style>
-        </div>
+        </EditorViewContext.Provider>
       </FullScreenContext.Provider>
     </LexicalExtensionComposer>
   )

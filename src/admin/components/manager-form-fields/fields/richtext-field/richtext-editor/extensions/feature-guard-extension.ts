@@ -1,25 +1,24 @@
 import {
-  INSERT_ORDERED_LIST_COMMAND,
-  INSERT_UNORDERED_LIST_COMMAND,
-} from "@lexical/list"
-import {
   $getSelection,
   $isRangeSelection,
   COMMAND_PRIORITY_CRITICAL,
   defineExtension,
   FORMAT_ELEMENT_COMMAND,
   FORMAT_TEXT_COMMAND,
+  type AnyLexicalCommand,
   type LexicalEditor,
   safeCast,
   type TextFormatType,
 } from "lexical"
 import { FEATURE_DEFINITIONS } from "../../../../../../../shared/rich-text/features/feature-definitions"
-import { findFeature } from "../../../../../../../shared/rich-text/utils/find-feature"
 import type { ResolvedRichTextFeature } from "../../../../../../../shared/rich-text/types/feature"
 
-/** What the guard lets through: the field's features. */
+/** What the guard lets through and what it refuses. */
 export type FeatureGuardConfig = {
+  /** The field's features, whose text formats it lets through. */
   features: readonly ResolvedRichTextFeature[]
+  /** The commands of the features the field lacks, such as a list's insert command. */
+  refusedCommands: AnyLexicalCommand[]
 }
 
 /**
@@ -40,12 +39,12 @@ const $isRemovingFormat = (format: TextFormatType): boolean => {
  * Registers the guard's handlers, each returning `true` to stop a command the field does not take.
  *
  * @param editor - The editor.
- * @param config - The field's features.
+ * @param config - The field's features and the commands it refuses.
  * @returns What unregisters them.
  */
 const registerFeatureGuard = (
   editor: LexicalEditor,
-  { features }: FeatureGuardConfig
+  { features, refusedCommands }: FeatureGuardConfig
 ): (() => void) => {
   // Lexical's names of the field's formats, which are not always the features' keys.
   const formats: TextFormatType[] = features.flatMap(({ key }) => {
@@ -53,8 +52,6 @@ const registerFeatureGuard = (
 
     return textFormat ? [textFormat] : []
   })
-  const isUnorderedListRefused = () => !findFeature(features, "unorderedList")
-  const isOrderedListRefused = () => !findFeature(features, "orderedList")
   const unregisters = [
     editor.registerCommand(
       FORMAT_TEXT_COMMAND,
@@ -67,15 +64,8 @@ const registerFeatureGuard = (
       (format) => format !== "",
       COMMAND_PRIORITY_CRITICAL
     ),
-    editor.registerCommand(
-      INSERT_UNORDERED_LIST_COMMAND,
-      isUnorderedListRefused,
-      COMMAND_PRIORITY_CRITICAL
-    ),
-    editor.registerCommand(
-      INSERT_ORDERED_LIST_COMMAND,
-      isOrderedListRefused,
-      COMMAND_PRIORITY_CRITICAL
+    ...refusedCommands.map((command) =>
+      editor.registerCommand(command, () => true, COMMAND_PRIORITY_CRITICAL)
     ),
   ]
 
@@ -84,14 +74,13 @@ const registerFeatureGuard = (
 
 /**
  * Stops every command that would add what the field's features do not allow - a text format, from the
- * toolbar or a shortcut such as Cmd+U, an alignment, or a list of a list feature the field lacks - and
- * lets one that removes it run, so a document saved before the field lost a feature can be cleaned up.
- * Headings and quotes need no guard:
- * only the block type menu sets them, and it offers the field's own. Links are guarded by
- * `LinkExtension`'s `validateUrl`.
+ * toolbar or a shortcut such as Cmd+U, an alignment, or a command of a feature the field lacks, such as
+ * a list - and lets one that removes a format run, so a document saved before the field lost a feature
+ * can be cleaned up. Headings and quotes need no guard: only the block type menu sets them, and it
+ * offers the field's own. Links are guarded by `LinkExtension`'s `validateUrl`.
  */
 export const FeatureGuardExtension = defineExtension({
   name: "@mostrajs/cms/feature-guard",
-  config: safeCast<FeatureGuardConfig>({ features: [] }),
+  config: safeCast<FeatureGuardConfig>({ features: [], refusedCommands: [] }),
   register: registerFeatureGuard,
 })

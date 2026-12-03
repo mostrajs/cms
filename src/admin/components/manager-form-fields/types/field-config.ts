@@ -81,6 +81,6 @@ export type ManagerFormFieldConfig = {
     /** With `multiple`, the most files the field holds. */
     max?: number
   }
-  /** With `richtext`: the features its toolbar offers, each with its options. */
+  /** With `richtext`: the features its editor offers, each with its options. */
   richText?: RichTextSettings
 }
