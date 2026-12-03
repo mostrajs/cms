@@ -40,6 +40,15 @@ User, 2026-12-03, after the review of 3l:
 - **`admin.actions` is removed before its first release.** It came with 3i, whose changeset is still
   unreleased (0.2.0 on npm), so no host loses a key. The changeset of 3i is rewritten for the feature.
   This is 3m, after 3l's commits and before 3k.
+- **The release's rich text changesets become one,** `.changeset/rich-text-editor.md`, as the
+  plugin's changeset rules ask for steps of one feature before a release. Its only behaviour change is
+  the full-screen button, which 0.2.0 shipped: a field with a list of its own loses it until the list
+  holds `FullScreenFeature()`. The Markdown shortcuts and the drag handle are new in this release, so a
+  field without them loses nothing. This narrows "A field with a list of its own loses the three" below.
+- **A changeset is written once per branch, when the PR is about to open** (SDLC.md, "Work
+  lifecycle"), from the branch's commits, the last release tag and the changesets already on `develop`.
+  A step of this spec no longer writes one: "a `patch` changeset" in a step's text means the release
+  note the branch's changeset holds.
 
 User, 2026-12-03, after 3j:
 
@@ -1010,8 +1019,9 @@ reads as paragraphs and is stored as a document at the next save.
   `EditorItem` is internal until 3g exports it for a host's items.
 - **3m:** `MarkdownViewFeature` is exported where the other factories are, and `RichTextFeatureKey` gains
   `markdownView`. `MarkdownViewAction`, `RichTextAction`, `RichTextActionKey` and `admin.actions` are
-  removed before any release holds them, so no host breaks. 3i's `patch` changeset is rewritten for the
-  feature, and a host's exhaustive `switch` over `RichTextFeatureKey` handles the new key.
+  removed before any release holds them, so no host breaks. One `patch` changeset describes the
+  release's rich text editor, 3b's, 3h's, 3i's and 3j's together, and a host's exhaustive `switch`
+  over `RichTextFeatureKey` handles the new key.
 
 ## Edge Cases and Failure Scenarios
 
@@ -2036,7 +2046,8 @@ in a field on the defaults.
   3l's two commits. `MarkdownViewFeature()` is a feature outside the defaults, `EDITOR_FEATURES` holds
   its menu item, and `admin.actions`, its types, its resolution and `EDITOR_ACTIONS` are gone. The index
   holds the move of `features/markdown-view-action/` to `features/markdown-view/` alone, ready for a
-  commit of its own. `docs/fields.md` and 3i's changeset name the feature. With the actions gone,
+  commit of its own. `docs/fields.md` names the feature, and one changeset, `rich-text-editor.md`, takes the place of the
+  four of 3b, 3h, 3i and 3j. With the actions gone,
   `listLastOfEachKey` has one caller and moves back into `prepare-rich-text-features.ts`, whose last
   feature of a key wins as before. The gate passes, with 1349 unit tests, as the actions' own tests and
   the helper's went with them. Next: the two commits, then the exit gate, the
