@@ -1137,7 +1137,7 @@ plain text.
 | **3a Full screen** | The full-screen mode | A long description edited over the whole Admin, Escape closing it and not the Drawer |
 | **3b Markdown shortcuts** | `MarkdownShortcutsExtension` from the field's features; `@lexical/markdown` | `## `, `- `, `> ` and `**bold**` typed into a heading, a list, a quote and bold text |
 | **3c Text formats** | Underline, strikethrough, inline code, subscript, superscript in the defaults (Settled, 2026-12-01), rendered by the core; after `sub-storefront-rendering` 1c | A field given them formats, saves and renders; one without them refuses each |
-| **3d Rule and checklist** | `horizontalRule` and `checklist`, outside the defaults (Settled, 2026-12-01); `@lexical/extension` in `dependencies`; after `sub-storefront-rendering` 1c | A rule and a checklist inserted, ticked, saved and rendered |
+| **3d Horizontal rule** | `horizontalRule`, outside the defaults (Settled, 2026-12-01); the checklist dropped (Settled, 2026-12-03); `@lexical/extension` in `dependencies` | A rule inserted, saved and rendered |
 | **3e Images** (deferred) | Images from the media library | An image inserted and rendered |
 | **3f Commerce links** (deferred) | Links to products and categories | A product link inserted and rendered |
 | **3h Moving paragraphs** | A drag handle beside each top-level block, through `DraggableBlockPlugin_EXPERIMENTAL` of `@lexical/react` (Settled, 2026-12-02) | A paragraph, a heading, a list and a quote dragged above and below each other |
@@ -1151,8 +1151,7 @@ plain text.
 
 Later sub-phases get their steps when they are next. 3a, 3b, 3c, 3h, 3i, 3j, 3k, 3l, 3m and 4a are
 done: the user's walkthrough in the host passed for 3b, 3h, 3i, 3j, 3l and 3m (2026-12-03), and 3k's
-reading of the page. Next: 3d, once `@lexical/extension` is in `dependencies`. 3e, 3f and 3g stay
-deferred.
+reading of the page. 3d is built (2026-12-03). 3e, 3f and 3g stay deferred.
 
 ## Implementation Plan
 
@@ -1926,6 +1925,39 @@ a commit of its own before it is edited (`codee-medusa-plugin-docs`, "Move befor
 **Exit gate of 3k:** the user reads `docs/rich-text.md` on the PR and finds every feature, its factory
 and its default in one place, and `docs/fields.md` leads to it.
 
+### Sub-phase 3d - Horizontal rule
+
+**Goal:** a field with `HorizontalRuleFeature()` inserts a horizontal rule, saves it and renders it as
+`<hr>` (Proposed Solution, "New features (3c and 3d)", the rule alone).
+
+**Prerequisites:** 3k merged. `@lexical/extension` 0.53.0 moves from `devDependencies` to
+`dependencies`, with the user's approval (2026-12-03), and `yarn.lock` stays the same, as it lists a
+workspace's dependencies together.
+
+1. **P3d.1 - The feature in `./shared`**
+   - **Outcome:** `HorizontalRuleFeature()` and its definition, owning `horizontalrule`, outside the
+     defaults. The root may hold a rule, and nothing else may.
+   - **Verification:** unit tests: the factory, the definition, a rule refused in a field without the
+     feature and inside a paragraph, and taken between two paragraphs.
+2. **P3d.2 - Rendering**
+   - **Outcome:** the render tree's key `horizontalRule`, an `hr` that holds nothing, built as a line
+     break is, and written void by `formatHtml`. `docs/rendering-rich-text.md` lists the key and the
+     node.
+   - **Verification:** unit tests of the render tree, `formatHtml` and `RichText`.
+3. **P3d.3 - The editor**
+   - **Outcome:** `HorizontalRuleExtension` in the editor's core, so a stored rule loads in any field.
+     The feature's entry brings the theme classes, the plugin's own, its button with the `Minus` icon,
+     `INSERT_HORIZONTAL_RULE_COMMAND` for the guard to refuse, and its Markdown, `---`, which
+     `@lexical/markdown` does not ship.
+   - **Verification:** unit tests: a rule inserted only in a field with the feature, a stored rule
+     loaded without it, the button only with the feature, and `---` read back only with it.
+4. **P3d.4 - Docs**
+   - **Outcome:** the Features table and the Markdown shortcuts of `docs/rich-text.md` hold the rule.
+   - **Verification:** the gate passes.
+
+**Exit gate of 3d:** the user inserts a rule in a field with `HorizontalRuleFeature()` in the host,
+saves and reloads it, and finds no button in a field on the defaults.
+
 ### Sub-phase 4a - The rich text entry
 
 1. **P4a.1 - The renames**
@@ -2107,6 +2139,11 @@ and its default in one place, and `docs/fields.md` leads to it.
   3l (PR #31). `docs/fields.md` then names the four editor tools in its Features table, with a Default
   column, and gains "Full screen", on a branch of its own, so the release does not wait for 3k. The
   user's walkthrough in the host passed (2026-12-03).
+- `in-progress` - **3d, the horizontal rule** / P3d.1 to P3d.4 built (2026-12-03), on
+  `feat/rich-text-horizontal-rule`. Render, check and editor follow the line break and the lists:
+  `EMPTY_ELEMENTS` maps a line break and a rule to their tags, and `HorizontalRuleExtension` sits in
+  the core beside `ListExtension`. The rule's selected outline uses Lexical's `hrSelected` theme key.
+  The gate passes, with 1362 unit tests. Next: the PR, then the user's walkthrough in the host.
 - `done` - **3k, rich text docs** / P3k.1 and P3k.2 built (2026-12-03), on
   `docs/rich-text-page`. `docs/rich-text.md` holds the section `docs/fields.md` had, which keeps a short
   paragraph and a link. The index holds the move alone, its text unchanged but the heading levels and

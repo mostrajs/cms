@@ -13,6 +13,7 @@ const FEATURES: ResolvedRichTextFeature[] = [
   { key: "unorderedList", props: {} },
   { key: "orderedList", props: {} },
   { key: "blockquote", props: {} },
+  { key: "horizontalRule", props: {} },
   { key: "link", props: { linkPolicy: DEFAULT_LINK_POLICY } },
 ]
 
@@ -223,6 +224,11 @@ describe("validateDocument", () => {
     ],
     ["blockquote" as const, buildElement("quote", []), "quotes"],
     [
+      "horizontalRule" as const,
+      buildElement("horizontalrule", []),
+      "horizontal rules",
+    ],
+    [
       "unorderedList" as const,
       buildElement("list", [], { listType: "bullet" }),
       "bulleted lists",
@@ -245,6 +251,34 @@ describe("validateDocument", () => {
       ])
     }
   )
+
+  it("takes a horizontal rule between two paragraphs", () => {
+    const paragraph = buildElement("paragraph", [buildText("A")], {
+      textFormat: 0,
+      textStyle: "",
+    })
+    const document = buildDocument(
+      paragraph,
+      { type: "horizontalrule", version: 1 },
+      paragraph
+    )
+
+    expect(validateDocument(document, settings)).toEqual([])
+  })
+
+  it("refuses a horizontal rule inside a paragraph", () => {
+    const document = buildParagraphDocument([
+      { type: "horizontalrule", version: 1 },
+    ])
+
+    expect(validateDocument(document, settings)).toEqual([
+      {
+        path: FIRST_TEXT,
+        message:
+          'Move the "horizontalrule" element out of the "paragraph" element',
+      },
+    ])
+  })
 
   it("refuses a link in a field without links", () => {
     const document = buildParagraphDocument([

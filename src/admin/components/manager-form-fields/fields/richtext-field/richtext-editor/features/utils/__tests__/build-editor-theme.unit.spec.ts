@@ -1,7 +1,7 @@
 import { buildEditorTheme } from "../build-editor-theme"
 
 describe("buildEditorTheme", () => {
-  it("merges the core's classes with every feature's into the theme the editor always had", () => {
+  it("merges the core's classes with every feature's into the editor's theme", () => {
     expect(buildEditorTheme()).toEqual({
       paragraph: "cms-rich-text-paragraph mb-2",
       heading: {
@@ -19,6 +19,8 @@ describe("buildEditorTheme", () => {
         nested: { listitem: "list-none" },
       },
       link: "text-ui-fg-interactive hover:text-ui-fg-interactive-hover",
+      hr: "cms-rich-text-hr",
+      hrSelected: "cms-rich-text-hr-selected",
       text: {
         italic: "cms-rich-text-italic",
         underline: "underline",

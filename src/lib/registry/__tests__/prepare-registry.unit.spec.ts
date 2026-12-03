@@ -3273,7 +3273,7 @@ describe("prepareRegistry, on rich text", () => {
           ],
         }
       },
-      'config: richText: "features" must hold the plugin\'s features, such as BoldFeature(); their keys are bold, italic, underline, strikethrough, inlineCode, subscript, superscript, heading, unorderedList, orderedList, blockquote, link, markdownShortcuts, fullScreen, dragHandle',
+      'config: richText: "features" must hold the plugin\'s features, such as BoldFeature(); their keys are bold, italic, underline, strikethrough, inlineCode, subscript, superscript, heading, unorderedList, orderedList, blockquote, horizontalRule, link, markdownShortcuts, fullScreen, dragHandle',
     ],
     [
       "features that are no list",

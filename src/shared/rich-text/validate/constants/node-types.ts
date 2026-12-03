@@ -6,7 +6,7 @@ const INLINE_TYPES = ["text", "linebreak", "link", "autolink"]
  * registered by a feature is refused wherever it sits.
  */
 export const CHILD_TYPES: Record<string, string[]> = {
-  root: ["paragraph", "heading", "quote", "list"],
+  root: ["paragraph", "heading", "quote", "list", "horizontalrule"],
   paragraph: INLINE_TYPES,
   heading: INLINE_TYPES,
   quote: INLINE_TYPES,

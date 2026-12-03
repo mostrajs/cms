@@ -4,6 +4,7 @@ import { BOLD_FEATURE_DEFINITION } from "./bold-feature"
 import { DRAG_HANDLE_FEATURE_DEFINITION } from "./drag-handle-feature"
 import { FULL_SCREEN_FEATURE_DEFINITION } from "./full-screen-feature"
 import { HEADING_FEATURE_DEFINITION } from "./heading-feature"
+import { HORIZONTAL_RULE_FEATURE_DEFINITION } from "./horizontal-rule-feature"
 import { INLINE_CODE_FEATURE_DEFINITION } from "./inline-code-feature"
 import { ITALIC_FEATURE_DEFINITION } from "./italic-feature"
 import { LINK_FEATURE_DEFINITION } from "./link-feature"
@@ -35,6 +36,7 @@ export const FEATURE_DEFINITIONS: {
   unorderedList: UNORDERED_LIST_FEATURE_DEFINITION,
   orderedList: ORDERED_LIST_FEATURE_DEFINITION,
   blockquote: BLOCKQUOTE_FEATURE_DEFINITION,
+  horizontalRule: HORIZONTAL_RULE_FEATURE_DEFINITION,
   link: LINK_FEATURE_DEFINITION,
   markdownShortcuts: MARKDOWN_SHORTCUTS_FEATURE_DEFINITION,
   fullScreen: FULL_SCREEN_FEATURE_DEFINITION,

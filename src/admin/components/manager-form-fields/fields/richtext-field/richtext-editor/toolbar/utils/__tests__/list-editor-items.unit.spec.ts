@@ -44,9 +44,10 @@ const contextOf = (
   view: "richText",
 })
 
-/** Every built-in feature: the defaults and the Markdown view. */
+/** Every built-in feature: the defaults, the horizontal rule and the Markdown view. */
 const EVERY_FEATURE: ResolvedRichTextFeature[] = [
   ...DEFAULT_FEATURES,
+  { key: "horizontalRule", props: {} },
   { key: "markdownView", props: {} },
 ]
 
@@ -85,6 +86,7 @@ describe("listEditorItems", () => {
       ["superscript", "format"],
       ["unorderedList", "list"],
       ["orderedList", "list"],
+      ["horizontalRule", undefined],
       ["link", undefined],
       ["fullScreen", undefined],
     ])
@@ -161,6 +163,13 @@ describe("listEditorItems", () => {
     expect(isShown("markdownView", [{ key: "markdownView", props: {} }])).toBe(
       true
     )
+  })
+
+  it("shows the horizontal rule's button only in a field with the feature, never by default", () => {
+    expect(isShown("horizontalRule", DEFAULT_FEATURES)).toBe(false)
+    expect(
+      isShown("horizontalRule", [{ key: "horizontalRule", props: {} }])
+    ).toBe(true)
   })
 
   it("shows the full-screen button only in a field with the full-screen feature", () => {

@@ -95,6 +95,16 @@ describe("RichText", () => {
     )
   })
 
+  it("renders a horizontal rule as an hr", () => {
+    const value = buildDocument(
+      buildNode("paragraph", [buildText("a")]),
+      buildNode("horizontalrule"),
+      buildNode("paragraph", [buildText("b")])
+    )
+
+    expect(renderRichText({ value })).toBe("<p>a</p><hr/><p>b</p>")
+  })
+
   it("reads the column's JSON text as the Store API's object", () => {
     const value = buildDocument(buildNode("paragraph", [buildText("Hi")]))
 

@@ -1,4 +1,7 @@
-import { buildEditorFromExtensions } from "@lexical/extension"
+import {
+  buildEditorFromExtensions,
+  INSERT_HORIZONTAL_RULE_COMMAND,
+} from "@lexical/extension"
 import { $isLinkNode, TOGGLE_LINK_COMMAND } from "@lexical/link"
 import {
   INSERT_ORDERED_LIST_COMMAND,
@@ -198,6 +201,55 @@ describe("buildFieldEditorExtension", () => {
     expect(
       editor.getEditorState().read(() => $getRoot().getFirstChild()!.getType())
     ).toBe("paragraph")
+  })
+
+  it.each([
+    ["stops", ["bold"], ["paragraph"]],
+    [
+      "inserts",
+      ["horizontalRule"],
+      ["paragraph", "horizontalrule", "paragraph"],
+    ],
+  ] as const)(
+    "%s a horizontal rule by the field's features",
+    (_name, features, types) => {
+      const editor = buildFieldEditor([...features])
+
+      dispatch(editor, () => {
+        editor.dispatchCommand(INSERT_HORIZONTAL_RULE_COMMAND, undefined)
+      })
+
+      expect(
+        editor.getEditorState().read(() =>
+          $getRoot()
+            .getChildren()
+            .map((node) => node.getType())
+        )
+      ).toEqual(types)
+    }
+  )
+
+  it("loads a stored horizontal rule in a field without the feature", () => {
+    const editor = buildEditorFromExtensions(
+      buildFieldEditorExtension({
+        name: "body",
+        initialState: JSON.stringify({
+          root: {
+            type: "root",
+            version: 1,
+            direction: null,
+            format: "",
+            indent: 0,
+            children: [{ type: "horizontalrule", version: 1 }],
+          },
+        }),
+        settings: { features: [resolvedOf("bold")] },
+      })
+    )
+
+    expect(
+      editor.getEditorState().read(() => $getRoot().getFirstChild()!.getType())
+    ).toBe("horizontalrule")
   })
 
   it.each([

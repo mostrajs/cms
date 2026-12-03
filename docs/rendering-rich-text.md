@@ -39,7 +39,7 @@ It takes these props:
 
 ### Your own React components
 
-`components` replaces an element by its key. The keys are `paragraph`, `heading`, `quote`, `list`, `listitem`, `link`, `linebreak`, `bold`, `italic`, `underline`, `strikethrough`, `subscript`, `superscript`, and `inlineCode`. A component gets these props:
+`components` replaces an element by its key. The keys are `paragraph`, `heading`, `quote`, `list`, `listitem`, `link`, `linebreak`, `horizontalRule`, `bold`, `italic`, `underline`, `strikethrough`, `subscript`, `superscript`, and `inlineCode`. A component gets these props:
 
 - **`tag`** - The element the plugin renders by default, such as `h2` or `ol`.
 - **`attributes`** - The element's attributes, already checked. A link's hold `href`, `title` when the link has one, and `target` and `rel` when the editor chose a new tab.
@@ -218,6 +218,7 @@ The example shows the keys a renderer reads. Each node also carries keys that th
 | `listitem` | `children` | `<li>` |
 | `link`, `autolink` | `url`, `target`, `title`, and `children` | `<a>`, when the URL is safe |
 | `linebreak` | none | `<br>` |
+| `horizontalrule` | none | `<hr>` |
 | `text` | `text` and `format`, whose bits are the text formats: `1` bold, `2` italic, `4` strikethrough, `8` underline, `16` inline code, `32` subscript, `64` superscript | the text, in `<strong>`, `<em>`, `<u>`, `<s>`, `<sub>` or `<sup>`, and `<code>`, nested in that order from the outside |
 
 The format grows only by addition. Each new node type or text format comes with a new feature of the rich text editor. No node type or key is renamed or removed. A new version of the plugin renders every node it adds, so a renderer is never behind the editor of the same version.

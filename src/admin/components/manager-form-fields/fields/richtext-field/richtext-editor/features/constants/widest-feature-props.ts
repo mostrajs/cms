@@ -19,6 +19,7 @@ export const WIDEST_FEATURE_PROPS: ResolvedRichTextFeatureProps = {
   unorderedList: {},
   orderedList: {},
   blockquote: {},
+  horizontalRule: {},
   link: { linkPolicy: DEFAULT_LINK_POLICY },
   markdownShortcuts: {},
   fullScreen: {},

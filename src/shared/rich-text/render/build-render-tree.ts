@@ -1,4 +1,9 @@
-import { FIXED_ELEMENTS, LIST_TAGS, MARKS } from "./constants/elements"
+import {
+  EMPTY_ELEMENTS,
+  FIXED_ELEMENTS,
+  LIST_TAGS,
+  MARKS,
+} from "./constants/elements"
 import { LOG_PREFIX } from "../../message/constants/log-prefix"
 import { isSafeLinkUrl } from "../../sanitize/is-safe-link-url"
 import { validateUrl } from "../../sanitize/validate-url"
@@ -161,22 +166,25 @@ const buildTextNodes = (node: RichTextNode): RenderNode[] => {
 }
 
 /**
- * Builds a line break, which holds nothing. One that holds children breaks the format's shape, so it
- * renders as unknown, with its children, rather than as a `br` that cannot hold them.
+ * Builds a node whose element holds nothing, a line break or a horizontal rule. One that holds
+ * children breaks the format's shape, so it renders as unknown, with its children, rather than as a
+ * `br` or an `hr` that cannot hold them.
  *
- * @param node - The line break node.
+ * @param node - The node.
+ * @param element - Its key and its tag.
  * @param context - The render.
  * @param depth - The node's depth under the root.
- * @returns The line break, or the node as unknown.
+ * @returns The element, or the node as unknown.
  */
-const buildLinebreakNodes = (
+const buildEmptyNodes = (
   node: RichTextNode,
+  element: { key: RenderKey; tag: string },
   context: BuildContext,
   depth: number
 ): RenderNode[] =>
   Array.isArray(node.children) && node.children.length
     ? buildUnknownNodes(node, context, depth)
-    : [buildElement("linebreak", "br", {}, [], node)]
+    : [buildElement(element.key, element.tag, {}, [], node)]
 
 /**
  * Builds a link: an `a` when its URL is safe, and allowed by the host's `linkPolicy` when it gives one;
@@ -318,11 +326,15 @@ const buildNodes = (
       return buildHeadingNodes(value, context, depth)
     case "list":
       return buildListNodes(value, context, depth)
-    case "linebreak":
-      return buildLinebreakNodes(value, context, depth)
     case "link":
     case "autolink":
       return buildLinkNodes(value, context, depth)
+  }
+
+  const empty = EMPTY_ELEMENTS.get(value.type)
+
+  if (empty) {
+    return buildEmptyNodes(value, empty, context, depth)
   }
 
   const fixed = FIXED_ELEMENTS.get(value.type)
