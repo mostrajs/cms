@@ -1,7 +1,7 @@
 # Docs Structure
 
 **Date:** 2026-12-03
-**Status:** active
+**Status:** done
 **Area:** tooling
 **Related:** [main-spec](../2026-11-04-main-spec.md),
 [sub-rich-text](../2026-11-17-sub-rich-text.md) ("Rich text docs (3k)", its "Later" items)
@@ -536,17 +536,13 @@ Fumadocs shows as a tab of its own. It lands with 1d, after the release.
 ## Short Tracker
 
 - `done` - 1c, merged in PR #36 (2026-12-03): the document list's cap, the health route removed, the
-  comments and `AGENTS.md`. The gate and CI pass. The HTTP case "a limit over 100" waits for the user's
-  run. No release.
-- `done` - 1a and 1b, written and checked, uncommitted (user, 2026-12-03): 26 pages, every link and
-  anchor resolving, every heading under the rule, and the mostra-docs sync of the local docs building
-  every page into the sidebar. Committed in the order of "Proposed Solution" and opened as PR #38
-  (2026-12-03). Left: the review and merge of PR #38.
-- `done` - 2a, written and checked, in PR #38: five pages in `docs/user-guide/`, each label checked
-  against the Admin's English texts. The developer pages keep what a developer needs and link the
-  guide. Left: the user's read.
-- `blocked` - 2b, prepared in mostra-docs: `user-guide/meta.json` makes "CMS user guide" a root folder,
-  a tab of its own, with its `index` listed, as Fumadocs takes no index of a root folder by itself.
-  The sync of the local docs builds 31 pages. It lands with 1d, after the release.
-- `blocked` - 1d, prepared in mostra-docs on `chore/cms-docs-structure`, uncommitted: it lands after
-  the next release, which the maintainer cuts outside this sub-spec.
+  comments and `AGENTS.md`. The gate and CI pass. The HTTP case "a limit over 100" in
+  `integration-tests/http/cms/admin-cms-documents.spec.ts` was not run before the close, and waits for
+  the user's run.
+- `done` - 1a, 1b and 2a, merged in PR #38 (2026-12-03): 30 pages, the user guide among them, every
+  link and anchor resolving, every heading under the rule. Released in 0.2.2 (PR #37).
+- `done` - 1d and 2b, merged in mostrajs/docs#20 (2026-12-03) after the release: the sync reads
+  `docs/` alone, the sidebar follows the map with the user guide as a tab, and the home page's links
+  open the new pages. The site shows the new docs (user, 2026-12-03).
+
+Closed by the user, 2026-12-03.
