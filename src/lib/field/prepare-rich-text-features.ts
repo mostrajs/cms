@@ -10,7 +10,6 @@ import { type LinkPolicy } from "../../shared/sanitize/types/link-policy"
 import { buildConfigError } from "../config/build-config-error"
 import { prepareConfigValue } from "../config/prepare-config-value"
 import { isPlainObject } from "./is-plain-object"
-import { listLastOfEachKey } from "./list-last-of-each-key"
 import { prepareLinkPolicy } from "./prepare-link-policy"
 import { DEFAULT_LINK_POLICY } from "../../shared/sanitize/constants/link-policy"
 import type { ConfigValue } from "../config/types/config-value"
@@ -173,10 +172,13 @@ const prepareRichTextFeatureList = (
   features: unknown,
   path: string
 ): readonly ResolvedRichTextFeature[] => {
-  return listLastOfEachKey(
-    validateFeatureList(features, path).map((feature) =>
-      prepareRichTextFeature(feature, path)
-    )
+  const resolved = validateFeatureList(features, path).map((feature) =>
+    prepareRichTextFeature(feature, path)
+  )
+
+  return resolved.filter(
+    (feature, index) =>
+      !resolved.slice(index + 1).some((later) => later.key === feature.key)
   )
 }
 

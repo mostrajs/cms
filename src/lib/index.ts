@@ -29,7 +29,6 @@ export type * from "./config/types/rich-text"
 export type * from "./config/types/route"
 export type * from "./config/types/table"
 export type * from "./config/types/text"
-export { MarkdownViewAction } from "../shared/rich-text/actions/markdown-view-action"
 export { BlockquoteFeature } from "../shared/rich-text/features/blockquote-feature"
 export { BoldFeature } from "../shared/rich-text/features/bold-feature"
 export { DragHandleFeature } from "../shared/rich-text/features/drag-handle-feature"
@@ -39,6 +38,7 @@ export { InlineCodeFeature } from "../shared/rich-text/features/inline-code-feat
 export { ItalicFeature } from "../shared/rich-text/features/italic-feature"
 export { LinkFeature } from "../shared/rich-text/features/link-feature"
 export { MarkdownShortcutsFeature } from "../shared/rich-text/features/markdown-shortcuts-feature"
+export { MarkdownViewFeature } from "../shared/rich-text/features/markdown-view-feature"
 export { OrderedListFeature } from "../shared/rich-text/features/ordered-list-feature"
 export { StrikethroughFeature } from "../shared/rich-text/features/strikethrough-feature"
 export { SubscriptFeature } from "../shared/rich-text/features/subscript-feature"
@@ -52,9 +52,4 @@ export type {
   RichTextFeatureKey,
   RichTextHeading,
 } from "../shared/rich-text/types/feature"
-export type {
-  ResolvedRichTextAction,
-  RichTextAction,
-  RichTextActionKey,
-} from "../shared/rich-text/types/action"
 export type { RichTextDocument } from "../shared/rich-text/types/document"

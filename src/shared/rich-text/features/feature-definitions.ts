@@ -8,6 +8,7 @@ import { INLINE_CODE_FEATURE_DEFINITION } from "./inline-code-feature"
 import { ITALIC_FEATURE_DEFINITION } from "./italic-feature"
 import { LINK_FEATURE_DEFINITION } from "./link-feature"
 import { MARKDOWN_SHORTCUTS_FEATURE_DEFINITION } from "./markdown-shortcuts-feature"
+import { MARKDOWN_VIEW_FEATURE_DEFINITION } from "./markdown-view-feature"
 import { ORDERED_LIST_FEATURE_DEFINITION } from "./ordered-list-feature"
 import { STRIKETHROUGH_FEATURE_DEFINITION } from "./strikethrough-feature"
 import { SUBSCRIPT_FEATURE_DEFINITION } from "./subscript-feature"
@@ -38,4 +39,5 @@ export const FEATURE_DEFINITIONS: {
   markdownShortcuts: MARKDOWN_SHORTCUTS_FEATURE_DEFINITION,
   fullScreen: FULL_SCREEN_FEATURE_DEFINITION,
   dragHandle: DRAG_HANDLE_FEATURE_DEFINITION,
+  markdownView: MARKDOWN_VIEW_FEATURE_DEFINITION,
 }

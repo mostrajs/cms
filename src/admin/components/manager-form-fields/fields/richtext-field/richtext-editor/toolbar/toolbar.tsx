@@ -4,10 +4,10 @@ import { isItemDisabled } from "./utils/is-item-disabled"
 import { listEditorItems } from "./utils/list-editor-items"
 import { ActionsMenu } from "./actions-menu"
 import { useEditorView } from "../hooks/use-editor-view"
-import type { RichTextEditorSettings } from "../../types/editor-settings"
+import type { RichTextSettings } from "../../../../../../../shared/rich-text/types/settings"
 
 type ToolbarProps = {
-  settings: RichTextEditorSettings
+  settings: RichTextSettings
   /** Whether the field is disabled. */
   disabled?: boolean
 }
@@ -15,7 +15,7 @@ type ToolbarProps = {
 /**
  * The rich text toolbar: each editor item placed on it that shows for the field, the selection and the
  * view, in its order, then the "Actions" menu when one of its items shows, a separator between two
- * groups. It names no item itself: a feature's or an action's item joins through its registry. It
+ * groups. It names no item itself: a feature's item joins through the registry. It
  * disables an item outside the views it works in, or in a disabled field unless the item works
  * read-only.
  *

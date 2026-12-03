@@ -7,6 +7,7 @@ import { InlineCodeFeature } from "../inline-code-feature"
 import { ItalicFeature } from "../italic-feature"
 import { LinkFeature } from "../link-feature"
 import { MarkdownShortcutsFeature } from "../markdown-shortcuts-feature"
+import { MarkdownViewFeature } from "../markdown-view-feature"
 import { OrderedListFeature } from "../ordered-list-feature"
 import { FEATURE_DEFINITIONS } from "../feature-definitions"
 import { StrikethroughFeature } from "../strikethrough-feature"
@@ -30,6 +31,7 @@ describe("rich text feature factories", () => {
     [MarkdownShortcutsFeature, "markdownShortcuts"],
     [FullScreenFeature, "fullScreen"],
     [DragHandleFeature, "dragHandle"],
+    [MarkdownViewFeature, "markdownView"],
   ])("returns a feature without options under its key", (factory, key) => {
     expect(factory()).toEqual({ key, props: {} })
   })
@@ -72,12 +74,14 @@ describe("rich text feature factories", () => {
     }
   )
 
-  it.each(["markdownShortcuts", "fullScreen", "dragHandle"] as const)(
-    "gives the editor feature %s no node and no format",
-    (key) => {
-      expect(FEATURE_DEFINITIONS[key]).toEqual({ key, nodeTypes: [] })
-    }
-  )
+  it.each([
+    "markdownShortcuts",
+    "fullScreen",
+    "dragHandle",
+    "markdownView",
+  ] as const)("gives the editor feature %s no node and no format", (key) => {
+    expect(FEATURE_DEFINITIONS[key]).toEqual({ key, nodeTypes: [] })
+  })
 
   it("defines every feature under its own key", () => {
     for (const [key, definition] of Object.entries(FEATURE_DEFINITIONS)) {

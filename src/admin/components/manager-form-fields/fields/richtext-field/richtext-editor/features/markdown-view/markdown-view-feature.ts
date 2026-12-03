@@ -1,8 +1,8 @@
-import type { EditorAction } from "../types/editor-action"
+import type { EditorFeature } from "../types/editor-feature"
 import { MarkdownViewMenuItem } from "./markdown-view-menu-item"
 
-/** The way into the Markdown view and back, in the "Actions" menu of a field that turned it on. */
-export const MARKDOWN_VIEW_EDITOR_ACTION: EditorAction<"markdownView"> = {
+/** The way into the Markdown view and back, in the "Actions" menu of a field with the feature. */
+export const MARKDOWN_VIEW_EDITOR_FEATURE: EditorFeature<"markdownView"> = {
   key: "markdownView",
   items: [
     {

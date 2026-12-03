@@ -1,12 +1,12 @@
 import type { ComponentType } from "react"
-import type { RichTextEditorSettings } from "../../types/editor-settings"
+import type { RichTextSettings } from "../../../../../../../shared/rich-text/types/settings"
 import type { EditorView } from "./editor-view"
 import type { SelectionState } from "./selection-state"
 
 /** What decides whether an editor item shows. */
 export type EditorItemContext = {
-  /** The field's features and actions, each with its options. */
-  settings: RichTextEditorSettings
+  /** The field's features, each with its options. */
+  settings: RichTextSettings
   /** What the selection holds. */
   selection: SelectionState
   /** The view the editor shows. */
@@ -22,8 +22,8 @@ export type EditorItemProps = EditorItemContext & {
 /**
  * An item of the editor: a control of the toolbar, or an entry of the "Actions" menu. A feature's item
  * shows when the field has its feature or `isInSelection` holds, so a stored document can be cleaned
- * up, and an action's when the field turned the action on (`listEditorItems`). The toolbar and the
- * menu render every item the same way, in its order, and work out `disabled` for it.
+ * up (`listEditorItems`). The toolbar and the menu render every item the same way, in its order, and
+ * work out `disabled` for it.
  */
 export type EditorItem = {
   /** Unique among the editor's items. */

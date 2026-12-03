@@ -1123,8 +1123,9 @@ plain text.
 | **4a The rich text entry** | `@mostrajs/cms/shared/rich-text` with the shorter names, `constants.ts`, the check split in `validate/` (Settled, 2026-12-02) | A storefront renders and checks rich text through the new entry |
 
 Later sub-phases get their steps when they are next. 3a, 3c and 4a are done. 3b and 3h are built and wait
-for their exit gates, 3i and 3j are built and committed and wait for theirs, and 3l is built and waits
-for its commits and its exit gate. Then 3m, 3k, and 3d, once `@lexical/extension` is in `dependencies`.
+for their exit gates, 3i and 3j are built and committed and wait for theirs, and 3l is built
+and committed and waits for its exit gate. 3m is built and waits for its commits and its exit gate.
+Then 3k, and 3d, once `@lexical/extension` is in `dependencies`.
 
 ## Implementation Plan
 
@@ -2028,10 +2029,18 @@ in a field on the defaults.
   through `git mv`, with the import paths that keep the build working, ready for a commit of their own
   before the rest. Beyond the steps: see "Editor feature registry (3l)", "As built". After the
   review's simplifications the gate passes, with 1361 unit tests. `buildEditorTheme()` equals the old `EDITOR_THEME`, `listEditorStyles()` holds
-  the old rules, and the link test confirms the link feature's `validateUrl` replaces the core's. Next:
-  the two commits, then the exit gate, the user's walkthrough in the host. Then 3m.
-- `pending` - **3m, the Markdown view as a feature** (Settled, 2026-12-03). Steps P3m.1 to P3m.4
-  written. Starts after 3l's commits. Then **3k, rich text docs**.
+  the old rules, and the link test confirms the link feature's `validateUrl` replaces the core's.
+  Committed in two (user, 2026-12-03), the moves first. Next: the exit gate, the user's walkthrough in
+  the host, which 3m's can join.
+- `in-progress` - **3m, the Markdown view as a feature** / P3m.1 to P3m.4 built (2026-12-03), after
+  3l's two commits. `MarkdownViewFeature()` is a feature outside the defaults, `EDITOR_FEATURES` holds
+  its menu item, and `admin.actions`, its types, its resolution and `EDITOR_ACTIONS` are gone. The index
+  holds the move of `features/markdown-view-action/` to `features/markdown-view/` alone, ready for a
+  commit of its own. `docs/fields.md` and 3i's changeset name the feature. With the actions gone,
+  `listLastOfEachKey` has one caller and moves back into `prepare-rich-text-features.ts`, whose last
+  feature of a key wins as before. The gate passes, with 1349 unit tests, as the actions' own tests and
+  the helper's went with them. Next: the two commits, then the exit gate, the
+  user's walkthrough in the host. Then **3k, rich text docs**.
 - `done` - 3b / P3b.1 to P3b.3 (2026-12-02). `@lexical/markdown` 0.53.0 is in `dependencies`, added by
   the user. `listMarkdownTransformers` lists the shortcuts of a field's features, with a heading
   transformer of the plugin's own that refuses a level the field does not offer, and no `LINK`.

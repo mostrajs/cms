@@ -32,6 +32,7 @@ export type RichTextFeatureProps = {
   markdownShortcuts: NoProps
   fullScreen: NoProps
   dragHandle: NoProps
+  markdownView: NoProps
 }
 
 /** Per feature key, its options as the registry resolves them, every one filled. */
@@ -51,6 +52,7 @@ export type ResolvedRichTextFeatureProps = {
   markdownShortcuts: NoProps
   fullScreen: NoProps
   dragHandle: NoProps
+  markdownView: NoProps
 }
 
 /** The key of a built-in rich text feature. */

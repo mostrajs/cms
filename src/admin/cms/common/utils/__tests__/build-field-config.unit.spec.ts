@@ -3,7 +3,6 @@ import {
   defineOptionsHook,
 } from "../../../../../admin-extensions/registry"
 import type { Field } from "../../../../../lib/field/types/field"
-import type { ResolvedRichTextAction } from "../../../../../shared/rich-text/types/action"
 import type { ResolvedRichTextFeature } from "../../../../../shared/rich-text/types/feature"
 import { buildFieldConfig } from "../build-field-config"
 import type { OptionsHook } from "../../../../../admin-extensions/types/options-hook"
@@ -184,7 +183,7 @@ describe("buildFieldConfig", () => {
     expect(buildFieldConfig(fieldOf({})).media).toBeUndefined()
   })
 
-  it("gives a richtext field its features, each with its options, and its actions", () => {
+  it("gives a richtext field its features, each with its options", () => {
     const features: ResolvedRichTextFeature[] = [
       { key: "bold", props: {} },
       {
@@ -192,13 +191,10 @@ describe("buildFieldConfig", () => {
         props: { linkPolicy: { protocols: ["https"], relative: false } },
       },
     ]
-    const actions: ResolvedRichTextAction[] = [
-      { key: "markdownView", props: {} },
-    ]
 
     expect(
-      buildFieldConfig(fieldOf({ kind: "richtext", features, actions }))
-    ).toMatchObject({ type: "richtext", richText: { features, actions } })
+      buildFieldConfig(fieldOf({ kind: "richtext", features }))
+    ).toMatchObject({ type: "richtext", richText: { features } })
   })
 
   it("gives no rich text settings to another kind", () => {

@@ -4,7 +4,7 @@ import { DEFAULT_LINK_POLICY } from "../../../sanitize/constants/link-policy"
 /**
  * The built-in features, a field's `defaultFeatures`, resolved: every feature, headings `h2` to `h4`,
  * links by the default link policy - `http`, `https`, `mailto`, `tel` and relative links - and the
- * editor's Markdown shortcuts, full screen and drag handle.
+ * editor's Markdown shortcuts, full screen and drag handle. The Markdown view is off by default.
  */
 export const DEFAULT_FEATURES: readonly ResolvedRichTextFeature[] = [
   { key: "bold", props: {} },

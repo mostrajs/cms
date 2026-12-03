@@ -8,6 +8,7 @@ import { INLINE_CODE_EDITOR_FEATURE } from "./inline-code/inline-code-feature"
 import { ITALIC_EDITOR_FEATURE } from "./italic/italic-feature"
 import { LINK_EDITOR_FEATURE } from "./link/link-feature"
 import { MARKDOWN_SHORTCUTS_EDITOR_FEATURE } from "./markdown-shortcuts/markdown-shortcuts-feature"
+import { MARKDOWN_VIEW_EDITOR_FEATURE } from "./markdown-view/markdown-view-feature"
 import { ORDERED_LIST_EDITOR_FEATURE } from "./list/ordered-list-feature"
 import { STRIKETHROUGH_EDITOR_FEATURE } from "./strikethrough/strikethrough-feature"
 import { SUBSCRIPT_EDITOR_FEATURE } from "./subscript/subscript-feature"
@@ -39,4 +40,5 @@ export const EDITOR_FEATURES: {
   markdownShortcuts: MARKDOWN_SHORTCUTS_EDITOR_FEATURE,
   fullScreen: FULL_SCREEN_EDITOR_FEATURE,
   dragHandle: DRAG_HANDLE_EDITOR_FEATURE,
+  markdownView: MARKDOWN_VIEW_EDITOR_FEATURE,
 }

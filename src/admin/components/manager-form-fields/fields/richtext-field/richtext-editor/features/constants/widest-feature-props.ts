@@ -23,4 +23,5 @@ export const WIDEST_FEATURE_PROPS: ResolvedRichTextFeatureProps = {
   markdownShortcuts: {},
   fullScreen: {},
   dragHandle: {},
+  markdownView: {},
 }

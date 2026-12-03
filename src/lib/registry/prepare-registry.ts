@@ -7,9 +7,7 @@ import type { RegistryBlock } from "../block/types/block"
 import type { PreparedCollection } from "../collection/types/collection"
 import { prepareMedia } from "../media/prepare-media"
 import { prepareLinkPolicy } from "../field/prepare-link-policy"
-import { prepareRichTextActions } from "../field/prepare-rich-text-actions"
 import { prepareRichTextFeatures } from "../field/prepare-rich-text-features"
-import { DEFAULT_ACTIONS } from "../../shared/rich-text/actions/constants/default-actions"
 import { DEFAULT_FEATURES } from "../../shared/rich-text/features/constants/default-features"
 import { validateMediaProviderFields } from "./validate-media-provider-fields"
 import { prepareRoutes } from "./prepare-routes"
@@ -95,12 +93,6 @@ export const prepareRegistry = (config: Config): Registry => {
       config.richText?.features,
       { defaultFeatures: DEFAULT_FEATURES },
       DEFAULT_FEATURES,
-      "config: richText"
-    ),
-    richTextActions: prepareRichTextActions(
-      config.richText?.admin?.actions,
-      { defaultActions: DEFAULT_ACTIONS },
-      DEFAULT_ACTIONS,
       "config: richText"
     ),
   }

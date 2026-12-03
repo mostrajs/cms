@@ -1,4 +1,4 @@
-import type { RichTextEditorSettings } from "../fields/richtext-field/types/editor-settings"
+import type { RichTextSettings } from "../../../../shared/rich-text/types/settings"
 import type { FieldOptionsHook } from "./options-hook"
 import type { CustomFieldComponent, CustomFieldLoader } from "./custom-field"
 import type { MediaFieldStore } from "../../media/types/media-record"
@@ -81,6 +81,6 @@ export type ManagerFormFieldConfig = {
     /** With `multiple`, the most files the field holds. */
     max?: number
   }
-  /** With `richtext`: the features its toolbar offers, each with its options, and its actions. */
-  richText?: RichTextEditorSettings
+  /** With `richtext`: the features its editor offers, each with its options. */
+  richText?: RichTextSettings
 }

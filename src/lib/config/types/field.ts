@@ -5,10 +5,6 @@ import type {
   ResolvedRichTextFeature,
   RichTextFeature,
 } from "../../../shared/rich-text/types/feature"
-import type {
-  ResolvedRichTextAction,
-  RichTextAction,
-} from "../../../shared/rich-text/types/action"
 import type { ConfigValue } from "./config-value"
 import type { ConfigText } from "./text"
 
@@ -203,24 +199,6 @@ type UrlField = FieldBase & {
   linkPolicy?: Partial<LinkPolicy>
 }
 
-/** The editor hints of a `richtext` field. */
-export type RichTextFieldAdminConfig = FieldAdminConfig & {
-  /**
-   * The items of the editor's "Actions" menu, written with the plugin's factories: a list, which
-   * replaces the config's `richText.admin.actions`, or a function, run once at start, of
-   * `defaultActions`, the built-in ones, and `rootActions`, the config's, e.g. `({ rootActions }) =>
-   * [...rootActions, MarkdownViewAction()]`. Of two actions with one key, the last wins. A field without
-   * an action shows no menu.
-   */
-  actions?: ConfigValue<
-    RichTextAction[],
-    {
-      defaultActions: readonly ResolvedRichTextAction[]
-      rootActions: readonly ResolvedRichTextAction[]
-    }
-  >
-}
-
 /**
  * Formatted text on a text column, edited with a rich text editor: the column holds the editor's
  * document as JSON, and a read returns the document as an object. What it allows comes from its own
@@ -243,7 +221,6 @@ type RichTextField = FieldBase & {
       rootFeatures: readonly ResolvedRichTextFeature[]
     }
   >
-  admin?: RichTextFieldAdminConfig
 }
 
 /**

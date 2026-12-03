@@ -484,16 +484,20 @@ Markdown you paste, from a text editor, a `.md` file or a page that shows Markdo
 
 ### Markdown view
 
-The Markdown view lets an editor edit a rich text field as Markdown, in a plain text area. It is off by default. Turn it on with `MarkdownViewAction()` in `admin.actions`, for every rich text field in the config's `richText`, or for one field:
+The Markdown view lets an editor edit a rich text field as Markdown, in a plain text area. It is off by default. Turn it on with `MarkdownViewFeature()` in `features`, for every rich text field in the config's `richText`, or for one field:
 
 ```ts
 // src/cms/config.ts
-import { MarkdownViewAction, defineConfig } from "@mostrajs/cms"
+import { MarkdownViewFeature, defineConfig } from "@mostrajs/cms"
 
 export const cmsConfig = defineConfig({
   // ...module, collections
   richText: {
-    admin: { actions: [MarkdownViewAction()] },
+    // the built-in features, with the Markdown view
+    features: ({ defaultFeatures }) => [
+      ...defaultFeatures,
+      MarkdownViewFeature(),
+    ],
   },
 })
 ```
@@ -503,14 +507,12 @@ export const cmsConfig = defineConfig({
 body: {
   type: "richtext",
   label: "Body",
-  // the config's actions, with the Markdown view
-  admin: {
-    actions: ({ rootActions }) => [...rootActions, MarkdownViewAction()],
-  },
+  // the config's features, with the Markdown view
+  features: ({ rootFeatures }) => [...rootFeatures, MarkdownViewFeature()],
 },
 ```
 
-`admin.actions` is a list or a function, as `features` is. A list replaces the config's actions. A function runs once, when Medusa starts, and gets `defaultActions`, which holds none, and on a field `rootActions`, the config's. A field without an action shows no **Actions** menu.
+The server checks nothing for the Markdown view, as it changes nothing a document may hold. A field without it shows no **Actions** menu.
 
 In the Admin, the editor opens the toolbar's **Actions** menu and picks **Edit as Markdown**. The field's text shows as Markdown, and each change turns back into rich text at once with the field's features, so saving stores the same document in either view. The other toolbar buttons are disabled in the view, full screen still works, and **Edit as rich text** leads back.
 

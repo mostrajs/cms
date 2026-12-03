@@ -12,7 +12,7 @@ type ActionsMenuProps = EditorItemContext & {
 }
 
 /**
- * The "Actions" menu at the end of the toolbar, holding the actions the field turned on. Each item is
+ * The "Actions" menu at the end of the toolbar, holding the items the field's features place there. Each item is
  * disabled outside its views, or in a disabled field unless it works read-only, and the trigger when
  * every item is. It is built from `DropdownMenu` rather than the dashboard's `ActionMenu`, which hands
  * its content no `className`: the content takes `z-50` to show above the full-screen layer, and gives
