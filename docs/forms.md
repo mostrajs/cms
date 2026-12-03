@@ -1,0 +1,122 @@
+# Forms
+
+This page explains how a collection's form and a block's card lay out their fields. A section holds fields, and nodes inside it group fields, put them side by side, fold them, or split them into tabs. The config of a field is in [Fields](./fields.md), and an input of your own in [Field components](./field-components.md).
+
+## Sections
+
+`admin.sections` lays out a collection's form. Every field and every area sits in exactly one section.
+
+```ts
+// src/cms/config.ts, in a collection
+admin: {
+  sections: [
+    { key: "page", label: "Page", fields: ["title", "slug"] },
+    { key: "content", label: "Content", fields: [], areas: ["sections"] },
+    { key: "seo", label: "SEO", fields: ["seo_title", "og_image"], position: "side" },
+  ],
+}
+```
+
+A section is a `LayoutSectionConfig`:
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `key` | `string` | Required | The section's name, unique in the collection. |
+| `label` | `ConfigText` | - | The section's heading. |
+| `description` | `ConfigText` | - | A text under the section's heading. |
+| `fields` | `LayoutItemConfig[]` | Required | The section's fields and [nodes](#nodes), in the order shown. |
+| `areas` | `string[]` | - | The areas drawn after the section's fields. |
+| `position` | `"main" \| "side"` | `"main"` | The column the section stands in: `main`, or `side` beside it. |
+
+A section without a `label` draws its fields with no heading, which suits the one section of a small form. Each section of a singleton needs a `label`, because the label titles the section's card and drawer.
+
+### Sections in the Admin
+
+- A section lays out only the fields and areas of its own collection. A table of another collection stands on a route, beside the collection ([The Admin's routes](./admin.md#routes)).
+- A document's page draws a card for each section under the page header, which holds **Save**.
+- A singleton draws a card for each section on the route that shows it. Each card stands in its section's column, and an editor edits the section's fields in a drawer.
+- A block's card can take sections, which have no `key`. The card draws the fields that sit in no section before the sections.
+
+### Section errors
+
+A message names the section as `admin section "<label>"`, or by its place, `admin section [<index>]`, when it has no label.
+
+- A collection without sections: `admin needs "sections", at least one, that hold every field and area`.
+- A section without a `key`: `admin section [<index>] needs a "key" of text`.
+- A section with the `key` of another section: `admin section key "<key>" is taken by another section`.
+- A section that names a `type` or a `collection`: `admin section [<index>] lays out its own fields alone: show another collection's table on a route, in admin "routes"`.
+- A section that lists no fields or areas: `admin section "<label>" lists no fields or areas`.
+- A name that is no field the form edits: `admin section "<label>" names "<name>", which is not an editable field`.
+- An area name that is no area: `admin section "<label>" names "<name>", which is not an area`.
+- A field or an area in two sections: `"<name>" is in more than one admin section`, or `area "<name>" is in more than one admin section`.
+- A field or an area in no section: `"<name>" sit in no admin section; place each in one`, naming each of them.
+
+## Nodes
+
+A section's `fields` lists field names, and nodes that lay several fields out. A node stores nothing: each field keeps its column, and a save sends the same values whatever the layout.
+
+```ts
+// src/cms/config.ts, in a collection
+admin: {
+  sections: [
+    {
+      key: "page",
+      label: "Page",
+      fields: [
+        "title",
+        { type: "row", fields: ["slug", "published_on"] },
+        {
+          type: "tabs",
+          tabs: [
+            { label: "Content", fields: ["summary", "body"] },
+            {
+              label: "SEO",
+              fields: [
+                { type: "group", label: "Search results", fields: ["seo_title", "seo_description"] },
+                { type: "collapsible", label: "Social", initCollapsed: true, fields: ["og_image"] },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}
+```
+
+| Node | Keys | What the Admin shows |
+|---|---|---|
+| `row` | `fields`, two field names or more | The fields side by side, each at least 200px wide, so a narrow column stacks them. |
+| `group` | `label`, `description`, `fields` | The fields in a bordered box under the label. |
+| `collapsible` | `label`, `description`, `initCollapsed`, `fields` | The fields in a box under a header that opens and closes it. It opens with the form unless `initCollapsed` is `true`. |
+| `tabs` | `tabs`, two tabs or more, each `{ label, description, fields }` | One tab at a time, the first one open. |
+| `component` | `component`, `fields`, `label`, `description` | Your own component, as [Field components](./field-components.md) explains. |
+
+`description` is optional wherever a node takes it. Every `label` and `description` is a `ConfigText`, a text or a translation, as [Translations](./translations.md) explains.
+
+- **Errors out of sight.** A closed collapsible and a tab that is not open show how many errors their fields hold.
+- **Values out of sight.** A closed collapsible and a hidden tab keep what the editor entered in them, and a save sends it.
+
+### Node nesting
+
+| Container | Takes |
+|---|---|
+| A section | Field names, and every node |
+| A tab | Field names, `group`, `row`, `collapsible`, and `component` |
+| A `collapsible` | Field names, `group`, `row`, and `component` |
+| A `group` | Field names, `row`, and `component` |
+| A `row`, or a `component` | Field names only |
+
+So `tabs` stand only directly in a section, and nesting goes one way: tabs, then a collapsible, then a group, then a row.
+
+### Node errors
+
+Each message starts with the section, as in [Section errors](#section-errors).
+
+- A node where it may not sit: `<node> cannot sit in a <container>`, such as `tabs cannot sit in a group`.
+- `tabs` with fewer than two tabs: `tabs need at least two tabs`.
+- A tab with no fields: `a tab "<label>" lists no fields`.
+- A group or a collapsible with no fields: `a group "<label>" lists no fields`, or `a collapsible "<label>" lists no fields`.
+- A row with fewer than two fields: `a row needs at least two fields`.
+
+The errors of a `component` node are in [Field components](./field-components.md#component-node-errors).

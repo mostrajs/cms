@@ -1,6 +1,6 @@
 # Tests
 
-This page covers how the plugin's tests run and where a new test goes. The `codee-medusa-testing` skill decides which test a change owes.
+This page covers how the plugin's tests run and where a new test goes.
 
 ## Unit tests
 
@@ -16,23 +16,23 @@ Integration tests boot a Medusa app with a real Postgres, so they run manually, 
 
 ```bash
 yarn test:db:up                 # Postgres 16 in Docker on localhost:5432
-yarn test:db:generate           # only after a change to a Test* model - the user runs it
+yarn test:db:generate           # only after a change to a Test* model
 yarn test:integration:http      # integration-tests/http/**/*.spec.ts
 yarn test:integration:modules   # src/modules/*/__tests__/**/*.integration.spec.ts
 yarn test:db:down               # stop it and drop its volume, freeing port 5432
 ```
 
-The user runs the cycle. An agent runs an integration test only when asked, as `AGENTS.md` sets out under "Validation Commands".
+Run the cycle by hand. CI runs the unit tests only.
 
 `medusaIntegrationTestRunner` creates a database per run and drops it afterwards. It reaches Postgres through `DB_HOST`, `DB_USERNAME`, and `DB_PASSWORD`. `integration-tests/setup.js` sets them to the values in `docker-compose.test.yml`, unless the environment or a `.env.test` file sets other values. The runner always connects on port `5432`, so stop any other Postgres listening there.
 
-### The test app
+### Test app
 
 The test app is the `medusa-config.ts` in the plugin's root. It loads the plugin's own `src`, with its routes, its workflows, and the `cms` module. It also loads a test module in `integration-tests/modules/test-content/`, which stands in for a project's content module. The test module holds the `Test*` models, their `MedusaService`, and `cms-config.ts`, the CMS config over them. Neither the test app nor the test module is in the published package, because `tsconfig.json` keeps both out of the build.
 
-### Migrations of the test module
+### Test migrations
 
-`medusaIntegrationTestRunner` creates the tables by running migrations, so the test module keeps its own migrations in `integration-tests/modules/test-content/migrations/`. The user generates them from the plugin's root while the test database is up:
+`medusaIntegrationTestRunner` creates the tables by running migrations, so the test module keeps its own migrations in `integration-tests/modules/test-content/migrations/`. Generate them from the plugin's root while the test database is up:
 
 ```bash
 yarn test:db:generate

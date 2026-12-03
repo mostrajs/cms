@@ -12,21 +12,12 @@
 ## TLDR
 
 A review of `README.md` and every `docs/*.md` page against the code found pages that mix topics, rules
-explained twice, config with no page at all, and a first page on the docs site that is the README. This
-sub-spec gives the docs a new map: five new pages (an Overview, Getting started, Drafts and versions,
-Forms, Admin API), "Collections, drafts and singletons" renamed "Collections", an API group in the
-site's menu, and a rebuilt rich text page. It also fixes three code comments and one line of
-`AGENTS.md` the review found stale, caps the Admin's document list at 100, and removes the health
-route. Text that changes place moves word for word before it is edited.
-
-## Open Questions
-
-- Q1, before 1b. The docs say in 33 places that Medusa "does not start", or that a rule "stops Medusa
-  from starting", when the config breaks a rule. Nothing checks the config at start. `getRegistry`
-  (`src/lib/registry/get-registry.ts`) builds the registry at the first CMS call and logs the problem
-  once with `[cms]`, and every CMS route then answers `500` with it. `validateConfig(config)` finds the
-  problem in a host's test. Do the docs describe that, or does `sub-config-start-check` (`review`)
-  land first, so the start does stop?
+explained twice, config with no page at all, a first page on the docs site that is the README, and a
+navigation whose groups and headings read badly in the site's sidebars. This sub-spec gives the docs a
+new map of 26 pages in five groups, an Overview of their own, API references laid out as Medusa's,
+headings written for a table of contents, and links to Medusa's docs where the pages repeated them.
+It also fixes three code comments and one line of `AGENTS.md`, caps the Admin's document list at 100,
+and removes the health route. Text that changes place moves word for word before it is edited.
 
 ## Decisions
 
@@ -58,6 +49,45 @@ All by the user, 2026-12-03.
 - **The Admin's document list takes a `limit` of 100 at most**, as every other list route does. The
   Admin never asks for more: a table's page holds at most 100 rows (`TableConfig.pageSize`), and
   `RelationTitles` reads the ids of one column on one page.
+- **The docs describe the config check as it works today** (Q1, answer A). Medusa starts with any
+  config, the plugin checks it at the first CMS call, and every CMS route then answers `500` with the
+  first problem. One section, "Config errors" in `docs/getting-started.md`, explains
+  it, and every other page says "the plugin refuses the config". `sub-config-start-check` stays
+  `review`, and brings "does not start" back when it lands.
+- **Store API and Admin API follow Medusa's API reference**, as `codee-medusa-plugin-docs`,
+  `references/docs-folder.md`, "An API reference", now sets out: general sections first, then the routes
+  by resource, each a `###` title in words with its method and path in a code span, its workflow, its
+  parameters, body, responses with their errors, and an example in code tabs (JS SDK, cURL, Result).
+  The parts of a route are bold labels, so the site's table of contents lists only resources and
+  routes.
+- **What Medusa documents is linked, not repeated**: authentication, the publishable API key, `fields`,
+  pagination, the error format, and the JS SDK get a `[!NOTE]` with a link to Medusa's docs. The rule is
+  in the same skill, "A page".
+- **The `store` config moves** to `collections.md` ("A collection's `store` config") and `fields.md`
+  ("A field's `store` config"), as it configures a collection and a field. Store API links to both.
+- **No method badges.** The route's title in words, with its method and path in a code span under it,
+  stays as it is (user, 2026-12-03).
+- **`fields.md` splits** into `fields.md` (types, shared config, Store config), `text-and-links.md`
+  (text, slugs, links, safe text), `options.md` ("Select and combobox") and `relationships.md`, as
+  headless CMSs give a page to each kind of field (user, 2026-12-03).
+- **Headings are short noun phrases**, read out of their page in the site's table of contents: no
+  article, no possessive, and errors as `<Part> errors`. The rule is `codee-medusa-plugin-docs`,
+  `references/docs-folder.md`, "Section layout", "Headings" (user, 2026-12-03).
+- **Three more pages split**, as their tables of contents passed 15 entries (user, 2026-12-03):
+  `media.md` keeps the field, and `media-providers.md` takes the providers.
+  `workflows.md`, titled "Workflows", keeps the workflows and the cache, and `events-and-hooks.md` takes
+  the events and the `validate` hook, which leaves `validation.md` for the config's rules alone.
+- **Two folders in the sidebar**, for the pages that are a parent and its child (user, 2026-12-03):
+  `docs/rich-text/index.md` with `rendering.md`, and `docs/media/index.md` with `providers.md`. Each
+  folder has a `meta.json` in mostra-docs listing its child, and Fumadocs takes `index` as the folder's
+  own page. Every other group stays flat. The old addresses of the moved pages get no redirect.
+- **A user guide for editors, apart from the developer pages**, as Medusa keeps its User Guide apart
+  from its developer docs (user, 2026-12-03). It is Phase 2 of this sub-spec, in `docs/user-guide/`,
+  and a tab of its own on the site. The developer pages keep what a developer needs, such as what an
+  action does to the data, and link the guide for what an editor clicks.
+- **`working-with-blocks.md` merges back into `blocks.md`** once the user guide took its editor-facing
+  text (user, 2026-12-03): saving from the Admin and from code is one section, "Saving areas", and the
+  Store API part was a copy of `store-api.md`, now a link.
 - **No release in this sub-spec.** Both branches reach `develop`, and the release waits for the
   maintainer. The site keeps the old map until that release, and commit 4 follows it.
 - **`GET /admin/cms/health` is removed.** Medusa's own `GET /health` covers the server, and a config
@@ -179,114 +209,88 @@ All by the user, 2026-12-03.
 
 ### The map
 
-`meta.json` in mostra-docs, and the README's Documentation list in the same order:
+`meta.json` in mostra-docs, and the README's Documentation list in the same order (user, 2026-12-03,
+after the review of the navigation):
 
 ```json
 "index", "getting-started",
-"---Content modeling---", "models", "collections", "drafts", "blocks", "fields", "rich-text", "media", "validation",
+"---Content---", "models", "collections", "blocks", "drafts",
+"---Fields---", "fields", "text-and-links", "options", "relationships", "rich-text", "media", "validation",
 "---Admin---", "admin", "forms", "field-components", "translations",
-"---Storefront---", "rendering-rich-text",
-"---API---", "store-api", "admin-api",
-"---Extending---", "workflows",
+"---API---", "store-api", "admin-api", "workflows", "events-and-hooks",
 "---Contributing---", "development", "tests"
 ```
+
+Each group answers one question of the reader: what the content is, which fields it has, how the
+Admin shows it, and how code reads and writes it. No group holds a single page. `admin.md` is titled
+"Pages and tables".
 
 ### One rule in one place
 
 | Rule | Owner | Other pages link |
 |---|---|---|
+| What happens when the config breaks a rule | `getting-started.md`, "Config errors" | every page with a list of config errors |
 | Widget zones and their types | `admin.md` | `collections.md` |
 | Editing on a page or in a drawer | `admin.md` | `collections.md` |
-| Drafts and versions | `drafts.md` | `collections`, `store-api`, `workflows`, `validation` |
+| Drafts and versions | `drafts.md` | `collections`, `store-api`, `workflows` |
 | The form's sections and nodes | `forms.md` | `admin`, `field-components`, `translations` |
-| The Admin routes | `admin-api.md` | `fields`, `media`, `blocks` |
+| The Admin routes | `admin-api.md` | `relationships`, `media/index`, `blocks` |
 | A field's type and its column | `fields.md` | `models.md` |
-| Control characters in text | `fields.md` | `rich-text.md` |
-| A media field's `mimeTypes` | `media.md` | `fields.md` |
-| Reading a singleton | `store-api.md` | `collections.md` |
-| The cache | `workflows.md` | `store-api.md` |
+| Relations in the model | `relationships.md` | `models.md` |
+| Control characters in text | `text-and-links.md` | `rich-text/index.md` |
+| A media field's `mimeTypes` | `media/index.md` | `fields.md`, `media/providers.md` |
+| The `store` config | `collections.md`, `fields.md` | `store-api.md` |
+| The `validate` hook | `events-and-hooks.md` | `validation`, `workflows`, `admin-api`, `drafts` |
+| The cache | `workflows.md` | `store-api.md`, `admin-api.md` |
+| What Medusa documents | Medusa's docs, behind a `[!NOTE]` link | every page that meets it |
 
-### The new pages
+### The pages
 
-- **`index.md`, "Overview"** - three parts:
-  - what the plugin is, in two or three sentences
-  - how its parts fit, each with its page: a module of models, the config, the Admin's **Content**
-    screens, the Store API, workflows and events
-  - where to start, as a short path rather than a list of every page
-- **`getting-started.md`, "Getting started"** - the README's four setup steps, the sentence on
-  `translationKey` turned into a link to Translations.
-- **`drafts.md`, "Drafts and versions"** - from `collections.md`: a live collection and one with drafts,
-  the statuses, the document actions, two editors on one document with both stale-version messages,
-  the history, restoring, and `versions.maxPerDocument`.
-- **`forms.md`, "Forms"** - from `admin.md`, the sections. Then `description` on a section, each node
-  (`row`, `group`, `collapsible` with `initCollapsed`, `tabs`, `component` with a link to Field
-  components) with an example, where each node may sit, every startup error of "The second check" with
-  its message (the component node's stay in `field-components.md`), and a block card's sections.
-- **`admin-api.md`, "Admin API"** - authentication as for Medusa's own `/admin` routes: a bearer token,
-  a session or a secret API key, and with a key, its id as the author of every write. Then the routes by
-  resource: Collections, Documents (list, create, read, save, delete, publish, unpublish, discard,
-  references), Versions (list, read, restore), Validation (`validate`, `taken-values`), Media, and
-  no health route. Each route: its method and path, one sentence, its parameters or body, an
-  example answer, its errors, and a link to `workflows.md` for the shape a workflow returns. The
-  answers that are not the workflow's result, the 2 MB body limit and the list parameters are as "The
-  second check" records them.
-
-### The other pages
-
-| Page | Change |
+| Page | Holds |
 |---|---|
-| `README.md` | the short Basic setup<br>the Documentation list in the map's order<br>`validateConfig` described on a page or dropped from Exports<br>the Features item on the Admin screens split |
-| `drafts.md` | the stale-version message with the author's id, as the code writes it, and the author as a secret API key's id when a key made the write |
-| `collections.md` | the title "Collections"<br>drafts move out<br>links in place of the widget zones, the page-or-drawer choice and reading a singleton |
-| `admin.md` | the sections move out<br>a field column's `label` and `sortable`<br>`RouteEntry`'s defaults<br>line 350 split into two sentences |
-| `fields.md` | `mimeTypes` and the `references` route move out<br>a section on slugs (`from`, `serverTransform`, `normalizeSlug`, `admin.lockOnEdit`)<br>a table of the text field's hints (`recommendedLength`, `placeholderFrom`, `admin.description`)<br>the `Required` message and `z.string({ error })`<br>the opening no longer names rich text<br>links to `admin-api.md` |
-| `media.md` | takes `mimeTypes`<br>its Admin routes move to `admin-api.md`<br>`FileMediaProvider`'s two startup messages quoted (the media route's `offset` default goes with the route to `admin-api.md`, as `0`) |
-| `models.md` | links in place of the field type table and of the `serverValidation` paragraph<br>"does not start" in place of "fails at boot" |
-| `rich-text.md` | the rebuild below |
-| `rendering-rich-text.md` | the link text "Rich text" on line 3<br>"These entry points" on line 15 |
-| `blocks.md` | a full sentence opens the page<br>"the Admin API" links its page |
-| `store-api.md` | link texts that match the pages' titles<br>the cache as one sentence and a link |
-| `workflows.md` | the link text "Collections"<br>line 19's colon before a plain sentence |
-| `translations.md` | the example as on every other page: `defineConfig`, `export const cmsConfig` |
-| `tests.md` | no text written for an agent |
+| `index.md` | Overview: what the plugin is, its parts, a reading path |
+| `getting-started.md` | Installation, a first collection, config errors, `validateConfig` in a test |
+| `models.md` | The module, a collection's model, ids, content columns, `metadata`, unique values, migrations, a checklist |
+| `collections.md` | A collection's keys, live or with drafts, the `store` config, singletons |
+| `blocks.md` | Areas and block types: models, config, nesting, saving areas, errors, deleting |
+| `drafts.md` | Live collections, drafts, document actions, edit conflicts, history, restoring, the version limit |
+| `fields.md` | Field types and their columns, the shared config, required fields, editor hints, the `store` config |
+| `text-and-links.md` | Slugs, safe text, `url` fields and rendering links |
+| `options.md` | Select and combobox, and options from a hook |
+| `relationships.md` | Model relations and the `relationship` field |
+| `rich-text/index.md`, `rich-text/rendering.md` | The `richtext` field, then rendering it, in one sidebar folder |
+| `media/index.md`, `media/providers.md` | The media field, then its providers, in one sidebar folder |
+| `validation.md` | Rules over a model's fields |
+| `admin.md` | Pages and tables: routes, tables, editing a row, widgets |
+| `forms.md` | Sections and their nodes |
+| `field-components.md` | A host's own inputs |
+| `translations.md` | The config's texts and the plugin's own |
+| `store-api.md`, `admin-api.md` | The routes, laid out as Medusa's API reference |
+| `workflows.md` | The workflows, running one, the cache |
+| `events-and-hooks.md` | The events and the `validate` hook |
+| `development.md`, `tests.md` | For contributors |
 
-### The rich text page
-
-- The horizontal rule's three shortcuts, and `***text***` and `___text___` for bold italic text.
-- "When the server refuses a document" as a list, each case its condition and its message in a code
-  span, with the four missing cases.
-- "When the features stop Medusa from starting" with the missing cases and the messages.
-- The toolbar: which feature adds a button and which an entry of the block type menu, undo and redo,
-  and Cmd+K for a link.
-- One sentence on a paste that holds HTML, and Escape closing full screen with the focus inside.
-- "Where a field's features come from", "Links in rich text" and "When the features stop Medusa from
-  starting" as `###` under Features, as 3k orders them.
-- One config example in "Markdown view", and a link to `fields.md` for control characters.
-- Line 183 split into two sentences.
+Every heading is a short noun phrase, a part's errors are `<Part> errors`, and a page lists at most
+about 15 headings, `admin-api.md` aside as a reference of routes.
 
 ### Outside the docs
 
-- `index.d.ts` names `RouteWidgetData` and `DocumentWidgetData`.
-- The JSDoc of `RichTextConfig.features` and of `DEFAULT_FEATURES` names the features that are off.
-- `AGENTS.md`, "Plugin Contract", lists `./admin-extensions` with the other public entry points.
-- `GET /admin/cms/collections/:collection/documents` refuses a `limit` over 100 with a `400`, as the
-  versions and media lists do.
-- `src/api/admin/cms/health/` is gone, and the contract table of `sub-collections-and-documents` no
-  longer lists the route.
+Done in 1c, PR #36: `index.d.ts`, the JSDoc of the default rich text features, `AGENTS.md`'s "Plugin
+Contract", the document list's cap, and the health route removed.
 
 ## Proposed Solution
 
-Four commits in two repositories. A `docs/` branch holds docs alone (SDLC.md, "Branches"), so commit 3
-goes first, on `fix/admin-routes` with its own PR, and commits 1 and 2 follow on `docs/structure`
-(user, 2026-12-03).
+Commits in two repositories. A `docs/` branch holds docs alone (SDLC.md, "Branches"), so 1c went first,
+on `fix/admin-routes` with its own PR (user, 2026-12-03). On `docs/structure`, in this order:
 
-1. **The move** (plugin). Every text that changes page moves word for word, with the links the move
-   breaks and the README's new entries. The diff shows text only changing place.
-2. **The edits** (plugin). The new texts and every change of Target Behavior.
-3. **Outside the docs** (plugin). The comments, `AGENTS.md`, the list's cap and the removed route, with
-   their changeset.
-4. **The site** (mostra-docs). `sync-docs.ts` takes `docs/index.md` as the page `index` and no longer
-   copies the README, and `meta.json` takes the map.
+1. **The spec**: this sub-spec's state.
+2. **The move of 1a**, word for word, from the patch kept since 1a.
+3. **The renames** of `rich-text.md`, `rendering-rich-text.md` and `media.md` into their folders, alone,
+   so git records them as `R` (AGENTS.md, "MUST commit a rename before the content change").
+4. **The edits**: every other change, the splits included.
+
+In mostra-docs, after the release that carries `docs/index.md`: `sync-docs.ts`, `meta.json` and the
+folders' `meta.json`.
 
 ### Alternatives Considered
 
@@ -362,6 +366,9 @@ plugin's commits restores the old pages. No address on the site disappears, as n
 - [ ] The docs site's first page is the Overview, and its menu has the API group.
 - [ ] `GET /admin/cms/collections/:collection/documents?limit=101` answers `400`, and
       `GET /admin/cms/health` answers `404`.
+- [ ] Every heading follows `codee-medusa-plugin-docs`, "Headings", and no page but `admin-api.md`
+      lists more than 15.
+- [ ] What Medusa documents is a link, not an explanation.
 
 ## Phasing
 
@@ -373,6 +380,15 @@ and the site shows the Overview and the API group.
 **Prerequisites:** None.
 
 **Exit gate:** the user reads the pages on the PR, then the site after the release.
+
+### Phase 2 - The user guide
+
+**Goal:** an editor finds how to edit, publish and restore a document, and how to use blocks, the
+rich text editor and media, in a guide of their own, without config.
+
+**Prerequisites:** Phase 1 written.
+
+**Exit gate:** the user reads the guide, and the site shows it as a tab of its own.
 
 ## Implementation Plan
 
@@ -412,7 +428,48 @@ and the site shows the Overview and the API group.
 ### Sub-phase 1b - The new texts
 
 **Goal:** `docs/index.md`, the node and route sections of `forms.md` and `admin-api.md`, the rebuilt
-rich text page, and every change of "The other pages".
+rich text page, and every change of "The other pages". The user asked for no commit of 1a (2026-12-03),
+so 1a and 1b share the working tree, and the move's diff is kept apart as a patch until it is
+committed. Q1 is settled as answer A, described in Decisions.
+
+1. **P1b.1 - The way in**
+   - **Outcome:** `docs/index.md`, the README's short Basic setup and the opening of
+     `docs/getting-started.md`.
+   - **Areas:** `docs/index.md`, `docs/getting-started.md`, `README.md`.
+   - **Verification:** the README follows `codee-medusa-plugin-docs`, `references/readme.md`.
+
+2. **P1b.2 - Collections and drafts**
+   - **Outcome:** `collections.md` and `drafts.md` as "The new pages" and "The other pages" set out.
+   - **Areas:** `docs/collections.md`, `docs/drafts.md`.
+   - **Verification:** each rule of "One rule in one place" for both pages.
+
+3. **P1b.3 - Forms and the Admin**
+   - **Outcome:** the nodes in `forms.md`, and `admin.md`'s column keys and route entry defaults.
+   - **Areas:** `docs/forms.md`, `docs/admin.md`.
+   - **Verification:** every key of `src/lib/config/types/layout.ts`, `table.ts` and `route.ts` is on a
+     page, and every message quoted is in `src/lib/layout/`.
+
+4. **P1b.4 - The Admin API**
+   - **Outcome:** `admin-api.md` with every route of `src/api/admin/cms/`.
+   - **Areas:** `docs/admin-api.md`.
+   - **Verification:** each route's parameters against its validator and its answer against its
+     handler.
+
+5. **P1b.5 - Fields, media and models**
+   - **Areas:** `docs/fields.md`, `docs/media.md`, `docs/models.md`.
+   - **Verification:** every key of `src/lib/config/types/field.ts` is on a page.
+
+6. **P1b.6 - Rich text**
+   - **Areas:** `docs/rich-text.md`.
+   - **Verification:** every message quoted is in `src/shared/rich-text/` or `src/lib/`.
+
+7. **P1b.7 - The other pages**
+   - **Areas:** `docs/rendering-rich-text.md`, `docs/blocks.md`, `docs/store-api.md`,
+     `docs/workflows.md`, `docs/translations.md`, `docs/tests.md`.
+
+8. **P1b.8 - The check**
+   - **Verification:** the link and anchor script, the checks of `codee-technical-writing` and
+     `codee-writing-style` on every page touched, and the Acceptance Criteria but the site's.
 
 ### Sub-phase 1c - Outside the docs
 
@@ -456,9 +513,40 @@ health route is gone, and the comments name the current types and defaults. It g
 **Goal:** in mostra-docs, once the maintainer has released 1a to 1c, which this sub-spec does not do, `sync-docs.ts` takes `docs/index.md`
 as the page `index` and no longer copies the README, and `meta.json` takes the map.
 
+### Sub-phase 2a - The guide's pages
+
+**Goal:** `docs/user-guide/` holds `index.md` ("User guide"), `documents.md` ("Editing documents"),
+`blocks.md`, `rich-text-editor.md` and `media.md`, written for an editor in the imperative, each label
+in bold as the Admin shows it. The editor-facing text of `drafts.md`,
+`rich-text/index.md` and `media/index.md` moves there, and each developer page keeps one sentence and a
+link.
+
+1. **P2a.1 - The pages**
+   - **Outcome:** the five pages, with the moved text adapted to an editor, and every label checked
+     against `src/admin/i18n/json/en.json` and `src/admin/components/manager-form-fields/i18n/json/en.json`.
+   - **Areas:** `docs/user-guide/`, `docs/blocks.md`, `docs/drafts.md`,
+     `docs/rich-text/index.md`, `docs/media/index.md`, `README.md`.
+   - **Verification:** the link and anchor script, and the mostra-docs sync of the local docs.
+
+### Sub-phase 2b - The site's tab
+
+**Goal:** in mostra-docs, `content/docs/cms/user-guide/meta.json` makes the guide a root folder, which
+Fumadocs shows as a tab of its own. It lands with 1d, after the release.
+
 ## Short Tracker
 
-- `in_progress` - 1c / P1c.4: the changeset and the PR of `fix/admin-routes`. P1c.1 to P1c.3 are
-  written. The HTTP test of P1c.1 waits for the user's run.
-- `pending` - 1a / P1a.1: the new pages from moved text, on `docs/structure` after 1c.
-- `blocked` - 1d: waits for the next release, which the maintainer cuts outside this sub-spec.
+- `done` - 1c, merged in PR #36 (2026-12-03): the document list's cap, the health route removed, the
+  comments and `AGENTS.md`. The gate and CI pass. The HTTP case "a limit over 100" waits for the user's
+  run. No release.
+- `done` - 1a and 1b, written and checked, uncommitted (user, 2026-12-03): 26 pages, every link and
+  anchor resolving, every heading under the rule, and the mostra-docs sync of the local docs building
+  every page into the sidebar. Committed in the order of "Proposed Solution" and opened as PR #38
+  (2026-12-03). Left: the review and merge of PR #38.
+- `done` - 2a, written and checked, in PR #38: five pages in `docs/user-guide/`, each label checked
+  against the Admin's English texts. The developer pages keep what a developer needs and link the
+  guide. Left: the user's read.
+- `blocked` - 2b, prepared in mostra-docs: `user-guide/meta.json` makes "CMS user guide" a root folder,
+  a tab of its own, with its `index` listed, as Fumadocs takes no index of a root folder by itself.
+  The sync of the local docs builds 31 pages. It lands with 1d, after the release.
+- `blocked` - 1d, prepared in mostra-docs on `chore/cms-docs-structure`, uncommitted: it lands after
+  the next release, which the maintainer cuts outside this sub-spec.
