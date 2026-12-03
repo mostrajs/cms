@@ -2,13 +2,13 @@
 
 This page explains how to replace the input of a field with a component of your own, and how that component reads the document. The config of a field is in [Fields](./fields.md).
 
-## Adding a field component
+## Adding a component
 
-When the plugin cannot draw what a field needs, you draw it yourself. Examples are a product picked after a category, and a link with a switch that depends on the page. A field component is a React component in your Admin. You register it under a name, and a [layout node](#the-layout-node) attaches it to one field or several.
+When the plugin cannot draw what a field needs, you draw it yourself. Examples are a product picked after a category, and a link with a switch that depends on the page. A field component is a React component in your Admin. You register it under a name, and a [layout node](#layout-node) attaches it to one field or several.
 
 Inside the component, everything is yours: as many inputs as you like, and data fetched however you like. The component writes one value per field, of the type of that field. When the document is saved, the plugin checks each value as it checks any other field. So a component never holds a new kind of data.
 
-1. Register the component in the file that registers your [options hooks](./fields.md#options-from-a-hook). Give it a loader, so that the Admin imports the component when a form first shows it, not when the Admin starts:
+1. Register the component in the file that registers your [options hooks](./options.md#options-from-a-hook). Give it a loader, so that the Admin imports the component when a form first shows it, not when the Admin starts:
 
    ```ts
    // src/admin/cms/cms-extensions.ts
@@ -86,7 +86,7 @@ Registers a component under the name that a layout node gives in `component`. Th
 > [!NOTE]
 > The loader imports a `.js` path because the Node16 module resolution of the Admin requires it for a dynamic import. Vite resolves that path to the `.tsx` source.
 
-### The layout node
+### Layout node
 
 | Option | Type | Default | Description |
 |---|---|---|---|
@@ -106,7 +106,7 @@ What the plugin draws around the component depends on how many fields the node h
 - **A node of one field** looks like the field. The plugin draws the label, the description, and the error of the field around the component.
 - **A node of several fields** shows a header when it has a `label`. The component draws every input, label, and error of its fields.
 
-### The component's props
+### Component props
 
 `values`, `fields`, `errors`, and `inputProps` are records with one entry per key, and `onChange` and `onBlur` take a key. `FieldComponentProps<"cta_href" | "cta_external">` types the keys, so a typo fails the typecheck:
 
@@ -131,7 +131,7 @@ Each entry of `fields` holds:
 }
 ```
 
-### When a component cannot be shown
+### Display errors
 
 In each of these cases, the rest of the form still works and saves:
 
@@ -139,10 +139,23 @@ In each of these cases, the rest of the form still works and saves:
 - **The component throws, or its loader fails** - the node shows `Could not show this part of the form`.
 - **The loader is still running** - the node shows the stored values disabled, with `Loading`.
 
-### What a component cannot hold
+### Limits
 
 - **No slug, media, `richtext`, or unique field.** A component cannot draw one of these fields, and the config refuses such a node. The plugin draws the input of a slug, a media, or a `richtext` field itself. It checks a unique value against the live documents as the editor types.
 - **One value per field.** Whatever a component builds inside, it writes one value of the type of the field. A nested structure has no column to go to, so store a reference to a record of your own instead.
+
+### Component node errors
+
+Each message starts with the section, as in [Section errors](./forms.md#section-errors).
+
+- A node without a component name: `a component node needs the name of a registered component`.
+- `fields` that are neither a list nor an object: `component "<name>" lists its fields as names or as keys mapped to names`.
+- A node inside a component: `<node> cannot sit in a component`.
+- A node with no fields: `component "<name>" lists no fields`.
+- A key that maps to no field name: `component "<name>" maps each key it reads to a field name`.
+- A field named twice: `component "<name>" names "<field>" twice`.
+- A slug, a media, or a `richtext` field: `a component node cannot own the <type> field "<field>", as the CMS draws its input`.
+- A unique field: `a component node cannot own the unique field "<field>", as the CMS checks its value as the editor types`.
 
 ## Reading the document
 

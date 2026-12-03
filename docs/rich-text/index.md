@@ -1,6 +1,8 @@
 # Rich text
 
-A rich text field holds formatted text, which an editor writes in the Admin with a rich text editor. This page covers its features, the editor's tools, and what the server checks on a save. Rendering a document in your storefront is in [Rendering rich text](./rendering-rich-text.md).
+This page covers the `richtext` field: its features, the editor's tools, and what the server checks on a save. [Rendering rich text](./rendering.md) covers rendering a document in your storefront.
+
+A rich text field holds formatted text, which an editor writes in the Admin with a rich text editor.
 
 The field's type is `richtext`, and the editor is built on [Lexical](https://lexical.dev):
 
@@ -9,10 +11,10 @@ The field's type is `richtext`, and the editor is built on [Lexical](https://lex
 summary: { type: "richtext", label: "Summary" },
 ```
 
-- **The column.** It is a text column (`model.text()`, not `.searchable()`) that holds the document as JSON, in [the plugin's rich text format](./rendering-rich-text.md#the-rich-text-format).
+- **The column.** It is a text column (`model.text()`, not `.searchable()`) that holds the document as JSON, in [the plugin's rich text format](./rendering.md#rich-text-format).
 - **What you read.** The Admin and the Store API give you the document as an object.
 - **Where Lexical runs.** Lexical runs in the Admin only. The server checks a document against the features of its field without Lexical.
-- **No stored HTML.** The plugin stores no HTML. Your storefront renders the document with the plugin's renderers or your own, as [Rendering rich text](./rendering-rich-text.md) shows.
+- **No stored HTML.** The plugin stores no HTML. Your storefront renders the document with the plugin's renderers or your own, as [Rendering rich text](./rendering.md) shows.
 
 A rich text field works in a collection and in a block. A table cannot show it as a column.
 
@@ -33,18 +35,18 @@ The features of a field set what the rich text editor offers and what the server
 | `UnorderedListFeature()`                  | `unorderedList`     | bulleted lists, nested ones included                                                     | on                             |
 | `OrderedListFeature()`                    | `orderedList`       | numbered lists, nested ones included                                                     | on                             |
 | `BlockquoteFeature()`                     | `blockquote`        | quotes                                                                                   | on                             |
-| `HorizontalRuleFeature()`                 | `horizontalRule`    | horizontal rules between blocks, written `---` in Markdown                               | off                            |
+| `HorizontalRuleFeature()`                 | `horizontalRule`    | horizontal rules between blocks, written `---`, `***` or `___` in Markdown             | off                            |
 | `LinkFeature({ linkPolicy })`             | `link`              | links whose URL the policy allows                                                        | on, by the default link policy |
-| `MarkdownShortcutsFeature()`              | `markdownShortcuts` | [Markdown shortcuts](#markdown-shortcuts), typed and pasted                              | on                             |
-| `FullScreenFeature()`                     | `fullScreen`        | the [full-screen](#full-screen) button                                                   | on                             |
-| `DragHandleFeature()`                     | `dragHandle`        | the handle that [moves paragraphs](#moving-paragraphs)                                   | on                             |
+| `MarkdownShortcutsFeature()`              | `markdownShortcuts` | [Markdown shortcuts](../user-guide/rich-text-editor.md#markdown-shortcuts), typed and pasted                              | on                             |
+| `FullScreenFeature()`                     | `fullScreen`        | the [full-screen](../user-guide/rich-text-editor.md#full-screen) button                                                   | on                             |
+| `DragHandleFeature()`                     | `dragHandle`        | the handle that [moves paragraphs](../user-guide/rich-text-editor.md#moving-paragraphs)                                   | on                             |
 | `MarkdownViewFeature()`                   | `markdownView`      | the [Markdown view](#markdown-view)                                                      | off                            |
 
-The last four add tools to [the rich text editor](#the-rich-text-editor) and change nothing a document may hold, so the server checks nothing for them.
+The last four add tools to [the rich text editor](#editor-tools) and change nothing a document may hold, so the server checks nothing for them.
 
 Paragraphs, text, and line breaks need no feature.
 
-## Where a field's features come from
+### Choosing features
 
 A field takes the first of these that is set:
 
@@ -58,7 +60,7 @@ A field takes the first of these that is set:
 | `features` in a field             | `RichTextFeature[]`, or a function of `{ defaultFeatures, rootFeatures }` | the config's `richText.features` | The field's own features.                            |
 
 - **A list** replaces the features it would otherwise fall back to, the editor's tools included. A field with `[BoldFeature(), ItalicFeature(), LinkFeature()]` has no Markdown shortcuts, full-screen button or drag handle.
-- **A function** runs once, when Medusa starts. `defaultFeatures` holds the built-in features, and `rootFeatures` holds the features of the config.
+- **A function** runs once, when the plugin reads the config. `defaultFeatures` holds the built-in features, and `rootFeatures` holds the features of the config.
 - **When two features share a key**, the last one wins.
 
 ```ts
@@ -102,16 +104,21 @@ body: {
 },
 ```
 
-## When the features stop Medusa from starting
+### Feature errors
 
-Medusa does not start when it finds any of these:
+The plugin refuses the config when it finds any of these. A message names the field, or `richText` for the config's features.
 
-- a feature that is not one of the plugin's
-- feature props that are not an object
-- `enabledHeadingSizes` that is not a list of `h1` to `h6`
-- a link policy that the plugin cannot use
+- `features` that is not a list: `"features" must be a list of features, such as [BoldFeature(), LinkFeature()]`.
+- A feature that is not one of the plugin's: `"features" must hold the plugin's features, such as BoldFeature()`, followed by the keys the plugin knows.
+- Feature props that are not an object: `the "<key>" feature: its props must be an object`.
+- `enabledHeadingSizes` that is not a list of `h1` to `h6`: `the "heading" feature: "enabledHeadingSizes" must be a list of h1 to h6`.
+- A link policy that allows no link, or lists a scheme that can run code: `the "link" feature: linkPolicy allows no link: list a protocol or set relative to true`, or `the "link" feature: linkPolicy "javascript" can run code or embed content, so no link may use it`.
+- A `features` function that throws: `the "features" function threw: <its message>`.
+- A `richtext` field on a `.searchable()` column: `richtext "<name>" cannot sit on a searchable column, as a search would match the JSON of its document`.
 
-## Links in rich text
+A table cannot show a `richtext` field as a column either, as [Table errors](../admin.md#table-errors) lists.
+
+### Links
 
 A link in rich text follows the `linkPolicy` of its link feature. The `linkPolicy` of the config applies to `url` fields only.
 
@@ -120,53 +127,22 @@ Each key of the feature's policy replaces the same key of the default policy, wh
 > [!WARNING]
 > `LinkFeature()` without a policy uses the default policy. This holds even in a field whose feature list replaces a narrower link feature from the config.
 
-A link opens in the same tab, or in a new tab with `target: "_blank"`. The server checks a link in rich text by the same rules as a `url` field, which [Fields](./fields.md#text-links-and-safe-output) explains.
+A link opens in the same tab, or in a new tab with `target: "_blank"`. The server checks a link in rich text by the same rules as a `url` field, which [Fields](../text-and-links.md#safe-text) explains.
 
-## The rich text editor
+## Editor tools
 
-The editor's toolbar shows the controls of the field's features. Four features add tools to the editor itself, and three of them are on by default.
+The toolbar shows a control for each feature the field has. Four features add tools to the editor itself, and three of them are on by default:
 
-### Markdown shortcuts
+- **`MarkdownShortcutsFeature()`** turns Markdown an editor types or pastes into what the field's other features allow. A shortcut of a feature the field lacks stays as typed.
+- **`FullScreenFeature()`** adds a button that lays the editor over the whole Admin, in a disabled field too.
+- **`DragHandleFeature()`** adds a handle that moves a paragraph, a heading, a list, or a quote.
+- **`MarkdownViewFeature()`** adds an **Actions** menu with a view that edits the field as Markdown. A field without it shows no **Actions** menu.
 
-With `MarkdownShortcutsFeature()`, the editor turns Markdown you type into what the field's other features allow:
-
-| You type                                 | You get                 | Feature                             |
-| ---------------------------------------- | ----------------------- | ----------------------------------- |
-| `# ` to `###### ` at the start of a line | a heading of that level | `heading`, when it offers the level |
-| `> `                                     | a quote                 | `blockquote`                        |
-| `- `, `* ` or `+ `                       | a bulleted list         | `unorderedList`                     |
-| `1. `                                    | a numbered list         | `orderedList`                       |
-| `---` alone on a line                    | a horizontal rule       | `horizontalRule`                    |
-| `**text**` or `__text__`                 | bold text               | `bold`                              |
-| `*text*` or `_text_`                     | italic text             | `italic`                            |
-| `~~text~~`                               | struck-through text     | `strikethrough`                     |
-| `` `text` ``                             | inline code             | `inlineCode`                        |
-
-Markdown you paste, from a text editor, a `.md` file or a page that shows Markdown, turns the same way. A shortcut of a feature the field lacks stays as you typed or pasted it. A link has no shortcut: add it with the link button, which checks its URL.
-
-### Full screen
-
-With `FullScreenFeature()`, the toolbar has an **Open full screen** button. It lays the editor over the whole Admin, with the field's label above the toolbar. **Close full screen** or Escape brings it back. The button works in a disabled field too, so an editor can read a long text at full size.
+A control also shows in a field without its feature while the selection sits in such a node. So an editor can remove a heading stored before the field dropped headings. [Rich text editor](../user-guide/rich-text-editor.md) in the user guide shows every tool as an editor uses it.
 
 ### Markdown view
 
-The Markdown view lets an editor edit a rich text field as Markdown, in a plain text area. It is off by default. Turn it on with `MarkdownViewFeature()` in `features`, for every rich text field in the config's `richText`, or for one field:
-
-```ts
-// src/cms/config.ts
-import { MarkdownViewFeature, defineConfig } from "@mostrajs/cms"
-
-export const cmsConfig = defineConfig({
-  // ...module, collections
-  richText: {
-    // the built-in features, with the Markdown view
-    features: ({ defaultFeatures }) => [
-      ...defaultFeatures,
-      MarkdownViewFeature(),
-    ],
-  },
-})
-```
+The Markdown view is off by default. Turn it on with `MarkdownViewFeature()` in `features`, for one field as below, or for every rich text field in the config's `richText.features`:
 
 ```ts
 // in a collection's or a block's fields
@@ -178,35 +154,33 @@ body: {
 },
 ```
 
-The server checks nothing for the Markdown view, as it changes nothing a document may hold. A field without it shows no **Actions** menu.
+The server checks nothing for the Markdown view, as it changes nothing a document may hold. A link written as `[text](url)` in the view is checked against the field's link policy when the document is saved.
 
-In the Admin, the editor opens the toolbar's **Actions** menu and picks **Edit as Markdown**. The field's text shows as Markdown, and each change turns back into rich text at once with the field's features, so saving stores the same document in either view. The other toolbar buttons are disabled in the view, full screen still works, and **Edit as rich text** leads back.
-
-- **Underline, subscript and superscript** have no Markdown. When the view opens, their text stays and the format goes. Undo, back in rich text, brings the formats back.
-- **Formatting the field does not allow** stays as its Markdown text, such as `## Title` in a field without headings.
-- **A link** written as `[text](url)` is checked against the field's link policy when the document is saved.
-
-### Moving paragraphs
-
-With `DragHandleFeature()`, point at a paragraph, a heading, a list or a quote, and a handle shows on its left. Drag the handle to move it above or below another. A list moves whole. The handle does not show in a disabled field or in the Markdown view.
-
-## Turning an existing field into rich text
+## Converting a text field
 
 You can change a field's `type` from `"text"` or `"textarea"` to `"richtext"` with no change to the model. The stored text still loads, as one paragraph per line.
 
 > [!WARNING]
-> The change breaks the storefront code that reads the field. The Store API returns the field as an object, where it returned a string. Update that code in the same release, for example with [the plugin's renderers](./rendering-rich-text.md).
+> The change breaks the storefront code that reads the field. The Store API returns the field as an object, where it returned a string. Update that code in the same release, for example with [the plugin's renderers](./rendering.md).
 
-## When the server refuses a document
+## Document errors
 
-The server checks every document against the features of its field, without the rich text editor. When a document breaks a rule, the server refuses it at the field with the message of the first problem, and rewrites nothing. The server refuses a document that holds:
+The server checks every document against the features of its field, without the rich text editor. When a document breaks a rule, the server refuses it at the field with the message of the first problem, and rewrites nothing:
 
-- a node of a type that no feature of the field allows, such as a heading in a field without `HeadingFeature`
-- an element the plugin does not know, with `Remove the "<type>" element: this field does not allow it`
-- a node inside a parent that cannot hold it, such as a list inside a heading
-- a text format that the features of the field do not add, a text that is both subscript and superscript, or an inline style
-- an alignment, or an indent outside a list item
-- a heading of a level the field does not offer, or a link the policy refuses
-- a control character in the text other than a tab or a line break
+- A node of a type that a feature of the field would add: the feature's message, such as `Remove the headings: this field does not allow them`.
+- A node the plugin does not know: `Remove the "<type>" element: this field does not allow it`.
+- A list of another kind than bulleted or numbered, such as a checklist: `Use a bulleted or a numbered list`.
+- A node inside a parent that cannot hold it, such as a list inside a heading: `Move the "<type>" element out of the "<parent>" element`.
+- A node more than 64 levels deep: `Move this element up: rich text nests at most 64 levels`.
+- A text format that the features of the field do not add: `Remove the <format> formatting: this field does not allow it`.
+- A text that is both subscript and superscript: `Use subscript or superscript, not both`.
+- An inline style: `Remove the inline styles from the text`.
+- An alignment: `Remove the text alignment`.
+- An indent outside a list item: `Remove the indent`.
+- A heading of a level the field does not offer: `Use a heading level of <levels>`, such as `Use a heading level of h2, h3 or h4`.
+- A link the policy refuses: `Use a link starting with <forms>`, such as `Use a link starting with https:// or /`.
+- A link that opens other than in this tab or a new one: `Open the link in this tab or in a new one`.
+- A control character in the text other than a tab or a line break: `Remove the control characters from this text`, as for [any text](../text-and-links.md#safe-text).
+- A value that is not a document: `This value is not a rich text document`. A node that cannot be read gives `This rich text holds an element that cannot be read`.
 
 The plugin stores a document without text, such as an empty paragraph or only line breaks, as `null`. So, as for any field, a schema that refuses `null` makes the field required.

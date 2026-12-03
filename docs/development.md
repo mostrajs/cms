@@ -8,7 +8,10 @@ This page shows how to run the plugin linked into a Medusa project while you cha
 - Yarn 4, through Corepack: `corepack enable`
 - A Medusa v2 project to link the plugin into
 
-## Linking the plugin into a project
+## Linking
+
+> [!NOTE]
+> [Create a Plugin](https://docs.medusajs.com/learn/fundamentals/plugins/create) in Medusa's docs explains `plugin:publish`, `plugin:develop`, and `plugin:add`, which link a plugin through yalc.
 
 In the plugin:
 
@@ -54,7 +57,7 @@ Without the list, the Admin can load a second copy of the dashboard and fails wi
 
 Then start the project with `medusa develop`.
 
-## How `yarn dev` reaches the project
+## `yarn dev`
 
 `yarn dev` runs `medusa plugin:develop`. On every change, it compiles the backend into `.medusa/server` and pushes the result to the linked project, which restarts on its own. The plugin's Admin is not bundled. The project serves the Admin straight from `src/admin` in the plugin, so you see an Admin change when you reload the page.
 
@@ -66,7 +69,7 @@ Then start the project with `medusa develop`.
 
 To try a build in a pnpm project, run `yarn build` and `yarn pack` in the plugin, then `pnpm add <path-to-the-plugin>/package.tgz` in the project.
 
-## Before you open a pull request
+## Pull requests
 
 Run the validation gate, as [SDLC.md](../SDLC.md) lists it:
 

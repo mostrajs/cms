@@ -11,7 +11,8 @@ You don't host a separate CMS, and you don't copy product data between two syste
 ## Features
 
 - Content as Medusa data models in a module of your own, described by one typed config
-- Admin screens under **Content**: tables with filters and sorting, forms in sections and tabs, editing on a page or in a drawer, and routes that group collections into pages
+- Admin screens under **Content**: tables with filters and sorting, and forms in sections and tabs
+- Editing on a page or in a drawer, and routes that group collections into pages
 - Drafts and versions per collection: **Publish**, **Unpublish**, **Discard**, and a version history to restore from
 - Singletons for one-of-a-kind content such as site settings
 - Blocks in areas, ordered and nested, for page builders and repeated content
@@ -39,29 +40,63 @@ yarn add @mostrajs/cms
 
 ## Basic setup
 
-The first setup is in [Getting started](./docs/getting-started.md).
+The plugin needs two things of yours first: a module that holds your content models, and the CMS config that describes them. [Getting started](./docs/getting-started.md) writes both, step by step.
+
+Then register the module and the plugin in `medusa-config.ts`:
+
+```typescript
+import { cmsConfig } from "./src/cms/config"
+
+module.exports = defineConfig({
+  // ...
+  modules: [{ resolve: "./src/modules/content" }],
+  plugins: [
+    {
+      resolve: "@mostrajs/cms",
+      options: { config: cmsConfig },
+    },
+  ],
+})
+```
+
+Create the tables of your module and of the plugin:
+
+```bash
+npx medusa db:generate content
+npx medusa db:migrate
+```
+
+Continue with the guides under [Documentation](#documentation).
 
 ## Documentation
 
+- [Overview](./docs/index.md)
 - [Getting started](./docs/getting-started.md)
 - [Models](./docs/models.md)
-- [Collections, drafts and singletons](./docs/collections.md)
-- [Drafts and versions](./docs/drafts.md)
+- [Collections](./docs/collections.md)
 - [Blocks and areas](./docs/blocks.md)
+- [Drafts and versions](./docs/drafts.md)
 - [Fields](./docs/fields.md)
-- [Rich text](./docs/rich-text.md)
-- [Media](./docs/media.md)
+- [Text and links](./docs/text-and-links.md)
+- [Select and combobox](./docs/options.md)
+- [Relationships](./docs/relationships.md)
+- [Rich text](./docs/rich-text/index.md)
+- [Rendering rich text](./docs/rich-text/rendering.md)
+- [Media](./docs/media/index.md)
+- [Media providers](./docs/media/providers.md)
 - [Validation](./docs/validation.md)
-- [The Admin](./docs/admin.md)
+- [Pages and tables](./docs/admin.md)
 - [Forms](./docs/forms.md)
 - [Field components](./docs/field-components.md)
 - [Translations](./docs/translations.md)
-- [Rendering rich text](./docs/rendering-rich-text.md)
 - [Store API](./docs/store-api.md)
 - [Admin API](./docs/admin-api.md)
-- [Workflows and events](./docs/workflows.md)
+- [Workflows](./docs/workflows.md)
+- [Events and hooks](./docs/events-and-hooks.md)
 - [Development](./docs/development.md)
 - [Tests](./docs/tests.md)
+
+For the people who edit content in the Admin, the [User guide](./docs/user-guide/index.md) shows how to edit and publish documents, and how to use blocks, the rich text editor, and media.
 
 ## Exports
 

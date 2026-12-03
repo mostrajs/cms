@@ -1,28 +1,28 @@
-# Workflows and events
+# Workflows
 
-This page shows how your backend code uses the plugin. It covers the workflows and steps you run, the events you subscribe to, the hook that refuses a write, and the cache that writes clear. What the Store API answers over HTTP is in [Store API](./store-api.md). Drafts and versions are explained in [Drafts and versions](./drafts.md).
+This page shows how your backend code runs the plugin's workflows and steps, and the cache that writes clear. The events you subscribe to and the hook that refuses a write are in [Events and hooks](./events-and-hooks.md). What the Store API answers over HTTP is in [Store API](./store-api.md), and drafts and versions in [Drafts and versions](./drafts.md).
 
-## What `@mostrajs/cms/workflows` exports
+## Workflows
 
 `@mostrajs/cms/workflows` exports every workflow that the plugin's own routes run, and the steps those workflows are built from. The Admin and the Store API run the same workflows. So a document that your code writes gets the same checks, version, and event as one an editor writes.
 
 Each workflow that works on a collection's documents takes the collection's slug as `collection`. It refuses an unknown slug with `NOT_FOUND`.
 
-### Writing documents
+### Write workflows
 
 | Workflow | Input | What it does |
 |---|---|---|
 | `createCmsDocumentWorkflow` | `{ collection, actor_id, document }` | Creates a document from its fields and areas. In a collection with drafts, the document starts as a draft with version 1. Without drafts, it is published at once. |
-| `updateCmsDocumentWorkflow` | `{ collection, id, actor_id, document, base_version? }` | Saves the fields and areas in `document`. A field you leave out keeps its value. See [What a save changes](#what-a-save-changes). |
+| `updateCmsDocumentWorkflow` | `{ collection, id, actor_id, document, base_version? }` | Saves the fields and areas in `document`. A field you leave out keeps its value. See [Saving](#saving). |
 | `publishCmsDocumentWorkflow` | `{ collection, id, actor_id, base_version? }` | Checks the latest version as publishing requires, then publishes it. |
 | `unpublishCmsDocumentWorkflow` | `{ collection, id, actor_id }` | Turns a published document back into a draft. |
-| `discardCmsDocumentDraftWorkflow` | `{ collection, id, base_version? }` | Drops the unpublished changes of a published document. Nothing is deleted: the drafts stay in the history. |
+| `discardCmsDocumentDraftWorkflow` | `{ collection, id, base_version? }` | Drops the unpublished changes of a published document. Nothing is deleted, and the drafts stay in the history. |
 | `restoreCmsDocumentVersionWorkflow` | `{ collection, id, version_id, actor_id, base_version? }` | Brings an older version back as a new version, and saves it the way `updateCmsDocumentWorkflow` does. |
 | `deleteCmsDocumentWorkflow` | `{ collection, id }` | Soft-deletes the document, its blocks, and its versions, then returns the document's id. |
 
-[What a write takes](#what-a-write-takes) explains these inputs.
+[Write input](#write-input) explains these inputs.
 
-### What a save changes
+### Saving
 
 What `updateCmsDocumentWorkflow` writes depends on the document:
 
@@ -30,7 +30,7 @@ What `updateCmsDocumentWorkflow` writes depends on the document:
 - **A published document** - the Store API keeps serving the published content. The changes wait in a draft version until the document is published.
 - **A document in a collection without drafts** - the changes are live at once.
 
-### What a write returns
+### Write results
 
 The create, update, publish, unpublish, discard, and restore workflows return:
 
@@ -41,18 +41,18 @@ The create, update, publish, unpublish, discard, and restore workflows return:
 - **`document`** - the document's row as stored, with `has_unpublished_changes`.
 - **`latest_version`** - the version that an editor now edits, or `null` in a collection without drafts.
 
-### When a write is refused
+### Write errors
 
 - **Creating a document in a singleton that already holds its document** - `createCmsDocumentWorkflow` refuses it.
 - **Deleting the document of a singleton** - `deleteCmsDocumentWorkflow` refuses it.
 - **Publishing a document with nothing new to publish** - `publishCmsDocumentWorkflow` refuses it.
 - **Unpublishing a document that is not published** - `unpublishCmsDocumentWorkflow` refuses it.
 - **Working with versions in a collection without drafts** - the collection has no versions. The publish, unpublish, discard, and restore workflows refuse it, as do the workflows that read versions.
-- **A `base_version` that is not the latest version** - see [What a write takes](#what-a-write-takes).
+- **A `base_version` that is not the latest version** - see [Write input](#write-input).
 
-[When a workflow refuses](#when-a-workflow-refuses) explains how a refusal reaches your route, and with which HTTP status.
+[Workflow errors](#workflow-errors) explains how a refusal reaches your route, and with which HTTP status.
 
-### Reading documents
+### Read workflows
 
 | Workflow | Input | What it returns |
 |---|---|---|
@@ -64,13 +64,13 @@ The create, update, publish, unpublish, discard, and restore workflows return:
 | `getCmsDocumentVersionWorkflow` | `{ collection, id, version_id }` | One version with its snapshot. |
 | `listCmsReferencesWorkflow` | `{ collection, id }` | The live rows whose relationship fields point at the document, each as `{ collection, field, id }`. |
 
-### The published reads
+### Published reads
 
 The two published reads return exactly what the Store API routes answer. So your own route can serve a document in the same shape.
 
 - **`fields`** takes the fields as Medusa resolves them into `req.queryConfig.fields`. Leave it out to get the collection's default fields.
 - **`filters`** filters by the collection's fields, for example `{ featured: true }`.
-- **`cache`** decides whether the read goes through the cache. See [The cache](#the-cache).
+- **`cache`** decides whether the read goes through the cache. See [Cache](#cache).
 
 > [!WARNING]
 > Neither workflow checks whether a collection has `store: false`. That check belongs to the Store API routes, so your own route decides what it exposes.
@@ -82,7 +82,7 @@ The two published reads return exactly what the Store API routes answer. So your
 | `listCmsCollectionsWorkflow` | none | Returns `{ collections, routes, media_provider }`: the registered collections with their document counts, the Admin's routes, and what the media picker needs. |
 | `validateCmsDocumentWorkflow` | `{ collection, actor_id, document, id? }` | Checks a document as saving it would, and returns every problem without writing anything. |
 | `checkCmsTakenValueWorkflow` | `{ collection, column, value, id? }` | Returns `{ taken, suggestion? }` for a unique column: whether a live document holds the value, and the first free `-<n>` form of the value. |
-| `uploadCmsMediaWorkflow` | `{ filename, mimeType, content }` | Stores a file through the config's media provider and returns the file's record. `content` holds the file's content in base64. See [Media](./media.md). |
+| `uploadCmsMediaWorkflow` | `{ filename, mimeType, content }` | Stores a file through the config's media provider and returns the file's record. `content` holds the file's content in base64. See [Media](./media/index.md). |
 | `listCmsMediaWorkflow` | `{ q?, mime_type?, limit, offset }` | Searches the media provider's records. If the provider has no search, the workflow refuses. |
 | `createCmsDocumentVersionWorkflow` | `{ collection, document_id, document, previous, status, change_type, actor_id }` | Records a version and keeps the document within `versions.maxPerDocument`. The write workflows run it after they write, so you do not run it on its own. |
 
@@ -133,7 +133,7 @@ export const getPageUsageWorkflow = createWorkflow(
 )
 ```
 
-## Running a workflow from your own route
+## Running a workflow
 
 Run a workflow with the request's container, `req.scope`, as Medusa's own routes do.
 
@@ -203,7 +203,7 @@ export const POST = async (
 }
 ```
 
-### What a write takes
+### Write input
 
 | Input | Type | Description |
 |---|---|---|
@@ -226,119 +226,23 @@ The values a field takes are in [Fields](./fields.md), and the blocks of an area
 - Read it from `latest_version.version` in the result of `getCmsDocumentWorkflow`, or in the result of the previous write, as in the example above.
 - A document without versions takes `null`.
 
-### When a workflow refuses
+### Workflow errors
 
-A workflow refuses by throwing an error. `run` throws the workflow's `MedusaError`, and Medusa's error handler answers the request with it:
+A workflow refuses by throwing a `MedusaError`. `run` throws it on, and Medusa's error handler answers the request with the status of its type. The plugin throws:
 
-- **`NOT_FOUND`** - answered as `404`.
-- **`INVALID_DATA` and `NOT_ALLOWED`** - answered as `400`.
-- **A taken unique value** - answered as `422`.
+- **`NOT_FOUND`** for an unknown collection, document, or version.
+- **`INVALID_DATA`** for a value that does not fit, with a line per problem.
+- **`NOT_ALLOWED`** for a refused action, such as publishing a document with nothing new to publish.
+- **`DUPLICATE_ERROR`** for a unique value another document holds.
 
 When a workflow fails, it undoes the writes it made.
 
-## Document events
-
-Every write workflow emits one event after its last write. This way, your subscribers learn of every change. That includes the changes made in the Admin, since the Admin writes through the same workflows.
-
-| Event | Data | Emitted by |
-|---|---|---|
-| `cms.document.created` | `{ collection, id, status }` | creating a document |
-| `cms.document.updated` | `{ collection, id, action, status }` | saving, publishing, unpublishing, discarding, or restoring a document |
-| `cms.document.deleted` | `{ collection, id }` | deleting a document |
-
-### The event data
-
-The package root exports the event names as `DocumentEvents`, and the data types as `DocumentCreatedEventData`, `DocumentUpdatedEventData`, and `DocumentDeletedEventData`:
-
-```ts
-// Exported from "@mostrajs/cms"
-const DocumentEvents = {
-  DOCUMENT_CREATED: "cms.document.created",
-  DOCUMENT_UPDATED: "cms.document.updated",
-  DOCUMENT_DELETED: "cms.document.deleted",
-} as const
-
-type DocumentCreatedEventData = {
-  collection: string
-  id: string
-  status: "draft" | "published"
-}
-
-type DocumentUpdatedEventData = {
-  collection: string
-  id: string
-  action: "save" | "publish" | "unpublish" | "restore" | "discard"
-  status: "draft" | "published"
-}
-
-type DocumentDeletedEventData = {
-  collection: string
-  id: string
-}
-```
-
-- **`action`** says what the update did: `save`, `publish`, `unpublish`, `restore` or `discard`. Only `publish` and `unpublish` change what the Store API serves. In a collection without drafts, saving a document gives `publish`, as the change is live at once.
-- **`status`** is the document's status after the write, `draft` or `published`.
-  - Creating a document in a collection without drafts gives `published`.
-  - Saving a published document in a collection with drafts gives `published`, as the draft waits beside the live content.
-- **The data carries ids only.** Read the document itself in your subscriber. Use `getPublishedCmsDocumentWorkflow` to read what the Store API now serves.
-
 > [!NOTE]
-> The event follows a successful write. Medusa releases the events of a workflow when the workflow completes. So if a write fails, or a `validate` hook refuses it, the workflow emits no event.
+> [Throwing and Handling Errors](https://docs.medusajs.com/learn/fundamentals/api-routes/errors) lists the HTTP status of each type, and [Compensation Function](https://docs.medusajs.com/learn/fundamentals/workflows/compensation-function) explains how a failed workflow undoes its writes.
 
-### Subscribing to a change
+## Cache
 
-A subscriber is the place for a side effect after a write, such as telling your storefront to refresh a page. This subscriber reacts when a page goes live or is taken down:
-
-```ts
-// src/subscribers/cms-page-changed.ts
-import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
-import {
-  DocumentEvents,
-  type DocumentUpdatedEventData,
-} from "@mostrajs/cms"
-
-export default async function cmsPageChanged({
-  event: { data },
-  container,
-}: SubscriberArgs<DocumentUpdatedEventData>) {
-  if (data.collection !== "page") {
-    return
-  }
-
-  if (data.action !== "publish" && data.action !== "unpublish") {
-    return
-  }
-
-  const logger = container.resolve("logger")
-
-  logger.info(`Page ${data.id} is now ${data.status}`)
-}
-
-export const config: SubscriberConfig = {
-  event: DocumentEvents.DOCUMENT_UPDATED,
-}
-```
-
-## The `validate` hook
-
-The plugin exposes one workflow hook, `validate`, on these workflows:
-
-- `createCmsDocumentWorkflow`
-- `updateCmsDocumentWorkflow`
-- `publishCmsDocumentWorkflow`
-- `unpublishCmsDocumentWorkflow`
-- `deleteCmsDocumentWorkflow`
-
-Restoring a version runs the hook of `updateCmsDocumentWorkflow`, with `input.change_type` set to `"restore"`.
-
-Your handler runs after the plugin's own checks and before the first write. To refuse the write, the handler throws an error. Use the hook for a rule that reads other records, such as keeping a page that is in use from being unpublished.
-
-[Validation](./validation.md#your-own-rules-at-a-write) explains what the handler receives, when it runs, and how its error reaches the editor.
-
-## The cache
-
-When your project runs Medusa's Caching Module, the two published reads use it by default: `getPublishedCmsDocumentWorkflow` and `listPublishedCmsDocumentsWorkflow`. Without the Caching Module, there is nothing to clear and every read goes to the database.
+When your project runs Medusa's [Caching Module](https://docs.medusajs.com/resources/infrastructure-modules/caching), the two published reads use it by default: `getPublishedCmsDocumentWorkflow` and `listPublishedCmsDocumentsWorkflow`. Without the Caching Module, there is nothing to clear and every read goes to the database.
 
 Before a write workflow returns, it clears the cached reads that its write changed, including the collection's lists. So a read right after the write returns the new content.
 

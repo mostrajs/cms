@@ -1,8 +1,8 @@
-# The Admin
+# Pages and tables
 
-This page explains how the plugin lays out the Admin's **Content** pages. It covers the routes that group collections into pages, each collection's table, the form's sections, and the widgets you can add. The fields themselves are in [Fields](./fields.md), and inputs of your own are in [Field components](./field-components.md).
+This page explains how the plugin lays out the Admin's **Content** pages. It covers the routes that group collections into pages, each collection's table, where a row is edited, and the widgets you can add. The form's sections are in [Forms](./forms.md), the fields themselves in [Fields](./fields.md), and inputs of your own in [Field components](./field-components.md).
 
-## The Admin's routes, and the table's buttons
+## Routes
 
 `admin.routes`, at the root of the config, is the tree of pages in the Admin. Routes lay out the pages. A collection describes its own fields, sections, table, and editing, wherever it stands in the tree. The tree only places collections and relates no data.
 
@@ -24,9 +24,9 @@ admin: {
 }
 ```
 
-Without `admin.routes`, every collection becomes a top-level route under its own slug, in config order. To rearrange that default, set `admin.routes` to a function that takes `defaultRoutes`. The plugin runs the function once, when Medusa starts.
+Without `admin.routes`, every collection becomes a top-level route under its own slug, in config order. To rearrange that default, set `admin.routes` to a function that takes `defaultRoutes`. The plugin runs the function once, when it reads the config.
 
-### A route
+### Route options
 
 Each route is a `Route`:
 
@@ -42,7 +42,7 @@ Each route is a `Route`:
 
 On a route that shows one list, the child routes are buttons on the list's table. On any other route, the child routes are listed under the route's collections. The breadcrumbs follow the tree.
 
-### A route's collections
+### Route entries
 
 Each entry of `collections` is either the slug of a collection or an object that names the collection:
 
@@ -59,13 +59,13 @@ collections: [
 | `collection` | `string` | Required | The collection's slug. |
 | `key` | `string` | The collection's slug | The entry's name on the page and in the table's address. |
 | `position` | `"main" \| "side"` | - | The page column a list stands in. |
-| `label` | `ConfigText` | - | The heading of a list's table on that page. |
-| `description` | `ConfigText` | - | The description of a list's table on that page. |
-| `columns`, `defaultSort`, `pageSize`, `filters` | As in [`admin.table`](#the-tables-options) | The collection's `admin.table` keys | The settings of a list's table, for that page alone. |
+| `label` | `ConfigText` | The collection's plural label | The heading of a list's table on that page. |
+| `description` | `ConfigText` | The collection's `admin.description` | The description of a list's table on that page. |
+| `columns`, `defaultSort`, `pageSize`, `filters` | As in [`admin.table`](#table-options) | The collection's `admin.table` keys | The settings of a list's table, for that page alone. |
 
 A singleton keeps the columns, order, and headings of its sections on every route, so a singleton's entry takes none of these options.
 
-### The pages' addresses
+### Page addresses
 
 | Page | Address |
 |---|---|
@@ -77,7 +77,7 @@ A singleton keeps the columns, order, and headings of its sections on every rout
 
 The `<slug>` in a document's address is the route's slug, whatever the collection's own slug is. In the example above, a document of `page` opens at `/app/cms/pages/page/<id>`.
 
-### When a route stops Medusa from starting
+### Route errors
 
 - A route without a snake_case slug, or with a slug another route has.
 - A route with no collections.
@@ -85,18 +85,18 @@ The `<slug>` in a document's address is the route's slug, whatever the collectio
 - A collection on two routes, or twice on one route.
 - A route with several collections and no `label`.
 - A singleton's entry that gives a list's option: `position`, `label`, `description`, `columns`, `defaultSort`, `pageSize` or `filters`.
-- A list's entry whose table, with the entry's settings in place, breaks a rule in [When a table stops Medusa from starting](#when-a-table-stops-medusa-from-starting).
+- A list's entry whose table, with the entry's settings in place, breaks a rule in [Table errors](#table-errors).
 - Two collections on one page with the same key.
 - A collection on no route.
 
-### The table's buttons
+### Table buttons
 
 The buttons in the header of a list's table come from the collection's `admin.actions`. By default, they are:
 
 1. One button for each child of the route, in order, when the route shows that list alone.
 2. **Create**.
 
-An array of actions replaces the defaults. A function that takes `defaultActions` can keep, reorder, remove, or add buttons. The plugin runs the function once, when Medusa starts:
+An array of actions replaces the defaults. A function that takes `defaultActions` can keep, reorder, remove, or add buttons. The plugin runs the function once, when it reads the config:
 
 ```ts
 // src/cms/config.ts, in a collection
@@ -120,7 +120,7 @@ Each action is a `CollectionAction`, one of:
 
 A singleton takes no actions, because its page has no header.
 
-### When an action stops Medusa from starting
+### Action errors
 
 - An unknown `type`.
 - A `collection` on no route.
@@ -128,7 +128,7 @@ A singleton takes no actions, because its page has no header.
 - A link without a `label` or an Admin path.
 - A **Create** action given twice.
 
-## A collection's table, and how its rows are edited
+## Tables
 
 `admin.table` lists the exact columns of a collection's table, in order. `admin.edit` sets where an editor edits a row. Every table of the collection, on any route, edits rows this way:
 
@@ -154,7 +154,7 @@ A singleton takes no actions, because its page has no header.
 
 A singleton takes neither key, because an editor edits its sections from their cards.
 
-### The table's options
+### Table options
 
 `admin.table` is a `TableConfig`:
 
@@ -167,8 +167,8 @@ A singleton takes neither key, because an editor edits its sections from their c
 
 A column is one of:
 
-- **`{ field }`** - a field's value, drawn by the field's type: a select by the label of its option, a relationship by the title of its target.
-- **`{ system }`** - a column the plugin provides: `id`, `status`, `published_version`, `created_at` or `updated_at`.
+- **`{ field, label?, sortable? }`** - a field's value, drawn by the field's type. A select shows the label of its option, and a relationship the title of its target. `label` replaces the field's label as the heading, and `sortable: false` keeps an editor from sorting by the column.
+- **`{ system, label? }`** - a column the plugin provides: `id`, `status`, `published_version`, `created_at` or `updated_at`. `label` replaces the plugin's heading.
 
 The table keeps the filter values in the URL. The values a filter offers depend on the field:
 
@@ -183,14 +183,14 @@ Without `admin.table`, the table shows:
 
 `useAsTitle` sets a document's title and does not add a column.
 
-### Where a row is edited
+### Editing a row
 
 `admin.edit` takes one of:
 
-- **`"page"`** - an editor edits the row on the document's page. This is the default.
-- **`"drawer"`** - an editor edits the row in a drawer over the table, which saves live. A collection edited in a drawer takes no drafts and no areas.
+- **`"page"`** (the default) - a row opens the document's page with the form and the areas. If the collection has drafts, the page also shows the status and history. The collection needs a route in `admin.routes`, which each collection has by default.
+- **`"drawer"`** - a row opens a drawer over the table. The drawer saves the document's fields live and has no status, publish actions, history, or blocks, so the collection cannot have drafts or areas. You delete a row from the table, after a confirmation.
 
-### When a table stops Medusa from starting
+### Table errors
 
 - A column that names no field.
 - A column of a `richtext` field, or of a field that is not a scalar column.
@@ -201,11 +201,16 @@ Without `admin.table`, the table shows:
 - A filter that is not a `select` or `boolean` field.
 - A filter named `q`, `order`, `status` or `offset`.
 - A filter given twice.
-- A drawer for a collection with drafts or areas.
+- An `admin.edit` other than `"page"` or `"drawer"`: `admin "edit" needs "page" or "drawer"`.
+- A drawer for a collection with `drafts: true`: `admin "edit" "drawer" takes no "drafts: true", as a drawer shows no status and cannot publish`.
+- A drawer for a collection with `areas`: `admin "edit" "drawer" cannot have areas, as a drawer has no blocks`.
 
-## Widgets in the plugin's pages
+## Widgets
 
-The plugin's pages have their own widget zones. You add a widget to them as you would to any page of Medusa's Admin. Create a file in `src/admin/widgets/` that exports a component and a `defineWidgetConfig` that names the zone.
+The plugin's pages have their own widget zones. You add a widget to them as to any page of Medusa's Admin, with one of the zones below.
+
+> [!NOTE]
+> [Admin Widgets](https://docs.medusajs.com/learn/fundamentals/admin/widgets) in Medusa's docs explains how a widget is written and placed.
 
 | Zone | Where the widget stands | The widget's `data` |
 |---|---|---|
@@ -216,9 +221,9 @@ The plugin's pages have their own widget zones. You add a widget to them as you 
 
 Every route's page shares the two route zones, and every document's page shares the two document zones. So a widget checks the slug in its `data` and returns `null` on the pages where it does not belong.
 
-The page's **Customize layout** arranges your widgets. The plugin's own sections stay where the config puts them.
+In its column, a widget follows the plugin's own cards, tables, and form. The page's **Customize layout** arranges your widgets. The plugin's own sections stay where the config puts them.
 
-### What a widget gets as `data`
+### Widget data
 
 `@mostrajs/cms/admin-extensions` exports both types. The labels already come in the editor's language.
 
@@ -255,7 +260,7 @@ The document zones stand only on a document's own page:
 
 A widget stands outside the document's form and takes no part when an editor saves the document.
 
-### Making TypeScript know the zones
+### Typing the zones
 
 The types at the package root declare the zones in Medusa's `InjectionZoneRegistry`, and `defineWidgetConfig` reads the zones from there. `medusa develop` and `medusa build` write `.medusa/types/augmentation-refs.d.ts` in your project. That file references the root types of each installed plugin, including this one.
 
@@ -269,7 +274,31 @@ TypeScript in your Admin knows the zones once that file is part of the program. 
 }
 ```
 
-### An example widget
+### Example widgets
+
+This widget stands on the route that shows the `page_settings` singleton, and returns `null` on every other route:
+
+```tsx
+// src/admin/widgets/page-settings-preview.tsx
+import { defineWidgetConfig } from "@medusajs/admin-sdk"
+import type { DetailWidgetProps } from "@medusajs/framework/types"
+import { Container } from "@medusajs/ui"
+import type { RouteWidgetData } from "@mostrajs/cms/admin-extensions"
+
+const PageSettingsPreview = ({ data }: DetailWidgetProps<RouteWidgetData>) => {
+  const settings = data.collections.find(({ slug }) => slug === "page_settings")
+
+  if (!settings) {
+    return null
+  }
+
+  return <Container>...</Container>
+}
+
+export const config = defineWidgetConfig({ zone: "cms.route.details" })
+
+export default PageSettingsPreview
+```
 
 This widget shows the storefront address of a `page` document on that document's page:
 
@@ -306,4 +335,4 @@ export const config = defineWidgetConfig({
 export default PageAddressWidget
 ```
 
-`document` types its columns as `unknown`, so the widget narrows the column it reads. `document` is the stored row, so for a published page the widget shows the address the Store API serves until an editor publishes a new slug.
+`document` types its columns as `unknown`, so the widget narrows the column it reads. `document` is the stored row. So for a published page, the widget shows the address the Store API serves until an editor publishes a new slug.

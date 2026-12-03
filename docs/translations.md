@@ -2,20 +2,21 @@
 
 This page covers how you translate the texts of your config, and how you override the texts the plugin ships.
 
-## Translating the config's texts
+## Config texts
 
 Each text that your config gives the Admin takes one of two forms:
 
 - **A string** - the Admin shows it as written, in every language.
-- **A function given `{ t }`** - the plugin runs it once, when Medusa starts. The function calls `t(key, options?)` to name a translation, which the Admin shows in the editor's language.
+- **A function given `{ t }`** - the plugin runs it once, when it reads the config. The function calls `t(key, options?)` to name a translation, which the Admin shows in the editor's language.
 
 `translationKey(key, options?)` writes the function for you. `translationKey("page.singular")` is the same text as `({ t }) => t("page.singular")`, and it takes the same options as `t`.
 
 ```ts
 // src/cms/config.ts
-import { defineConfig as defineCmsConfig, translationKey } from "@mostrajs/cms"
+import { defineConfig, translationKey } from "@mostrajs/cms"
 
-export default defineCmsConfig({
+export const cmsConfig = defineConfig({
+  // ...module
   // The namespace a translation takes when it names none.
   admin: { translationNs: "content" },
   collections: [
@@ -38,7 +39,7 @@ export default defineCmsConfig({
 
 Write the function yourself when a text needs more than one key, for example to choose between two keys.
 
-### The texts a config gives the Admin
+### Translatable texts
 
 Each of these texts takes either form:
 
@@ -64,18 +65,18 @@ type Translate = (
 type TranslationOptions = Record<string, string | number | boolean>
 ```
 
-`t` and `translationKey` take the options of i18next:
+`t` and `translationKey` take the options of [i18next](https://www.i18next.com/translation-function/essentials):
 
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `ns` | `string` | `admin.translationNs` | The namespace to read the text from. Any namespace works, Medusa's `translation` included, because a text only reads it. |
 | `context`, `count`, a value the text interpolates | `string`, `number`, or `boolean` | - | i18next's own options. |
 
-Without `options.ns`, `t` takes `admin.translationNs`. When neither is set, Medusa does not start, and the error names the text.
+Without `options.ns`, `t` takes `admin.translationNs`. When neither is set, the plugin refuses the config, and the error names the text.
 
-### The project's namespace
+### Project namespace
 
-Your project's `src/admin/i18n/index.ts` holds your namespace next to your own `translation`, with one tree per language:
+Your project's `src/admin/i18n/index.ts` holds your namespace next to your own `translation`, with one tree per language. [Translate Admin Customizations](https://docs.medusajs.com/learn/fundamentals/admin/translations) in Medusa's docs explains the file:
 
 ```ts
 // src/admin/i18n/index.ts
@@ -96,8 +97,8 @@ export default {
 
 - A key names a leaf. If you also have `page.singular`, the key `page` reads an object, and i18next reports that instead of a text.
 - A key holds no `:`. i18next reads `page:title` as the key `title` in a namespace named `page`. A `.` nests keys, as in `page.singular`.
-- When a translated text stops Medusa from starting, the error quotes the key of that text.
-- The [options from a hook](./fields.md#options-from-a-hook) (`defineOptionsHook`) are for the hook to translate.
+- When the plugin refuses a translated text, the error quotes the key of that text.
+- The [options from a hook](./options.md#options-from-a-hook) (`defineOptionsHook`) are for the hook to translate.
 
 When a key is missing in the language of the Admin, the Admin falls back, in order, to:
 
@@ -105,7 +106,7 @@ When a key is missing in the language of the Admin, the Admin falls back, in ord
 2. Medusa's `translation` namespace
 3. The key itself, shown as it is, so that the gap is visible
 
-## The plugin's own texts
+## Plugin texts
 
 The buttons, statuses, messages, and form inputs of the plugin come in English and Polish, in two namespaces:
 
@@ -114,7 +115,7 @@ The buttons, statuses, messages, and form inputs of the plugin come in English a
 | `medusa-plugin-cms` | The **Content** screens | `src/admin/i18n/json/en.json` |
 | `manager-form-fields` | The form inputs, including media | `src/admin/components/manager-form-fields/i18n/json/en.json` |
 
-### Adding a language or replacing a text
+### Overriding texts
 
 To add a language or replace a text, write the same namespace in your project's `src/admin/i18n/index.ts`. The dashboard merges your namespace over the plugin's:
 

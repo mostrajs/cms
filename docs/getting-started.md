@@ -1,5 +1,17 @@
 # Getting started
 
+This page takes your project from installing the plugin to a first page that the Admin edits and the Store API serves. [Models](./models.md) and [Collections](./collections.md) explain each step further.
+
+## Installation
+
+```bash
+npm install @mostrajs/cms
+# or
+yarn add @mostrajs/cms
+```
+
+## First collection
+
 **1. A module with your content models.** Each collection's model carries the columns the plugin writes: `status`, `published_at`, `created_by`, and `updated_by`. [Models](./models.md) covers what else a model needs.
 
 ```typescript
@@ -78,6 +90,30 @@ npx medusa db:migrate
 
 The pages appear under **Content** in the Admin, and the Store API serves them at `/store/cms/page`.
 
-The Admin shows a label written as a string the same in every language. To show it in the editor's language, give it a key with `translationKey`, as [Translations](./translations.md) explains.
+The Admin shows a label written as a string the same in every language. [Translations](./translations.md) shows how to translate it.
 
-Continue with the guides under [Documentation](../README.md#documentation).
+## Config errors
+
+Medusa starts with any config. The plugin reads the config the first time something calls the CMS. That can be the Admin opening **Content**, a storefront calling the Store API, or your code running a workflow of the plugin. It checks the config against your models then, and stops at the first rule the config breaks:
+
+- **The server log** shows the problem once, as `[cms] The CMS config is invalid: <where>: <problem>`. `<where>` names the place in the config, such as `collection "page"`.
+- **Every CMS route** answers `500`, with the same message, until Medusa restarts.
+- **Every workflow of the plugin** throws the same error.
+
+Fix the problem and restart Medusa. The next problem shows, if there is one. The other pages quote only the `<problem>` part of each message.
+
+## Testing the config
+
+`validateConfig(config)` from `@mostrajs/cms` runs the same checks against your models, and throws at the first problem. Call it in a test of your project, so a broken config fails the test rather than the first request after a deploy:
+
+```ts
+// src/cms/__tests__/config.unit.spec.ts
+import { validateConfig } from "@mostrajs/cms"
+import { cmsConfig } from "../config"
+
+it("accepts the CMS config", () => {
+  expect(() => validateConfig(cmsConfig)).not.toThrow()
+})
+```
+
+Continue with [Models](./models.md) and [Collections](./collections.md).
