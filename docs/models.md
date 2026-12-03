@@ -6,6 +6,9 @@ This page explains what the plugin expects of the data models in your content mo
 
 Your content lives in a Medusa module of your own. The plugin adds no tables for your content. You define every data model with Medusa's DML, and the plugin reads and writes the models through your module's service.
 
+> [!NOTE]
+> [Data Model Properties](https://docs.medusajs.com/learn/fundamentals/data-models/properties) and [Service Factory](https://docs.medusajs.com/learn/fundamentals/modules/service-factory) in Medusa's docs explain the DML and the service. This page covers only what the plugin asks of them.
+
 The `module` option of the config names that module. Your module's service must hold every model that the config registers, so that one service writes a whole document:
 
 - each collection's model
@@ -44,7 +47,7 @@ export const cmsConfig = defineConfig({
 
 ### Service keys
 
-Each key of `MedusaService({ ... })` must be the DML name of the model in PascalCase. For example, `model.define("content_page", ...)` takes the key `ContentPage`. The plugin calls the methods that Medusa generates from that name, such as `createContentPages`.
+Each key of `MedusaService({ ... })` must be the DML name of the model in PascalCase. For example, `model.define("content_page", ...)` takes the key `ContentPage`. The plugin calls the methods that Medusa [generates](https://docs.medusajs.com/learn/fundamentals/modules/service-factory) from that name, such as `createContentPages`.
 
 > [!WARNING]
 > If the service holds a model under another key, the service still starts. The first read or write of that model then fails.
@@ -100,7 +103,7 @@ The model of a block type has a column of its own instead, `rank`. The area mode
 
 ## Ids
 
-Every model that the config registers needs an id with a prefix, such as `model.id({ prefix: "cntpage" })`. No two of these models may share a prefix. This covers the model of each collection, the model of each block type, and the area model.
+Every model that the config registers needs an id with a [prefix](https://docs.medusajs.com/resources/references/data-model/property-types/id), such as `model.id({ prefix: "cntpage" })`. No two of these models may share a prefix. This covers the model of each collection, the model of each block type, and the area model.
 
 The plugin generates the id of each new row from the prefix, before it writes the row. So the plugin knows the id of a new block before it writes the areas of that block.
 
@@ -111,7 +114,7 @@ The plugin generates the id of each new row from the prefix, before it writes th
 
 ## Content columns
 
-Every column that you list in the `fields` of the config is a field of the form. Make these columns nullable:
+Every column that you list in the `fields` of the config is a field of the form. Make these columns [nullable](https://docs.medusajs.com/learn/fundamentals/data-models/properties):
 
 - An editor saves a draft before it is complete.
 - An editor adds a block before filling in its fields.
@@ -134,7 +137,7 @@ The `type` of a field must fit its column, as the table in [Field types](./field
 ### Other columns
 
 - **A column that the config does not list is not a field.** The Admin does not show it, and the Store API leaves it out. The plugin refuses a save that sends it. Your own code can still write it through your module's service.
-- **`.searchable()`** on a text column turns on search in the collection's table in the Admin. The search uses Medusa's free-text search. A `richtext` field cannot sit on a searchable column, because search would then match the JSON that the field stores.
+- **`.searchable()`** on a text column turns on search in the collection's table in the Admin. The search uses Medusa's [free-text search](https://docs.medusajs.com/learn/fundamentals/data-models/properties). A `richtext` field cannot sit on a searchable column, because search would then match the JSON that the field stores.
 - **A `json` column is not a field.** `metadata` is the only `json` column the plugin knows. Any other `json` column stays yours.
 - **`created_at`, `updated_at`, and `deleted_at`** are Medusa's own columns, added to every model. None of them can be a field.
 
@@ -163,7 +166,7 @@ Use `metadata` for values that say how a document is shown, not what it says. Ke
 The plugin treats a column as unique when a unique index covers that column alone. Either of these declares such an index:
 
 - `.unique()` on the property
-- an entry of `.indexes()` with `unique: true` over that one column
+- an entry of [`.indexes()`](https://docs.medusajs.com/learn/fundamentals/data-models/indexes) with `unique: true` over that one column
 
 Before the plugin saves a document, it reads the values that the other live documents already hold.
 

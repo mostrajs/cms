@@ -37,7 +37,7 @@ fields: {
 
 ## Model relations
 
-A document points at a document of another collection, or of its own collection, through a `belongsTo` on its model. DML also needs the other side, a `hasMany` on the target model, with `mappedBy` on both sides:
+A document points at a document of another collection, or of its own collection, through a `belongsTo` on its model. DML also needs the other side, a `hasMany` on the target model, with `mappedBy` on both sides, as [Data Model Relationships](https://docs.medusajs.com/learn/fundamentals/data-models/relationships) in Medusa's docs explains:
 
 ```ts
 // src/modules/content/models/content-category.ts

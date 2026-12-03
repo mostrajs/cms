@@ -1,6 +1,6 @@
 # User guide
 
-This guide is for the people who edit content in the Admin. It shows how to find a document, edit and publish it, and work with blocks, rich text, and files. The rest of the docs explains how a developer sets the content up.
+This guide is for the people who edit content in the Admin. It shows how to find a document, edit and publish it, and work with blocks, rich text, and files. The [developer docs](../index.md) explain how the content is set up.
 
 ## Finding content
 

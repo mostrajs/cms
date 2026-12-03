@@ -38,7 +38,7 @@ Every area row has two columns that place it:
 
 ## Area model
 
-One area model serves every collection with areas and every block type:
+One area model serves every collection with areas and every block type. It uses Medusa's [relationships and cascades](https://docs.medusajs.com/learn/fundamentals/data-models/relationships), [check constraints](https://docs.medusajs.com/learn/fundamentals/data-models/check-constraints), and [indexes](https://docs.medusajs.com/learn/fundamentals/data-models/indexes):
 
 ```ts
 // src/modules/content/models/content-area.ts
