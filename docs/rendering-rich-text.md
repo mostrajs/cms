@@ -1,6 +1,6 @@
 # Rendering rich text
 
-This page shows what a rich text field holds when your storefront reads it, and how the plugin's renderers turn it into React or HTML. [Fields](./fields.md#rich-text) covers how you configure the field and what the server accepts.
+This page shows what a rich text field holds when your storefront reads it, and how the plugin's renderers turn it into React or HTML. [Fields](./rich-text.md) covers how you configure the field and what the server accepts.
 
 ## Installing the plugin in a storefront
 
