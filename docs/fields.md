@@ -435,7 +435,8 @@ summary: { type: "richtext", label: "Summary" },
 - **What you read.** The Admin and the Store API give you the document as an object.
 - **Where Lexical runs.** Lexical runs in the Admin only. The server checks a document against the features of its field without Lexical.
 - **No stored HTML.** The plugin stores no HTML. Your storefront renders the document with the plugin's renderers or your own, as [Rendering rich text](./rendering-rich-text.md) shows.
-  A rich text field works in a collection and in a block. A table cannot show it as a column.
+
+A rich text field works in a collection and in a block. A table cannot show it as a column.
 
 ### Turning an existing field into rich text
 
@@ -448,26 +449,32 @@ You can change a field's `type` from `"text"` or `"textarea"` to `"richtext"` wi
 
 The features of a field set what the rich text editor offers and what the server accepts on a save. `@mostrajs/cms` exports a factory for each feature:
 
-| Factory                                   | Key             | What it allows                                                                           |
-| ----------------------------------------- | --------------- | ---------------------------------------------------------------------------------------- |
-| `BoldFeature()`                           | `bold`          | bold text                                                                                |
-| `ItalicFeature()`                         | `italic`        | italic text                                                                              |
-| `UnderlineFeature()`                      | `underline`     | underlined text                                                                          |
-| `StrikethroughFeature()`                  | `strikethrough` | struck-through text                                                                      |
-| `InlineCodeFeature()`                     | `inlineCode`    | code within a line of text                                                               |
-| `SubscriptFeature()`                      | `subscript`     | subscript text                                                                           |
-| `SuperscriptFeature()`                    | `superscript`   | superscript text                                                                         |
-| `HeadingFeature({ enabledHeadingSizes })` | `heading`       | headings of the listed levels, from `h1` to `h6`, or all six when the option is left out |
-| `UnorderedListFeature()`                  | `unorderedList` | bulleted lists, nested ones included                                                     |
-| `OrderedListFeature()`                    | `orderedList`   | numbered lists, nested ones included                                                     |
-| `BlockquoteFeature()`                     | `blockquote`    | quotes                                                                                   |
-| `LinkFeature({ linkPolicy })`             | `link`          | links whose URL the policy allows                                                        |
+| Factory                                   | Key                 | What it adds                                                                             | Default                        |
+| ----------------------------------------- | ------------------- | ---------------------------------------------------------------------------------------- | ------------------------------ |
+| `BoldFeature()`                           | `bold`              | bold text                                                                                | on                             |
+| `ItalicFeature()`                         | `italic`            | italic text                                                                              | on                             |
+| `UnderlineFeature()`                      | `underline`         | underlined text                                                                          | on                             |
+| `StrikethroughFeature()`                  | `strikethrough`     | struck-through text                                                                      | on                             |
+| `InlineCodeFeature()`                     | `inlineCode`        | code within a line of text                                                               | on                             |
+| `SubscriptFeature()`                      | `subscript`         | subscript text                                                                           | on                             |
+| `SuperscriptFeature()`                    | `superscript`       | superscript text                                                                         | on                             |
+| `HeadingFeature({ enabledHeadingSizes })` | `heading`           | headings of the listed levels, from `h1` to `h6`, or all six when the option is left out | on, `h2` to `h4`               |
+| `UnorderedListFeature()`                  | `unorderedList`     | bulleted lists, nested ones included                                                     | on                             |
+| `OrderedListFeature()`                    | `orderedList`       | numbered lists, nested ones included                                                     | on                             |
+| `BlockquoteFeature()`                     | `blockquote`        | quotes                                                                                   | on                             |
+| `LinkFeature({ linkPolicy })`             | `link`              | links whose URL the policy allows                                                        | on, by the default link policy |
+| `MarkdownShortcutsFeature()`              | `markdownShortcuts` | [Markdown shortcuts](#markdown-shortcuts), typed and pasted                              | on                             |
+| `FullScreenFeature()`                     | `fullScreen`        | the [full-screen](#full-screen) button                                                   | on                             |
+| `DragHandleFeature()`                     | `dragHandle`        | the handle that [moves paragraphs](#moving-paragraphs)                                   | on                             |
+| `MarkdownViewFeature()`                   | `markdownView`      | the [Markdown view](#markdown-view)                                                      | off                            |
+
+The last four add tools to the rich text editor and change nothing a document may hold, so the server checks nothing for them.
 
 Paragraphs, text, and line breaks need no feature.
 
 ### Markdown shortcuts
 
-The editor turns Markdown you type into what the field's features allow:
+With `MarkdownShortcutsFeature()`, the editor turns Markdown you type into what the field's other features allow:
 
 | You type                                 | You get                 | Feature                             |
 | ---------------------------------------- | ----------------------- | ----------------------------------- |
@@ -481,6 +488,10 @@ The editor turns Markdown you type into what the field's features allow:
 | `` `text` ``                             | inline code             | `inlineCode`                        |
 
 Markdown you paste, from a text editor, a `.md` file or a page that shows Markdown, turns the same way. A shortcut of a feature the field lacks stays as you typed or pasted it. A link has no shortcut: add it with the link button, which checks its URL.
+
+### Full screen
+
+With `FullScreenFeature()`, the toolbar has an **Open full screen** button. It lays the editor over the whole Admin, with the field's label above the toolbar. **Close full screen** or Escape brings it back. The button works in a disabled field too, so an editor can read a long text at full size.
 
 ### Markdown view
 
@@ -522,7 +533,7 @@ In the Admin, the editor opens the toolbar's **Actions** menu and picks **Edit a
 
 ### Moving paragraphs
 
-Point at a paragraph, a heading, a list or a quote, and a handle shows on its left. Drag the handle to move it above or below another. A list moves whole.
+With `DragHandleFeature()`, point at a paragraph, a heading, a list or a quote, and a handle shows on its left. Drag the handle to move it above or below another. A list moves whole. The handle does not show in a disabled field or in the Markdown view.
 
 ### Where a field's features come from
 
@@ -530,14 +541,14 @@ A field takes the first of these that is set:
 
 1. the field's own `features`
 2. the config's `richText.features`
-3. the built-in features, `DEFAULT_FEATURES` from `@mostrajs/cms/shared/rich-text` (every feature above, headings `h2` to `h4`, and links by the default link policy)
+3. the built-in features, `DEFAULT_FEATURES` from `@mostrajs/cms/shared/rich-text` (every feature in the table but the Markdown view, headings `h2` to `h4`, and links by the default link policy)
 
 | Option                            | Type                                                                      | Default                          | Description                                          |
 | --------------------------------- | ------------------------------------------------------------------------- | -------------------------------- | ---------------------------------------------------- |
 | `richText.features` in the config | `RichTextFeature[]`, or a function of `{ defaultFeatures }`               | the built-in features            | The features of every rich text field in the config. |
 | `features` in a field             | `RichTextFeature[]`, or a function of `{ defaultFeatures, rootFeatures }` | the config's `richText.features` | The field's own features.                            |
 
-- **A list** replaces the features it would otherwise fall back to.
+- **A list** replaces the features it would otherwise fall back to, the editor's tools included. A field with `[BoldFeature(), ItalicFeature(), LinkFeature()]` has no Markdown shortcuts, full-screen button or drag handle.
 - **A function** runs once, when Medusa starts. `defaultFeatures` holds the built-in features, and `rootFeatures` holds the features of the config.
 - **When two features share a key**, the last one wins.
 
