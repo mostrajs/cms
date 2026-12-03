@@ -540,9 +540,9 @@ Fumadocs shows as a tab of its own. It lands with 1d, after the release.
   run. No release.
 - `done` - 1a and 1b, written and checked, uncommitted (user, 2026-12-03): 26 pages, every link and
   anchor resolving, every heading under the rule, and the mostra-docs sync of the local docs building
-  every page into the sidebar. The move of 1a is kept as a patch for its own commit. Left: the user's
-  read, then the commits of "Proposed Solution".
-- `done` - 2a, written and checked, uncommitted: five pages in `docs/user-guide/`, each label checked
+  every page into the sidebar. Committed in the order of "Proposed Solution" and opened as PR #38
+  (2026-12-03). Left: the review and merge of PR #38.
+- `done` - 2a, written and checked, in PR #38: five pages in `docs/user-guide/`, each label checked
   against the Admin's English texts. The developer pages keep what a developer needs and link the
   guide. Left: the user's read.
 - `blocked` - 2b, prepared in mostra-docs: `user-guide/meta.json` makes "CMS user guide" a root folder,
