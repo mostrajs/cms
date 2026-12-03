@@ -81,11 +81,6 @@ Every kind of field takes the schemas. The base schema depends on the value the 
 | a boolean                                                   | `z.boolean()`         |
 | a number                                                    | `z.number()`          |
 
-### The types a media field takes
-
-- **`admin.mimeTypes`** sets the types that the picker of a media field offers and accepts, as exact types or `type/*`. Without it, the picker takes JPG, PNG, and WebP.
-- **The server's rule** comes from the media provider. `FileMediaProvider` takes `mimeTypes` in its options and refuses an upload of any other type. Without `mimeTypes`, it accepts any type.
-
 [Media](./media.md) covers the rest of a media field, including `stores` and the providers.
 
 ## Fields that pick from options
@@ -309,19 +304,7 @@ To keep a document in use from being deleted or unpublished, refuse both in a `v
 - **`listCmsReferencesWorkflow`**, from `@mostrajs/cms/workflows`
 - **The Admin route** `GET /admin/cms/collections/:collection/documents/:id/references`
 
-Both return the live rows of any collection that point at the document, leaving out the document itself. For an unknown or deleted document, the route answers `404`. Otherwise it answers:
-
-```json
-{
-  "references": [
-    {
-      "collection": "page_settings",
-      "field": "homepage_id",
-      "id": "pgset_01..."
-    }
-  ]
-}
-```
+Both return the live rows of any collection that point at the document, leaving out the document itself. [Admin API](./admin-api.md#get-admincmscollectionscollectiondocumentsidreferences) shows the route's answer.
 
 ### What the Store API returns
 

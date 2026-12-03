@@ -151,7 +151,7 @@ The collection's config lists its areas under `areas`, each with a `label` and t
 }
 ```
 
-The layout of the sections is explained in [The Admin](./admin.md#a-collections-form-sections).
+The layout of the sections is explained in [Forms](./forms.md#a-collections-form-sections).
 
 ### An area's keys
 

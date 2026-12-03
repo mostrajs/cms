@@ -67,7 +67,7 @@ The plugin creates the provider in each workflow step that needs it, and passes 
 | `maxFileSize` | number, in bytes | 10 MB (`10485760`) | The largest file an upload may have. The upload route refuses a larger file, and the Admin's drop zone shows the limit and refuses a larger file before uploading it. |
 | `mimeTypes` | `string[]`, exact types or `type/*` | any type | The types a file may have. The server refuses a file of any other type with `The file type "<type>" is not allowed`. |
 
-[Fields](./fields.md#a-fields-config) explains how this `mimeTypes` relates to the `admin.mimeTypes` of a field. The server enforces the provider's list. A field's list narrows what the field's picker offers.
+[The types a media field takes](#the-types-a-media-field-takes) explains how this `mimeTypes` relates to the `admin.mimeTypes` of a field. The server enforces the provider's list. A field's list narrows what the field's picker offers.
 
 ### When `FileMediaProvider` stops Medusa from starting
 
@@ -102,7 +102,7 @@ A media field has `type: "media"` and a `stores` option. A field for one file si
 | `stores` | `"id"` or `"url"` | - | What the column holds for a file, one that the provider can read. |
 | `multiple` | boolean | - | Holds several files, on an array column, in the order the editor puts them. |
 | `max` | number | no limit | The most files a `multiple` field holds. |
-| `admin.mimeTypes` | `string[]` | see [Fields](./fields.md#a-fields-config) | The MIME types the picker of the field offers. |
+| `admin.mimeTypes` | `string[]` | see [below](#the-types-a-media-field-takes) | The MIME types the picker of the field offers. |
 
 ```ts
 // src/modules/content/models/content-page.ts
@@ -137,6 +137,11 @@ As with any field, a schema decides whether the field must be filled (see [Valid
 
 - **A single file** - `serverValidation: z.string()`
 - **Several files** - `serverValidation: z.array(z.string())`
+
+### The types a media field takes
+
+- **`admin.mimeTypes`** sets the types that the picker of a media field offers and accepts, as exact types or `type/*`. Without it, the picker takes JPG, PNG, and WebP.
+- **The server's rule** comes from the media provider. `FileMediaProvider` takes `mimeTypes` in its options and refuses an upload of any other type. Without `mimeTypes`, it accepts any type.
 
 ### What the registry checks at startup
 
@@ -210,48 +215,7 @@ If the provider has a `list` method, it can be searched, and the field also show
 
 An image shows a preview from its `thumbnail_url`, or from its `url` when there is none. Any other file shows as a document icon.
 
-## The Admin's media routes
-
-The picker uses two Admin routes. Like every route under `/admin`, both need an Admin session. The Store API has no media route, as reading a document already returns its records.
-
-### `POST /admin/cms/media`
-
-Uploads a file through the provider. The body is `multipart/form-data` with one `file`. The route returns the record that the provider's `upload` method returned:
-
-```ts
-{ media: Media }
-```
-
-### `GET /admin/cms/media`
-
-Searches the provider's records through its `list` method.
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `q` | string | - | The search text. |
-| `mime_type` | string, one or several | - | The MIME types to keep, exact or `type/*`. |
-| `limit` | number, 1 to 100 | `10` | The number of records per page. |
-| `offset` | number | - | The number of records to skip. |
-
-The route returns a page of records:
-
-```ts
-{
-  media: Media[]
-  count: number
-  limit: number
-  offset: number
-}
-```
-
-### When a media route fails
-
-- **The config names no media provider** - `The CMS config names no media provider`, `400` from both routes.
-- **The upload body holds no file** - `The body holds no "file"`, `400`.
-- **The upload body cannot be parsed, for example because it holds a second file** - `The file could not be read: <reason>`, `400`.
-- **The uploaded file is over `maxFileSize`** - `The file is larger than <n> bytes`, `400`.
-- **The type of the uploaded file is outside the provider's `mimeTypes`** - `The file type "<type>" is not allowed`, `400`.
-- **You search a provider without `list`** - `The media provider "file" does not support search`, `400`.
+[Admin API](./admin-api.md#the-admins-media-routes) lists the routes the picker uses.
 
 ## Writing your own provider
 

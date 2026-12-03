@@ -1,6 +1,6 @@
 # Workflows and events
 
-This page shows how your backend code uses the plugin. It covers the workflows and steps you run, the events you subscribe to, the hook that refuses a write, and the cache that writes clear. What the Store API answers over HTTP is in [Store API](./store-api.md). Drafts and versions are explained in [Collections, drafts and singletons](./collections.md#drafts-and-versions).
+This page shows how your backend code uses the plugin. It covers the workflows and steps you run, the events you subscribe to, the hook that refuses a write, and the cache that writes clear. What the Store API answers over HTTP is in [Store API](./store-api.md). Drafts and versions are explained in [Drafts and versions](./drafts.md).
 
 ## What `@mostrajs/cms/workflows` exports
 

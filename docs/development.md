@@ -24,7 +24,7 @@ In the project, once:
 npx medusa plugin:add @mostrajs/cms
 ```
 
-Register the plugin in the project's `medusa-config.ts`, as [Basic setup](../README.md#basic-setup) in the README shows.
+Register the plugin in the project's `medusa-config.ts`, as [Getting started](./getting-started.md) shows.
 
 In the same file, add the packages that the dashboard and the plugin's Admin share to the Admin's `dedupe`:
 

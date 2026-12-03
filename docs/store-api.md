@@ -19,7 +19,7 @@ Every collection gets three read-only routes under `/store/cms`, addressed by th
 The Store API serves published documents only:
 
 - A draft that was never published, an unpublished document, and a deleted document never appear in a list. Reading one of them by its id or slug answers `404`.
-- If the collection has [drafts](./collections.md#drafts-and-versions) (`drafts: true`), the routes keep serving the published content of a document while a newer draft waits. When an editor publishes the draft, the routes serve the new content.
+- If the collection has [drafts](./drafts.md) (`drafts: true`), the routes keep serving the published content of a document while a newer draft waits. When an editor publishes the draft, the routes serve the new content.
 
 ### Reading a singleton
 
