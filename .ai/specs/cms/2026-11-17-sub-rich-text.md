@@ -1151,7 +1151,7 @@ plain text.
 
 Later sub-phases get their steps when they are next. 3a, 3b, 3c, 3h, 3i, 3j, 3k, 3l, 3m and 4a are
 done: the user's walkthrough in the host passed for 3b, 3h, 3i, 3j, 3l and 3m (2026-12-03), and 3k's
-reading of the page. 3d is built (2026-12-03). 3e, 3f and 3g stay deferred.
+reading of the page. 3d is done too (2026-12-03), so Phase 3 is done but the deferred 3e, 3f and 3g.
 
 ## Implementation Plan
 
@@ -2139,11 +2139,12 @@ saves and reloads it, and finds no button in a field on the defaults.
   3l (PR #31). `docs/fields.md` then names the four editor tools in its Features table, with a Default
   column, and gains "Full screen", on a branch of its own, so the release does not wait for 3k. The
   user's walkthrough in the host passed (2026-12-03).
-- `in-progress` - **3d, the horizontal rule** / P3d.1 to P3d.4 built (2026-12-03), on
-  `feat/rich-text-horizontal-rule`. Render, check and editor follow the line break and the lists:
+- `done` - **3d, the horizontal rule** / P3d.1 to P3d.4 built (2026-12-03), on
+  `feat/rich-text-horizontal-rule`, merged into `develop` (PR #34). Render, check and editor follow the line break and the lists:
   `EMPTY_ELEMENTS` maps a line break and a rule to their tags, and `HorizontalRuleExtension` sits in
   the core beside `ListExtension`. The rule's selected outline uses Lexical's `hrSelected` theme key.
-  The gate passes, with 1362 unit tests. Next: the PR, then the user's walkthrough in the host.
+  The gate passes, with 1362 unit tests. The user's walkthrough in the host passed (2026-12-03): a rule
+  inserted from the button and from `---`, saved and reloaded.
 - `done` - **3k, rich text docs** / P3k.1 and P3k.2 built (2026-12-03), on
   `docs/rich-text-page`. `docs/rich-text.md` holds the section `docs/fields.md` had, which keeps a short
   paragraph and a link. The index holds the move alone, its text unchanged but the heading levels and
