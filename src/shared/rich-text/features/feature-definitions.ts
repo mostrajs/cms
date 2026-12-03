@@ -1,10 +1,13 @@
 import type { RichTextFeatureKey } from "../types/feature"
 import { BLOCKQUOTE_FEATURE_DEFINITION } from "./blockquote-feature"
 import { BOLD_FEATURE_DEFINITION } from "./bold-feature"
+import { DRAG_HANDLE_FEATURE_DEFINITION } from "./drag-handle-feature"
+import { FULL_SCREEN_FEATURE_DEFINITION } from "./full-screen-feature"
 import { HEADING_FEATURE_DEFINITION } from "./heading-feature"
 import { INLINE_CODE_FEATURE_DEFINITION } from "./inline-code-feature"
 import { ITALIC_FEATURE_DEFINITION } from "./italic-feature"
 import { LINK_FEATURE_DEFINITION } from "./link-feature"
+import { MARKDOWN_SHORTCUTS_FEATURE_DEFINITION } from "./markdown-shortcuts-feature"
 import { ORDERED_LIST_FEATURE_DEFINITION } from "./ordered-list-feature"
 import { STRIKETHROUGH_FEATURE_DEFINITION } from "./strikethrough-feature"
 import { SUBSCRIPT_FEATURE_DEFINITION } from "./subscript-feature"
@@ -32,4 +35,7 @@ export const FEATURE_DEFINITIONS: {
   orderedList: ORDERED_LIST_FEATURE_DEFINITION,
   blockquote: BLOCKQUOTE_FEATURE_DEFINITION,
   link: LINK_FEATURE_DEFINITION,
+  markdownShortcuts: MARKDOWN_SHORTCUTS_FEATURE_DEFINITION,
+  fullScreen: FULL_SCREEN_FEATURE_DEFINITION,
+  dragHandle: DRAG_HANDLE_FEATURE_DEFINITION,
 }

@@ -2,6 +2,9 @@ import { model } from "@medusajs/framework/utils"
 import { z } from "@medusajs/framework/zod"
 import { prepareRegistry } from "../prepare-registry"
 import { BoldFeature } from "../../../shared/rich-text/features/bold-feature"
+import { DragHandleFeature } from "../../../shared/rich-text/features/drag-handle-feature"
+import { FullScreenFeature } from "../../../shared/rich-text/features/full-screen-feature"
+import { MarkdownShortcutsFeature } from "../../../shared/rich-text/features/markdown-shortcuts-feature"
 import { HeadingFeature } from "../../../shared/rich-text/features/heading-feature"
 import { InlineCodeFeature } from "../../../shared/rich-text/features/inline-code-feature"
 import { ItalicFeature } from "../../../shared/rich-text/features/italic-feature"
@@ -3053,6 +3056,9 @@ describe("prepareRegistry, on rich text", () => {
         },
       },
     },
+    { key: "markdownShortcuts", props: {} },
+    { key: "fullScreen", props: {} },
+    { key: "dragHandle", props: {} },
   ]
 
   it("gives a richtext field the built-in features, headings h2 to h4 and the default links", () => {
@@ -3120,7 +3126,9 @@ describe("prepareRegistry, on rich text", () => {
         defaultFeatures.filter((feature) => feature.key !== "link"),
     }
 
-    expect(fieldOf(config)?.features).toEqual(DEFAULT_FEATURES.slice(0, -1))
+    expect(fieldOf(config)?.features).toEqual(
+      DEFAULT_FEATURES.filter((feature) => feature.key !== "link")
+    )
   })
 
   it("runs a field's features function once, with a copy of the config's features", () => {
@@ -3179,6 +3187,9 @@ describe("prepareRegistry, on rich text", () => {
       "orderedList",
       "blockquote",
       "link",
+      "markdownShortcuts",
+      "fullScreen",
+      "dragHandle",
       "heading",
     ])
     expect(
@@ -3223,6 +3234,22 @@ describe("prepareRegistry, on rich text", () => {
     ])
   })
 
+  it("takes the editor features from their factories", () => {
+    const config = buildRichTextConfig({
+      features: [
+        MarkdownShortcutsFeature(),
+        FullScreenFeature(),
+        DragHandleFeature(),
+      ],
+    })
+
+    expect(fieldOf(config)?.features).toEqual([
+      { key: "markdownShortcuts", props: {} },
+      { key: "fullScreen", props: {} },
+      { key: "dragHandle", props: {} },
+    ])
+  })
+
   it("takes a heading feature with no size, which offers no heading", () => {
     const config = buildRichTextConfig({
       features: [HeadingFeature({ enabledHeadingSizes: [] })],
@@ -3250,7 +3277,7 @@ describe("prepareRegistry, on rich text", () => {
           ],
         }
       },
-      'config: richText: "features" must hold the plugin\'s features, such as BoldFeature(); their keys are bold, italic, underline, strikethrough, inlineCode, subscript, superscript, heading, unorderedList, orderedList, blockquote, link',
+      'config: richText: "features" must hold the plugin\'s features, such as BoldFeature(); their keys are bold, italic, underline, strikethrough, inlineCode, subscript, superscript, heading, unorderedList, orderedList, blockquote, link, markdownShortcuts, fullScreen, dragHandle',
     ],
     [
       "features that are no list",

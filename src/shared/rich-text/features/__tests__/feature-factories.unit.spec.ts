@@ -1,9 +1,12 @@
 import { BlockquoteFeature } from "../blockquote-feature"
 import { BoldFeature } from "../bold-feature"
+import { DragHandleFeature } from "../drag-handle-feature"
+import { FullScreenFeature } from "../full-screen-feature"
 import { HeadingFeature } from "../heading-feature"
 import { InlineCodeFeature } from "../inline-code-feature"
 import { ItalicFeature } from "../italic-feature"
 import { LinkFeature } from "../link-feature"
+import { MarkdownShortcutsFeature } from "../markdown-shortcuts-feature"
 import { OrderedListFeature } from "../ordered-list-feature"
 import { FEATURE_DEFINITIONS } from "../feature-definitions"
 import { StrikethroughFeature } from "../strikethrough-feature"
@@ -24,6 +27,9 @@ describe("rich text feature factories", () => {
     [UnorderedListFeature, "unorderedList"],
     [OrderedListFeature, "orderedList"],
     [BlockquoteFeature, "blockquote"],
+    [MarkdownShortcutsFeature, "markdownShortcuts"],
+    [FullScreenFeature, "fullScreen"],
+    [DragHandleFeature, "dragHandle"],
   ])("returns a feature without options under its key", (factory, key) => {
     expect(factory()).toEqual({ key, props: {} })
   })
@@ -63,6 +69,13 @@ describe("rich text feature factories", () => {
         textFormat,
         nodeTypes: [],
       })
+    }
+  )
+
+  it.each(["markdownShortcuts", "fullScreen", "dragHandle"] as const)(
+    "gives the editor feature %s no node and no format",
+    (key) => {
+      expect(FEATURE_DEFINITIONS[key]).toEqual({ key, nodeTypes: [] })
     }
   )
 

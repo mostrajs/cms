@@ -16,6 +16,9 @@ describe("DEFAULT_FEATURES", () => {
       "orderedList",
       "blockquote",
       "link",
+      "markdownShortcuts",
+      "fullScreen",
+      "dragHandle",
     ])
   })
 

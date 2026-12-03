@@ -123,6 +123,26 @@ const buildNestedList = (items: number): RichTextNode => {
 }
 
 describe("validateDocument", () => {
+  it("takes paragraphs and refuses bold in a field of the editor features alone, which own nothing", () => {
+    const editorOnly: RichTextSettings = {
+      features: [
+        { key: "markdownShortcuts", props: {} },
+        { key: "fullScreen", props: {} },
+        { key: "dragHandle", props: {} },
+      ],
+    }
+
+    expect(
+      validateDocument(buildParagraphDocument([buildText("Plain")]), editorOnly)
+    ).toEqual([])
+    expect(
+      validateDocument(
+        buildParagraphDocument([buildText("Bold", { format: 1 })]),
+        editorOnly
+      )
+    ).not.toEqual([])
+  })
+
   it("takes a document using every built-in feature, a nested list item's indent included", () => {
     const document = buildDocument(
       buildElement("heading", [buildText("Title")], { tag: "h2" }),
