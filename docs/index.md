@@ -1,6 +1,11 @@
 # Overview
 
-Mostra is a CMS that runs inside your Medusa v2 project. Your content lives in your own data models and database, editors manage it in the Admin, and the Store API serves it to your storefront. These docs are for the developers who set it up and build on it, starting with [Getting started](./getting-started.md). Editors have their own [User guide](./user-guide/index.md).
+Mostra is a CMS that runs inside your Medusa v2 project. Your content lives in your own data models and database, editors manage it in the Admin, and the Store API serves it to your storefront.
+
+These docs are for the developers who set it up and build on it. Start with [Getting started](./getting-started.md).
+
+> [!TIP]
+> Editors who work in the Admin have a [User guide](./user-guide/index.md) of their own.
 
 ## Parts
 
