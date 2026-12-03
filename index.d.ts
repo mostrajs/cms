@@ -5,11 +5,11 @@ export * from "./.medusa/server/src/lib/index"
 
 declare module "@medusajs/admin-shared" {
   interface InjectionZoneRegistry {
-    /** A route's page, under its collections; the widget's `data` is `CmsRouteWidgetData`. */
+    /** A route's page, under its collections; the widget's `data` is `RouteWidgetData`. */
     "cms.route.details": true
     /** The side column of a route's page. */
     "cms.route.details.side": true
-    /** A document's page, under its form; the widget's `data` is `CmsDocumentWidgetData`. */
+    /** A document's page, under its form; the widget's `data` is `DocumentWidgetData`. */
     "cms.document.details": true
     /** The side column of a document's page, under its status and history. */
     "cms.document.details.side": true
