@@ -909,9 +909,8 @@ slug answers 404, a broken registry 500 with its message. No route declares `pol
 
 | Method and path | Body / query | Answer |
 |---|---|---|
-| `GET /admin/cms/health` | - | `{ registry: "resolved" }`, or 500 naming the problem |
 | `GET /admin/cms/collections` | - | `{ collections: ClientCollection[], media_provider: { searchable, maxFileSize } \| null }`, each collection with its document `count`; `media_provider` is what the Admin's picker needs of the provider, `null` without one |
-| `GET /admin/cms/collections/:collection/documents` | `q`, `status`, `order`, `limit` (default 20), `offset` | `{ documents, count, limit, offset }` - no areas |
+| `GET /admin/cms/collections/:collection/documents` | `q`, `status`, `order`, `limit` (default 20, at most 100), `offset` | `{ documents, count, limit, offset }` - no areas |
 | `GET /admin/cms/collections/:collection/taken-values` | `column`, `value` | `{ taken, suggestion? }` - whether a live document holds the value, and when it does, its first free `-<n>` form (`findFreeValue`, in the `check-cms-taken-value` workflow); a column without a unique index is never taken. From P1a.5 it also takes the document's own `id`, which does not count |
 | `POST /admin/cms/collections/:collection/validate` | the document's columns, as for a create; query `id`, from P1a.5, for the document being edited | `{ errors: [{ path, message }] }` - 200 with every problem a save would meet, the fields' `validation` schemas and taken values included, the edited document's own values not counted as taken; nothing is written |
 | `POST /admin/cms/collections/:collection/documents` | columns, relations and areas | `{ document }` |

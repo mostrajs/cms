@@ -351,6 +351,7 @@ medusaIntegrationTestRunner({
         ["an order by a json column", "order=extra"],
         ["an unknown status", "status=archived"],
         ["an unknown parameter", "fields=id"],
+        ["a limit over 100", "limit=101"],
       ])("answers 400 to %s", async (_name, query) => {
         const headers = await createAdminHeaders(getContainer())
         const { response } = await api

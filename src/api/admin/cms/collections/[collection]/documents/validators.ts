@@ -12,7 +12,7 @@ export const AdminGetCmsDocumentsParams = z.object({
   q: z.string().optional(),
   status: z.enum(["draft", "published"]).optional(),
   order: z.string().optional(),
-  limit: z.coerce.number().int().min(1).default(DOCUMENTS_PAGE_SIZE),
+  limit: z.coerce.number().int().min(1).max(100).default(DOCUMENTS_PAGE_SIZE),
   offset: z.coerce.number().int().min(0).default(0),
 })
 
