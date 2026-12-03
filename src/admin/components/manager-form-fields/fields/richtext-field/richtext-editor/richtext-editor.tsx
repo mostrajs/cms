@@ -11,7 +11,7 @@ import { DEFAULT_ACTIONS } from "../../../../../../shared/rich-text/actions/cons
 import { DEFAULT_FEATURES } from "../../../../../../shared/rich-text/features/constants/default-features"
 import type { ManagerFormInputProps } from "../../types/input-props"
 import { EDITOR_MIN_HEIGHT } from "../constants/editor-height"
-import { DragHandle } from "./drag-handle"
+import { DragHandle } from "./features/drag-handle/drag-handle"
 import { MarkdownView } from "./markdown-view"
 import { EditablePlugin } from "./editable-plugin"
 import { EDITOR_STYLES } from "./constants/editor-theme"

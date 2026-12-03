@@ -23,8 +23,8 @@ import type {
   RichTextFeatureKey,
 } from "../../../../../../../../shared/rich-text/types/feature"
 import { buildFieldEditorExtension } from "../build-field-editor-extension"
-import { MarkdownPasteExtension } from "../markdown-paste-extension"
-import { MarkdownShortcutsExtension } from "../markdown-shortcuts-extension"
+import { MarkdownPasteExtension } from "../../features/markdown-shortcuts/extensions/markdown-paste-extension"
+import { MarkdownShortcutsExtension } from "../../features/markdown-shortcuts/extensions/markdown-shortcuts-extension"
 import { DEFAULT_LINK_POLICY } from "../../../../../../../../shared/sanitize/constants/link-policy"
 
 /**

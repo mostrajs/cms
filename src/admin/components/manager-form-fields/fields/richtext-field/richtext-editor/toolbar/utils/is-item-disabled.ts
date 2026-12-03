@@ -1,5 +1,5 @@
 import type { EditorView } from "../../types/editor-view"
-import type { EditorItem } from "../types/editor-item"
+import type { EditorItem } from "../../types/editor-item"
 
 /** The views an item works in when it names none. */
 const DEFAULT_VIEWS: EditorView[] = ["richText"]

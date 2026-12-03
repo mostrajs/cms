@@ -8,8 +8,8 @@ import { findFeature } from "../../../../../../../shared/rich-text/utils/find-fe
 import { EDITOR_THEME } from "../constants/editor-theme"
 import { throwEditorError } from "../utils/throw-editor-error"
 import { FeatureGuardExtension } from "./feature-guard-extension"
-import { MarkdownPasteExtension } from "./markdown-paste-extension"
-import { MarkdownShortcutsExtension } from "./markdown-shortcuts-extension"
+import { MarkdownPasteExtension } from "../features/markdown-shortcuts/extensions/markdown-paste-extension"
+import { MarkdownShortcutsExtension } from "../features/markdown-shortcuts/extensions/markdown-shortcuts-extension"
 import type { RichTextSettings } from "../../../../../../../shared/rich-text/types/settings"
 import { HISTORY_MAX_DEPTH } from "../constants/history"
 

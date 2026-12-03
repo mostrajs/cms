@@ -1,5 +1,5 @@
 import { Fragment } from "react"
-import type { EditorItem } from "./types/editor-item"
+import type { EditorItem } from "../types/editor-item"
 import { useSelectionState } from "./hooks/use-selection-state"
 import { isItemDisabled } from "./utils/is-item-disabled"
 import { ActionsMenu } from "./actions-menu"

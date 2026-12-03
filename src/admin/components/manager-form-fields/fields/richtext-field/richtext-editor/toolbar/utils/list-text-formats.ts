@@ -1,8 +1,8 @@
 import { findFeature } from "../../../../../../../../shared/rich-text/utils/find-feature"
 import { TEXT_FORMATS } from "../constants/text-formats"
 import type { RichTextSettings } from "../../../../../../../../shared/rich-text/types/settings"
-import type { TextFormat } from "../types/text-format"
-import type { SelectionState } from "../types/selection-state"
+import type { TextFormat } from "../../types/text-format"
+import type { SelectionState } from "../../types/selection-state"
 
 /**
  * Lists the text formats a field's toolbar shows: those of its features, and any the selection holds,
