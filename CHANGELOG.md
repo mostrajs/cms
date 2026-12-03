@@ -1,5 +1,31 @@
 # @mostrajs/cms
 
+## 0.2.1
+
+### Patch Changes
+
+- [#31](https://github.com/mostrajs/cms/pull/31) [`2a8444a`](https://github.com/mostrajs/cms/commit/2a8444aca1bf07a5c03fbbddf643db1936cac039) Thanks [@kriss145](https://github.com/kriss145)! - The rich text editor gains Markdown shortcuts, a Markdown view and a drag handle, and each of its tools is a feature a field can leave out.
+
+  **Behaviour changes - read before upgrading**
+
+  - A field whose `features` is a list of its own shows no full-screen button until the list holds `FullScreenFeature()`. A field on the defaults, or with a function of `defaultFeatures` or `rootFeatures`, keeps it.
+
+  **Features**
+
+  - **`MarkdownShortcutsFeature()`** - Markdown typed or pasted, such as `## `, `- ` or `**bold**`, turns into what the field's features allow. On by default.
+  - **`DragHandleFeature()`** - a paragraph, heading, list or quote moves above or below another by the handle beside it. On by default.
+  - **`FullScreenFeature()`** - the button that opens the editor over the whole Admin. On by default.
+  - **`MarkdownViewFeature()`** - the field edited as Markdown from the editor's **Actions** menu, and saved as the same document. Underline, subscript and superscript lose their format when the view opens, and undo brings it back. Off by default.
+  - `RichTextFeatureKey` has the keys `markdownShortcuts`, `dragHandle`, `fullScreen` and `markdownView`, which an exhaustive `switch` handles.
+
+- [#34](https://github.com/mostrajs/cms/pull/34) [`9c45ac5`](https://github.com/mostrajs/cms/commit/9c45ac57c9d6f0922982ad37921bf24c1b39d439) Thanks [@kriss145](https://github.com/kriss145)! - A rich text field can hold horizontal rules, which `HorizontalRuleFeature()` turns on.
+
+  **Features**
+
+  - **`HorizontalRuleFeature()`** - a toolbar button inserts a rule between blocks, and `---` alone on a line makes one. Off by default.
+  - The renderers write a rule as `<hr>`, under the component key `horizontalRule`.
+  - `RichTextFeatureKey` has the key `horizontalRule`, which an exhaustive `switch` handles.
+
 ## 0.2.0
 
 ### Minor Changes
