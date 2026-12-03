@@ -33,8 +33,8 @@ export type FieldEditorInput = {
 /**
  * Builds the root extension of a field's editor: rich text, a history of at most 100 steps, the list and
  * link extensions - present whatever the field allows, so a stored list or link can be removed - and
- * the guard, which lets through only what the field's features add, and the Markdown shortcuts and
- * paste of those features. A link is made only when the field
+ * the guard, which lets through only what the field's features add, and, with the Markdown shortcuts
+ * feature, the Markdown shortcuts and paste of those features. A link is made only when the field
  * has the link feature and its URL passes that feature's link policy.
  *
  * @param input - The field's name, its stored document, whether it is disabled, and its settings.
@@ -47,6 +47,8 @@ export const buildFieldEditorExtension = ({
   settings,
 }: FieldEditorInput) => {
   const linkFeature = findFeature(settings.features, "link")
+  const hasMarkdownShortcuts =
+    findFeature(settings.features, "markdownShortcuts") !== undefined
 
   return defineExtension({
     name: "@mostrajs/cms/field-editor",
@@ -66,10 +68,17 @@ export const buildFieldEditorExtension = ({
           validateUrl(url, linkFeature.props.linkPolicy) === true,
       }),
       configExtension(FeatureGuardExtension, { features: settings.features }),
-      configExtension(MarkdownShortcutsExtension, {
-        features: settings.features,
-      }),
-      configExtension(MarkdownPasteExtension, { features: settings.features }),
+      // Typed and pasted Markdown, with the field's Markdown shortcuts only.
+      ...(hasMarkdownShortcuts
+        ? [
+            configExtension(MarkdownShortcutsExtension, {
+              features: settings.features,
+            }),
+            configExtension(MarkdownPasteExtension, {
+              features: settings.features,
+            }),
+          ]
+        : []),
     ],
   })
 }

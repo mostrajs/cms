@@ -50,4 +50,22 @@ describe("EDITOR_ITEMS", () => {
       })
     ).toBe(true)
   })
+
+  it("shows the full-screen button only in a field with the full-screen feature", () => {
+    const item = EDITOR_ITEMS.find(({ key }) => key === "fullScreen")
+    const context = {
+      selection: {} as never,
+      view: "richText" as const,
+    }
+
+    expect(
+      item?.isShown?.({ ...context, settings: { features: [], actions: [] } })
+    ).toBe(false)
+    expect(
+      item?.isShown?.({
+        ...context,
+        settings: { features: [{ key: "fullScreen", props: {} }], actions: [] },
+      })
+    ).toBe(true)
+  })
 })

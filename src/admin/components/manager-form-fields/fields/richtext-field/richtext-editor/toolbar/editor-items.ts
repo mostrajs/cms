@@ -14,8 +14,8 @@ import { MarkdownViewMenuItem } from "./markdown-view-menu-item"
  * The editor's items, in their order: undo and redo, the block type menu, the text formats, the lists,
  * the link, and full screen on the toolbar, then the Markdown view in the "Actions" menu. Each feature's
  * item shows when the field has one of its features or the selection holds what it sets, and an
- * action's when the field turned it on. Full screen belongs to no feature: it always shows, in every
- * view and in a disabled field. A new feature's controls or a new action join as one more entry. Keys
+ * action's when the field turned it on. Full screen shows with its feature, in every view and in a
+ * disabled field. A new feature's controls or a new action join as one more entry. Keys
  * are camelCase, as the config's feature and action keys are, and an action's item takes its action's.
  */
 export const EDITOR_ITEMS: EditorItem[] = [
@@ -57,6 +57,8 @@ export const EDITOR_ITEMS: EditorItem[] = [
   {
     key: "fullScreen",
     placement: "toolbar",
+    isShown: ({ settings: { features } }) =>
+      findFeature(features, "fullScreen") !== undefined,
     views: ["richText", "markdown"],
     readOnly: true,
     Component: FullScreenButton,

@@ -4,6 +4,7 @@ import { OnChangePlugin } from "@lexical/react/LexicalOnChangePlugin"
 import { clx, Text } from "@medusajs/ui"
 import type { EditorState } from "lexical"
 import { useRef, useState } from "react"
+import { findFeature } from "../../../../../../shared/rich-text/utils/find-feature"
 import { isDocument } from "../../../../../../shared/rich-text/utils/is-document"
 import { isDocumentEmpty } from "../../../../../../shared/rich-text/utils/is-document-empty"
 import { DEFAULT_ACTIONS } from "../../../../../../shared/rich-text/actions/constants/default-actions"
@@ -57,6 +58,10 @@ const RichTextEditor = ({
   const { isFullScreen } = fullScreen
   const editorView = useEditorViewState()
   const isMarkdownView = editorView.view === "markdown"
+  // A disabled field shows no drag handle, so its text needs no room for one.
+  const hasDragHandle =
+    findFeature(settings.features, "dragHandle") !== undefined &&
+    !config.disabled
   // The element around the editable area, where the drag handle is placed once it is mounted.
   const [anchor, setAnchor] = useState<HTMLDivElement | null>(null)
   // Built once per mounted field: a new extension would build a new editor and drop what was typed.
@@ -130,8 +135,8 @@ const RichTextEditor = ({
                   onBlur={field.onBlur}
                   className={clx(
                     "txt-small text-ui-fg-base py-2 outline-none",
-                    // Room on the left for the drag handle, which a disabled field does not show.
-                    config.disabled ? "px-3" : "pl-8 pr-3",
+                    // Room on the left for the drag handle.
+                    hasDragHandle ? "pl-8 pr-3" : "px-3",
                     isMarkdownView && "hidden"
                   )}
                   // Inline, as the dashboard's styles hold no class of this height.
@@ -147,7 +152,9 @@ const RichTextEditor = ({
                 )}
               </div>
             </div>
-            {anchor && !isMarkdownView && <DragHandle anchorElem={anchor} />}
+            {anchor && hasDragHandle && !isMarkdownView && (
+              <DragHandle anchorElem={anchor} />
+            )}
             <OnChangePlugin ignoreSelectionChange onChange={onChange} />
             <EditablePlugin disabled={config.disabled} />
             <style>{EDITOR_STYLES}</style>
