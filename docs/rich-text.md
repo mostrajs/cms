@@ -1,8 +1,8 @@
 # Rich text
 
-This page covers the `richtext` field: its features, what the rich text editor offers, and what the server checks on a save. Rendering a document in your storefront is in [Rendering rich text](./rendering-rich-text.md).
+A rich text field holds formatted text, which an editor writes in the Admin with a rich text editor. This page covers its features, the editor's tools, and what the server checks on a save. Rendering a document in your storefront is in [Rendering rich text](./rendering-rich-text.md).
 
-A `richtext` field holds formatted text. In the Admin, an editor writes it in a rich text editor built on [Lexical](https://lexical.dev):
+The field's type is `richtext`, and the editor is built on [Lexical](https://lexical.dev):
 
 ```ts
 // src/cms/config.ts, in a collection's or a block's fields
@@ -39,7 +39,7 @@ The features of a field set what the rich text editor offers and what the server
 | `DragHandleFeature()`                     | `dragHandle`        | the handle that [moves paragraphs](#moving-paragraphs)                                   | on                             |
 | `MarkdownViewFeature()`                   | `markdownView`      | the [Markdown view](#markdown-view)                                                      | off                            |
 
-The last four add tools to the rich text editor and change nothing a document may hold, so the server checks nothing for them.
+The last four add tools to [the rich text editor](#the-rich-text-editor) and change nothing a document may hold, so the server checks nothing for them.
 
 Paragraphs, text, and line breaks need no feature.
 
@@ -121,7 +121,11 @@ Each key of the feature's policy replaces the same key of the default policy, wh
 
 A link opens in the same tab, or in a new tab with `target: "_blank"`. The server checks a link in rich text by the same rules as a `url` field, which [Fields](./fields.md#text-links-and-safe-output) explains.
 
-## Markdown shortcuts
+## The rich text editor
+
+The editor's toolbar shows the controls of the field's features. Four features add tools to the editor itself, and three of them are on by default.
+
+### Markdown shortcuts
 
 With `MarkdownShortcutsFeature()`, the editor turns Markdown you type into what the field's other features allow:
 
@@ -138,11 +142,11 @@ With `MarkdownShortcutsFeature()`, the editor turns Markdown you type into what 
 
 Markdown you paste, from a text editor, a `.md` file or a page that shows Markdown, turns the same way. A shortcut of a feature the field lacks stays as you typed or pasted it. A link has no shortcut: add it with the link button, which checks its URL.
 
-## Full screen
+### Full screen
 
 With `FullScreenFeature()`, the toolbar has an **Open full screen** button. It lays the editor over the whole Admin, with the field's label above the toolbar. **Close full screen** or Escape brings it back. The button works in a disabled field too, so an editor can read a long text at full size.
 
-## Markdown view
+### Markdown view
 
 The Markdown view lets an editor edit a rich text field as Markdown, in a plain text area. It is off by default. Turn it on with `MarkdownViewFeature()` in `features`, for every rich text field in the config's `richText`, or for one field:
 
@@ -180,7 +184,7 @@ In the Admin, the editor opens the toolbar's **Actions** menu and picks **Edit a
 - **Formatting the field does not allow** stays as its Markdown text, such as `## Title` in a field without headings.
 - **A link** written as `[text](url)` is checked against the field's link policy when the document is saved.
 
-## Moving paragraphs
+### Moving paragraphs
 
 With `DragHandleFeature()`, point at a paragraph, a heading, a list or a quote, and a handle shows on its left. Drag the handle to move it above or below another. A list moves whole. The handle does not show in a disabled field or in the Markdown view.
 
@@ -204,7 +208,3 @@ The server checks every document against the features of its field, without the 
 - a control character in the text other than a tab or a line break
 
 The plugin stores a document without text, such as an empty paragraph or only line breaks, as `null`. So, as for any field, a schema that refuses `null` makes the field required.
-
-## Reading rich text in the storefront
-
-A storefront reads and renders a rich text document as [Rendering rich text](./rendering-rich-text.md) shows.

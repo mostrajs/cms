@@ -29,6 +29,12 @@ adds nothing of a Notion-like block editor (Settled, 2026-11-29).
 
 ## Settled
 
+User, 2026-12-03, after 3k:
+
+- **3d builds the horizontal rule alone.** The checklist is dropped from Phase 3: no
+  `ChecklistFeature()`, no `checklist` key, no check list node in the editor. This narrows "3d Rule
+  and checklist" in Phasing and "New features (3c and 3d)".
+
 User, 2026-12-03, after the review of 3l:
 
 - **The Markdown view becomes a feature, and actions are gone:** `markdownView` with
@@ -917,8 +923,8 @@ The Markdown view is a row of the Features table, off by default (3m).
 
 Later, beside the page (user, 2026-12-03):
 
-- **The page keeps the name "Rich text"** and may be rebuilt when needed, for example with the editor's
-  tools under one heading.
+- **The page keeps the name "Rich text"** and may be rebuilt when needed. The editor's four tools sit
+  under one heading, "The rich text editor", since the review of 3k.
 - **"Collections, drafts and singletons" becomes "Collections"**, in the title of
   `docs/collections.md`, its entry in the README's Documentation list, and the link text in the opening
   of `docs/workflows.md`. A singleton is one option of a collection, so the page describes it as one.
@@ -1143,10 +1149,10 @@ plain text.
 | **3g A host's own features** (deferred) | Through the Admin extension registry, with a host's own toolbar actions; a host's blocks come with `BlocksFeature` of [sub-rich-text-blocks](./2026-11-29-sub-rich-text-blocks.md) | A host's feature in the toolbar |
 | **4a The rich text entry** | `@mostrajs/cms/shared/rich-text` with the shorter names, `constants.ts`, the check split in `validate/` (Settled, 2026-12-02) | A storefront renders and checks rich text through the new entry |
 
-Later sub-phases get their steps when they are next. 3a, 3c and 4a are done. 3b and 3h are built and wait
-for their exit gates, 3i and 3j are built and committed and wait for theirs, and 3l and 3m are
-built and merged into `develop` (PR #31) and wait for theirs. `docs/fields.md` names the editor's four
-tools before 3k (2026-12-03). Then 3k, and 3d, once `@lexical/extension` is in `dependencies`.
+Later sub-phases get their steps when they are next. 3a, 3b, 3c, 3h, 3i, 3j, 3k, 3l, 3m and 4a are
+done: the user's walkthrough in the host passed for 3b, 3h, 3i, 3j, 3l and 3m (2026-12-03), and 3k's
+reading of the page. Next: 3d, once `@lexical/extension` is in `dependencies`. 3e, 3f and 3g stay
+deferred.
 
 ## Implementation Plan
 
@@ -2014,9 +2020,9 @@ and its default in one place, and `docs/fields.md` leads to it.
   nothing; the user's walkthrough: a storefront renders a page's rich text.
 - `in_progress` - **Phase 3, the editor's next additions** (user, 2026-11-29). Its open questions are
   answered (user, 2026-12-01, Settled). 3c is done: P3c.5's walkthrough in the host passes (user,
-  2026-12-02), released in 0.2.0. 3b is built to P3b.4 and 3h to P3h.3 (user, 2026-12-02). Next:
-  the exit gates of 3b and 3h, the user's walkthrough in the host; then 3i, then 3d.
-- `pending` - **3i, the Markdown view.** Its steps are written (2026-12-02), with the two Settled
+  2026-12-02), released in 0.2.0. 3b, 3h, 3i, 3j, 3l and 3m pass the user's walkthrough in the host
+  (2026-12-03), and 3k its reading. Next: 3d, once `@lexical/extension` is in `dependencies`.
+- `done` - **3i, the Markdown view.** Its steps are written (2026-12-02), with the two Settled
   groups of 3i. Nothing blocks the view, and a visit to it is one undo step. The view is an action in
   `admin.actions`, off by default, and the toolbar and the menu take `EditorItem`. The review of the
   steps (author, not independent, 2026-12-02) is applied: no selection after a conversion, the reason
@@ -2050,8 +2056,8 @@ and its default in one place, and `docs/fields.md` leads to it.
   is rendered by the toolbar rather than listed as an item, which spares `EDITOR_ITEMS` a cycle of
   imports. The trigger is an `IconButton`, as `ToolbarButton` hands a Radix trigger none of its handlers.
   The test of `EDITOR_ITEMS` stands in for the component folders with `jest.mock`, as Jest compiles no
-  `.tsx`. The gate passes, with 1336 unit tests. Next: the exit gate, the user's walkthrough in the
-  host.
+  `.tsx`. The gate passes, with 1336 unit tests. The user's walkthrough in the host passed
+  (2026-12-03).
 - `done` - after the naming question (user, 2026-12-02): `openMarkdownView` becomes `formatMarkdown`,
   which only reads, and opening the view calls it and `applyMarkdown` with `HISTORY_PUSH_TAG`. `apply-`
   joins the verb table of `codee-ts-code-conventions`, in codee-skills: a function that writes a value
@@ -2078,8 +2084,8 @@ and its default in one place, and `docs/fields.md` leads to it.
   paste extension without the feature, through `getPeerDependencyFromEditor`, rather than typing into a
   headless editor, as the extensions' own tests cover what they do. Neither the demo's nor the first
   host's config sets a list of features, so neither changes. The gate passes, with 1354 unit tests.
-  Committed (user, 2026-12-02). Next: the exit gate, the user's walkthrough in the host.
-- `in-progress` - **3l, the editor feature registry** / P3l.1 to P3l.5 built (2026-12-03), in one go
+  Committed (user, 2026-12-02). The user's walkthrough in the host passed (2026-12-03).
+- `done` - **3l, the editor feature registry** / P3l.1 to P3l.5 built (2026-12-03), in one go
   at the user's request, with no commit between the steps. `EDITOR_FEATURES` and `EDITOR_ACTIONS` hold
   one entry per feature and action, and the editor, the toolbar, the guard and the Markdown view gather
   what they bring. `findFeature` is called only in `features/`. The index holds the moves alone,
@@ -2088,8 +2094,8 @@ and its default in one place, and `docs/fields.md` leads to it.
   review's simplifications the gate passes, with 1361 unit tests. `buildEditorTheme()` equals the old `EDITOR_THEME`, `listEditorStyles()` holds
   the old rules, and the link test confirms the link feature's `validateUrl` replaces the core's.
   Committed in two (user, 2026-12-03), the moves first, and merged into `develop` with 3m (PR #31,
-  2026-12-03). Next: the exit gate, the user's walkthrough in the host, with 3m's.
-- `in-progress` - **3m, the Markdown view as a feature** / P3m.1 to P3m.4 built (2026-12-03), after
+  2026-12-03). The user's walkthrough in the host passed (2026-12-03).
+- `done` - **3m, the Markdown view as a feature** / P3m.1 to P3m.4 built (2026-12-03), after
   3l's two commits. `MarkdownViewFeature()` is a feature outside the defaults, `EDITOR_FEATURES` holds
   its menu item, and `admin.actions`, its types, its resolution and `EDITOR_ACTIONS` are gone. The index
   holds the move of `features/markdown-view-action/` to `features/markdown-view/` alone, ready for a
@@ -2099,14 +2105,16 @@ and its default in one place, and `docs/fields.md` leads to it.
   feature of a key wins as before. The gate passes, with 1349 unit tests, as the actions' own tests and
   the helper's went with them. Committed (user, 2026-12-03) and merged into `develop` with 3i, 3j and
   3l (PR #31). `docs/fields.md` then names the four editor tools in its Features table, with a Default
-  column, and gains "Full screen", on a branch of its own, so the release does not wait for 3k. Next:
-  the exit gate, the user's walkthrough in the host.
-- `in-progress` - **3k, rich text docs** / P3k.1 and P3k.2 built (2026-12-03), on
+  column, and gains "Full screen", on a branch of its own, so the release does not wait for 3k. The
+  user's walkthrough in the host passed (2026-12-03).
+- `done` - **3k, rich text docs** / P3k.1 and P3k.2 built (2026-12-03), on
   `docs/rich-text-page`. `docs/rich-text.md` holds the section `docs/fields.md` had, which keeps a short
   paragraph and a link. The index holds the move alone, its text unchanged but the heading levels and
   one link's path, ready for a commit of its own. The page then opens with what it covers and follows
-  "Rich text docs (3k)", the storefront's pointer last. The user keeps "Rich text" as the page's name,
-  to be rebuilt when needed (2026-12-03). Next: the two commits and a PR, then the exit gate.
+  "Rich text docs (3k)". After its review the page opens with one sentence without code, which the
+  docs site takes as its description, the editor's four tools sit under "The rich text editor", and the
+  storefront's section, which only repeated the opening's link, is gone. The user keeps "Rich text" as the page's name,
+  to be rebuilt when needed (2026-12-03). The exit gate passed (user, 2026-12-03): the page holds every feature, its factory and its default, and `docs/fields.md` leads to it. In PR #33.
 - `done` - 3b / P3b.1 to P3b.3 (2026-12-02). `@lexical/markdown` 0.53.0 is in `dependencies`, added by
   the user. `listMarkdownTransformers` lists the shortcuts of a field's features, with a heading
   transformer of the plugin's own that refuses a level the field does not offer, and no `LINK`.
