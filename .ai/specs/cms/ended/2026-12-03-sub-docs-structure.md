@@ -3,8 +3,8 @@
 **Date:** 2026-12-03
 **Status:** active
 **Area:** tooling
-**Related:** [main-spec](./2026-11-04-main-spec.md),
-[sub-rich-text](./2026-11-17-sub-rich-text.md) ("Rich text docs (3k)", its "Later" items)
+**Related:** [main-spec](../2026-11-04-main-spec.md),
+[sub-rich-text](../2026-11-17-sub-rich-text.md) ("Rich text docs (3k)", its "Later" items)
 
 > Folder: `.ai/specs/cms/`
 > Filename: `2026-12-03-sub-docs-structure.md`

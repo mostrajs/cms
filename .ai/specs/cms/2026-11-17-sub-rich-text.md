@@ -922,7 +922,7 @@ link. The page reads in this order:
 The Markdown view is a row of the Features table, off by default (3m).
 
 Later, beside the page (user, 2026-12-03), taken over by
-[sub-docs-structure](./2026-12-03-sub-docs-structure.md), which settles the open question with a page of
+[sub-docs-structure](./ended/2026-12-03-sub-docs-structure.md), which settles the open question with a page of
 its own, `docs/drafts.md`:
 
 - **The page keeps the name "Rich text"** and may be rebuilt when needed. The editor's four tools sit
