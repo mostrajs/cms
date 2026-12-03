@@ -915,6 +915,17 @@ link. The page reads in this order:
 
 The Markdown view is a row of the Features table, off by default (3m).
 
+Later, beside the page (user, 2026-12-03):
+
+- **The page keeps the name "Rich text"** and may be rebuilt when needed, for example with the editor's
+  tools under one heading.
+- **"Collections, drafts and singletons" becomes "Collections"**, in the title of
+  `docs/collections.md`, its entry in the README's Documentation list, and the link text in the opening
+  of `docs/workflows.md`. A singleton is one option of a collection, so the page describes it as one.
+  Drafts are set per collection and are another matter, so the name does not pair them with
+  collections. Whether drafts and versions stay a section of that page or get a page of their own is
+  open.
+
 #### New features (3c and 3d)
 
 Each joins as one definition in `RICH_TEXT_FEATURE_DEFINITIONS`, with its factory, its toolbar control,
@@ -1873,6 +1884,42 @@ through `git mv` (AGENTS.md).
 the "Actions" menu of a field with `MarkdownViewFeature()`, editing and saving as after 3i, and no menu
 in a field on the defaults.
 
+### Sub-phase 3k - Rich text docs
+
+**Goal:** rich text has a docs page of its own, `docs/rich-text.md`, in the order of "Rich text docs
+(3k)". A developer finds every feature, its factory and its default in one table.
+
+**Prerequisites:** 3i to 3m merged (PR #31), and the Features table with its Default column in
+`docs/fields.md` (PR #32). No code changes, so no changeset (SDLC.md). The text moves word for word in
+a commit of its own before it is edited (`codee-medusa-plugin-docs`, "Move before you rewrite").
+
+1. **P3k.1 - The move**
+   - **Outcome:** `docs/fields.md`'s "Rich text" section moves to `docs/rich-text.md` word for word,
+     each heading one level up under `# Rich text`. `docs/fields.md` keeps a short paragraph and a link
+     in its place. Every link into the section points at the new page: the field types table and the
+     page's opening in `docs/fields.md`, "Links in a url field", and the opening of
+     `docs/rendering-rich-text.md`. A link the moved text holds into `docs/fields.md` takes the page's
+     name. The README's Documentation list gains "Rich text" after "Fields".
+   - **Areas:** `docs/fields.md`, `docs/rich-text.md`, `docs/rendering-rich-text.md`, `README.md`.
+   - **Verification:** the diff of the moved text holds only the heading levels and the link paths.
+     A search finds no link to `fields.md#rich-text` or to an anchor of a moved section. `yarn
+     format:check` passes.
+
+2. **P3k.2 - The page's order**
+   - **Outcome:** the page opens with one sentence on what it covers and what it leaves to "Rendering
+     rich text". Its sections follow "Rich text docs (3k)": the field, then Features, where a field's
+     features come from, when they stop Medusa from starting, links, the Markdown shortcuts, full
+     screen, the Markdown view and moving paragraphs, then turning an existing field into rich text,
+     then when the server refuses a document. A sentence is rewritten only where the new order breaks
+     it.
+   - **Areas:** `docs/rich-text.md`.
+   - **Verification:** every anchor the page and the other pages link to resolves, every code example
+     uses the current exports and config types, and the checks of `codee-technical-writing` and
+     `codee-writing-style` pass. `yarn format:check` passes.
+
+**Exit gate of 3k:** the user reads `docs/rich-text.md` on the PR and finds every feature, its factory
+and its default in one place, and `docs/fields.md` leads to it.
+
 ### Sub-phase 4a - The rich text entry
 
 1. **P4a.1 - The renames**
@@ -2053,7 +2100,13 @@ in a field on the defaults.
   the helper's went with them. Committed (user, 2026-12-03) and merged into `develop` with 3i, 3j and
   3l (PR #31). `docs/fields.md` then names the four editor tools in its Features table, with a Default
   column, and gains "Full screen", on a branch of its own, so the release does not wait for 3k. Next:
-  the exit gate, the user's walkthrough in the host. Then **3k, rich text docs**.
+  the exit gate, the user's walkthrough in the host.
+- `in-progress` - **3k, rich text docs** / P3k.1 and P3k.2 built (2026-12-03), on
+  `docs/rich-text-page`. `docs/rich-text.md` holds the section `docs/fields.md` had, which keeps a short
+  paragraph and a link. The index holds the move alone, its text unchanged but the heading levels and
+  one link's path, ready for a commit of its own. The page then opens with what it covers and follows
+  "Rich text docs (3k)", the storefront's pointer last. The user keeps "Rich text" as the page's name,
+  to be rebuilt when needed (2026-12-03). Next: the two commits and a PR, then the exit gate.
 - `done` - 3b / P3b.1 to P3b.3 (2026-12-02). `@lexical/markdown` 0.53.0 is in `dependencies`, added by
   the user. `listMarkdownTransformers` lists the shortcuts of a field's features, with a heading
   transformer of the plugin's own that refuses a level the field does not offer, and no `LINK`.
