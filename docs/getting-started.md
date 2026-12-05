@@ -4,10 +4,16 @@ This page takes your project from installing the plugin to a first page that the
 
 ## Installation
 
-```bash
+```bash tab="npm"
 npm install @mostrajs/cms
-# or
+```
+
+```bash tab="yarn"
 yarn add @mostrajs/cms
+```
+
+```bash tab="pnpm"
+pnpm add @mostrajs/cms
 ```
 
 ## First collection

@@ -6,8 +6,16 @@ This page shows what a rich text field holds when your storefront reads it, and 
 
 Your storefront installs the same package as your backend:
 
-```bash
+```bash tab="npm"
 npm install @mostrajs/cms
+```
+
+```bash tab="yarn"
+yarn add @mostrajs/cms
+```
+
+```bash tab="pnpm"
+pnpm add @mostrajs/cms
 ```
 
 Every peer dependency of the plugin is optional, so the storefront gets no Medusa package and no Admin library. It does get Lexical, the Admin's rich text editor, in its `node_modules`. Your storefront imports only `@mostrajs/cms/shared/rich-text/renderers/react`, `@mostrajs/cms/shared/rich-text` or `@mostrajs/cms/shared`, so Lexical never reaches its bundle.
